@@ -31,14 +31,13 @@ class MenuItem
 {
         friend class Menu;
 
-    protected:
+	public:
         float x;
         float y;
         float width;
         float height;
         bool hover;
 
-    public:
         MenuItem()
                 :hover(false) {};
         virtual void Render() = 0;
@@ -139,12 +138,12 @@ class Menu
         float y;
         float width;
         const static int itemHeight = 5;
-        std::vector<MenuItem *>items;
 
         bool posCalculated;
 
     public:
-        int lastClickedItem;
+        std::vector<MenuItem *>items;
+		int lastClickedItem;
         Menu();
         ~Menu();
         Menu(float x, float y, float width);

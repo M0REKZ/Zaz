@@ -79,8 +79,7 @@ int main (int argc, char *argv[])
     do
     {
         wantReinit = false;
-        /* Initializes Audio and the CDROM, add SDL_INIT_VIDEO for Video */
-        if (SDL_Init(SDL_INIT_AUDIO | SDL_INIT_VIDEO | SDL_INIT_TIMER | SDL_INIT_JOYSTICK) < 0)
+        if (SDL_Init(SDL_INIT_AUDIO | SDL_INIT_VIDEO | SDL_INIT_TIMER) < 0)
         {
             printf("Could not initialize SDL:%s\n", SDL_GetError());
             SDL_Quit();

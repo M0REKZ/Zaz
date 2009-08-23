@@ -3,6 +3,9 @@ Zaz 0.2.8 2009-08-25
  * fixed mouse grabbing while exporting video - you can now
 do something else while exporting unless you're running fullscreen
  * added lives (extra life every 10000 pts)
+ * added check for existence of install dir - if not found tries to use ./data
+ * added startup progress indicator
+ * added level browser a new game
 
 Zaz 0.2.6 2009-08-21
  * added hiscore display in main menu

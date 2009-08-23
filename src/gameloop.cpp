@@ -27,8 +27,8 @@
 #include <sstream>
 #include <ctime>
 
-GameLoop::GameLoop(Scenes::Settings *settings, SDL_Surface *surf, GLuint *gameTextures, uint randomSeed)
-        : Scene(settings, surf), score(0), lastscore(0), currentLevelName(0), randomSeed((uint)time(0)), gameTextures(gameTextures),
+GameLoop::GameLoop(Scenes::Settings *settings, SDL_Surface *surf, GLuint *gameTextures, uint startLevel, uint randomSeed)
+        : Scene(settings, surf), score(0), lastscore(0), currentLevelName(startLevel), randomSeed((uint)time(0)), gameTextures(gameTextures),
         showMenu(false), gameOver(false), showPauseMenu(false), continueGame(false), showLifeLostMenu(false), pwned(false), hiScore(false), game(0),
         logoTexture(LoadTexture ("logo.png")),screenShotTexture(0), pwnedr(0), editor(settings->get("lastHighscoreName", ""), 60, 50, 16),
         livesLeft(nLives), livesLeftInReplay(nLives)

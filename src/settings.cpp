@@ -23,6 +23,10 @@
 #include <fstream>
 #include <cstring>
 
+#ifndef WIN32 
+#include <dirent.h>
+#endif
+
 using namespace std;
 
 void Strip(string &str)
@@ -74,6 +78,17 @@ namespace Scenes
             fileNameInUse = fileName;
 
         Load();
+
+		installed = true;
+#ifndef WIN32 
+		DIR *d = opendir((string(PACKAGE_DATA_DIR) + SEPARATOR + PACKAGE_NAME).c_str());
+		if (d == NULL)
+		{
+			installed = false;
+		} else {
+			closedir(d);
+		}
+#endif
     }
 
     void Settings::Save(string fileName)
@@ -183,7 +198,12 @@ namespace Scenes
     const string Settings::getDataDir()
     {
 #ifndef WIN32
-        return string(PACKAGE_DATA_DIR) + SEPARATOR + PACKAGE_NAME;
+		if (installed)
+		{
+			return string(PACKAGE_DATA_DIR) + SEPARATOR + PACKAGE_NAME;
+		} else {
+			return "data";
+		}
 #else
         return "data";
 #endif

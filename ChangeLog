@@ -1,4 +1,4 @@
-Zaz 0.2.8 2009-08-25
+Zaz 0.2.8 2009-08-24
  * fixed video initialization for desktops running 16bit colors
  * fixed mouse grabbing while exporting video - you can now
 do something else while exporting unless you're running fullscreen

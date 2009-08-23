@@ -49,7 +49,6 @@ class GameLoop : public Scenes::Scene
 
         GLuint *gameTextures;
 
-
         vector<string>levelNames;
 
         double vwidth;

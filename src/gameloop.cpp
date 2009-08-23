@@ -227,7 +227,10 @@ GameLoop::~GameLoop()
 
 void GameLoop::GLSetup()
 {
-    int width = surface->w;
+    SDL_ShowCursor(SDL_ENABLE);
+    SDL_WM_GrabInput(SDL_GRAB_OFF);
+	
+	int width = surface->w;
     int height = surface->h;
 
     //    float ratio = (float) width / (float) height;
@@ -321,6 +324,7 @@ void GameLoop::Logic(ulong frame)
     if (quit)
     {
         ClearGame();
+		return;
     }
 
     if (hiScore)
@@ -346,25 +350,27 @@ void GameLoop::Logic(ulong frame)
             game->escaped = false;
             game->Record(tempRecording, pausedFrame);
             continueGame = false;
+			GenScreenShotTexture();
+			GLSetup();
         }
         else
         {
 			livesLeftInReplay = livesLeft;
             game->Record(tempRecording, 0);
+			GenScreenShotTexture();
+			GLSetup();
         }
 
         if (game->escaped)
         {
             showPauseMenu = true;
             pausedFrame = game->getLastLogicFrame();
-            GenScreenShotTexture();
-            GLSetup();
         }
         else
         {
             if (!game->gameOver)
             { // finished level
-                lastscore = score;
+				lastscore = score;
                 score=game->score;
 				livesLeft = game->lives;
 								
@@ -372,7 +378,7 @@ void GameLoop::Logic(ulong frame)
                 cfgs << "level" << (currentLevelName + 1) << "_completed";
 
                 settings->setb(cfgs.str(), true);
-
+				
                 if (currentLevelName < levelNames.size() - 1)
                 {
                     showMenu = true;
@@ -389,7 +395,7 @@ void GameLoop::Logic(ulong frame)
                 recording = tempRecording.str();
             }
             else
-            {
+            { // lost a life
                 lastscore = score;
                 score=game->score;
 				livesLeft = (int)game->lives;
@@ -398,8 +404,6 @@ void GameLoop::Logic(ulong frame)
 				if (livesLeft >= 0)
 				{
 					showLifeLostMenu = true;
-					GenScreenShotTexture();
-	                GLSetup();
 	                recording = tempRecording.str();
 					return;
 				};
@@ -409,8 +413,6 @@ void GameLoop::Logic(ulong frame)
                     hiScore = true;
 
 				livesLeft = nLives;
-                GenScreenShotTexture();
-                GLSetup();
                 recording = tempRecording.str();
             }
         }
@@ -436,9 +438,6 @@ void GameLoop::CenterMsg(string msg, double y, FTFont *font)
 
 void GameLoop::Render(ulong frame)
 {
-    SDL_ShowCursor(SDL_ENABLE);
-    SDL_WM_GrabInput(SDL_GRAB_OFF);
-
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     glColor3f(1.0, 1.0, 1.0);
     glMatrixMode( GL_MODELVIEW );
@@ -579,8 +578,8 @@ void GameLoop::GenScreenShotTexture()
     for (uint y = 0; y < screenShotTextureSize; ++y)
         for (uint x = 0; x < screenShotTextureSize; ++x)
         {
-            uint yy = iround(double(y) * sy);
-            uint xx = iround(double(x) * sx);
+            uint yy = (uint)iround(double(y) * sy);
+            uint xx = (uint)iround(double(x) * sx);
             unsigned char *p = pixels + (((surface->h - 1) - yy) * 3 * surface->w) + (xx * 3);
             unsigned char *pt = temp + (y * 3 * screenShotTextureSize) + (x * 3);
 

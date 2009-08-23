@@ -17,7 +17,7 @@
  */
 
 #include <sstream>
-
+#include <ctime>
 #include "editor.h"
 #include "textureloader.h"
 

@@ -34,6 +34,7 @@ Sample *sfx_roll;
 Sample *sfx_bonus;
 Sample *sfx_extraball;
 Sample *sfx_extralife;
+Sample *sfx_timebonus;
 
 Mixer *mix;
 int sfxVol;
@@ -42,7 +43,8 @@ int musicVol;
 Game::Game(Scenes::Settings *settings, SDL_Surface *surf, Level &level, GLuint *textures, uint randomSeed, uint lives, int score, bool fromEditor)
         : Scene(settings, surf), settings(settings), surface(surf),
         dying(false), randomSeed(randomSeed), randomSeedSet(false), finishCountdown(false), level(level),
-        editor(fromEditor), ownTextures(false), gameOver(false), escaped(false), lives(lives), displayExtraLife(false), extraLifeLastScore(0), score(score)
+        editor(fromEditor), ownTextures(false), gameOver(false), escaped(false), lives(lives), displayExtraLife(false), extraLifeLastScore(0), score(score),
+		stopTimer(false)
 {
     if (textures == NULL)
     {
@@ -99,7 +101,8 @@ Game::Game(Scenes::Settings *settings, SDL_Surface *surf, Level &level, GLuint *
     sfx_bonus = (Sample *)new Scenes::OggSample("bonus.ogg");
     sfx_extraball = (Sample *)new Scenes::OggSample("extraball.ogg");
     sfx_extralife = (Sample *)new Scenes::OggSample("extralife.ogg");
-
+	sfx_timebonus = (Sample *)new Scenes::OggSample("timebonus.ogg");
+	
     // create paths
     nPaths = level.paths.size() - 1;
 
@@ -162,6 +165,9 @@ Game::~Game()
 
 void Game::Logic(ulong frame)
 {
+	if (!stopTimer)
+		levelSeconds = frame / desiredFPS;
+	
     if (!randomSeedSet)
     {
         srand(randomSeed);
@@ -189,19 +195,6 @@ void Game::Logic(ulong frame)
                     quit = true;
                     escaped = true;
                 }
-
-                if (*i == SDLK_F1)
-                {
-                    gameOver = false;
-                    quit = true;
-                }
-
-                if (*i == SDLK_F2)
-                {
-                    gameOver = true;
-                    quit = true;
-                }
-
 
                 if (*i == SDLK_F12)
                 {
@@ -431,13 +424,24 @@ void Game::Logic(ulong frame)
 
     if (finished)
     {
-        if (!finishCountdown)
+		stopTimer = true;
+		
+		if (!finishCountdown)
         {
             finishedTimer = waitAfterFinished;
             finishCountdown = true;
         }
 
-        finishedTimer--;
+		if (levelSeconds < level.time)
+		{
+			levelSeconds++;
+			score+=timeBonusScorePerSecond;
+			mixer->EnqueueSample (sfx_timebonus, sfxVol, 0, false);
+		}
+
+		if (levelSeconds >= level.time)				
+	        finishedTimer--;
+		
         if (finishedTimer < 0)
         {
             gameOver = false;
@@ -506,14 +510,14 @@ void Game::Render(ulong frame)
     }
 
     // render lives
-    for (int l = 0; l < lives; l++)
+    for (uint l = 0; l < lives; l++)
     {
         glPushMatrix();
         glEnable(GL_TEXTURE_2D);
         glBindTexture(GL_TEXTURE_2D, pl->tex);
         glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
-        glTranslatef(5 + (l * 4) + vleft, 95, 50);
-        glScaled(5.0, 5.0, 5.0);
+        glTranslated(5 + (l * 5) + vleft, 95, 50);
+        glScaled(6.0, 6.0, 6.0);
         glBegin(GL_QUADS);
         glTexCoord2d(0, 0);
         glVertex3d(-0.5, 0.5, 0);
@@ -578,7 +582,39 @@ void Game::Render(ulong frame)
         glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
 
         glPopMatrix();
-    };
+    }
+
+	// time
+	char tbuff[256];
+	sprintf(tbuff, "%02d:%02d", levelSeconds/60, levelSeconds%60);
+	glLoadIdentity( );
+    glPushMatrix();
+
+    FTBBox b = font3->BBox(tbuff);
+    double tw = b.Upper().X() / 5;
+    glTranslated((100 - tw) / 2, 95, 50);
+    glScaled(0.2, 0.2, 0.2);
+
+	font3->Render(tbuff);
+
+	if (stopTimer) // we're adding time bonus !
+	{
+		glLoadIdentity( );
+		FTBBox b = font3->BBox("Time bonus !");
+        double tw = b.Upper().X() / 5;
+
+        glTranslated((100 - tw) / 2, 50, 50);
+        glScaled(0.2, 0.2, 0.2);
+
+        glColor4d(1.0, 0.0, 0.0, 1.0);
+
+        glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
+        font3->Render("Time bonus !");
+        glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
+
+        glPopMatrix();
+	}
+	
 }
 
 void Game::GLSetup()
@@ -635,6 +671,7 @@ void Game::CleanupSounds()
     mixer->DisposeSample(sfx_bonus);
     mixer->DisposeSample(sfx_extraball);
     mixer->DisposeSample(sfx_extralife);
+    mixer->DisposeSample(sfx_timebonus);
 
     if (!editor)
         if (music)

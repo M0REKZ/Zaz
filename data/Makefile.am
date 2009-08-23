@@ -33,6 +33,7 @@ shared_DATA = \
 	bonus.ogg\
 	extraball.ogg\
 	extralife.ogg\
+	timebonus.ogg\
 	menu.lvl\
 	level1.lvl\
 	level1.png\

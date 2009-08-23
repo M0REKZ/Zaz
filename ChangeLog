@@ -5,7 +5,8 @@ do something else while exporting unless you're running fullscreen
  * added lives (extra life every 10000 pts)
  * added check for existence of install dir - if not found tries to use ./data
  * added startup progress indicator
- * added level browser a new game
+ * added level browser
+ * added time in levels and time bonus if you're quicker
 
 Zaz 0.2.6 2009-08-21
  * added hiscore display in main menu

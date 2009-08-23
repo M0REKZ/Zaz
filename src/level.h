@@ -38,7 +38,8 @@ struct Level
     int ballsToDraw;
     int ballsFromStart;
     int colors;
-
+	int time;
+	
     GLuint backgroundTex;
 
     Level(Bezier paths[] = NULL, int npaths = 3, bool loop = false, bool invert = false, string name = "New level");

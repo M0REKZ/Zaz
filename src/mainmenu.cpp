@@ -65,7 +65,7 @@ MainMenu::MainMenu(Scenes::Settings *settings, SDL_Surface *surf, uint fps)
     browserMenu.SetDimensions(30, 10, 40);	
 
 	
-	browserMenu.items[1]->x = 0;
+	browserMenu.items[1]->x = 10;
 	browserMenu.items[1]->width = 10;	
 	browserMenu.items[1]->y = 15;
 
@@ -138,7 +138,7 @@ void MainMenu::LoadTextures()
         }
     }
 
-	startupProgressSteps = levels.size() + 16;
+	startupProgressSteps = (float)levels.size() + 16;
 	startupProgress = 0;
 	
 	// load the textures
@@ -163,7 +163,7 @@ void MainMenu::LoadTextures()
 
 	// level thumbs
 
-	for (int f = 0; f < levels.size(); f++)
+	for (uint f = 0; f < levels.size(); f++)
 	{
 		string texname = levels[f].lev.savePhilename;
 		texname = texname.substr(0, texname.find_last_of("."));
@@ -210,7 +210,7 @@ void browserMenuLeftHandler(void *ptr)
 {
 	MainMenu *p = (MainMenu *)ptr;
 	p->browserScrollOffsetDest+=p->browserNLevelsPerPage;
-	if (p->browserScrollOffsetDest > p->levels.size() - p->browserNLevelsPerPage)
+	if (p->browserScrollOffsetDest > (int)(p->levels.size() - p->browserNLevelsPerPage))
 		p->browserScrollOffsetDest = p->levels.size() - p->browserNLevelsPerPage;
 }
 
@@ -267,7 +267,7 @@ void startMenuStartHandler(void *ptr)
 {
 	MainMenu *p = (MainMenu *)ptr;
 	p->browserScrollOffset = -5.0;
-	p->browserScrollOffsetDest = 0.0;
+	p->browserScrollOffsetDest = 0;
 	p->browserSelectedLevel = -1;
 	p->showBrowser = true;
 	p->renderHiscores = false;
@@ -348,7 +348,7 @@ void MainMenu::Render(ulong frame)
     glLoadIdentity( );
     glPushMatrix();
     glEnable(GL_TEXTURE_2D);
-    glTranslatef(vleft + 5, 95, 5);
+    glTranslated(vleft + 5, 95, 5);
     glBindTexture(GL_TEXTURE_2D, logoTex);
     glScalef(80, 48, 5);
     glBegin(GL_QUADS);
@@ -430,12 +430,12 @@ void MainMenu::Render(ulong frame)
 
 	if (showBrowser)
 	{
-		int lstart = iround(browserScrollOffset) - 1;
+		int lstart = (int)iround(browserScrollOffset) - 1;
 		if (lstart < 0)
 			lstart = 0;
 
 		int lend = lstart + browserNLevelsPerPage + browserNLevelsPerPage;
-		if (lend > levels.size())
+		if (lend > (int)levels.size())
 			lend = levels.size();
 
 		double tw = (100.0 - double((browserThumbSpacing * (browserNLevelsPerPage - 1)))) / browserNLevelsPerPage;
@@ -446,10 +446,10 @@ void MainMenu::Render(ulong frame)
 		double xx = 0;
 		double spc = 0;
 		browserSelectedLevel = -1;
-		for (uint f = lstart; f < lend; f++)
+		for (int f = lstart; f < lend; f++)
 		{
 	        glLoadIdentity();
-	        glTranslatef(xx * tw + spc + xmv, 30 - (th / 2), 5);
+	        glTranslated(xx * tw + spc + xmv, 30 - (th / 2), 5);
 
 			if ((mx > xx * tw + spc + xmv) &&
 			    (mx < xx * tw + spc + xmv + tw) &&
@@ -482,7 +482,7 @@ void MainMenu::Render(ulong frame)
 		    glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
 			
 			glLoadIdentity();
-	        glTranslatef(xx * tw + spc + xmv, 30 - (th / 2), 7);
+	        glTranslated(xx * tw + spc + xmv, 30 - (th / 2), 7);
 			glColor4d(0, 0, 0, 1);
 			glLineWidth(1.0);
 			glBegin(GL_LINE_STRIP);
@@ -498,7 +498,7 @@ void MainMenu::Render(ulong frame)
 			glColor4d(1.0, 1.0, 1.0, 1);
 			FTBBox b = font->BBox(levels[f].lev.name.c_str());
 		    double txtw = b.Upper().X() / (1.0 / size);
-			glTranslatef((xx * tw + spc) + (tw / 2) - (txtw / 2) + xmv, 16, 5);
+			glTranslated((xx * tw + spc) + (tw / 2) - (txtw / 2) + xmv, 16, 5);
 		    glScaled(size, size, size);
 			
 		    glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
@@ -512,7 +512,7 @@ void MainMenu::Render(ulong frame)
 				glColor4d(1.0, 0, 0, 1);
 				b = font->BBox("locked");
 			    txtw = b.Upper().X() / (1.0 / size);
-				glTranslatef((xx * tw + spc) + (tw / 2) - (txtw / 2) + xmv, 28, 7);
+				glTranslated((xx * tw + spc) + (tw / 2) - (txtw / 2) + xmv, 28, 7);
 			    glScaled(size, size, size);
 
 			    glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
@@ -579,7 +579,7 @@ void MainMenu::Logic(ulong frame)
 			StopMusic();
 			GameLoop(settings, surface, ballText, browserSelectedLevel).Run();
 		    resync = true;
-			for (int f = 0; f < levels.size(); f++)
+			for (uint f = 0; f < levels.size(); f++)
 			{
 				string setname = levels[f].lev.savePhilename;
 				setname = setname.substr(0, setname.find_last_of("."));
@@ -615,7 +615,7 @@ void MainMenu::Logic(ulong frame)
 	}
 }
 
-void MainMenu::CenterMsg(string msg, double y, FTFont *font, float size)
+void MainMenu::CenterMsg(string msg, double y, FTFont *font, double size)
 {
     glLoadIdentity( );
     FTBBox b = font->BBox(msg.c_str());

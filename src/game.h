@@ -54,6 +54,7 @@ class Game : public Scene
         static const int waitAfterFinished=300;
 		static const int pointsForNewLife = 10000;
         static const int extraLifeDisplayTimeout=250;
+		static const int timeBonusScorePerSecond = 25;
 	
         Settings *settings;
         SDL_Surface *surface;
@@ -92,6 +93,9 @@ class Game : public Scene
 		bool displayExtraLife;
 		int extraLifeDisplayTime;
 		uint extraLifeLastScore;
+
+		uint levelSeconds;
+		bool stopTimer;
 
     public:
         Game(Scenes::Settings *settings, SDL_Surface *surf,  Level &level, GLuint *textures, uint randomSeed, uint lives, int score = 0, bool fromEditor = false);

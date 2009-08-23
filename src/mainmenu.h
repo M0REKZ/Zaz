@@ -82,7 +82,7 @@ class MainMenu : public Scenes::Scene
 
         bool oldFullscreen;
         string oldRes;
-        void CenterMsg(string msg, double y, FTFont *font, float size = 0.2);
+        void CenterMsg(string msg, double y, FTFont *font, double size = 0.2);
 		void LoadTextures();
 	
         GLuint logoGpl;

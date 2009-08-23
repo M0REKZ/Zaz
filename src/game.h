@@ -96,6 +96,7 @@ class Game : public Scene
 
 		uint levelSeconds;
 		bool stopTimer;
+		bool timeBonus;
 
     public:
         Game(Scenes::Settings *settings, SDL_Surface *surf,  Level &level, GLuint *textures, uint randomSeed, uint lives, int score = 0, bool fromEditor = false);

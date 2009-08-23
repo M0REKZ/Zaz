@@ -44,7 +44,7 @@ Game::Game(Scenes::Settings *settings, SDL_Surface *surf, Level &level, GLuint *
         : Scene(settings, surf), settings(settings), surface(surf),
         dying(false), randomSeed(randomSeed), randomSeedSet(false), finishCountdown(false), level(level),
         editor(fromEditor), ownTextures(false), gameOver(false), escaped(false), lives(lives), displayExtraLife(false), extraLifeLastScore(0), score(score),
-		stopTimer(false)
+		stopTimer(false), timeBonus(false)
 {
     if (textures == NULL)
     {
@@ -434,6 +434,7 @@ void Game::Logic(ulong frame)
 
 		if (levelSeconds < level.time)
 		{
+			timeBonus = true;
 			levelSeconds++;
 			score+=timeBonusScorePerSecond;
 			mixer->EnqueueSample (sfx_timebonus, sfxVol, 0, false);
@@ -597,8 +598,9 @@ void Game::Render(ulong frame)
 
 	font3->Render(tbuff);
 
-	if (stopTimer) // we're adding time bonus !
+	if (timeBonus) // we're adding time bonus !
 	{
+
 		glLoadIdentity( );
 		FTBBox b = font3->BBox("Time bonus !");
         double tw = b.Upper().X() / 5;

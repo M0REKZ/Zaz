@@ -820,7 +820,7 @@ void BallPath::Render()
     // explosions
     vector<Explosion>::iterator expl;
 
-    double z = 2;
+    double z = 10;
     for (expl = explosions.begin(); expl != explosions.end(); ++expl)
     {
         if (expl->frame < 17)
@@ -833,7 +833,7 @@ void BallPath::Render()
 
 
             glPushMatrix();
-            glTranslated(expl->x, expl->y, z++);
+            glTranslated(expl->x, expl->y, z+=0.1);
             glRotated(expl->r, 0.0, 0.0, 1.0);
             glBindTexture(GL_TEXTURE_2D, tex[NBALLCOLORS + BONUS_BOMB]);
             glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);

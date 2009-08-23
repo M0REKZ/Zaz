@@ -370,9 +370,9 @@ void Game::Logic(ulong frame)
             if (extraCol != -1)
             {
                 int p = rand() % nPaths;
+				if (!ballPaths[p]->balls.empty())
                 if (ballPaths[p]->state.extraBall == -1)
                     ballPaths[p]->state.extraBall = extraCol;
-
             }
         }
 
@@ -621,8 +621,8 @@ void Game::GLSetup()
 {
     if ((mode == RUN) || (mode == RECORD))
     {
-        SDL_ShowCursor(SDL_DISABLE);
-        SDL_WM_GrabInput(SDL_GRAB_ON);
+        //SDL_ShowCursor(SDL_DISABLE);
+        //SDL_WM_GrabInput(SDL_GRAB_ON);
     }
 
     int width = surface->w;

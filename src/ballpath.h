@@ -157,7 +157,7 @@ class BallPath
         const static int bonusPauseTimeout = 1000;
         const static int bonusSlowTimeout = 2000;
         const static int bonusReverseBalls = 20;
-        const static int bonusFrequency = 5;
+        const static int bonusFrequency = 20;
         const static int pointSpriteFadeoutTime = POINTSPRITEFADEOUTTIME;
         const static int extraBallFadeinTime = 150;
         const static int ballTextureSize = 1024;

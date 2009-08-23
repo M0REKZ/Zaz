@@ -161,7 +161,7 @@ int main (int argc, char *argv[])
                 if (testplayPhilename != 0)
                 {
                     Level level(settings.getCFilename(testplayPhilename));
-                    Game game(&settings, screen, level, 0, (uint)time(0), 5);
+                    Game game(&settings, screen, level, 0, 3, 5);
                     game.Run();
                 }
                 else

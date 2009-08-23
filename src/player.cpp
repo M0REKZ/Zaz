@@ -333,7 +333,7 @@ void Player::Render()
     glPushMatrix();
 
     glEnable(GL_TEXTURE_2D);
-    glTranslated(pts[currPt].x, pts[currPt].y, 50);
+    glTranslated(pts[currPt].x, pts[currPt].y, 40);
     glBindTexture(GL_TEXTURE_2D, tex);
     glScaled(10, 10, 10);
     glRotated(rot, 0, 0, 1.0);
@@ -354,7 +354,7 @@ void Player::Render()
     {
         glEnable(GL_TEXTURE_2D);
         glPushMatrix();
-        glTranslated(shootPoint.x, shootPoint.y, 50);
+        glTranslated(shootPoint.x, shootPoint.y, 40);
         glBindTexture(GL_TEXTURE_2D, shootTex);
         glScaled(5, 5, 5);
         glBegin(GL_QUADS);
@@ -373,7 +373,7 @@ void Player::Render()
         if (pickedBonus)
         {
             glPushMatrix();
-            glTranslated(shootPoint.x, shootPoint.y, 55);
+            glTranslated(shootPoint.x, shootPoint.y, 40);
             glBindTexture(GL_TEXTURE_2D, shootBonusTex);
             glScaled(5, 5, 5);
             glBegin(GL_QUADS);
@@ -404,7 +404,7 @@ void Player::Render()
 
         glEnable(GL_TEXTURE_2D);
         glPushMatrix();
-        glTranslated(bx, by, 50);
+        glTranslated(bx, by, 40);
         glRotated(rot, 0, 0, 1.0);
         glBindTexture(GL_TEXTURE_2D, pickedTex);
         glScaled(bs, bs, bs);
@@ -423,7 +423,7 @@ void Player::Render()
         if (pickedBonus)
         {
             glPushMatrix();
-            glTranslated(bx, by, 55);
+            glTranslated(bx, by, 40);
             glRotated(rot, 0, 0, 1.0);
             glBindTexture(GL_TEXTURE_2D, pickedBonusTex);
             glScaled(bs, bs, bs);
@@ -447,7 +447,7 @@ void Player::Render()
     {
         glPushMatrix();
         glLineWidth(3.0);
-        glTranslated(pts[currPt].x, pts[currPt].y, 5);
+        glTranslated(pts[currPt].x, pts[currPt].y, 40);
         glRotated(rot, 0, 0, 1.0);
         glTranslatef(0, 5, 0);
         glBegin(GL_TRIANGLES);

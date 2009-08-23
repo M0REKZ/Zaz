@@ -1,0 +1,973 @@
+/*
+ * Zaz
+ * Copyright (C) Remigiusz Dybka 2009 <remigiusz.dybka@gmail.com>
+ *
+ Zaz is free software: you can redistribute it and/or modify it
+ under the terms of the GNU General Public License as published by the
+ Free Software Foundation, either version 3 of the License, or
+ (at your option) any later version.
+
+ Zaz is distributed in the hope that it will be useful, but
+ WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ See the GNU General Public License for more details.
+
+ You should have received a copy of the GNU General Public License along
+ with this program.  If not, see <http://www.gnu.org/licenses/>.
+ */
+
+#include "ballpath.h"
+#include "game.h"
+
+BallPath::BallPath(Bezier path, GLuint *textures, Scenes::Mixer **mixer, bool drawPath)
+        :  path(path), drawPath(drawPath), hasGap(false), tex(textures), rollSound(0), playRoll(false), mixer(mixer),
+		extraBallFading(false), extraBallFadeinTimeout(0)
+{
+//    std::vector<XY> pts = path.GenerateBalls(ballSize, stepsPerBall);
+	std::vector<XY> pts = path.GenerateUniform((double)ballSize / (double)stepsPerBall);
+    pthLen = pts.size() -1;
+
+    std::vector<XY>::iterator i;
+    for (i = pts.begin(); i != pts.end(); ++i)
+        ballPath.push_back(PathStep(i->x, i->y));
+
+    GenRotation();
+}
+
+BallPath::~BallPath()
+{
+}
+
+void BallPath::GenRotation()
+{
+    for (int i = 1; i < pthLen - 1; ++i)
+    {
+        XY pt1 = XY(ballPath[i - 1].x, ballPath[i - 1].y);
+        XY pt2 = XY(ballPath[i + 1].x, ballPath[i + 1].y);
+
+        double x = pt2.x - pt1.x;
+        double y = (pt2.y - pt1.y);
+
+        ballPath[i].r = atan2(y, x) * (180.0 / PI);
+    }
+}
+
+Bonus BallPath::DrawBonus()
+{
+    int b = (rand()%(int(BONUS_BOMB))) + 1;
+
+    int d = rand()%100;
+
+    if (d > 100 - bonusFrequency)
+	{
+		if (b == BONUS_BOMB)
+		{
+			if (!state.hadBonusBomb)
+			{
+				state.hadBonusBomb = true;
+				return BONUS_BOMB;
+			}
+
+			return BONUS_NONE;
+		}
+
+		if (b == BONUS_REVERSE)
+		{
+			if (!state.hadBonusReverse)
+			{
+				state.hadBonusReverse = true;
+				return BONUS_REVERSE;
+			}
+
+			return BONUS_NONE;
+		}
+		
+		return Bonus(b);
+	}
+
+    return BONUS_NONE;
+}
+
+Ball BallPath::DrawBall()
+{
+	if (!reversedBalls.empty())
+	{
+		Ball db = reversedBalls.top();
+		reversedBalls.pop();
+		return db;
+	}
+	
+    if (balls.size() < 2)
+		return Ball(rand() % state.colors, DrawBonus(), 0);
+
+    bool ok = false;
+    int b = 0;
+
+    while (!ok)
+    {
+        ok = true;
+        b = rand() % state.colors;
+
+        if ((b == balls[0].col)
+                && (b == balls[1].col))
+            ok = false;
+    }
+
+    return Ball(b, DrawBonus(), 0);
+}
+
+
+void BallPath::Logic()
+{
+	if (extraBallFading)
+	{
+		if (!balls.empty())
+		{
+			extraBallFadeinTimeout--;
+			if (extraBallFadeinTimeout == 0)
+			{
+				extraBallFading = false;
+				balls.push_front(Ball(state.extraBall, BONUS_NONE, (uint)balls[0].pos - (stepsPerBall)));
+        		balls[0].size = stepsPerBall;
+				state.extraBall = -1;
+			}
+		}else{
+			extraBallFading = false;
+			state.extraBall = -1;
+		}
+	}
+
+	if (!explosions.empty())
+	{
+		vector<Explosion>::iterator i;
+		bool clear = true;
+
+		for (i = explosions.begin(); i != explosions.end(); ++i)
+		{
+			i->fc++;
+			if (i->fc > 2)
+			{
+				i->frame++;
+				i->fc = 0;
+			}
+			if (i->frame <= 16)
+			{
+				clear = false;
+			}
+		}
+
+		if (clear)
+			explosions.clear();
+	}
+
+	
+	if (!pointSprites.empty())
+	{
+		vector<PointSprite>::iterator i;
+		bool clear = true;
+		
+		for (i = pointSprites.begin(); i != pointSprites.end(); ++i)
+		{
+			if (i->time > 0)
+			{
+				clear = false;
+				i->time--;
+				i->Recalc();
+			}
+			
+			if (i->time <= 0)
+			{
+				i->time = 0;
+			}
+		}
+
+		if (clear)
+			pointSprites.clear();
+	}
+		
+	if (state.bonusPause)
+    {
+        state.bonusPauseTime--;
+        if (state.bonusPauseTime < 0)
+            state.bonusPause = false;
+    }
+
+    if (state.bonusSlow)
+    {
+        state.bonusSlowTime--;
+        if (state.bonusSlowTime < 0)
+            state.bonusSlow = false;
+    }
+
+    if (playRoll)
+    {
+        if (rollSound == 0)
+			if (mixer != NULL)
+	          rollSound = (*mixer)->EnqueueSample (sfx_roll, sfxVol, 0, true);
+    }
+    else
+    {
+        if (rollSound != 0)
+        {
+            rollSound->Stop();
+            rollSound = 0;
+        }
+    }
+
+    if (state.bonusReverseBallsLeft > 0)
+	{
+        if (balls.size() == 0)
+        {
+            state.bonusReverseBallsLeft = 0;
+			state.bonusPause = false;
+			state.bonusSlow = false;
+        }
+        else
+        {
+            playRoll = true;
+
+            if (balls[0].pos == 0)
+            {
+                reversedBalls.push(balls[0]);
+                balls.erase(balls.begin());
+                state.bonusReverseBallsLeft--;
+                return;
+            }
+            else
+            {
+                balls[0].pos-=maxPullSpeed;
+                if (balls[0].pos < 0)
+                    balls[0].pos = 0;
+            }
+
+            Attract();
+            Eliminate();
+            return;
+        }
+	}
+
+    if (state.ballsFromStart > 0)
+    {
+        if (balls.size() > 0)
+        {
+            if (balls[0].pos >= stepsPerBall)
+            {
+				Ball db = DrawBall();
+                balls.push_front(Ball(db.col, db.bonus, 0));
+                --state.ballsFromStart;
+            }
+        }
+        else
+        {
+			Ball db = DrawBall();			
+            balls.push_front(Ball(db.col, db.bonus, 0));
+            --state.ballsFromStart;
+        }
+    }
+
+    if (!state.ballOut)
+    {
+        if (balls.size() == 0)
+        {
+            if (state.ballsToDraw == -1 || state.ballsToDraw > 0 || !reversedBalls.empty())
+            {
+				Ball db = DrawBall();
+                balls.push_front(Ball(db.col, db.bonus, 0));
+                if (state.ballsToDraw > 0)
+                    state.ballsToDraw--;
+            }
+        }
+
+		if (!balls.empty())
+        if (balls[0].pos >= stepsPerBall)
+        {
+            if (state.ballsToDraw == -1 || state.ballsToDraw > 0 || !reversedBalls.empty())
+            {
+				Ball db = DrawBall();
+                balls.push_front(Ball(db.col, db.bonus, 0));
+                if (state.ballsToDraw > 0)
+                    state.ballsToDraw--;
+            }
+            else
+            {
+                if (state.extraBall != -1)
+                {
+					if (balls.empty() && !extraBallFading)
+					{
+						InsertBall (ShotAddr (-1), state.extraBall);
+						state.extraBall = -1;
+					} else {
+						if (balls[0].pos > STEPSPERBALL * 2)
+						{
+							if (!extraBallFading)
+							{
+								extraBallFadeinTimeout = extraBallFadeinTime;
+								extraBallFading = true;
+								if (mixer != NULL)
+						            (*mixer)->EnqueueSample(sfx_extraball, sfxVol);
+							}
+						}
+					}
+                }
+            }
+        }
+    }
+
+    if (state.ballsFromStart > 0)
+    {
+        Drive(stepsPerBall / 4);
+    }
+    else
+    {
+        Drive(state.feedRate);
+        Attract();
+        Eliminate();
+    }
+}
+
+void BallPath::Drive(double d)
+
+{
+    if (state.bonusPause)
+        d = 0.0;
+
+    if (state.bonusSlow)
+        d/=2.0;
+
+    if (balls.empty())
+        return;
+
+    if (d > 10)
+        playRoll = true;
+
+	balls[0].pos+=d;
+    balls[0].frame+= ((double)BALLANIMFRAMES/(double)STEPSPERBALL/2.0) * (double)d;
+
+    if (!balls[0].elim)
+    {
+        if (balls[0].pos < stepsPerBall)
+        {
+            if (balls[0].size < stepsPerBall)
+                balls[0].size += (int)d; //ballGrowSpeed;
+        }
+        else
+        {
+            balls[0].size += ballGrowSpeed;
+        }
+    }
+
+    if (balls[0].size > stepsPerBall)
+        balls[0].size = stepsPerBall;
+
+    if (balls[0].frame > BALLANIMFRAMES)
+        balls[0].frame -= (double)BALLANIMFRAMES;
+
+    for (uint b = 1; b < balls.size(); b++)
+    {
+        if (!balls[b].elim)
+            if (balls[b].size < stepsPerBall)
+                balls[b].size += ballGrowSpeed;
+
+        if (balls[b].size > stepsPerBall)
+            balls[b].size = stepsPerBall;
+
+        if ((balls[b].pos - balls[b - 1].pos) < balls[b - 1].size)
+        {
+            balls[b].pos = balls[b - 1].pos + balls[b - 1].size;
+            balls[b].frame += ((double)BALLANIMFRAMES/(double)STEPSPERBALL/2.0) * (double)d;
+            if (balls[b].frame > BALLANIMFRAMES)
+                balls[b].frame -= (double)BALLANIMFRAMES;
+        }
+    }
+
+    // is a ball outside
+    int lball = balls.size() - 1;
+    if (balls[lball].pos >= pthLen)
+    {
+        state.ballOut = true;
+        deque<Ball>::iterator i;
+        i = balls.begin();
+        i+=lball;
+
+        balls.erase(i);
+    }
+}
+
+void BallPath::InsertBall(ShotAddr addr, int col, Bonus bonus)
+{
+    state.comboCnt = 0;
+    state.score -= 5;
+
+    if (addr.pos == -1)
+    {
+        balls.push_front(Ball(col, bonus, (uint)balls[0].pos - ballGrowSpeed));
+        balls[0].size = ballGrowSpeed;
+        return;
+    }
+
+	if (addr.front && addr.pos == 0)
+			addr.front = false;
+
+    if ((uint)addr.pos < balls.size())
+    {
+        if (addr.front)
+        {
+            balls[addr.pos].pos+=ballGrowSpeed;
+
+            for (int b = addr.pos; (uint)b < balls.size(); b++)
+            {
+                if ((balls[b].pos - balls[b - 1].pos) < stepsPerBall)
+                    balls[b].pos = balls[b - 1].pos + stepsPerBall;
+            }
+
+            balls.push_back(balls[balls.size() - 1]);
+
+            for (int b = balls.size() - 1; b > addr.pos; --b)
+                balls[b] = balls[b - 1];
+
+            balls[addr.pos].col = col;
+            balls[addr.pos].bonus = bonus;
+            balls[addr.pos].size = ballGrowSpeed;
+			balls[addr.pos].elim = false;
+        }
+        else
+        {
+            balls.push_back(balls[balls.size() - 1]);
+
+            for (int b = balls.size() - 1; b > addr.pos; --b)
+                balls[b] = balls[b - 1];
+
+            addr.pos++;
+            balls[addr.pos].pos+=ballGrowSpeed;
+
+            for (int b = addr.pos + 1; (uint)b < balls.size(); b++)
+            {
+                if ((balls[b].pos - balls[b - 1].pos) < stepsPerBall)
+                    balls[b].pos = balls[b - 1].pos + stepsPerBall;
+            }
+
+            balls[addr.pos].col = col;
+            balls[addr.pos].bonus = bonus;
+            balls[addr.pos].size = ballGrowSpeed;
+			balls[addr.pos].elim = false;
+        }
+    }
+    else
+    {
+        balls.push_back(balls[balls.size() - 1]);
+        balls[addr.pos].pos+=ballGrowSpeed;
+        balls[addr.pos].col = col;
+        balls[addr.pos].bonus = bonus;
+		balls[addr.pos].elim = false;
+		
+        balls[addr.pos].size = ballGrowSpeed;
+    }
+}
+
+void BallPath::Eliminate()
+{
+    bool updateCombo = false;
+
+    for (uint b = 0; b < balls.size(); ++b)
+    {
+		int score = 0;
+		
+		if (balls[b].elim)
+            balls[b].size -= ballGrowSpeed;
+
+        if (balls[b].size < 0)
+        {
+			deque<Ball>::iterator i;
+            i = balls.begin();
+            i += b;
+
+            int pan = (int)ballPath[(uint)balls[b].pos].x - 50;
+
+            if (balls[b].bonus == BONUS_PAUSE)
+            {
+                state.bonusPauseTime = bonusPauseTimeout;
+                state.bonusPause = true;
+				if (mixer != NULL)
+		            (*mixer)->EnqueueSample(sfx_bonus, sfxVol, pan);
+            }
+
+            if (balls[b].bonus == BONUS_SLOW)
+            {
+                state.bonusSlowTime = bonusSlowTimeout;
+                state.bonusSlow = true;
+				if (mixer != NULL)
+	            	(*mixer)->EnqueueSample(sfx_bonus, sfxVol, pan);
+            }
+
+            if (balls[b].bonus == BONUS_REVERSE)
+            {
+                state.bonusReverseBallsLeft += bonusReverseBalls;
+				if (mixer != NULL)
+					(*mixer)->EnqueueSample(sfx_bonus, sfxVol, pan);
+            }
+
+            if (balls[b].bonus == BONUS_ACCURACY)
+            {
+                state.accuracyShotTriggered = true;
+				if (mixer != NULL)
+	            	(*mixer)->EnqueueSample(sfx_bonus, sfxVol, pan);
+            }
+
+            if (balls[b].bonus == BONUS_BOMB)
+            {
+                int bs = (int)balls[b].pos - bombDistance * stepsPerBall;
+                int be = (int)balls[b].pos + bombDistance * stepsPerBall;
+
+                if (bs < 0)
+                    bs = 0;
+
+                if (be >= pthLen)
+                    be = pthLen;
+
+                for (uint f = 0; f < balls.size(); ++f)
+                {
+                    if (balls[f].pos >= bs && balls[f].pos <= be)
+                    {
+                        balls[f].elim = true;
+                        balls[f].elbomb = true;
+						balls[f].explode = true;
+                    }
+                }
+
+				if (mixer != NULL)
+	            	(*mixer)->EnqueueSample(sfx_bonus, sfxVol, pan);
+            }
+
+            if (!balls[b].elbomb) // don't count bombs for combos
+            {
+                updateCombo = true;
+                state.comboCnt++;
+            }
+            else
+            {
+                state.comboCnt = 0;
+            }
+
+            if ((state.comboCnt > 3) && (!balls[b].elbomb))
+            {
+				score = scoreElimination * (state.comboCnt - 2);
+				state.score += score;
+            }
+            else
+            {
+				score = scoreElimination;
+                state.score += score;
+            }
+
+			double x = ballPath[(uint)balls[b].pos].x;
+			double y = ballPath[(uint)balls[b].pos].y;
+			
+			pointSprites.push_back(PointSprite(score, x, y));
+            balls.erase(i);
+        }
+    }
+
+    if (updateCombo)
+    {
+        if (state.comboCnt > 3)
+			if (mixer != NULL)
+	            (*mixer)->EnqueueSample(sfx_combo, sfxVol);
+    }
+
+    if (balls.size() < 3)
+        return;
+
+    for (uint b = 0; b < balls.size() - 2; ++b)
+    {
+        int col = balls[b].col;
+
+        if ((balls[b + 1].col == col)
+                && (balls[b + 2].col == col)
+                && (balls[b].size == stepsPerBall)
+                && (balls[b + 1].size == stepsPerBall)
+                && (balls[b + 2].size == stepsPerBall)
+                && (balls[b + 2].pos - balls[b + 1].pos < (double)STEPSPERBALL * 1.01)
+                && (balls[b + 1].pos - balls[b].pos < (double)STEPSPERBALL * 1.01))
+        {
+            balls[b].elim = true;
+            balls[b + 1].elim = true;
+            balls[b + 2].elim = true;
+
+          	balls[b].explode = true;
+            balls[b + 1].explode = true;
+            balls[b + 2].explode = true;
+        }
+    }
+
+	// trigger explosions
+    for (uint b = 0; b < balls.size(); ++b)
+	{
+		if (balls[b].explode)
+		{
+			balls[b].explode = false;
+			double x = ballPath[(uint)balls[b].pos].x;
+			double y = ballPath[(uint)balls[b].pos].y;
+
+			explosions.push_back(Explosion(x, y));
+
+			int pan = (int)x - 50;
+
+			if (mixer != NULL)
+	            (*mixer)->EnqueueSample(sfx_eliminate, sfxVol, pan);
+		}
+	}
+	
+}
+
+void BallPath::Attract()
+{
+    bool fullSpeed = false;
+
+    if (state.bonusReverseBallsLeft > 0)
+        fullSpeed = true;
+
+    playRoll = false;
+
+    if (balls.size() < 2)
+        return;
+
+    if (hasGap)
+    {
+        waitAttract--;
+    }
+
+    // do we have a gap ?
+    bool gap = false;
+    int gapball = 0;
+
+    for (uint b = 0; b < balls.size() - 1; ++b)
+    {
+        int d = (int)iround(balls[b + 1].pos - balls[b].pos);
+        if ((d > stepsPerBall) && (d < stepsPerBall * maxBallDistanceToAttract))
+        {
+            gap = true;
+            gapball = b + 1;
+        }
+    }
+
+    if (!gap)
+    {
+        hasGap = false;
+        return;
+    }
+
+    if (!hasGap)
+    {
+        waitAttract = attractDelay;
+        hasGap = true;
+        pullSpeed = 2.0;
+    }
+
+    if (!fullSpeed)
+        if (waitAttract > 0)
+            return;
+
+    // has a gap and it's time to do some magnetic action
+    playRoll = true;
+    pullSpeed *= 1.02;
+    if (pullSpeed > maxPullSpeed)
+        pullSpeed = maxPullSpeed;
+
+    if (fullSpeed)
+        pullSpeed = maxPullSpeed;
+
+    for (uint b = gapball; b < balls.size(); ++b)
+    {
+        balls[b].pos -= pullSpeed;
+        balls[b].frame -= pullSpeed / 2;
+        if (balls[b].frame < 0)
+            balls[b].frame += 100;
+    }
+
+    if ((balls[gapball].pos - balls[gapball - 1].pos) < (double)stepsPerBall)
+    {
+        int push = (int)(stepsPerBall - (balls[gapball].pos - balls[gapball - 1].pos));
+        for (uint b = gapball; b < balls.size(); ++b)
+        {
+            balls[b].pos += push;
+            balls[b].frame += push / 2;
+            if (balls[b].frame > 100)
+                balls[b].frame -= 100;
+        }
+    }
+}
+
+void BallPath::Render()
+{
+    glPushMatrix();
+
+	// balls
+    glEnable(GL_TEXTURE_2D);
+
+    for (uint i = 0; i < balls.size(); ++i)
+    {
+        int pos = (int)balls[i].pos;
+
+        int fr = (int)balls[i].frame;
+        if (fr > 99)
+            fr = 0;
+
+		double ts = (ballOneTextureSize * 10.0) / double(ballTextureSize);
+        double tx = (double)((fr % 10) / 10.0f) * ts;
+        double ty = (double)((fr / 10) / 10.0f) * ts;
+		ts *= 0.1;
+		
+        double bs = ((double)balls[i].size / (stepsPerBall)) * ballSize;
+
+        if (balls[i].pos < stepsPerBall)
+        {
+            bs = ((double)balls[i].pos / (stepsPerBall / 4)) * ballSize;
+            if (bs > 5.0)
+                bs = 5.0;
+        }
+
+        if (balls[i].pos > pthLen - stepsPerBall)
+        {
+            bs = ((double)(balls[i].pos - (pthLen - stepsPerBall))/ (stepsPerBall / 4)) * ballSize;
+            bs = ballSize - bs;
+            if (bs < 0.0)
+                bs = 0.0;
+        }
+
+        if (pos <= pthLen)
+        {
+            glPushMatrix();
+            glTranslated(ballPath[pos].x, ballPath[pos].y, 1);
+            glBindTexture(GL_TEXTURE_2D, tex[balls[i].col]);
+            glScaled(bs, bs, bs);
+            glRotated(ballPath[pos].r, 0, 0, 1.0);
+            glBegin(GL_QUADS);
+            glTexCoord2d(tx, ty);
+            glVertex3d(-0.5, 0.5, 0);
+            glTexCoord2d(tx, ty + ts);
+            glVertex3d(-0.5, -0.5, 0);
+            glTexCoord2d(tx + ts, ty + ts);
+            glVertex3d(0.5, -0.5, 0);
+            glTexCoord2d(tx + ts, ty);
+            glVertex3d(0.5, 0.5, 0);
+            glEnd();
+            glPopMatrix();
+
+            if (balls[i].bonus != BONUS_NONE)
+            {
+                glPushMatrix();
+                glTranslated(ballPath[pos].x, ballPath[pos].y, 2);
+                glScaled(bs, bs, bs);
+				glRotated(ballPath[pos].r, 0, 0, 1.0);
+                glBindTexture(GL_TEXTURE_2D, tex[NBALLCOLORS + (balls[i].bonus - 1) ]);
+                glBegin(GL_QUADS);
+                glTexCoord2d(0, 0);
+                glVertex3d(-0.5, 0.5, 0);
+                glTexCoord2d(0, 1);
+                glVertex3d(-0.5, -0.5, 0);
+                glTexCoord2d(1, 1);
+                glVertex3d(0.5, -0.5, 0);
+                glTexCoord2d(1, 0);
+                glVertex3d(0.5, 0.5, 0);
+                glEnd();
+                glPopMatrix();
+
+            }
+        }
+    }
+
+	// extraball
+
+	if (extraBallFading && !balls.empty())
+	{
+		float alpha = float((extraBallFadeinTime - extraBallFadeinTimeout)) / float(extraBallFadeinTime);
+		int pos = (int)(alpha * (balls[0].pos - stepsPerBall));
+		
+        double bs = ((double)balls[0].size / (stepsPerBall)) * ballSize;
+		double x = ballPath[pos].x;
+		double y = ballPath[pos].y;		
+		double ts = ((ballOneTextureSize * 10.0) / double(ballTextureSize)) * 0.1;
+		
+		
+		glPushMatrix();
+		glTranslated(x, y, 5);
+        glRotated(ballPath[pos].r, 0, 0, 1.0);
+        glScaled(bs, bs, bs);
+		glColor4f(1.0f, 1.0f, 1.0f, alpha);		
+		glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
+        glBindTexture(GL_TEXTURE_2D, tex[state.extraBall]);
+        glBegin(GL_QUADS);
+        glTexCoord2d(0, 0);
+                glVertex3d(-0.5, 0.5, 0);
+                glTexCoord2d(0, ts);
+                glVertex3d(-0.5, -0.5, 0);
+                glTexCoord2d(ts, ts);
+                glVertex3d(0.5, -0.5, 0);
+                glTexCoord2d(ts, 0);
+                glVertex3d(0.5, 0.5, 0);
+                glEnd();
+        
+
+		
+	    glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);	
+		glPopMatrix();
+		}
+
+	// explosions
+	vector<Explosion>::iterator expl;
+
+	double z = 2;
+	for (expl = explosions.begin(); expl != explosions.end(); ++expl)
+	{
+		if (expl->frame < 17)
+		{
+			double tx = (expl->frame % 4);
+			double ty = (expl->frame / 4);
+
+			tx*=0.25;
+			ty*=0.25;
+			
+
+			glPushMatrix();
+			glTranslated(expl->x, expl->y, z++);
+			glRotated(expl->r, 0.0, 0.0, 1.0);
+            glBindTexture(GL_TEXTURE_2D, tex[NBALLCOLORS + BONUS_BOMB]);
+		    glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
+			glColor4d(1.0, 1.0, 1.0, 1.0);
+			glScaled(expl->s, expl->s, expl->s);
+			
+			glBegin(GL_QUADS);
+			 glTexCoord2d(tx, ty);
+            glVertex3d(-0.5, 0.5, 0);
+            glTexCoord2d(tx, ty + 0.25);
+            glVertex3d(-0.5, -0.5, 0);
+            glTexCoord2d(tx + 0.25, ty + 0.25);
+            glVertex3d(0.5, -0.5, 0);
+            glTexCoord2d(tx + 0.25, ty);
+            glVertex3d(0.5, 0.5, 0);
+
+            glEnd();
+			glPopMatrix();
+		}
+	}
+
+	
+	// pointsprites
+	vector<PointSprite>::iterator psi;
+
+	for (psi = pointSprites.begin(); psi != pointSprites.end(); ++psi)
+	{
+		if (psi->time)
+		{
+			float alpha = float(psi->time) / float(pointSpriteFadeoutTime);
+			
+			glColor4f(1.0, 1.0, 1.0, alpha);
+			glPushMatrix();
+			glTranslated(psi->x, psi->y, 50);
+			glScaled(0.1, 0.1, 0.1);
+
+			char scoretxt[256];
+			sprintf(scoretxt, "%d", psi->points);
+		    glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
+			font3->Render(scoretxt);
+		    glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);	
+
+			glPopMatrix();
+		}
+	}
+
+
+	
+    glDisable(GL_TEXTURE_2D);
+    glPopMatrix();
+}
+
+int BallPath::Pick(double x, double y, double vx, double vy)
+{
+    int ret = -1;
+    double ldist = 200;
+    bool outside = false;
+    double t = 1.0;
+	uint nballs = balls.size();
+
+    while (!outside)
+    {
+        double px = x + t * vx;
+        double py = y + t * vy;
+
+        if (px > 130 || px < -30 || py > 130 || py < -30)
+        {
+            outside = true;
+            continue;
+        }
+
+        for (uint b = 0; b < nballs; ++b)
+        {
+            if (balls[b].elim)
+                continue;
+
+            double bx = ballPath[(uint)balls[b].pos].x;
+            double by = ballPath[(uint)balls[b].pos].y;
+
+            if (fabs(px - bx) < ((double)ballSize / 1.5) && fabs(py - by) < ((double)ballSize / 1.5))
+            {
+                double dist = sqrt(pow(fabs(bx - x), 2.0) + pow(fabs(by - y), 2.0));
+
+                if (dist < ldist)
+                {
+					return b;
+					/*ret = b;
+                    ldist = dist;*/
+                }
+            }
+        }
+
+        t+=2.0;
+    }
+
+    return ret;
+}
+
+ShotAddr BallPath::PickShot(double x, double y)
+{
+    int ret = -1;
+    double ldist = 200;
+    bool front = true;
+
+    for (uint b = 0; b < balls.size(); ++b)
+    {
+        double bx = ballPath[(uint)balls[b].pos].x;
+        double by = ballPath[(uint)balls[b].pos].y;
+
+        if (fabs(x - bx) < ((double)ballSize) && fabs(y - by) < ((double)ballSize))
+        {
+            double dist = sqrt(pow(fabs(bx - x), 2.0) + pow(fabs(by - y), 2.0));
+
+            bx = ballPath[(uint)balls[b].pos - 1].x;
+            by = ballPath[(uint)balls[b].pos - 1].y;
+            double distf = sqrt(pow(fabs(bx - x), 2.0) + pow(fabs(by - y), 2.0));
+
+
+            bx = ballPath[(uint)balls[b].pos + 1].x;
+            by = ballPath[(uint)balls[b].pos + 1].y;
+            double distb = sqrt(pow(fabs(bx - x), 2.0) + pow(fabs(by - y), 2.0));
+
+            if (dist < ldist)
+            {
+                ret = b;
+                ldist = dist;
+
+                if (distf < distb)
+                {
+                    front = true;
+                }
+                else
+                {
+                    front = false;
+                }
+            }
+        }
+    }
+
+    return ShotAddr(ret, front);
+}

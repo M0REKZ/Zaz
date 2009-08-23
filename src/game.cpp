@@ -1,0 +1,570 @@
+/*
+ * Zaz
+ * Copyright (C) Remigiusz Dybka 2009 <remigiusz.dybka@gmail.com>
+ *
+ Zaz is free software: you can redistribute it and/or modify it
+ under the terms of the GNU General Public License as published by the
+ Free Software Foundation, either version 3 of the License, or
+ (at your option) any later version.
+
+ Zaz is distributed in the hope that it will be useful, but
+ WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ See the GNU General Public License for more details.
+
+ You should have received a copy of the GNU General Public License along
+ with this program.  If not, see <http://www.gnu.org/licenses/>.
+ */
+
+#include "game.h"
+
+#ifdef WIN32
+#include <shlobj.h>
+#include <shlwapi.h>
+#endif
+#include <sstream>
+#include <ctime>
+
+Sample *sfx_pull;
+Sample *sfx_push;
+Sample *sfx_eliminate;
+Sample *sfx_ouch;
+Sample *sfx_combo;
+Sample *sfx_roll;
+Sample *sfx_bonus;
+Sample *sfx_extraball;
+Mixer *mix;
+int sfxVol;
+int musicVol;
+
+Game::Game(Scenes::Settings *settings, SDL_Surface *surf, Level &level, GLuint *textures, uint randomSeed, bool fromEditor)
+        : Scene(settings, surf), settings(settings), surface(surf),
+        dying(false), randomSeed(randomSeed), randomSeedSet(false), finishCountdown(false), level(level),
+        editor(fromEditor), ownTextures(false), gameOver(false), escaped(false)
+{
+    if (textures == NULL)
+    {
+        // load the textures
+        ballText[0] = LoadTexture("balls1.png");
+		ballText[1] = LoadTexture("balls2.png");
+        ballText[2] = LoadTexture("balls3.png");
+        ballText[3] = LoadTexture("balls4.png");
+        ballText[4] = LoadTexture("balls5.png");
+        ballText[5] = LoadTexture("balls6.png");
+        ballText[6] = LoadTexture("balls7.png");
+        ballText[7] = LoadTexture("balls8.png");
+
+        ballText[8] = LoadTexture("bonus1.png");
+        ballText[9] = LoadTexture("bonus2.png");
+        ballText[10] = LoadTexture("bonus3.png");
+        ballText[11] = LoadTexture("bonus4.png");
+        ballText[12] = LoadTexture("bonus5.png");
+		ballText[13] = LoadTexture("explosion.png");
+		
+        ownTextures = true;
+    }
+    else
+    {
+        for (int f = 0; f < 14; f++)
+            ballText[f] = textures[f];
+    }
+
+    // load the sounds
+    mix = NULL;
+
+    srand(randomSeed);
+
+    if (!editor)
+    {
+        try
+        {
+            music = (Sample *)new Scenes::StreamingOggSample(getRandomMusic());
+        }
+        catch (Error e)
+        {
+            music = 0;
+        }
+    }
+
+    mbuff = 0;
+
+    sfx_pull = (Sample *)new Scenes::OggSample("pull.ogg");
+    sfx_push = (Sample *)new Scenes::OggSample("push.ogg");
+    sfx_eliminate = (Sample *)new Scenes::OggSample("eliminate.ogg");
+    sfx_ouch = (Sample *)new Scenes::OggSample("ouch.ogg");
+    sfx_combo = (Sample *)new Scenes::OggSample("combo.ogg");
+    sfx_roll = (Sample *)new Scenes::OggSample("roll.ogg");
+    sfx_bonus = (Sample *)new Scenes::OggSample("bonus.ogg");
+    sfx_extraball = (Sample *)new Scenes::OggSample("extraball.ogg");
+
+    // create paths
+    nPaths = level.paths.size() - 1;
+
+    ballPaths = new BallPath*[nPaths + 1];
+    for (int b = 0; b < nPaths; ++b)
+    {
+        ballPaths[b] = new BallPath(level.paths[b + 1], ballText, &mix, false);
+        ballPaths[b]->state.ballsToDraw = level.ballsToDraw;
+        ballPaths[b]->state.colors = level.colors;
+        ballPaths[b]->state.feedRate = 1;
+        ballPaths[b]->state.ballsFromStart = level.ballsFromStart;
+    }
+
+    ballPaths[nPaths] = 0;
+
+    // create the player
+    pl = new Player(level.paths[0], ballPaths, level.loop, level.invert);
+    dying = false;
+
+    score = 0;
+
+    sfxVol = atoi(settings->get("sfxVolume", "50").c_str());
+    musicVol = atoi(settings->get("musicVolume", "50").c_str());
+
+    displayLevelName = true;
+    levelNameDisplayTime = levelNameDisplayTimeout;
+}
+
+const string Game::getRandomMusic()
+{
+    char phname[1024];
+    int maxM = 0;
+
+    for (int f = 1; f < 100; f++)
+    {
+        sprintf(phname, "mus%d.ogg", f);
+
+        ifstream inph(settings->getCFilename (phname));
+        if (inph)
+            maxM=f;
+    }
+
+    if (maxM > 0)
+    {
+        sprintf(phname, "mus%d.ogg", (rand()%maxM) + 1);
+    }
+    else
+    {
+        ERR("No music files installed");
+    }
+    return string(phname);
+}
+
+Game::~Game()
+{
+    CleanupSounds();
+    if (ownTextures)
+        glDeleteTextures(14, ballText);
+}
+
+void Game::Logic(ulong frame)
+{
+    if (!randomSeedSet)
+    {
+        srand(randomSeed);
+        randomSeedSet = true;
+    }
+
+    if (mix == NULL)
+        mix = mixer;
+
+    if (!editor)
+        if (music)
+            if (mbuff == 0)
+            {
+                mbuff= mixer->EnqueueSample (music, musicVol, 0, true);
+            }
+
+    if (!events.empty)
+    {
+        if (events.keyDown.size() > 0)
+
+            for (vector<SDLKey>::iterator i = events.keyDown.begin(); i != events.keyDown.end(); ++i)
+            {
+                if (*i == SDLK_ESCAPE)
+                {
+                    quit = true;
+                    escaped = true;
+                }
+
+                if (*i == SDLK_F1)
+                {
+                    gameOver = false;
+                    quit = true;
+                }
+
+                if (*i == SDLK_F2)
+                {
+                    gameOver = true;
+                    quit = true;
+                }
+
+
+                if (*i == SDLK_F12)
+                {
+                    time_t theTime;
+                    time( &theTime );
+                    tm *t = localtime( &theTime );
+                    char tempbuff[256];
+					char datebuff[256];
+
+					string exportpath = ".";
+					
+#ifdef WIN32
+                    TCHAR path[MAX_PATH];
+                    if (SUCCEEDED(SHGetFolderPath(NULL,
+                                                  CSIDL_PERSONAL,
+                                                  NULL,
+                                                  0,
+                                                  path)))
+                    {
+                        exportpath = path;
+                    }
+#endif
+
+                    sprintf(datebuff, "%04d-%02d-%02d", 1900 + t->tm_year, t->tm_mon + 1, t->tm_mday);
+
+                    sprintf(tempbuff, "%s%szaz-%s.bmp", exportpath.c_str(), SEPARATOR, datebuff);
+                    bool ok = false;
+                    int f = 1;
+                    while (!ok)
+                    {
+                        ifstream inph(tempbuff);
+                        if (!inph)
+                        {
+                            ok = true;
+                        }
+                        else
+                        {
+							sprintf(tempbuff, "%s%szaz-%s-%d.bmp", exportpath.c_str(), SEPARATOR, datebuff, f);                    
+                            ++f;
+                        }
+                    }
+
+                    string exportphname = tempbuff;
+					cout << exportphname << endl;
+                    Screenshot(exportphname);
+                }
+            }
+    }
+
+    pl->Logic(events);
+
+    if (editor)
+    {
+        for (int p = 0; p < nPaths; ++p)
+        {
+            ballPaths[p]->state.ballsToDraw = -1;
+            ballPaths[p]->state.ballOut = false;
+
+            int nb = ballPaths[p]->balls.size();
+
+            if (nb > 0)
+            {
+                if (ballPaths[p]->balls[nb - 1].pos < (double)ballPaths[p]->pthLen * 0.9)
+                {
+                    ballPaths[p]->state.feedRate = 50;
+                }
+                else
+                {
+                    ballPaths[p]->state.feedRate = 2;
+                }
+            }
+
+            ballPaths[p]->Logic();
+        }
+        return;
+    }
+
+
+    for (int b = 0; b < nPaths; ++b)
+    {
+        ballPaths[b]->Logic();
+    }
+
+    // adjust the feedrate
+    for (int p = 0; p < nPaths; ++p)
+    {
+        if (ballPaths[p]->state.ballsToDraw != -1)
+        {
+            double fs = level.startFeedRate;
+            double fe = level.endFeedRate;
+
+            double bd = ballPaths[p]->state.ballsToDraw;
+            double b2d = level.ballsToDraw;
+
+            bd = b2d - bd;
+
+            ballPaths[p]->state.feedRate = fs + (bd / b2d) * (fe - fs);
+        }
+    }
+
+    // load the score
+    for (int p = 0; p < nPaths; ++p)
+    {
+        score+= ballPaths[p]->state.score;
+        ballPaths[p]->state.score = 0;
+    }
+
+    score += pl->score;
+    pl->score = 0;
+
+    if (score < 0)
+        score = 0;
+
+    // do we need extra balls to finish this level ?
+    bool finishedDrawing = true;
+    for (int b = 0; b < nPaths; ++b)
+    {
+        if (ballPaths[b]->state.ballsToDraw != 0)
+            finishedDrawing = false;
+    }
+
+    if (pl->shooting || pl->picking)
+        finishedDrawing = false;
+
+    if (!dying)
+        if (finishedDrawing)
+        {
+            int cols[NBALLCOLORS];
+
+            for (int f = 0; f < NBALLCOLORS; f++)
+                cols[f] = 0;
+
+            for (int p = 0; p < nPaths; ++p)
+            {
+                for (uint b = 0; b < ballPaths[p]->balls.size(); ++b)
+                {
+                    if (!ballPaths[p]->balls[b].elim)
+                        cols[ballPaths[p]->balls[b].col]++;
+                }
+
+                if (ballPaths[p]->state.extraBall != -1)
+                    cols[ballPaths[p]->state.extraBall]++;
+            }
+
+            int extraCol = -1;
+            for (int f = 0; f < NBALLCOLORS; f++)
+            {
+                if ((cols[f] > 0) && (cols[f] < 3))
+                    extraCol = f;
+            }
+
+            if (extraCol != -1)
+            {
+                int p = rand() % nPaths;
+                if (ballPaths[p]->state.extraBall == -1)
+                    ballPaths[p]->state.extraBall = extraCol;
+
+            }
+        }
+
+    // are we dying ?
+    bool dying = false;
+    for (int p = 0; p < nPaths; ++p)
+    {
+        if (ballPaths[p]->state.ballOut)
+            dying = true;
+    }
+
+    dying = dying && !editor;
+
+    if (dying)
+    {
+        for (int p = 0; p < nPaths; ++p)
+            ballPaths[p]->state.feedRate = 50;
+    }
+
+    bool dead = dying;
+    for (int p = 0; p < nPaths; ++p)
+    {
+        if (ballPaths[0]->balls.size() != 0)
+            dead = false;
+    }
+
+    if (dead)
+    {
+        gameOver = true;
+        quit = true;
+    }
+
+    // did we finish the level ?
+    bool finished = !dying;
+    if (!dying)
+    {
+        for (int p = 0; p < nPaths; ++p)
+        {
+            if (!ballPaths[p]->balls.empty())
+                finished = false;
+
+            if (!ballPaths[p]->reversedBalls.empty())
+                finished = false;
+
+            if (ballPaths[p]->state.ballsToDraw != 0)
+                finished = false;
+        }
+    }
+
+    if (finished)
+    {
+        if (!finishCountdown)
+        {
+            finishedTimer = waitAfterFinished;
+            finishCountdown = true;
+        }
+
+        finishedTimer--;
+        if (finishedTimer < 0)
+        {
+            gameOver = false;
+            quit = true;
+        }
+    }
+
+    // fix level display
+    if (displayLevelName)
+    {
+        levelNameDisplayTime--;
+        if (levelNameDisplayTime <= 0)
+            displayLevelName = false;
+    }
+}
+
+void Game::Render(ulong frame)
+{
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+    glColor3f(1.0, 1.0, 1.0);
+
+    glMatrixMode( GL_MODELVIEW );
+    glLoadIdentity( );
+
+    // render level background
+    glPushMatrix();
+    glTranslatef(0.0, 0.0, -5);
+    glEnable(GL_TEXTURE_2D);
+    glBindTexture(GL_TEXTURE_2D, level.backgroundTex);
+    glBegin(GL_QUADS);
+    glTexCoord2d(0, 0);
+    glVertex3d(vleft, 100, 0);
+    glTexCoord2d(0, 1);
+    glVertex3d(vleft, 0, 0);
+    glTexCoord2d(1, 1);
+    glVertex3d(vleft + vwidth, 0, 0);
+    glTexCoord2d(1, 0);
+    glVertex3d(vleft + vwidth, 100, 0);
+
+    glEnd();
+    glDisable(GL_TEXTURE_2D);
+    glPopMatrix();
+
+    glLoadIdentity( );
+
+    for (int b = 0; b < nPaths; ++b)
+    {
+        ballPaths[b]->Render();
+    }
+    pl->Render();
+
+    glLoadIdentity();
+    // render score
+    if (!editor)
+    {
+        glColor3f(1.0, 1.0, 1.0);
+        glPushMatrix();
+        glTranslatef(95, 95, 2);
+        glScaled(0.2, 0.2, 0.2);
+
+        char scoretxt[256];
+        sprintf(scoretxt, "%05d", score);
+
+        font3->Render(scoretxt);
+        glPopMatrix();
+    }
+
+    // render level name
+    if (displayLevelName)
+    {
+        glLoadIdentity( );
+        glPushMatrix();
+
+        FTBBox b = font3->BBox(level.name.c_str());
+        double tw = b.Upper().X() / 5;
+
+        glTranslated((100 - tw) / 2, 50, 5);
+        glScaled(0.2, 0.2, 0.2);
+
+        double alpha = 1.0;
+        if (levelNameDisplayTime < levelNameDisplayTimeout / 3)
+        {
+            alpha = (double)levelNameDisplayTime / ((double)levelNameDisplayTimeout / 3.0);
+        }
+
+        glColor4d(1.0, 1.0, 1.0, alpha);
+
+        glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
+        font3->Render(level.name.c_str());
+        glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
+
+        glPopMatrix();
+    };
+}
+
+void Game::GLSetup()
+{
+	if ((mode == RUN) || (mode == RECORD))
+	{
+		SDL_ShowCursor(SDL_DISABLE);
+    	SDL_WM_GrabInput(SDL_GRAB_ON);
+	}
+
+    int width = surface->w;
+    int height = surface->h;
+
+    /* Our shading model--Gouraud (smooth). */
+    glShadeModel( GL_SMOOTH );
+
+    /* Culling. */
+    glCullFace( GL_BACK );
+    glFrontFace( GL_CCW );
+    glEnable( GL_CULL_FACE );
+    glEnable(GL_DEPTH_TEST);
+    glEnable( GL_ALPHA_TEST );
+    glAlphaFunc(GL_GREATER, 0.0);
+    glEnable(GL_LINE_SMOOTH);
+
+    glEnable(GL_BLEND);
+    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+
+    glHint(GL_POINT_SMOOTH_HINT, GL_NICEST);
+    glHint(GL_LINE_SMOOTH_HINT, GL_NICEST);
+    glHint(GL_POLYGON_SMOOTH_HINT, GL_NICEST);
+
+    glClearColor( 0, 0, 0, 0 );
+    glViewport( 0, 0, width, height);
+    glMatrixMode( GL_PROJECTION );
+    glLoadIdentity( );
+
+    vwidth = 100 * (640.0/480.0);
+    vleft = (100 - vwidth) / 2;
+    vheight = 100.0;
+
+    glOrtho(vleft, vwidth + vleft, 0, 100, -100, 100);
+    glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
+}
+
+void Game::CleanupSounds()
+{
+    mixer->DisposeSample(sfx_pull);
+    mixer->DisposeSample(sfx_push);
+    mixer->DisposeSample(sfx_eliminate);
+    mixer->DisposeSample(sfx_ouch);
+    mixer->DisposeSample(sfx_combo);
+    mixer->DisposeSample(sfx_roll);
+    mixer->DisposeSample(sfx_bonus);
+    mixer->DisposeSample(sfx_extraball);
+
+
+    if (!editor)
+        if (music)
+            mixer->DisposeSample(music);
+}

@@ -1,0 +1,62 @@
+
+shared_DATA = \
+	balls1.png\
+	balls2.png\
+	balls3.png\
+	balls4.png\
+	balls5.png\
+	balls6.png\
+	balls7.png\
+	balls8.png\
+	bonus1.png\
+	bonus2.png\
+	bonus3.png\
+	bonus4.png\
+	bonus5.png\
+	explosion.png\
+	logo.png\
+	gpl3.png\
+	font1.ttf\
+	player.png\
+	FreeSans.ttf\
+	FreeMonoBold.ttf\
+	mus1.ogg\
+	mus2.ogg\
+	mus3.ogg\
+	mus4.ogg\
+	pull.ogg\
+	push.ogg\
+	ouch.ogg\
+	combo.ogg\
+	eliminate.ogg\
+	roll.ogg\
+	bonus.ogg\
+	extraball.ogg\
+	menu.lvl\
+	level1.lvl\
+	level1.png\
+	level1_thumb.png\
+	level2.lvl\
+	level2.png\
+	level2_thumb.png\
+	level3.lvl\
+	level3.png\
+	level3_thumb.png\
+	level4.lvl\
+	level4.png\
+	level4_thumb.png\
+	level5.lvl\
+	level5.png\
+	level5_thumb.png\
+	level6.lvl\
+	level6.png\
+	level6_thumb.png
+
+shareddir = \
+	$(pkgdatadir)
+
+EXTRA_DIST = \
+	$(shared_DATA)
+
+
+## File created by the gnome-build tools

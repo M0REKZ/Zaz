@@ -1,0 +1,68 @@
+## Process this file with automake to produce Makefile.in
+
+## Created by Anjuta
+
+AM_CPPFLAGS = \
+	-DPACKAGE_LOCALE_DIR=\""$(prefix)/$(DATADIRNAME)/locale"\" \
+	-DPACKAGE_SRC_DIR=\""$(srcdir)"\" \
+	-DPACKAGE_DATA_DIR=\""$(datadir)"\"\
+	-I/usr/include/freetype2
+
+AM_CFLAGS =\
+	 -Wall\
+	 -g
+
+
+bin_PROGRAMS = zaz
+
+zaz_SOURCES = \
+	main.cpp\
+	common.h \
+	error.h \
+	audiobuffer.cpp \
+	audiobuffer.h \
+	mixer.cpp \
+	mixer.h \
+	oggsample.cpp \
+	sample.h \
+	scene.cpp \
+	scene.h \
+	settings.cpp \
+	settings.h \
+	wavesample.cpp \
+	streamingoggsample.cpp \
+	frame_events.cpp \
+	frame_events.h \
+	ogvexport.h \
+	ogvexport.cpp \
+	bezier.h \
+	bezier.cpp \
+	textureloader.h \
+	textureloader.cpp \
+	player.h \
+	player.cpp \
+	level.h \
+	level.cpp \
+	ballpath.h \
+	ballpath.cpp \
+	game.h \
+	game.cpp \
+	editor.h \
+	editor.cpp \
+	mainmenu.h \
+	mainmenu.cpp \
+	menu.h \
+	menu.cpp \
+	gameloop.h \
+	gameloop.cpp \
+	hiscores.h \
+	hiscores.cpp \
+	lineeditor.h \
+	lineeditor.cpp
+
+
+zaz_LDFLAGS = 
+
+zaz_LDADD = $(ZAZ_LIBS)
+
+

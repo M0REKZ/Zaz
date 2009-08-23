@@ -70,7 +70,7 @@ void Editor::Render(ulong frame)
     glMatrixMode( GL_MODELVIEW );
     glLoadIdentity( );
 
-	// draw background
+    // draw background
     // render level background
     glPushMatrix();
     glTranslatef(0.0, 0.0, -5);
@@ -78,20 +78,20 @@ void Editor::Render(ulong frame)
     glBindTexture(GL_TEXTURE_2D, level.backgroundTex);
     glBegin(GL_QUADS);
     glTexCoord2d(0, 0);
-        glVertex3d(vleft, 100, 0);
-        glTexCoord2d(0, 1);
-        glVertex3d(vleft, 0, 0);
-        glTexCoord2d(1, 1);
+    glVertex3d(vleft, 100, 0);
+    glTexCoord2d(0, 1);
+    glVertex3d(vleft, 0, 0);
+    glTexCoord2d(1, 1);
 
-        glVertex3d(vleft + vwidth, 0, 0);
-        glTexCoord2d(1, 0);
-        glVertex3d(vleft + vwidth, 100, 0);
+    glVertex3d(vleft + vwidth, 0, 0);
+    glTexCoord2d(1, 0);
+    glVertex3d(vleft + vwidth, 100, 0);
 
     glEnd();
     glDisable(GL_TEXTURE_2D);
     glPopMatrix();
 
-	glLoadIdentity( );
+    glLoadIdentity( );
     /*
     // draw pointer
     glPushMatrix();
@@ -418,7 +418,7 @@ void Editor::Logic(ulong frame)
                 {
                     Game game(settings, surface, level, 0, desiredFPS, true);
                     game.Run();
-					GLSetup();
+                    GLSetup();
                     SDL_ShowCursor(SDL_ENABLE);
                     SDL_WM_GrabInput(SDL_GRAB_OFF);
                     return;
@@ -426,10 +426,10 @@ void Editor::Logic(ulong frame)
 
                 if ((*i == SDLK_RETURN) || (*i == SDLK_KP_ENTER))
                 {
-                    Game game(settings, surface, level, 0, desiredFPS);
+                    Game game(settings, surface, level, 0, (uint)time(0), 5);
                     game.Run();
-					GLSetup();
-					SDL_ShowCursor(SDL_ENABLE);
+                    GLSetup();
+                    SDL_ShowCursor(SDL_ENABLE);
                     SDL_WM_GrabInput(SDL_GRAB_OFF);
                     return;
                 }
@@ -552,7 +552,7 @@ void Editor::GLSetup()
 
     vwidth = 100 * (640.0/480.0);
     vleft = (100 - vwidth) / 2;
-	vheight = 100.0;
+    vheight = 100.0;
 
 
     glOrtho(vleft, vwidth + vleft, 0, vheight, -100, 100);

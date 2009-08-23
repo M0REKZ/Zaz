@@ -25,7 +25,7 @@ namespace Scenes
 {
 
     Mixer::Mixer(MixerMode mmode = Realtime)
-            : mode(mmode), isPlaying(false) 
+            : mode(mmode), isPlaying(false)
     {
         mut_disposeList = SDL_CreateMutex();
         mixBufferSize = 0;

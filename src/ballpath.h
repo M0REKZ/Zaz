@@ -40,167 +40,167 @@ enum Bonus {BONUS_NONE = 0, BONUS_ACCURACY, BONUS_PAUSE, BONUS_SLOW, BONUS_REVER
 
 struct Explosion
 {
-	double x;
-	double y;
-	int frame;
-	int fc;
-	double r;
-	double s;
-	
-	Explosion(double x, double y, int frame = 0)
-		:x(x), y(y), frame(frame), fc(0) 
-		{
-			r = rand()%360;
-			s = rand()%20 + 20;
-		};
+    double x;
+    double y;
+    int frame;
+    int fc;
+    double r;
+    double s;
+
+    Explosion(double x, double y, int frame = 0)
+            :x(x), y(y), frame(frame), fc(0)
+    {
+        r = rand()%360;
+        s = rand()%20 + 20;
+    };
 };
 
 struct PointSprite
 {
-	int points;
-	double x;
-	double y;
-	double xx;
-	double yy;
-	double r;
-	int time;
-	
-	void Recalc()
-	{
-		r+=0.1;
-		x = xx + 2 * cos(r);
-		y = yy;
+    int points;
+    double x;
+    double y;
+    double xx;
+    double yy;
+    double r;
+    int time;
 
-		yy += 0.2;
-	};
+    void Recalc()
+    {
+        r+=0.1;
+        x = xx + 2 * cos(r);
+        y = yy;
 
-	PointSprite(int points, double x, double y)
-		: points(points), xx(x), yy(y), r(0), time(POINTSPRITEFADEOUTTIME)
-	{
-		r = double(rand()%300) / 100.0;
-		Recalc();
-	};
+        yy += 0.2;
+    };
+
+    PointSprite(int points, double x, double y)
+            : points(points), xx(x), yy(y), r(0), time(POINTSPRITEFADEOUTTIME)
+    {
+        r = double(rand()%300) / 100.0;
+        Recalc();
+    };
 };
 
 struct ShotAddr
 {
-	int pos;
-	bool front;
+    int pos;
+    bool front;
 
-	ShotAddr(int pos, bool front = true)
-		:pos(pos), front(front){};
+    ShotAddr(int pos, bool front = true)
+            :pos(pos), front(front) {};
 };
 
 struct Ball
 {
-	int col;
-	Bonus bonus;
-	double frame;
-	double pos;
-	int size;
-	bool elim;
-	bool elbomb;
-	bool explode;
+    int col;
+    Bonus bonus;
+    double frame;
+    double pos;
+    int size;
+    bool elim;
+    bool elbomb;
+    bool explode;
 
-	Ball(int col, Bonus bonus, uint pos)
-		: col(col), bonus(bonus), frame(rand()%BALLANIMFRAMES), pos(pos), size(STEPSPERBALL), elim(false), elbomb(false), explode(false){};
+    Ball(int col, Bonus bonus, uint pos)
+            : col(col), bonus(bonus), frame(rand()%BALLANIMFRAMES), pos(pos), size(STEPSPERBALL), elim(false), elbomb(false), explode(false) {};
 };
 
 struct PathStep
 {
-	double x;
-	double y;
-	double r;
+    double x;
+    double y;
+    double r;
 
-	PathStep(double x, double y, double r = 0.0)
-		: x(x), y(y), r(r){};
+    PathStep(double x, double y, double r = 0.0)
+            : x(x), y(y), r(r) {};
 };
 
 struct PathState
 {
-	bool ballOut;
-	int score;
-	double feedRate;
-	int ballsToDraw;
-	int ballsFromStart;
-	int extraBall;
-	int colors;
-	int comboCnt;
-	bool accuracyShotTriggered;
-	bool bonusPause;
-	int bonusPauseTime;
+    bool ballOut;
+    int score;
+    double feedRate;
+    int ballsToDraw;
+    int ballsFromStart;
+    int extraBall;
+    int colors;
+    int comboCnt;
+    bool accuracyShotTriggered;
+    bool bonusPause;
+    int bonusPauseTime;
 
-	bool bonusSlow;
-	int bonusSlowTime;
+    bool bonusSlow;
+    int bonusSlowTime;
 
-	int bonusReverseBallsLeft;
-	bool hadBonusBomb;
-	bool hadBonusReverse;
+    int bonusReverseBallsLeft;
+    bool hadBonusBomb;
+    bool hadBonusReverse;
 
-	PathState() : ballOut(false), score(0), feedRate(1), ballsToDraw(-1), extraBall(-1),
-	colors(NBALLCOLORS), comboCnt(0), accuracyShotTriggered(false), bonusPause(false), bonusSlow(false),
-	bonusReverseBallsLeft(0), hadBonusBomb(false), hadBonusReverse(false){};
+    PathState() : ballOut(false), score(0), feedRate(1), ballsToDraw(-1), extraBall(-1),
+            colors(NBALLCOLORS), comboCnt(0), accuracyShotTriggered(false), bonusPause(false), bonusSlow(false),
+            bonusReverseBallsLeft(0), hadBonusBomb(false), hadBonusReverse(false) {};
 };
 
 class BallPath
 {
-		friend class Player;
-		friend class Game;
-		const static int stepsPerBall = STEPSPERBALL;
-		const static int attractDelay = 0;
-		const static int maxPullSpeed = 30;
-		const static int ballSize = 5;
-		const static int ballGrowSpeed = 10;
-		const static int scoreElimination = 10;
-		const static int maxBallDistanceToAttract = 200;
-		const static int bombDistance = 7;
-		const static int bonusPauseTimeout = 1000;
-		const static int bonusSlowTimeout = 2000;
-		const static int bonusReverseBalls = 20;
-		const static int bonusFrequency = 5;
-		const static int pointSpriteFadeoutTime = POINTSPRITEFADEOUTTIME;
-		const static int extraBallFadeinTime = 150;
-		const static int ballTextureSize = 1024;
-		const static int ballOneTextureSize = 102;
-	
+        friend class Player;
+        friend class Game;
+        const static int stepsPerBall = STEPSPERBALL;
+        const static int attractDelay = 0;
+        const static int maxPullSpeed = 30;
+        const static int ballSize = 5;
+        const static int ballGrowSpeed = 10;
+        const static int scoreElimination = 10;
+        const static int maxBallDistanceToAttract = 200;
+        const static int bombDistance = 7;
+        const static int bonusPauseTimeout = 1000;
+        const static int bonusSlowTimeout = 2000;
+        const static int bonusReverseBalls = 20;
+        const static int bonusFrequency = 5;
+        const static int pointSpriteFadeoutTime = POINTSPRITEFADEOUTTIME;
+        const static int extraBallFadeinTime = 150;
+        const static int ballTextureSize = 1024;
+        const static int ballOneTextureSize = 102;
+
         Bezier path;
         bool drawPath;
         bool pathLooped;
 
         int pthLen;
         int currPt;
-		double pullSpeed;
-		int waitAttract;
-		bool hasGap;
-		Ball DrawBall();
-		Bonus DrawBonus();
-		void GenRotation();
-		void Attract();
-		void Eliminate();
-		void Anim();
+        double pullSpeed;
+        int waitAttract;
+        bool hasGap;
+        Ball DrawBall();
+        Bonus DrawBonus();
+        void GenRotation();
+        void Attract();
+        void Eliminate();
+        void Anim();
 
-		GLuint *tex;
-		std::vector<PathStep> ballPath;
-		std::deque<Ball> balls;
+        GLuint *tex;
+        std::vector<PathStep> ballPath;
+        std::deque<Ball> balls;
 
-		Scenes::AudioBuffer *rollSound;
-		bool playRoll;
-		stack<Ball>reversedBalls;
+        Scenes::AudioBuffer *rollSound;
+        bool playRoll;
+        stack<Ball>reversedBalls;
 
-		std::vector<PointSprite> pointSprites;
-		std::vector<Explosion> explosions;
+        std::vector<PointSprite> pointSprites;
+        std::vector<Explosion> explosions;
 
-		Scenes::Mixer **mixer;
-		bool extraBallFading;
-		int extraBallFadeinTimeout;
+        Scenes::Mixer **mixer;
+        bool extraBallFading;
+        int extraBallFadeinTimeout;
 
-	public:
-		PathState state;
-		BallPath(Bezier path, GLuint *tex, Scenes::Mixer **mixer, bool drawPath = false);
-		int Pick(double x, double y, double vx, double vy);
-		ShotAddr PickShot(double x, double y);
-		void InsertBall(ShotAddr addr, int col, Bonus bonus = BONUS_NONE);
-		~BallPath();
+    public:
+        PathState state;
+        BallPath(Bezier path, GLuint *tex, Scenes::Mixer **mixer, bool drawPath = false);
+        int Pick(double x, double y, double vx, double vy);
+        ShotAddr PickShot(double x, double y);
+        void InsertBall(ShotAddr addr, int col, Bonus bonus = BONUS_NONE);
+        ~BallPath();
         void Drive(double d);
         void NewBall();
         void Render();

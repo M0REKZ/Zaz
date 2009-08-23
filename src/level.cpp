@@ -24,176 +24,176 @@
 #include "textureloader.h"
 
 Level::Level(Bezier paths[], int npaths, bool loop, bool invert, string name)
-	:loop(loop), name(name), invert(invert), startFeedRate(1), endFeedRate(1), 
-	ballsToDraw(10), ballsFromStart(0), colors(3), backgroundTex(0)
+        :loop(loop), name(name), invert(invert), startFeedRate(1), endFeedRate(1),
+        ballsToDraw(10), ballsFromStart(0), colors(3), backgroundTex(0)
 {
 
 }
 
 Level::~Level()
 {
-	if (backgroundTex)
-	{
-		glDeleteTextures(1, &backgroundTex);
-	}
+    if (backgroundTex)
+    {
+        glDeleteTextures(1, &backgroundTex);
+    }
 }
 
 void Level::NewLevel()
 {
-	loop = false;
-	invert = false;
-	name = "New Level";
-	startFeedRate = 1.0;
-	endFeedRate = 1.0;
-	ballsToDraw = 20;
-	ballsFromStart = 20;
-	colors = 5;
-	backgroundTex = 0;
+    loop = false;
+    invert = false;
+    name = "New Level";
+    startFeedRate = 1.0;
+    endFeedRate = 1.0;
+    ballsToDraw = 20;
+    ballsFromStart = 20;
+    colors = 5;
+    backgroundTex = 0;
 };
 
 void Level::Save()
 {
-	Save(savePhilename.c_str());
+    Save(savePhilename.c_str());
 }
 
 void Level::Save(const char *philename)
 {
-	std::ofstream out(philename);
+    std::ofstream out(philename);
 
-	// level name	
-	out << name << endl;
-	// number of paths
-	out << paths.size() << endl;
-	// paths
-	for (uint i = 0; i < paths.size(); ++i)
-	{
-		// number of points
-		out << paths[i].points.size() << endl;
-		for (uint p = 0; p < paths[i].points.size(); ++p)
-		{
-			BezierPoint pt = paths[i].points[p];
-			out << pt.x << " " << pt.y << " " << pt.cx << " " << pt.cy << endl;
-		}
-	}
+    // level name
+    out << name << endl;
+    // number of paths
+    out << paths.size() << endl;
+    // paths
+    for (uint i = 0; i < paths.size(); ++i)
+    {
+        // number of points
+        out << paths[i].points.size() << endl;
+        for (uint p = 0; p < paths[i].points.size(); ++p)
+        {
+            BezierPoint pt = paths[i].points[p];
+            out << pt.x << " " << pt.y << " " << pt.cx << " " << pt.cy << endl;
+        }
+    }
 
-	out << loop << endl;
-	out << invert << endl;
-	out << startFeedRate << endl;
-	out << endFeedRate << endl;	
-	out << ballsToDraw << endl;
-	out << ballsFromStart << endl;
-	out << colors << endl;
+    out << loop << endl;
+    out << invert << endl;
+    out << startFeedRate << endl;
+    out << endFeedRate << endl;
+    out << ballsToDraw << endl;
+    out << ballsFromStart << endl;
+    out << colors << endl;
 }
 
 void Level::LoadData(string philename)
-{	
-	savePhilename = philename;
-	
-	std::ifstream in(philename.c_str());
+{
+    savePhilename = philename;
 
-	if (!in)
-	{
-		return;
-	}
+    std::ifstream in(philename.c_str());
 
-	paths.clear();
-	int npaths;
-	
-	istringstream sl;
-	string l;
+    if (!in)
+    {
+        return;
+    }
 
-	// name
-	getline(in, l);
-	Strip(l);
-	name = l;
+    paths.clear();
+    int npaths;
 
-	// number of paths
-	getline(in, l);
-	sl.str(l);
-	sl >> npaths;
+    istringstream sl;
+    string l;
 
-	// paths
-	for (int i = 0; i < npaths; ++i)
-	{
-		paths.push_back(Bezier());
+    // name
+    getline(in, l);
+    Strip(l);
+    name = l;
 
-		int pl = 0;
-		
-		getline(in, l);
-		Strip(l);
-		sl.clear();
-		sl.str(l);
-		sl >> pl;
+    // number of paths
+    getline(in, l);
+    sl.str(l);
+    sl >> npaths;
 
-		for (int p = 0; p < pl; ++p)
-		{
-			getline(in, l);
-			sl.clear();
-			sl.str(l);
-					
-			double x, y, cx, cy;
-			sl >> x >> y >> cx >> cy;
-			paths[i].points.push_back(BezierPoint (x, y, cx, cy));
-		}
+    // paths
+    for (int i = 0; i < npaths; ++i)
+    {
+        paths.push_back(Bezier());
 
-	}
+        int pl = 0;
 
-	// loop
-	getline(in, l);
-	sl.clear();
-	sl.str(l);
-	sl >> loop;
+        getline(in, l);
+        Strip(l);
+        sl.clear();
+        sl.str(l);
+        sl >> pl;
 
-	// invert
-	getline(in, l);
-	sl.clear();
-	sl.str(l);
-	sl >> invert;
+        for (int p = 0; p < pl; ++p)
+        {
+            getline(in, l);
+            sl.clear();
+            sl.str(l);
 
-	// startFeedRate
-	getline(in, l);
-	sl.clear();
-	sl.str(l);
-	sl >> startFeedRate;
+            double x, y, cx, cy;
+            sl >> x >> y >> cx >> cy;
+            paths[i].points.push_back(BezierPoint (x, y, cx, cy));
+        }
 
-	// endFeedRate
-	getline(in, l);
-	sl.clear();
-	sl.str(l);
-	sl >> endFeedRate;
+    }
 
-	// ballsToDraw
-	getline(in, l);
-	sl.clear();
-	sl.str(l);
-	sl >> ballsToDraw;
+    // loop
+    getline(in, l);
+    sl.clear();
+    sl.str(l);
+    sl >> loop;
 
-	// ballsFromStart
-	getline(in, l);
-	sl.clear();
-	sl.str(l);
-	sl >> ballsFromStart;
-	
-	// colours
-	getline(in, l);
-	sl.clear();
-	sl.str(l);
-	sl >> colors;
+    // invert
+    getline(in, l);
+    sl.clear();
+    sl.str(l);
+    sl >> invert;
+
+    // startFeedRate
+    getline(in, l);
+    sl.clear();
+    sl.str(l);
+    sl >> startFeedRate;
+
+    // endFeedRate
+    getline(in, l);
+    sl.clear();
+    sl.str(l);
+    sl >> endFeedRate;
+
+    // ballsToDraw
+    getline(in, l);
+    sl.clear();
+    sl.str(l);
+    sl >> ballsToDraw;
+
+    // ballsFromStart
+    getline(in, l);
+    sl.clear();
+    sl.str(l);
+    sl >> ballsFromStart;
+
+    // colours
+    getline(in, l);
+    sl.clear();
+    sl.str(l);
+    sl >> colors;
 }
 
 Level::Level(const char *philename, bool skipGfx)
 {
-	NewLevel();
+    NewLevel();
 
-	string phn(philename);
-	// strip philename of extensions
-	phn = phn.substr(0, phn.find_last_of("."));
+    string phn(philename);
+    // strip philename of extensions
+    phn = phn.substr(0, phn.find_last_of("."));
 
-	LoadData(phn + ".lvl");
+    LoadData(phn + ".lvl");
 
-	if (!skipGfx)
-	{
-		phn+=".png";
-		backgroundTex = LoadTextureFile(phn.c_str());
-	}
+    if (!skipGfx)
+    {
+        phn+=".png";
+        backgroundTex = LoadTextureFile(phn.c_str());
+    }
 }

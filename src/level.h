@@ -27,28 +27,28 @@ using namespace std;
 
 struct Level
 {
-		string savePhilename;
-	//	int npaths;
-		vector<Bezier> paths;
-		bool loop;
-		string name;
- 		bool invert;
-		double startFeedRate;
-		double endFeedRate;
-		int ballsToDraw;
-		int ballsFromStart;
-		int colors;
+    string savePhilename;
+    //	int npaths;
+    vector<Bezier> paths;
+    bool loop;
+    string name;
+    bool invert;
+    double startFeedRate;
+    double endFeedRate;
+    int ballsToDraw;
+    int ballsFromStart;
+    int colors;
 
-		GLuint backgroundTex;
+    GLuint backgroundTex;
 
-		Level(Bezier paths[] = NULL, int npaths = 3, bool loop = false, bool invert = false, string name = "New level");
-		Level(const char *philename, bool skipGfx = false);
+    Level(Bezier paths[] = NULL, int npaths = 3, bool loop = false, bool invert = false, string name = "New level");
+    Level(const char *philename, bool skipGfx = false);
 
-		~Level();
-		void Save(const char *philename);
-		void Save();
-		void LoadData(string philename);
-		void NewLevel();
+    ~Level();
+    void Save(const char *philename);
+    void Save();
+    void LoadData(string philename);
+    void NewLevel();
 
 
 };

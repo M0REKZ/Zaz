@@ -27,39 +27,39 @@
 
 class Editor : public Scenes::Scene
 {
-	Level &level;
+        Level &level;
 
-	// graphics
-	double mx, my;
-	double vwidth, vheight, vleft, vbottom;
-	int width, height;
-	static const int msgTimeout = 200;
-	int msgTime;
-	string msg;
+        // graphics
+        double mx, my;
+        double vwidth, vheight, vleft, vbottom;
+        int width, height;
+        static const int msgTimeout = 200;
+        int msgTime;
+        string msg;
 
-	// edited stuff
-	Bezier *currentPath;
+        // edited stuff
+        Bezier *currentPath;
 
-	int selectedPoint;
-	int hoverPoint;
-	bool selPointIsControl;
-	bool selPointIsInvertedControl;
+        int selectedPoint;
+        int hoverPoint;
+        bool selPointIsControl;
+        bool selPointIsInvertedControl;
 
-	bool hoverPointIsControl;
-	bool hoverPointIsInvertedControl;
+        bool hoverPointIsControl;
+        bool hoverPointIsInvertedControl;
 
-	bool grab;
-	bool snap;
-	bool showHelp;
-	int grabl;
+        bool grab;
+        bool snap;
+        bool showHelp;
+        int grabl;
 
-	void Message(string m);
-	void New();
-	const char *StatusLine();
+        void Message(string m);
+        void New();
+        const char *StatusLine();
 
-	public:
-		Editor(Scenes::Settings *settings, SDL_Surface *surf, Level &level, uint fps = 100);
-		~Editor();
+    public:
+        Editor(Scenes::Settings *settings, SDL_Surface *surf, Level &level, uint fps = 100);
+        ~Editor();
         void Render(ulong frame);
         void Logic(ulong frame);
         void GLSetup();

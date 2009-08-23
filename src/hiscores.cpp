@@ -35,36 +35,36 @@ namespace Scenes
         if (!inph) // may be empty or not exist
             return;
 
-		string l;
-		while (!getline(inph, l).fail())
+        string l;
+        while (!getline(inph, l).fail())
         {
-			int score;
+            int score;
             string name;
             string level;
-			istringstream sl;
+            istringstream sl;
 
-			Strip(l);
-			sl.clear();
-			sl.str(l);
-			sl >> score;
+            Strip(l);
+            sl.clear();
+            sl.str(l);
+            sl >> score;
 
-			bool ok = (!getline(inph, l).fail());
-			Strip(l);
-			name = l;
+            bool ok = (!getline(inph, l).fail());
+            Strip(l);
+            name = l;
 
-			ok = ok && (!getline(inph, l).fail());
-			Strip(l);
-			level = l;
+            ok = ok && (!getline(inph, l).fail());
+            Strip(l);
+            level = l;
 
-			if (ok)
-	            scores.push_back(HiScoreEntry(score, name, level));
+            if (ok)
+                scores.push_back(HiScoreEntry(score, name, level));
         }
-		inph.close();
+        inph.close();
     }
 
     HiScores::~HiScores()
     {
-		ofstream oph(filename.c_str());
+        ofstream oph(filename.c_str());
         if (!oph) // very bad
         {
             ERR(filename + ": could not save hi scores");
@@ -72,19 +72,19 @@ namespace Scenes
 
         vector<HiScoreEntry>::iterator i;
 
-		int f = 0;
+        int f = 0;
         for (i = scores.begin(); i != scores.end(); ++i)
         {
-			if ((f < 10) && (i->score > 0))
-			{
-				oph << i->score << std::endl;
-	            oph << i->name << std::endl;
-	            oph << i->level << std::endl;
-			}
-			++f;
+            if ((f < 10) && (i->score > 0))
+            {
+                oph << i->score << std::endl;
+                oph << i->name << std::endl;
+                oph << i->level << std::endl;
+            }
+            ++f;
         }
 
-		oph.close();
+        oph.close();
     }
 
     void HiScores::SubmitHiScore(HiScoreEntry ent)
@@ -92,39 +92,39 @@ namespace Scenes
         vector<HiScoreEntry>::iterator i;
         vector<HiScoreEntry>::iterator ii;
 
-		ii = scores.begin();
+        ii = scores.begin();
         for (i = scores.begin(); i != scores.end(); ++i)
         {
             if (i->score > ent.score)
-			{
-				ii = i + 1;
-			}
+            {
+                ii = i + 1;
+            }
         }
 
-		scores.insert(ii, ent);
+        scores.insert(ii, ent);
     }
 
-	bool HiScores::GoodEnough(int s)
-	{
-		vector<HiScoreEntry>::iterator i;
+    bool HiScores::GoodEnough(int s)
+    {
+        vector<HiScoreEntry>::iterator i;
 
-		if (s == 0)
-			return false;
+        if (s == 0)
+            return false;
 
-		if (scores.size() < 10)
-			return true;
+        if (scores.size() < 10)
+            return true;
 
-		int f = 0;
+        int f = 0;
         for (i = scores.begin(); i != scores.end(); ++i)
         {
-			if (f < 10)
-			{
-				if (i->score < s)
-					return true;
-			}
-			++f;
+            if (f < 10)
+            {
+                if (i->score < s)
+                    return true;
+            }
+            ++f;
         }
 
-		return false;
- 	}
+        return false;
+    }
 }

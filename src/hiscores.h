@@ -26,24 +26,24 @@
 
 namespace Scenes
 {
-struct HiScoreEntry
-{
-	int score;
-	std::string name;
-	std::string level;
+    struct HiScoreEntry
+    {
+        int score;
+        std::string name;
+        std::string level;
 
-	HiScoreEntry(int score, std::string name, std::string level)
-		: score(score), name(name), level(level) {};
-};
+        HiScoreEntry(int score, std::string name, std::string level)
+                : score(score), name(name), level(level) {};
+    };
 
-struct HiScores
-{
-	std::string filename;
-	std::vector<HiScoreEntry> scores;
-	HiScores(std::string filename = Settings::getHighscoreFileName ());
-	~HiScores();
-	bool GoodEnough(int s);
-	void SubmitHiScore(HiScoreEntry hs);
-};
+    struct HiScores
+    {
+        std::string filename;
+        std::vector<HiScoreEntry> scores;
+        HiScores(std::string filename = Settings::getHighscoreFileName ());
+        ~HiScores();
+        bool GoodEnough(int s);
+        void SubmitHiScore(HiScoreEntry hs);
+    };
 }
 #endif //__HISCORES_H__

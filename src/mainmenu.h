@@ -30,50 +30,50 @@
 
 class MainMenu : public Scenes::Scene
 {
-	friend void optionsMenuBackHandler(void *ptr);
-	friend void startMenuOptionsHandler(void *ptr);
-	friend void startMenuExitHandler(void *ptr);
-	friend void startMenuStartHandler(void *ptr);
-	friend void startMenuCreditsHandler(void *ptr);
-	
-	double vwidth;
-    double vleft;
-    double vheight;
+        friend void optionsMenuBackHandler(void *ptr);
+        friend void startMenuOptionsHandler(void *ptr);
+        friend void startMenuExitHandler(void *ptr);
+        friend void startMenuStartHandler(void *ptr);
+        friend void startMenuCreditsHandler(void *ptr);
 
-	Menu startMenu;
-	Menu optionsMenu;
-	Menu creditsMenu;
+        double vwidth;
+        double vleft;
+        double vheight;
 
-	Menu *currentMenu;
+        Menu startMenu;
+        Menu optionsMenu;
+        Menu creditsMenu;
 
-	GLuint logoTex;
+        Menu *currentMenu;
 
-	Level menuLev;
+        GLuint logoTex;
 
-	GLuint ballText[NBALLCOLORS + BONUS_BOMB + 2];
-	std::vector<BallPath> bp;
+        Level menuLev;
 
-	int nBallPaths;
+        GLuint ballText[NBALLCOLORS + BONUS_BOMB + 2];
+        std::vector<BallPath> bp;
 
-	Scenes::Sample *music;
-	bool renderHiscores;
-	bool showCredits;
-	
-	void StartMusic();
-	void StopMusic();
+        int nBallPaths;
 
-	bool oldFullscreen;
-	string oldRes;
-	void CenterMsg(string msg, double y, FTFont *font, float size = 0.2);
+        Scenes::Sample *music;
+        bool renderHiscores;
+        bool showCredits;
 
-	GLuint logoGpl;
-	
-	public:
-		MainMenu(Scenes::Settings *settings, SDL_Surface *surf, uint fps = Scenes::DEFAULT_FPS);
-		~MainMenu();
-		void GLSetup();
-		void Render(ulong frame);
-		void Logic(ulong frame);
+        void StartMusic();
+        void StopMusic();
+
+        bool oldFullscreen;
+        string oldRes;
+        void CenterMsg(string msg, double y, FTFont *font, float size = 0.2);
+
+        GLuint logoGpl;
+
+    public:
+        MainMenu(Scenes::Settings *settings, SDL_Surface *surf, uint fps = Scenes::DEFAULT_FPS);
+        ~MainMenu();
+        void GLSetup();
+        void Render(ulong frame);
+        void Logic(ulong frame);
 };
 
 void optionsMenuBackHandler(void *ptr);

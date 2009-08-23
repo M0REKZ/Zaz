@@ -28,7 +28,7 @@
 namespace Scenes
 {
     enum MixerMode {Realtime, Nonrealtime};
-    const int MAXMIXERBUFFERS = 16;
+    const int MAXMIXERBUFFERS = 24;
 
     void MixerCallBack(void *userdata, Uint8 *stream, int len);
 
@@ -40,16 +40,16 @@ namespace Scenes
             Sint32 *mixBuffer;
             uint mixBufferSize;
             AudioBuffer audioBuffers[MAXMIXERBUFFERS];
-			vector<Sample *>disposeList;
+            vector<Sample *>disposeList;
             SDL_mutex *mut_disposeList;
-			void disposeSamples();
+            void disposeSamples();
 
         public:
             Mixer(MixerMode mmode);
             ~Mixer();
             void Play();
             void Pause();
-			void DisposeSample(Sample *smp);
+            void DisposeSample(Sample *smp);
 
             bool isPlaying;
 

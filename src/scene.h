@@ -30,8 +30,8 @@
 namespace Scenes
 {
     const int DEFAULT_FPS = 100;
-	const int MOUSE_RESOLUTION = 10000;
-	
+    const int MOUSE_RESOLUTION = 10000;
+
     enum SceneMode {RUN, PLAY, RECORD, RENDER};
 
     class Scene
@@ -45,9 +45,9 @@ namespace Scenes
             uint logicFrame;
             uint logicInputFrame;
             uint tickStart;
-			uint restartFromFrame;
-			uint renderframedecimator; // render every n'th frame when exporting
-			
+            uint restartFromFrame;
+            uint renderframedecimator; // render every n'th frame when exporting
+
             double logicInterval;
             bool resync;
             bool screenshotRequested;
@@ -63,34 +63,35 @@ namespace Scenes
             ostream *out_stream;
             istream *in_stream;
             MixerMode mixerMode;
-			OgvExport *ogvexp;
+            OgvExport *ogvexp;
         protected:
             SceneMode mode;
-			SDL_Surface *surface;
+            SDL_Surface *surface;
             bool quit;
             Settings *settings;
             FrameEvents events;
             static Mixer *mixer;
             bool owns_mixer;
-			bool show_fps;
+            bool show_fps;
             uint desiredFPS;
-			
+
         public:
             Scene(Settings *settings, SDL_Surface *surf, uint fps = DEFAULT_FPS);
             void Run();
             void Record(ostream &outstr, uint fromFrame);
             void Play(istream &instr);
-			void Export(string philename, istream &instr, uint skipframes);
+            void Export(string philename, istream &instr, uint skipframes);
             void Screenshot(string philename);
             void Branch(Scene *scn);
-			uint getLastLogicFrame() {
-				return logicFrame;
-			}
-			
+            uint getLastLogicFrame()
+            {
+                return logicFrame;
+            }
+
             virtual void GLSetup() = 0;
             virtual void Render(ulong frame) = 0;
             virtual void Logic(ulong frame) = 0;
-			virtual ~Scene() {};
+            virtual ~Scene() {};
     };
 
 }

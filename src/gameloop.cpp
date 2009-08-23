@@ -29,8 +29,9 @@
 
 GameLoop::GameLoop(Scenes::Settings *settings, SDL_Surface *surf, GLuint *gameTextures, uint randomSeed)
         : Scene(settings, surf), score(0), lastscore(0), currentLevelName(0), randomSeed((uint)time(0)), gameTextures(gameTextures),
-        showMenu(false), gameOver(false), showPauseMenu(false), continueGame(false), pwned(false), hiScore(false), game(0),
-        logoTexture(LoadTexture ("logo.png")),screenShotTexture(0), pwnedr(0), editor(settings->get("lastHighscoreName", ""), 60, 50, 16)
+        showMenu(false), gameOver(false), showPauseMenu(false), continueGame(false), showLifeLostMenu(false), pwned(false), hiScore(false), game(0),
+        logoTexture(LoadTexture ("logo.png")),screenShotTexture(0), pwnedr(0), editor(settings->get("lastHighscoreName", ""), 60, 50, 16),
+        livesLeft(nLives), livesLeftInReplay(nLives)
 {
     // create level list
     bool found = true;
@@ -72,10 +73,17 @@ GameLoop::GameLoop(Scenes::Settings *settings, SDL_Surface *surf, GLuint *gameTe
 
     gameOverMenu.SetDimensions(30, 40, 40);
 
+    lifeLostMenu.Add(new GenericMenuItem("Retry level", lifeLostMenuRetryLevelHandler, this));
+    lifeLostMenu.Add(new GenericMenuItem("End game", pauseMenuEndGameHandler, this));
+    lifeLostMenu.Add(new GenericMenuItem("View replay", nextLevelMenuViewReplayHandler, this));
+    lifeLostMenu.Add(new GenericMenuItem("Export video", nextLevelMenuExportVideoHandler, this));
+
+    lifeLostMenu.SetDimensions(30, 40, 40);
+	
     pwned = false;
 
 #ifdef WIN32
-	tempRecording << " "; // braindead !!!
+    tempRecording << " "; // braindead !!!
 #endif
 }
 
@@ -102,13 +110,18 @@ void GameLoop::ViewReplay()
 {
     stringstream rec;
     rec << recording;
-    
-	ClearGame();
-    level = new Level(levelNames[currentLevelName].c_str());
-    game = new Game(settings, surface, *level, gameTextures, randomSeed);
-	game->score = lastscore;
-	game->Play(rec);
+
     ClearGame();
+    level = new Level(levelNames[currentLevelName].c_str());
+    game = new Game(settings, surface, *level, gameTextures, randomSeed, livesLeftInReplay, lastscore);
+    game->Play(rec);
+    ClearGame();
+}
+
+void lifeLostMenuRetryLevelHandler(void *ptr)
+{
+	GameLoop *p = (GameLoop*)ptr;
+	p->showLifeLostMenu = false;
 }
 
 void GameLoop::NextLevel()
@@ -136,49 +149,48 @@ void GameLoop::ExportReplay()
     level = new Level(levelNames[currentLevelName].c_str());
     stringstream rec;
     rec << recording;
-    game = new Game(settings, surface, *level, gameTextures, randomSeed);
-	game->score = lastscore;
+    game = new Game(settings, surface, *level, gameTextures, randomSeed, livesLeftInReplay, lastscore);
 
-                    time_t theTime;
-                    time( &theTime );
-                    tm *t = localtime( &theTime );
-                    char tempbuff[256];
-					char datebuff[256];
+    time_t theTime;
+    time( &theTime );
+    tm *t = localtime( &theTime );
+    char tempbuff[256];
+    char datebuff[256];
 
-					string exportpath = ".";
-					
+    string exportpath = ".";
+
 #ifdef WIN32
-                    TCHAR path[MAX_PATH];
-                    if (SUCCEEDED(SHGetFolderPath(NULL,
-                                                  CSIDL_PERSONAL,
-                                                  NULL,
-                                                  0,
-                                                  path)))
-                    {
-                        exportpath = path;
-                    }
+    TCHAR path[MAX_PATH];
+    if (SUCCEEDED(SHGetFolderPath(NULL,
+                                  CSIDL_PERSONAL,
+                                  NULL,
+                                  0,
+                                  path)))
+    {
+        exportpath = path;
+    }
 #endif
 
-                    sprintf(datebuff, "%04d-%02d-%02d", 1900 + t->tm_year, t->tm_mon + 1, t->tm_mday);
+    sprintf(datebuff, "%04d-%02d-%02d", 1900 + t->tm_year, t->tm_mon + 1, t->tm_mday);
 
-                    sprintf(tempbuff, "%s%szaz-%s.ogv", exportpath.c_str(), SEPARATOR, datebuff);
-                    bool ok = false;
-                    int f = 1;
-                    while (!ok)
-                    {
-                        ifstream inph(tempbuff);
-                        if (!inph)
-                        {
-                            ok = true;
-                        }
-                        else
-                        {
-							sprintf(tempbuff, "%s%szaz-%s-%d.ogv", exportpath.c_str(), SEPARATOR, datebuff, f);                    
-                            ++f;
-                        }
-                    }
+    sprintf(tempbuff, "%s%szaz-%s.ogv", exportpath.c_str(), SEPARATOR, datebuff);
+    bool ok = false;
+    int f = 1;
+    while (!ok)
+    {
+        ifstream inph(tempbuff);
+        if (!inph)
+        {
+            ok = true;
+        }
+        else
+        {
+            sprintf(tempbuff, "%s%szaz-%s-%d.ogv", exportpath.c_str(), SEPARATOR, datebuff, f);
+            ++f;
+        }
+    }
 
-                    string exportphname = tempbuff;
+    string exportphname = tempbuff;
 
     game->Export(exportphname, rec, 4);
     ClearGame();
@@ -209,8 +221,8 @@ GameLoop::~GameLoop()
     if (screenShotTexture)
         glDeleteTextures(1, &screenShotTexture);
 
-	glDeleteTextures(1, &logoTexture);
-	
+    glDeleteTextures(1, &logoTexture);
+
 }
 
 void GameLoop::GLSetup()
@@ -218,7 +230,7 @@ void GameLoop::GLSetup()
     int width = surface->w;
     int height = surface->h;
 
-//    float ratio = (float) width / (float) height;
+    //    float ratio = (float) width / (float) height;
 
     /* Our shading model--Gouraud (smooth). */
     glShadeModel( GL_SMOOTH );
@@ -261,29 +273,29 @@ void GameLoop::Logic(ulong frame)
             {
                 if (*i == SDLK_ESCAPE)
                 {
-					if (!showPauseMenu && !hiScore)
+                    if (!showPauseMenu && !hiScore)
                     {
                         quit = true;
                     }
                     else if (showPauseMenu)
-	                    {
-    	                    continueGame = true;
-    	                    showPauseMenu = false;
-    	                }
+                    {
+                        continueGame = true;
+                        showPauseMenu = false;
+                    }
 
-					if (hiScore)
-					{
-						hiScore = false;
-					}
+                    if (hiScore)
+                    {
+                        hiScore = false;
+                    }
                 }
 
-				if (hiScore)
-				if (*i == SDLK_RETURN || *i == SDLK_KP_ENTER)
-				{
-					hiScores.SubmitHiScore(HiScoreEntry(score, editor.txt, level->name));
-					settings->set("lastHighscoreName", editor.txt);
-					hiScore = false;
-				}
+                if (hiScore)
+                    if (*i == SDLK_RETURN || *i == SDLK_KP_ENTER)
+                    {
+                        hiScores.SubmitHiScore(HiScoreEntry(score, editor.txt, level->name));
+                        settings->set("lastHighscoreName", editor.txt);
+                        hiScore = false;
+                    }
             }
 
         double mx = (vwidth * events.mouseX) + vleft;
@@ -293,28 +305,30 @@ void GameLoop::Logic(ulong frame)
         if (events.buttDown[0])
             click = true;
 
+		if (showLifeLostMenu)
+			lifeLostMenu.Logic(mx, my, click);
+		
         if (showPauseMenu)
             pauseMenu.Logic(mx, my, click);
 
         if (showMenu)
-			nextLevelMenu.Logic(mx, my, click);
-
+            nextLevelMenu.Logic(mx, my, click);
 
         if (gameOver)
             gameOverMenu.Logic(mx, my, click);
-	}
+    }
 
     if (quit)
     {
         ClearGame();
     }
 
-	if (hiScore)
-	{
-		editor.Logic(events);
-	}
-	
-    if (!showMenu && !gameOver && !showPauseMenu && !hiScore)
+    if (hiScore)
+    {
+        editor.Logic(events);
+    }
+
+    if (!showLifeLostMenu && !showMenu && !gameOver && !showPauseMenu && !hiScore)
     {
         if (!continueGame)
         {
@@ -323,8 +337,7 @@ void GameLoop::Logic(ulong frame)
             randomSeed = (uint)time(0);
             tempRecording.clear();
             tempRecording.seekp(0);
-            game = new Game(settings, surface, *level, gameTextures, randomSeed);
-            game->score = score;
+            game = new Game(settings, surface, *level, gameTextures, randomSeed, livesLeft, score);
         }
 
         if (continueGame)
@@ -336,6 +349,7 @@ void GameLoop::Logic(ulong frame)
         }
         else
         {
+			livesLeftInReplay = livesLeft;
             game->Record(tempRecording, 0);
         }
 
@@ -350,14 +364,15 @@ void GameLoop::Logic(ulong frame)
         {
             if (!game->gameOver)
             { // finished level
-				lastscore = score;
-				score=game->score;
-
-				stringstream cfgs;
-				cfgs << "level" << (currentLevelName + 1) << "_completed";
-
-				settings->setb(cfgs.str(), true);
+                lastscore = score;
+                score=game->score;
+				livesLeft = game->lives;
 								
+                stringstream cfgs;
+                cfgs << "level" << (currentLevelName + 1) << "_completed";
+
+                settings->setb(cfgs.str(), true);
+
                 if (currentLevelName < levelNames.size() - 1)
                 {
                     showMenu = true;
@@ -366,37 +381,48 @@ void GameLoop::Logic(ulong frame)
                 {
                     gameOver = true;
                     pwned = true;
-					if (hiScores.GoodEnough (score))
-						hiScore = true;
+                    if (hiScores.GoodEnough (score))
+                        hiScore = true;
                 }
                 GenScreenShotTexture();
                 GLSetup();
-                /*                delete game;
-                                delete level;*/
                 recording = tempRecording.str();
             }
             else
             {
-				lastscore = score;
+                lastscore = score;
                 score=game->score;
-                gameOver = true;
-				if (hiScores.GoodEnough (score))
-					hiScore = true;
+				livesLeft = (int)game->lives;
+				livesLeft--;
 
-				GenScreenShotTexture();
+				if (livesLeft >= 0)
+				{
+					showLifeLostMenu = true;
+					GenScreenShotTexture();
+	                GLSetup();
+	                recording = tempRecording.str();
+					return;
+				};
+				
+                gameOver = true;
+                if (hiScores.GoodEnough (score))
+                    hiScore = true;
+
+				livesLeft = nLives;
+                GenScreenShotTexture();
                 GLSetup();
                 recording = tempRecording.str();
             }
         }
     }
 
-	if (pwned)
-		pwnedr+=0.01;
+    if (pwned)
+        pwnedr+=0.01;
 }
 
 void GameLoop::CenterMsg(string msg, double y, FTFont *font)
 {
-	glLoadIdentity( );
+    glLoadIdentity( );
     FTBBox b = font->BBox(msg.c_str());
     double tw = b.Upper().X() / 5;
     glTranslated((100 - tw) / 2, y, 5);
@@ -437,15 +463,30 @@ void GameLoop::Render(ulong frame)
         glEnd();
         glDisable(GL_TEXTURE_2D);
         glPopMatrix();
-	}
+    }
 
+	if (showLifeLostMenu)
+	{
+		lifeLostMenu.Render();
+        glLoadIdentity( );
+        glColor3d(1.0, 1.0, 1.0);
+		
+        char msgscore[256];
+        sprintf(msgscore, "Lives left: %d", livesLeft);
+	    CenterMsg(msgscore, 50, font);
+		
+        sprintf(msgscore, "Current score: %05d", score);
+
+        CenterMsg(msgscore, 45, font);
+	}
+	
     if (showPauseMenu)
     {
         pauseMenu.Render();
         string msg = "Game paused";
         glColor3d(1.0, 0.0, 0.0);
 
-		CenterMsg(msg, 45, font);
+        CenterMsg(msg, 45, font);
     }
 
     if (showMenu)
@@ -453,17 +494,17 @@ void GameLoop::Render(ulong frame)
         nextLevelMenu.Render();
 
         glLoadIdentity( );
-		
-        glColor3d(1.0, 1.0, 1.0);
-		CenterMsg("Level cleared", 50, font);
 
-		char msgscore[256];
+        glColor3d(1.0, 1.0, 1.0);
+        CenterMsg("Level cleared", 50, font);
+
+        char msgscore[256];
         sprintf(msgscore, "Current score: %05d", score);
 
-		CenterMsg(msgscore, 45, font);		
-	}
+        CenterMsg(msgscore, 45, font);
+    }
 
-	
+
     if (gameOver && !hiScore)
     {
         gameOverMenu.Render();
@@ -473,21 +514,21 @@ void GameLoop::Render(ulong frame)
 
         glColor3d(1.0, 0.0, 0.0);
 
-		CenterMsg(msg, 50, font);
+        CenterMsg(msg, 50, font);
         char msgscore[256];
         sprintf(msgscore, "Score: %05d", score);
         glColor3d(1.0, 1.0, 1.0);
-		CenterMsg(msgscore, 45, font);
+        CenterMsg(msgscore, 45, font);
     }
 
     if (pwned && !hiScore)
     {
         glColor3d(1.0, 1.0, 1.0);
-		CenterMsg("Congratulations !!! You just pwned", 90, font3);
+        CenterMsg("Congratulations !!! You just pwned", 90, font3);
 
-		// logo
-		glLoadIdentity();
-		glPopMatrix();
+        // logo
+        glLoadIdentity();
+        glPopMatrix();
         glEnable(GL_TEXTURE_2D);
         glTranslated(15 + 30 * cos(pwnedr), 90, 5);
         glBindTexture(GL_TEXTURE_2D, logoTexture);
@@ -505,13 +546,13 @@ void GameLoop::Render(ulong frame)
         glDisable(GL_TEXTURE_2D);
     }
 
-	if (hiScore)
-	{
+    if (hiScore)
+    {
         glColor3d(1.0, 1.0, 1.0);
-		CenterMsg("You have a new hi score", 65, font);
-		CenterMsg("please enter your name", 60, font);
-		editor.Render();
-	}
+        CenterMsg("You have a new hi score", 65, font);
+        CenterMsg("please enter your name", 60, font);
+        editor.Render();
+    }
 }
 
 void GameLoop::GenScreenShotTexture()
@@ -532,31 +573,31 @@ void GameLoop::GenScreenShotTexture()
     glReadPixels(0, 0, surface->w, surface->h,
                  GL_RGB, GL_UNSIGNED_BYTE, pixels);
 
-	double sx = (double)surface->w / (double)screenShotTextureSize;
-	double sy = (double)surface->h / (double)screenShotTextureSize;
+    double sx = (double)surface->w / (double)screenShotTextureSize;
+    double sy = (double)surface->h / (double)screenShotTextureSize;
 
-	for (uint y = 0; y < screenShotTextureSize; ++y)
-		for (uint x = 0; x < screenShotTextureSize; ++x)
-	{
-		uint yy = iround(double(y) * sy);
-		uint xx = iround(double(x) * sx);
-		unsigned char *p = pixels + (((surface->h - 1) - yy) * 3 * surface->w) + (xx * 3);
-		unsigned char *pt = temp + (y * 3 * screenShotTextureSize) + (x * 3);
+    for (uint y = 0; y < screenShotTextureSize; ++y)
+        for (uint x = 0; x < screenShotTextureSize; ++x)
+        {
+            uint yy = iround(double(y) * sy);
+            uint xx = iround(double(x) * sx);
+            unsigned char *p = pixels + (((surface->h - 1) - yy) * 3 * surface->w) + (xx * 3);
+            unsigned char *pt = temp + (y * 3 * screenShotTextureSize) + (x * 3);
 
-		unsigned char r = p[0];
-		unsigned char g = p[1];
-		unsigned char b = p[2];
+            unsigned char r = p[0];
+            unsigned char g = p[1];
+            unsigned char b = p[2];
 
-		int newcol = (((int)r + (int)g + (int)b) / 3) - 10;
-        if (newcol < 0)
-            newcol = 0;
-		
-		unsigned char nc = (unsigned char)newcol;
-		
-		pt[0] = 0;
-		pt[1] = 0;
-		pt[2] = nc;
-	};
+            int newcol = (((int)r + (int)g + (int)b) / 3) - 10;
+            if (newcol < 0)
+                newcol = 0;
+
+            unsigned char nc = (unsigned char)newcol;
+
+            pt[0] = 0;
+            pt[1] = 0;
+            pt[2] = nc;
+        };
 
     glGenTextures( 1, &screenShotTexture);
 

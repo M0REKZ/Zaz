@@ -56,13 +56,13 @@ namespace Scenes
             void setb(const string name, bool value);
             void Save(string fileName = getDefaultFileName());
             const string getDataDir();
-			string getFilename(string phname);
-			const char *getCFilename(string phname);
+            string getFilename(string phname);
+            const char *getCFilename(string phname);
             static string getDefaultDirectory(void);
-			static string getDefaultFileName(void);
-			static string getHighscoreFileName(void);
-			
-			
+            static string getDefaultFileName(void);
+            static string getHighscoreFileName(void);
+
+
         private:
             void Load();
 

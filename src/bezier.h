@@ -26,41 +26,41 @@
 
 struct BezierPoint
 {
-	double x, y;   // centre
-	double cx, cy; // control point
+    double x, y;   // centre
+    double cx, cy; // control point
 
-	BezierPoint(){};
+    BezierPoint() {};
 
-	BezierPoint(double x, double y)
-		: x(x), y(y), cx(0.0), cy(0.0){};
+    BezierPoint(double x, double y)
+            : x(x), y(y), cx(0.0), cy(0.0) {};
 
-	BezierPoint(double x, double y, double cx, double cy)
-		: x(x), y(y), cx(cx), cy(cy){};
+    BezierPoint(double x, double y, double cx, double cy)
+            : x(x), y(y), cx(cx), cy(cy) {};
 
 //	BezierPoint operator~(void) { return BezierPoint(x, y, -cx, -cy);}
 };
 
 struct XY
 {
-	double x, y;
-	XY()
-		:x(0), y(0){};
+    double x, y;
+    XY()
+            :x(0), y(0) {};
 
-	XY(double x, double y)
-		: x(x), y(y){};
+    XY(double x, double y)
+            : x(x), y(y) {};
 };
 
 struct Bezier
 {
-	std::vector<BezierPoint> points;
+    std::vector<BezierPoint> points;
 
-	Bezier(){};
+    Bezier() {};
 
-	std::vector<XY> Generate(int steps = 5);
-	std::vector<XY> GenerateUniform(double step = 0.1);
-	// dist - distance between balls
-	// in -step- steps
-	std::vector<XY> GenerateBalls(double dist = 5.0, int steps = 50);
+    std::vector<XY> Generate(int steps = 5);
+    std::vector<XY> GenerateUniform(double step = 0.1);
+    // dist - distance between balls
+    // in -step- steps
+    std::vector<XY> GenerateBalls(double dist = 5.0, int steps = 50);
 
 };
 

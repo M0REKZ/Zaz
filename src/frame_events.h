@@ -34,7 +34,7 @@ namespace Scenes
             vector<SDLKey>keyUp;
             vector<SDLKey>keyDown;
             double mouseX, mouseY;
-			int relmouseX, relmouseY;
+            int relmouseX, relmouseY;
             bool buttUp[3];
             bool buttDown[3];
             bool empty;

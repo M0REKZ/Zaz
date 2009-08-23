@@ -32,6 +32,7 @@ shared_DATA = \
 	roll.ogg\
 	bonus.ogg\
 	extraball.ogg\
+	extralife.ogg\
 	menu.lvl\
 	level1.lvl\
 	level1.png\

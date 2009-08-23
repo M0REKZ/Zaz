@@ -26,9 +26,9 @@ namespace Scenes
         keyDown = kdn;
         mouseX = mx;
         mouseY = my;
-		relmouseX = relmx;
-		relmouseY = relmy;
-		
+        relmouseX = relmx;
+        relmouseY = relmy;
+
         for (int i = 0; i < 3; i++)
         {
             buttUp[i] = bup[i];

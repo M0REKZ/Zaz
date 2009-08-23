@@ -78,8 +78,8 @@ int main (int argc, char *argv[])
 
     do
     {
-	    wantReinit = false;
-		/* Initializes Audio and the CDROM, add SDL_INIT_VIDEO for Video */
+        wantReinit = false;
+        /* Initializes Audio and the CDROM, add SDL_INIT_VIDEO for Video */
         if (SDL_Init(SDL_INIT_AUDIO | SDL_INIT_VIDEO | SDL_INIT_TIMER | SDL_INIT_JOYSTICK) < 0)
         {
             printf("Could not initialize SDL:%s\n", SDL_GetError());
@@ -93,47 +93,47 @@ int main (int argc, char *argv[])
         if (settings.getb("fullscreen", false))
             fullscreen_flag = SDL_FULLSCREEN;
 
-		const SDL_VideoInfo *vi = SDL_GetVideoInfo();
-		uint bpp = vi->vfmt->BitsPerPixel;
+        const SDL_VideoInfo *vi = SDL_GetVideoInfo();
+        uint bpp = vi->vfmt->BitsPerPixel;
 
-		switch(bpp)
-		{
-			case 16:
-		        SDL_GL_SetAttribute( SDL_GL_RED_SIZE, 4 );
-        		SDL_GL_SetAttribute( SDL_GL_GREEN_SIZE, 4 );
-		        SDL_GL_SetAttribute( SDL_GL_BLUE_SIZE, 4 );
-		        SDL_GL_SetAttribute( SDL_GL_DEPTH_SIZE, 16 );
-		        SDL_GL_SetAttribute( SDL_GL_DOUBLEBUFFER, 1 );
-				break;
+        switch (bpp)
+        {
+        case 16:
+            SDL_GL_SetAttribute( SDL_GL_RED_SIZE, 4 );
+            SDL_GL_SetAttribute( SDL_GL_GREEN_SIZE, 4 );
+            SDL_GL_SetAttribute( SDL_GL_BLUE_SIZE, 4 );
+            SDL_GL_SetAttribute( SDL_GL_DEPTH_SIZE, 16 );
+            SDL_GL_SetAttribute( SDL_GL_DOUBLEBUFFER, 1 );
+            break;
 
-			case 24:
-			case 32:
-		        SDL_GL_SetAttribute( SDL_GL_RED_SIZE, 8 );
-		        SDL_GL_SetAttribute( SDL_GL_GREEN_SIZE, 8 );
-		        SDL_GL_SetAttribute( SDL_GL_BLUE_SIZE, 8 );
+        case 24:
+        case 32:
+            SDL_GL_SetAttribute( SDL_GL_RED_SIZE, 8 );
+            SDL_GL_SetAttribute( SDL_GL_GREEN_SIZE, 8 );
+            SDL_GL_SetAttribute( SDL_GL_BLUE_SIZE, 8 );
 //		        SDL_GL_SetAttribute( SDL_GL_ALPHA_SIZE, 8 );
-		        SDL_GL_SetAttribute( SDL_GL_DEPTH_SIZE, 16 );
-		        SDL_GL_SetAttribute( SDL_GL_DOUBLEBUFFER, 1 );
-				break;
+            SDL_GL_SetAttribute( SDL_GL_DEPTH_SIZE, 16 );
+            SDL_GL_SetAttribute( SDL_GL_DOUBLEBUFFER, 1 );
+            break;
 
-			default:
-				cout << "This program requires at least 16bit display" << endl;
-				return 1;
-		}
-		
-		screenModes=SDL_ListModes(NULL, SDL_OPENGL | SDL_FULLSCREEN|SDL_HWSURFACE);
+        default:
+            cout << "This program requires at least 16bit display" << endl;
+            return 1;
+        }
+
+        screenModes=SDL_ListModes(NULL, SDL_OPENGL | SDL_FULLSCREEN|SDL_HWSURFACE);
         string res = settings.get("resolution", "640x480");
 
         int vmx = atoi(res.c_str());
         int vmy = atoi(res.substr(res.find_first_of("x") + 1).c_str());
 
-		screen = SDL_SetVideoMode(vmx, vmy, bpp, SDL_OPENGL | fullscreen_flag);
+        screen = SDL_SetVideoMode(vmx, vmy, bpp, SDL_OPENGL | fullscreen_flag);
 
-		if (screen == NULL)
-		{
+        if (screen == NULL)
+        {
             printf("%s \n", SDL_GetError());
-			return 1;
-		}
+            return 1;
+        }
 
         SDL_WM_SetCaption("Zaz", NULL);
 
@@ -162,7 +162,7 @@ int main (int argc, char *argv[])
                 if (testplayPhilename != 0)
                 {
                     Level level(settings.getCFilename(testplayPhilename));
-                    Game game(&settings, screen, level, 0, (uint)time(0));
+                    Game game(&settings, screen, level, 0, (uint)time(0), 5);
                     game.Run();
                 }
                 else

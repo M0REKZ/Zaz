@@ -35,7 +35,7 @@ namespace Scenes
 
             virtual uint getLength() = 0; // * length in samples
             virtual void Restart() = 0; // may be called for streaming sample
-			virtual ~Sample() {};
+            virtual ~Sample() {};
             // * - will not be called if getSeekable() == false
     };
 
@@ -58,7 +58,7 @@ namespace Scenes
             bool getStreaming(); // if not seekable, the sample will be used only once
             uint getNumChannels(); // 1 or 2
             void Restart(); // may be called for unseekable sample
-			
+
     };
 
     class OggSample : Sample

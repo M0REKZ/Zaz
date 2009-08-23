@@ -18,7 +18,7 @@
 
 #include "settings.h"
 
-#include <stdlib.h> 
+#include <stdlib.h>
 #include <iostream>
 #include <fstream>
 #include <cstring>
@@ -26,30 +26,30 @@
 using namespace std;
 
 void Strip(string &str)
-    {
-		if (str.empty())
-			return;
+{
+    if (str.empty())
+        return;
 
-		int start = 0;
-        int end = str.length() -1;
+    int start = 0;
+    int end = str.length() -1;
 
-        while ((!isalnum(str[start])) && (start < end))
-            start++;
+    while ((!isalnum(str[start])) && (start < end))
+        start++;
 
-        while ((!isalnum(str[end])) && (start < end))
-            end--;
+    while ((!isalnum(str[end])) && (start < end))
+        end--;
 
-        str = str.substr(start, (end - start) + 1);
-	}
+    str = str.substr(start, (end - start) + 1);
+}
 
 namespace Scenes
 {
-	string Settings::getDefaultDirectory(void)
-	{
+    string Settings::getDefaultDirectory(void)
+    {
         string dir = getenv(ENVVAR);
 
         return dir + SEPARATOR + DEFAULT_DIRECTORY;
-	}
+    }
 
     string Settings::getDefaultFileName(void)
     {
@@ -62,10 +62,10 @@ namespace Scenes
         return getDefaultDirectory () + SEPARATOR + retstr;
     }
 
-	string Settings::getHighscoreFileName(void)
-	{
-		return getDefaultDirectory() + SEPARATOR + HIGHSCORE_FILENAME;
-	}
+    string Settings::getHighscoreFileName(void)
+    {
+        return getDefaultDirectory() + SEPARATOR + HIGHSCORE_FILENAME;
+    }
 
     Settings::Settings(string fileName)
             : fileNameInUse(fileName)
@@ -104,7 +104,7 @@ namespace Scenes
 
     void Settings::Load()
     {
-		ifstream phile;
+        ifstream phile;
         phile.open(fileNameInUse.c_str());
 
         if (!phile)
@@ -136,9 +136,9 @@ namespace Scenes
     const string Settings::get(const string name, const string defval)
     {
         if (!cfg.count(name))
-			cfg[name] = defval;
+            cfg[name] = defval;
 
-		return cfg[name];
+        return cfg[name];
     }
 
     void Settings::set(const string name, const string value)
@@ -149,14 +149,14 @@ namespace Scenes
     bool Settings::getb(const string name, bool defval)
     {
         if (!cfg.count(name))
-		{
-			string val = defval?"TRUE":"FALSE";
-	        cfg[name] = val;
-		}
+        {
+            string val = defval?"TRUE":"FALSE";
+            cfg[name] = val;
+        }
 
         bool ret = false;
 
-		char buff[1024];
+        char buff[1024];
         //char buff[strlen(cfg[name].c_str()) + 1];
         strcpy(buff, cfg[name].c_str());
         int s = strlen(buff);
@@ -189,16 +189,16 @@ namespace Scenes
 #endif
     }
 
-	string Settings::getFilename(const string phname)
-	{
-		return getDataDir() + SEPARATOR + phname;
-	}
+    string Settings::getFilename(const string phname)
+    {
+        return getDataDir() + SEPARATOR + phname;
+    }
 
-	const char *Settings::getCFilename(const string phname)
-	{
-		static char buff[1024];
-		strcpy(buff, getFilename(phname).c_str());
-		return buff;
-	}
+    const char *Settings::getCFilename(const string phname)
+    {
+        static char buff[1024];
+        strcpy(buff, getFilename(phname).c_str());
+        return buff;
+    }
 }
 

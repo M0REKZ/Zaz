@@ -22,18 +22,18 @@
 using namespace Scenes;
 
 LineEditor::LineEditor(std::string txt, double width, double y, uint maxLength)
-	:txt(txt), pos(txt.size()), width(width), y(y), blinkOn(false), blinkCountdown(BLINK_RATE), shift(false), 
-	maxLength(maxLength)
+        :txt(txt), pos(txt.size()), width(width), y(y), blinkOn(false), blinkCountdown(BLINK_RATE), shift(false),
+        maxLength(maxLength)
 {
-	if (txt.size() > maxLength)
-		txt.erase(maxLength);
+    if (txt.size() > maxLength)
+        txt.erase(maxLength);
 }
 
 void LineEditor::Render()
 {
-	glLoadIdentity();
+    glLoadIdentity();
 
-	glPushMatrix();
+    glPushMatrix();
     glTranslated((100 - width) / 2, y + 5, 5);
     glBegin(GL_QUADS);
     glColor3d( 0, 0, 1.0);
@@ -45,85 +45,85 @@ void LineEditor::Render()
     glEnd();
     glPopMatrix();
 
-	glColor3d(1.0, 1.0, 1.0);
-	FTBBox b = font->BBox(txt.c_str());
-	double tw = b.Upper().X() / 6.67;
-	glPushMatrix();
-	glTranslated((100 - (tw + 0.2)) / 2, y + 1, 6);
+    glColor3d(1.0, 1.0, 1.0);
+    FTBBox b = font->BBox(txt.c_str());
+    double tw = b.Upper().X() / 6.67;
+    glPushMatrix();
+    glTranslated((100 - (tw + 0.2)) / 2, y + 1, 6);
     glScaled(0.15, 0.15, 0.15);
 
     glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
     font->Render(txt.c_str());
     glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
 
-	glPopMatrix();
-	glTranslated(((100 - (tw + 0.2)) / 2) + tw + 0.2, y + 1, 6);
-	glLineWidth(2.0);
-	if (blinkOn)
-	{
-		glBegin(GL_LINES);
-		glVertex3d(0, 0, 0);
-		glVertex3d(2, 0, 0);
-		glEnd();
-	}
+    glPopMatrix();
+    glTranslated(((100 - (tw + 0.2)) / 2) + tw + 0.2, y + 1, 6);
+    glLineWidth(2.0);
+    if (blinkOn)
+    {
+        glBegin(GL_LINES);
+        glVertex3d(0, 0, 0);
+        glVertex3d(2, 0, 0);
+        glEnd();
+    }
 
 }
 
 void LineEditor::Logic(FrameEvents events)
 {
-	blinkCountdown--;
+    blinkCountdown--;
 
-	if (blinkCountdown < 0)
-	{
-		blinkCountdown = BLINK_RATE;
-		blinkOn = ! blinkOn;
-	}
+    if (blinkCountdown < 0)
+    {
+        blinkCountdown = BLINK_RATE;
+        blinkOn = ! blinkOn;
+    }
 
-	if (!events.empty)
-	{
-		// read shift state
-		for (vector<SDLKey>::iterator i = events.keyDown.begin(); i != events.keyDown.end(); ++i)
+    if (!events.empty)
+    {
+        // read shift state
+        for (vector<SDLKey>::iterator i = events.keyDown.begin(); i != events.keyDown.end(); ++i)
+        {
+            if (*i == SDLK_RSHIFT || *i == SDLK_LSHIFT)
+                shift = true;
+        }
+
+        for (vector<SDLKey>::iterator i = events.keyUp.begin(); i != events.keyUp.end(); ++i)
+        {
+            if (*i == SDLK_RSHIFT || *i == SDLK_LSHIFT)
+                shift = false;
+        }
+
+        char c = 0;
+        for (vector<SDLKey>::iterator i = events.keyDown.begin(); i != events.keyDown.end(); ++i)
+        {
+            if (*i == SDLK_BACKSPACE)
+                txt = txt.substr(0, txt.size() - 1);
+
+            if (*i >= SDLK_a && *i <= SDLK_z) // add a char
             {
-				if (*i == SDLK_RSHIFT || *i == SDLK_LSHIFT)
-					shift = true;
-			}
+                c = (*i - SDLK_a) + (shift?'A':'a');
+            }
 
-		for (vector<SDLKey>::iterator i = events.keyUp.begin(); i != events.keyUp.end(); ++i)
+            if (*i >= SDLK_0 && *i <= SDLK_9) // add a num
             {
-				if (*i == SDLK_RSHIFT || *i == SDLK_LSHIFT)
-					shift = false;
-			}
-
-		char c = 0;
-		for (vector<SDLKey>::iterator i = events.keyDown.begin(); i != events.keyDown.end(); ++i)
-            {
-				if (*i == SDLK_BACKSPACE)
-					txt = txt.substr(0, txt.size() - 1);
-
-				if (*i >= SDLK_a && *i <= SDLK_z) // add a char
-				{
-					c = (*i - SDLK_a) + (shift?'A':'a');
-				}
-
-				if (*i >= SDLK_0 && *i <= SDLK_9) // add a num
-				{
-					c = (*i - SDLK_0) + '0';
-				}
+                c = (*i - SDLK_0) + '0';
+            }
 
 
 
-				if (*i == SDLK_SPACE)
-					c = ' ';
+            if (*i == SDLK_SPACE)
+                c = ' ';
 
 
-			}
+        }
 
-		if (c != 0)
-		{
-			if (txt.size() < maxLength)
-				txt.append(&c, 1);
-		}
+        if (c != 0)
+        {
+            if (txt.size() < maxLength)
+                txt.append(&c, 1);
+        }
 
-		pos = txt.size();
-	}
+        pos = txt.size();
+    }
 }

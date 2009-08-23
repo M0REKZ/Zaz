@@ -39,6 +39,7 @@ extern Sample *sfx_combo;
 extern Sample *sfx_roll;
 extern Sample *sfx_bonus;
 extern Sample *sfx_extraball;
+extern Sample *sfx_extralife;
 
 extern Mixer *mix;
 extern AudioBuffer *rollSoundBuff;
@@ -47,52 +48,61 @@ extern int musicVol;
 
 class Game : public Scene
 {
-	friend class GameLoop;
+        friend class GameLoop;
 
-	static const int levelNameDisplayTimeout=500;
-	static const int waitAfterFinished=300;
-	Settings *settings;
-	SDL_Surface *surface;
-	void CleanupSounds();
+        static const int levelNameDisplayTimeout=500;
+        static const int waitAfterFinished=300;
+		static const int pointsForNewLife = 10000;
+        static const int extraLifeDisplayTimeout=250;
+	
+        Settings *settings;
+        SDL_Surface *surface;
+        void CleanupSounds();
 
-	Player *pl;
-	BallPath **ballPaths;
-	int nPaths;
+        Player *pl;
+        BallPath **ballPaths;
+        int nPaths;
 
-	GLuint ballText[NBALLCOLORS + BONUS_BOMB + 2];
+        GLuint ballText[NBALLCOLORS + BONUS_BOMB + 2];
 
-	bool dying;
+        bool dying;
 
-	uint randomSeed;
-	bool randomSeedSet;
+        uint randomSeed;
+        bool randomSeedSet;
 
-	int levelNameDisplayTime;
-	bool displayLevelName;
+        int levelNameDisplayTime;
+        bool displayLevelName;
 
-	int finishedTimer;
-	bool finishCountdown;
-	Sample *music;
-	AudioBuffer *mbuff;
+        int finishedTimer;
+        bool finishCountdown;
+        Sample *music;
+        AudioBuffer *mbuff;
 
-	double vwidth;
-    double vleft;
-    double vheight;
-	Level &level;
+        double vwidth;
+        double vleft;
+        double vheight;
+        Level &level;
 
-	bool editor;
-	bool ownTextures;
-	const string getRandomMusic();
+        bool editor;
+        bool ownTextures;
+        const string getRandomMusic();
 
-	public:
-		Game(Scenes::Settings *settings, SDL_Surface *surf,  Level &level, GLuint *textures, uint randomSeed, bool fromEditor = false);
-		~Game();
-		void Render(ulong frame);
-		void Logic(ulong frame);
-		void GLSetup();
+        uint lives;
 
-		int score;
-		bool gameOver;
-		bool escaped;
+		bool displayExtraLife;
+		int extraLifeDisplayTime;
+		uint extraLifeLastScore;
+
+    public:
+        Game(Scenes::Settings *settings, SDL_Surface *surf,  Level &level, GLuint *textures, uint randomSeed, uint lives, int score = 0, bool fromEditor = false);
+        ~Game();
+        void Render(ulong frame);
+        void Logic(ulong frame);
+        void GLSetup();
+
+        int score;
+        bool gameOver;
+        bool escaped;
 };
 
 

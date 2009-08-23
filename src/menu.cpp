@@ -119,7 +119,7 @@ void Menu::Logic(double mx, double my, bool click)
                     && (items[f]->y - items[f]->height < my))
                 items[f]->Click((int)mx - items[f]->x, (int)my - items[f]->y);
 
-			lastClickedItem = f;
+            lastClickedItem = f;
         }
     }
 };
@@ -203,25 +203,25 @@ void ValueMenuItem::Render()
 };
 
 void ValueMenuItem::Click(float x, float y)
-		{
-			std::stringstream vs;
+{
+    std::stringstream vs;
 
-			double xx = width / 2 - 3;
-			if (x < width / 2)
-				return;
+    double xx = width / 2 - 3;
+    if (x < width / 2)
+        return;
 
-			value = (int)iround(((x - width / 2.0f) / xx) * (float)maximum);
+    value = (int)iround(((x - width / 2.0f) / xx) * (float)maximum);
 
-			if (value < minimum)
-				value = minimum;
+    if (value < minimum)
+        value = minimum;
 
-			if (value > maximum)
-				value = maximum;
+    if (value > maximum)
+        value = maximum;
 
-			vs << value;
+    vs << value;
 
-			settings->set(option, vs.str());
-		};
+    settings->set(option, vs.str());
+};
 
 
 void GenericMenuItem::Render()

@@ -26,7 +26,7 @@ namespace Scenes
     {
         bufflen = 0;
         buff = 0;
-		
+
         inphile = fopen(settings.getCFilename (filename), "rb");
         if (inphile == NULL)
         {
@@ -49,7 +49,7 @@ namespace Scenes
 
     StreamingOggSample::~StreamingOggSample()
     {
-		if (loaded)
+        if (loaded)
         {
             ov_clear(&vf);
 

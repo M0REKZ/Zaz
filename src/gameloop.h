@@ -31,66 +31,74 @@
 
 class GameLoop : public Scenes::Scene
 {
-	friend void pauseMenuContinueHandler(void *ptr);
-	friend void pauseMenuEndGameHandler(void *ptr);
-	friend void nextLevelMenuNextLevelHandler(void *ptr);
-	friend void nextLevelMenuViewReplayHandler(void *ptr);
-	friend void nextLevelMenuExportVideoHandler(void *ptr);
-	friend void gameOverMenuRestartHandler(void *ptr);
+        friend void pauseMenuContinueHandler(void *ptr);
+        friend void pauseMenuEndGameHandler(void *ptr);
+        friend void nextLevelMenuNextLevelHandler(void *ptr);
+        friend void nextLevelMenuViewReplayHandler(void *ptr);
+        friend void nextLevelMenuExportVideoHandler(void *ptr);
+        friend void gameOverMenuRestartHandler(void *ptr);
+	    friend void lifeLostMenuRetryLevelHandler(void *ptr);
+		
+		static const uint nLives = 3;
+        static const uint screenShotTextureSize = 512;
 
-	static const uint screenShotTextureSize = 512;
-	
-	uint score;
-	uint lastscore;
-	uint currentLevelName;
-	uint randomSeed;
-	GLuint *gameTextures;
-	
-	vector<string>levelNames;
+        uint score;
+        uint lastscore;
+        uint currentLevelName;
+        uint randomSeed;
 
-	double vwidth;
-    double vleft;
-    double vheight;
-	
-	bool showMenu;
-	bool gameOver;
-	bool showPauseMenu;
-	bool continueGame;
-	bool pwned;
-	bool hiScore;
-	Game *game;
-	Level *level;
+        GLuint *gameTextures;
 
-	GLuint logoTexture;
-	GLuint screenShotTexture;
 
-	double pwnedr;
-	
-	
-	Menu pauseMenu;
-	Menu nextLevelMenu;
-	Menu gameOverMenu;
-	LineEditor editor;
+        vector<string>levelNames;
 
-	stringstream tempRecording;
-	string recording;
-	
-	uint pausedFrame;
+        double vwidth;
+        double vleft;
+        double vheight;
 
-	void CenterMsg(string msg, double y, FTFont *font);
-	
-	public:
-		GameLoop(Scenes::Settings *settings, SDL_Surface *surf, GLuint *gameTextures, uint fps = Scenes::DEFAULT_FPS);
-		~GameLoop();
-		void GenScreenShotTexture();
-		void GLSetup();
-		void Render(ulong frame);
-		void Logic(ulong frame);
-		void ViewReplay();
-		void ExportReplay();
-		void NextLevel();
-		void ClearGame();
-		void CenterMsg();
+        bool showMenu;
+        bool gameOver;
+        bool showPauseMenu;
+        bool continueGame;
+		bool showLifeLostMenu;
+        bool pwned;
+        bool hiScore;
+        Game *game;
+        Level *level;
+
+        GLuint logoTexture;
+        GLuint screenShotTexture;
+
+        double pwnedr;
+
+        Menu pauseMenu;
+        Menu nextLevelMenu;
+        Menu gameOverMenu;
+		Menu lifeLostMenu;
+        LineEditor editor;
+
+        stringstream tempRecording;
+        string recording;
+
+        uint pausedFrame;
+
+        int livesLeft;
+		int livesLeftInReplay;
+
+        void CenterMsg(string msg, double y, FTFont *font);
+
+    public:
+        GameLoop(Scenes::Settings *settings, SDL_Surface *surf, GLuint *gameTextures, uint fps = Scenes::DEFAULT_FPS);
+        ~GameLoop();
+        void GenScreenShotTexture();
+        void GLSetup();
+        void Render(ulong frame);
+        void Logic(ulong frame);
+        void ViewReplay();
+        void ExportReplay();
+        void NextLevel();
+        void ClearGame();
+        void CenterMsg();
 };
 
 void pauseMenuContinueHandler(void *ptr);
@@ -99,5 +107,6 @@ void nextLevelMenuNextLevelHandler(void *ptr);
 void nextLevelMenuViewReplayHandler(void *ptr);
 void nextLevelMenuExportVideoHandler(void *ptr);
 void gameOverMenuRestartHandler(void *ptr);
+void lifeLostMenuRetryLevelHandler(void *ptr);
 
 #endif //__GAMELOOP_H__

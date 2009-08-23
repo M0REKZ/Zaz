@@ -25,21 +25,21 @@
 
 namespace Scenes
 {
-	struct LineEditor
-	{
-		std::string txt;
-		uint pos;
-		double width;
-		double y;
-		bool blinkOn;
-		int blinkCountdown;
-		bool shift;
-		uint maxLength;
+    struct LineEditor
+    {
+        std::string txt;
+        uint pos;
+        double width;
+        double y;
+        bool blinkOn;
+        int blinkCountdown;
+        bool shift;
+        uint maxLength;
 
-		LineEditor(std::string txt, double width, double y, uint maxLength);
-		void Render();
-		void Logic(FrameEvents events);
-	};
+        LineEditor(std::string txt, double width, double y, uint maxLength);
+        void Render();
+        void Logic(FrameEvents events);
+    };
 }
 
 #endif //__LINEEDITOR_H__

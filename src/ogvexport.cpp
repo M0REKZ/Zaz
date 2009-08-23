@@ -27,7 +27,7 @@ namespace Scenes
     {
         //cout << "Exporting to " << philename << " (" << width << "*" << height << ") @ " << fps << "fps" << endl ;
 
-		audiosamples = 44100 / fps;
+        audiosamples = 44100 / fps;
 
 
         theora_info_init(&theora_ti);
@@ -56,9 +56,9 @@ namespace Scenes
         theora_ti.keyframe_mindistance = 8;
         theora_ti.noise_sensitivity = 1;
 
-		vorbis_info_init(&vi);
-		if (vorbis_encode_init(&vi, 2, 44100, audiorate, audiorate, audiorate))
-			ERR("Could not initialize vorbis encoder");
+        vorbis_info_init(&vi);
+        if (vorbis_encode_init(&vi, 2, 44100, audiorate, audiorate, audiorate))
+            ERR("Could not initialize vorbis encoder");
 
         OggOpen(philename);
         yuvbuffer = (unsigned char *)malloc(width * height * 3);
@@ -80,7 +80,7 @@ namespace Scenes
 
         firstFrame = false;
         Rgb2Yuv((unsigned char *)gfx);
-		OggWriteAudioFrame((char *)snd);
+        OggWriteAudioFrame((char *)snd);
     }
 
     void OgvExport::Rgb2Yuv(unsigned char *rgb)
@@ -125,16 +125,16 @@ namespace Scenes
 
         ogg_fp = fopen(pathname.c_str(), "wb");
         if (!ogg_fp)
-			ERR(pathname + ":could not open file");
+            ERR(pathname + ":could not open file");
 
         if (ogg_stream_init(&ogg_os_t, rand()))
-			ERR(pathname + ":could not init stream");
+            ERR(pathname + ":could not init stream");
 
         if (theora_encode_init(&theora_td, &theora_ti))
-			ERR(pathname + ":could not init theora encoder");
+            ERR(pathname + ":could not init theora encoder");
 
         theora_encode_header(&theora_td, &op);
-		ogg_stream_packetin(&ogg_os_t, &op);
+        ogg_stream_packetin(&ogg_os_t, &op);
         if (ogg_stream_pageout(&ogg_os_t, &og))
         {
             fwrite(og.header, og.header_len, 1, ogg_fp);
@@ -159,30 +159,30 @@ namespace Scenes
             fwrite(og.body, og.body_len, 1, ogg_fp);
         }
 
-		// vorbis headers
+        // vorbis headers
         if (ogg_stream_init(&ogg_os_v, rand()))
-			ERR(pathname + ":could not init vorbis encoder");
+            ERR(pathname + ":could not init vorbis encoder");
 
 
-		vorbis_comment_init(&vc);
-	    vorbis_analysis_init(&vd,&vi);
-    	vorbis_block_init(&vd,&vb);
+        vorbis_comment_init(&vc);
+        vorbis_analysis_init(&vd,&vi);
+        vorbis_block_init(&vd,&vb);
 
-		ogg_packet header;
-	    ogg_packet header_comm;
-    	ogg_packet header_code;
+        ogg_packet header;
+        ogg_packet header_comm;
+        ogg_packet header_code;
 
-	    vorbis_analysis_headerout(&vd,&vc,&header,&header_comm,&header_code);
+        vorbis_analysis_headerout(&vd,&vc,&header,&header_comm,&header_code);
 
-		ogg_stream_packetin(&ogg_os_v,&header);
-		if(ogg_stream_pageout(&ogg_os_v,&og)!=1)
-      		ERR(pathname + "Internal Ogg library error");
+        ogg_stream_packetin(&ogg_os_v,&header);
+        if (ogg_stream_pageout(&ogg_os_v,&og)!=1)
+            ERR(pathname + "Internal Ogg library error");
 
-		fwrite(og.header,1,og.header_len,ogg_fp);
-	    fwrite(og.body,1,og.body_len,ogg_fp);
+        fwrite(og.header,1,og.header_len,ogg_fp);
+        fwrite(og.body,1,og.body_len,ogg_fp);
 
-	    ogg_stream_packetin(&ogg_os_v,&header_comm);
-    	ogg_stream_packetin(&ogg_os_v,&header_code);
+        ogg_stream_packetin(&ogg_os_v,&header_comm);
+        ogg_stream_packetin(&ogg_os_v,&header_code);
 
         /* flush at the end of the headers */
         if (ogg_stream_flush(&ogg_os_t, &og))
@@ -204,7 +204,7 @@ namespace Scenes
         ogg_packet op;
         ogg_page og;
 
-		theora_encode_packetout(&theora_td, 1, &op);
+        theora_encode_packetout(&theora_td, 1, &op);
         while (ogg_stream_pageout(&ogg_os_t, &og))
         {
             fwrite(og.header, og.header_len, 1, ogg_fp);
@@ -226,41 +226,43 @@ namespace Scenes
         ogg_stream_clear(&ogg_os_v);
     }
 
-	void OgvExport::OggWriteAudioFrame(char *buff)
-	{
-		ogg_packet op;
-		ogg_page og;
+    void OgvExport::OggWriteAudioFrame(char *buff)
+    {
+        ogg_packet op;
+        ogg_page og;
 
-		float **vbuff = vorbis_analysis_buffer(&vd, audiosamples);
-		/* uninterleave samples */
-		int count = 0;
-		for(uint i=0;i<audiosamples;i++){
-          for(int j=0;j<2;j++){
-            vbuff[j][i]= ((buff[count+1]<<8) | (0x00ff&(int)buff[count]))/32768.f;
-            count+=2;
-          }
+        float **vbuff = vorbis_analysis_buffer(&vd, audiosamples);
+        /* uninterleave samples */
+        int count = 0;
+        for (uint i=0;i<audiosamples;i++)
+        {
+            for (int j=0;j<2;j++)
+            {
+                vbuff[j][i]= ((buff[count+1]<<8) | (0x00ff&(int)buff[count]))/32768.f;
+                count+=2;
+            }
         }
 
         vorbis_analysis_wrote(&vd,audiosamples);
 
-		while(vorbis_analysis_blockout(&vd,&vb)==1)
-		{
+        while (vorbis_analysis_blockout(&vd,&vb)==1)
+        {
 
-        /* analysis, assume we want to use bitrate management */
-        vorbis_analysis(&vb,NULL);
-        vorbis_bitrate_addblock(&vb);
+            /* analysis, assume we want to use bitrate management */
+            vorbis_analysis(&vb,NULL);
+            vorbis_bitrate_addblock(&vb);
 
-        /* weld packets into the bitstream */
-        while(vorbis_bitrate_flushpacket(&vd,&op))
-          ogg_stream_packetin(&ogg_os_v,&op);
+            /* weld packets into the bitstream */
+            while (vorbis_bitrate_flushpacket(&vd,&op))
+                ogg_stream_packetin(&ogg_os_v,&op);
 
-		 while (ogg_stream_pageout(&ogg_os_v, &og))
-	        {
-            fwrite(og.header, og.header_len, 1, ogg_fp);
-            fwrite(og.body, og.body_len, 1, ogg_fp);
-	        }
-		}
-	}
+            while (ogg_stream_pageout(&ogg_os_v, &og))
+            {
+                fwrite(og.header, og.header_len, 1, ogg_fp);
+                fwrite(og.body, og.body_len, 1, ogg_fp);
+            }
+        }
+    }
 
     void OgvExport::OggWriteVideoFrame(int last)
     {

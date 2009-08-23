@@ -22,16 +22,16 @@ namespace Scenes
 {
     AudioBuffer::AudioBuffer()
     {
-		Reset();
+        Reset();
     }
 
-	void AudioBuffer::Reset()
-	{
+    void AudioBuffer::Reset()
+    {
         bufflen = 0;
         buff = 0;
         playing = false;
-		sample = 0;
-	}
+        sample = 0;
+    }
 
     void AudioBuffer::Play(Sample *smpl, int vol, int pan, bool loop)
     {

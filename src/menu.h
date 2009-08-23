@@ -47,21 +47,21 @@ class MenuItem
 
 class GenericMenuItem : public MenuItem
 {
-	void (*func)(void *);
-	void *ptr;
-	protected:
+        void (*func)(void *);
+        void *ptr;
+    protected:
         std::string text;
 
     public:
         GenericMenuItem(const std::string txt, void (*func)(void *) = NULL, void *ptr = NULL)
-                : func(func), ptr(ptr), text(txt){};
+                : func(func), ptr(ptr), text(txt) {};
 
         virtual void Click(float x, float y)
-		{
-			hover=false;
-			if (func != NULL)
-				func(ptr);
-		};
+        {
+            hover=false;
+            if (func != NULL)
+                func(ptr);
+        };
 
         virtual void Render();
 };
@@ -144,8 +144,8 @@ class Menu
         bool posCalculated;
 
     public:
-		int lastClickedItem;
-		Menu();
+        int lastClickedItem;
+        Menu();
         ~Menu();
         Menu(float x, float y, float width);
         void SetDimensions(float x, float y, float width);

@@ -2,6 +2,7 @@ Zaz 0.2.8 2009-08-25
  * fixed video initialization for desktops running 16bit colors
  * fixed mouse grabbing while exporting video - you can now
 do something else while exporting unless you're running fullscreen
+ * added lives (extra life every 10000 pts)
 
 Zaz 0.2.6 2009-08-21
  * added hiscore display in main menu

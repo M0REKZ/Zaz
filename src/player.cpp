@@ -21,7 +21,7 @@
 #include <deque>
 
 Player::Player(Bezier path, BallPath **ballPaths, bool pathLooped, bool invert, bool drawPath)
-        : tex(LoadTexture("player.png")), path(path), drawPath(drawPath), pathLooped(pathLooped), invert(invert), 
+        : tex(LoadTexture("player.png")), path(path), drawPath(drawPath), pathLooped(pathLooped), invert(invert),
         ballPaths(ballPaths),  pickedCol(-1), pickedBonus(BONUS_NONE), picking(false), shooting(false), score(0),
         accuracyShot(false)
 {
@@ -38,7 +38,7 @@ Player::Player(Bezier path, BallPath **ballPaths, bool pathLooped, bool invert, 
     ptsLen = pts.size() -1;
     currPos = 0.5;
     Move(0.0);
-	
+
     double mouseSens = atof(settings.get("mouseSensivity", "5").c_str());
     if (mouseSens < 1)
         mouseSens = 1;
@@ -328,8 +328,8 @@ void Player::Logic(Scenes::FrameEvents events)
 
 void Player::Render()
 {
-	double ts = ((BallPath::ballOneTextureSize * 10.0)/ double(BallPath::ballTextureSize)) * 0.1; // size of one ball in texture coordinates
-	
+    double ts = ((BallPath::ballOneTextureSize * 10.0)/ double(BallPath::ballTextureSize)) * 0.1; // size of one ball in texture coordinates
+
     glPushMatrix();
 
     glEnable(GL_TEXTURE_2D);
@@ -424,7 +424,7 @@ void Player::Render()
         {
             glPushMatrix();
             glTranslated(bx, by, 55);
-			glRotated(rot, 0, 0, 1.0);
+            glRotated(rot, 0, 0, 1.0);
             glBindTexture(GL_TEXTURE_2D, pickedBonusTex);
             glScaled(bs, bs, bs);
             glBegin(GL_QUADS);
@@ -462,6 +462,6 @@ void Player::Render()
         glPopMatrix();
     }
 
-	
+
 }
 

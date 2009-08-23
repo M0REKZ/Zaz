@@ -37,21 +37,21 @@ namespace Scenes
         quit = resync = false;
         logicInputFrame = 0;
         renderframedecimator = 1;
-		show_fps = settings->getb("showFps", false);
-		owns_mixer = false;
-		restartFromFrame = 0;
+        show_fps = settings->getb("showFps", false);
+        owns_mixer = false;
+        restartFromFrame = 0;
     }
 
     void Scene::RestartTimers()
     {
         logicFrame = restartFromFrame;
-/*
-		uint currTick = SDL_GetTicks() - tickStart;
-        uint currFrame = (currTick / 1000) * desiredFPS;
-		 */
-		tickStart = SDL_GetTicks() - ((restartFromFrame * 1000) / desiredFPS);
+        /*
+        		uint currTick = SDL_GetTicks() - tickStart;
+                uint currFrame = (currTick / 1000) * desiredFPS;
+        		 */
+        tickStart = SDL_GetTicks() - ((restartFromFrame * 1000) / desiredFPS);
 
-		logicInterval = 1000.0 / desiredFPS;
+        logicInterval = 1000.0 / desiredFPS;
     }
 
     void Scene::Run()
@@ -66,7 +66,7 @@ namespace Scenes
         mode = RECORD;
         mixerMode = Realtime;
         out_stream = &outstr;
-		restartFromFrame = fromFrame;
+        restartFromFrame = fromFrame;
         Go();
     }
 
@@ -94,7 +94,7 @@ namespace Scenes
 
     void Scene::Go()
     {
-		if (mixer == NULL)
+        if (mixer == NULL)
         {
             mixer = new Mixer(mixerMode);
             owns_mixer = true;
@@ -132,12 +132,12 @@ namespace Scenes
                 currFrame = logicFrame+1;
 
             // are we ahead of time ?
-			if (!resync)
-            if (logicFrame >= currFrame)
-            {
-                SDL_Delay((Uint32)double(((logicFrame + 1) * logicInterval) - currTick));
-                continue;
-            }
+            if (!resync)
+                if (logicFrame >= currFrame)
+                {
+                    SDL_Delay((Uint32)double(((logicFrame + 1) * logicInterval) - currTick));
+                    continue;
+                }
 
             while (!resync && (logicFrame < currFrame))
             {
@@ -183,45 +183,45 @@ namespace Scenes
                     screenshotRequested = false;
                 }
 
-				if (show_fps)
-				{
-					stringstream fpsmsg;
-					fpsmsg << "fps: " << renderFPS;
-					font2->Render(fpsmsg.str().c_str(), -1, FTPoint(10, surface->h - 20));
-				}
-				
+                if (show_fps)
+                {
+                    stringstream fpsmsg;
+                    fpsmsg << "fps: " << renderFPS;
+                    font2->Render(fpsmsg.str().c_str(), -1, FTPoint(10, surface->h - 20));
+                }
+
                 SDL_GL_SwapBuffers();
                 rfpsc++;
             }
 
 
-			if (mode == PLAY)
+            if (mode == PLAY)
             {
-			    events = CreateFrameEvents();
-				if (events.keyDown.size() > 0)
-		            for (vector<SDLKey>::iterator i = events.keyDown.begin(); i != events.keyDown.end(); ++i)
-        		    {
-		                if (*i == SDLK_ESCAPE)
-        		            quit = true;
-					}
-			}
-			
+                events = CreateFrameEvents();
+                if (events.keyDown.size() > 0)
+                    for (vector<SDLKey>::iterator i = events.keyDown.begin(); i != events.keyDown.end(); ++i)
+                    {
+                        if (*i == SDLK_ESCAPE)
+                            quit = true;
+                    }
+            }
+
             if (mode == RENDER)
             {
                 events = CreateFrameEvents();
 
-				if (events.keyDown.size() > 0)
-		            for (vector<SDLKey>::iterator i = events.keyDown.begin(); i != events.keyDown.end(); ++i)
-        		    {
-		                if (*i == SDLK_ESCAPE)
-        		            quit = true;
-					}
-				    
-				if (logicFrame%renderframedecimator == 0)
+                if (events.keyDown.size() > 0)
+                    for (vector<SDLKey>::iterator i = events.keyDown.begin(); i != events.keyDown.end(); ++i)
+                    {
+                        if (*i == SDLK_ESCAPE)
+                            quit = true;
+                    }
+
+                if (logicFrame%renderframedecimator == 0)
                 {
                     Render(logicFrame);
 
-					glFlush();
+                    glFlush();
                     glReadPixels(0, 0, surface->w, surface->h,
                                  GL_RGB, GL_UNSIGNED_BYTE, pixels);
                     mixer->Fill((Uint8 *)pcmbuffer, pcmbuffersize);
@@ -231,11 +231,11 @@ namespace Scenes
                     exportedFrame++;
 
                     // add progress before showing the buffer
-					char msg[] = "Exporting video [press ESC to cancel]";
-					
-					FTBBox b = font2->BBox(msg);
-					font2->Render(msg, -1, FTPoint((surface->w - b.Upper().X()) / 2, (surface->h - b.Lower().Y()) / 2));
-					SDL_GL_SwapBuffers();
+                    char msg[] = "Exporting video [press ESC to cancel]";
+
+                    FTBBox b = font2->BBox(msg);
+                    font2->Render(msg, -1, FTPoint((surface->w - b.Upper().X()) / 2, (surface->h - b.Lower().Y()) / 2));
+                    SDL_GL_SwapBuffers();
                     rfpsc++;
                 }
             }
@@ -256,10 +256,10 @@ namespace Scenes
         }
 
         if (owns_mixer)
-		{
-			delete mixer;
-			mixer = 0;
-		}
+        {
+            delete mixer;
+            mixer = 0;
+        }
     }
 
     void Scene::Branch(Scene *scn)
@@ -270,8 +270,8 @@ namespace Scenes
 
         //cout << "Leaving on frame :" << logicInputFrame << endl;
         scn->logicInputFrame = logicInputFrame + 1;
-		scn->GLSetup();
-		scn->Run();
+        scn->GLSetup();
+        scn->Run();
         logicInputFrame = scn->logicInputFrame;
         resync = true;
     }
@@ -322,18 +322,18 @@ namespace Scenes
         }
 
         int mx = 0;
-		int my = 0;
-		int rmx = 0;
-		int rmy = 0;
-		
-        if (!ev.empty)
-		{
-            SDL_GetMouseState(&mx, &my);
-			SDL_GetRelativeMouseState(&rmx, &rmy);
-		}
+        int my = 0;
+        int rmx = 0;
+        int rmy = 0;
 
-		if (logicInputFrame == 0)
-			rmx = rmy = 0;
+        if (!ev.empty)
+        {
+            SDL_GetMouseState(&mx, &my);
+            SDL_GetRelativeMouseState(&rmx, &rmy);
+        }
+
+        if (logicInputFrame == 0)
+            rmx = rmy = 0;
 
         ev.mouseX = (double)mx / (double)surface->w;
         ev.mouseY = (double)my / (double)surface->h;
@@ -341,11 +341,11 @@ namespace Scenes
         // convert to int and back exactly as recording/playback would have done
         ev.mouseX = (double)((int)(ev.mouseX * MOUSE_RESOLUTION)) / MOUSE_RESOLUTION;
         ev.mouseY = (double)((int)(ev.mouseY * MOUSE_RESOLUTION)) / MOUSE_RESOLUTION;
-		
-		ev.relmouseX = rmx;
-		ev.relmouseY = rmy;
-	
-		return ev;
+
+        ev.relmouseX = rmx;
+        ev.relmouseY = rmy;
+
+        return ev;
     }
 
     FrameEvents Scene::LoadFrameEvents()
@@ -406,10 +406,10 @@ namespace Scenes
 
             ev.mouseX = (double)ev.mouseX / (double) MOUSE_RESOLUTION;
             ev.mouseY = (double)ev.mouseY / (double) MOUSE_RESOLUTION;
-			ev.relmouseX = atoi(fields[5].c_str());
+            ev.relmouseX = atoi(fields[5].c_str());
             ev.relmouseY = atoi(fields[6].c_str());
 
-			
+
             ev.buttDown[0] = fields[7][0] == '1';
             ev.buttDown[1] = fields[7][1] == '1';
             ev.buttDown[2] = fields[7][2] == '1';
@@ -428,17 +428,17 @@ namespace Scenes
     {
         if (!events.empty)
         {
-			bool escape_hit = false;
-			for (vector<SDLKey>::iterator i = events.keyDown.begin(); i != events.keyDown.end(); ++i)
+            bool escape_hit = false;
+            for (vector<SDLKey>::iterator i = events.keyDown.begin(); i != events.keyDown.end(); ++i)
             {
-				if (*i == SDLK_ESCAPE)
-                	escape_hit = true;
+                if (*i == SDLK_ESCAPE)
+                    escape_hit = true;
             }
 
-			if (escape_hit) // don't save the event
-				return; 
-			
-			*out_stream << logicInputFrame;
+            if (escape_hit) // don't save the event
+                return;
+
+            *out_stream << logicInputFrame;
             // keydown
             *out_stream << ":";
             for (vector<SDLKey>::iterator i = events.keyDown.begin(); i != events.keyDown.end(); ++i)
@@ -462,7 +462,7 @@ namespace Scenes
             // mouse position
             *out_stream << ":" << (int)(events.mouseX * MOUSE_RESOLUTION) << ":" << (int)(events.mouseY * MOUSE_RESOLUTION);
             *out_stream << ":" << events.relmouseX << ":" << events.relmouseY;
-			// buttons
+            // buttons
             *out_stream << ":" << events.buttDown[0] << events.buttDown[1] << events.buttDown[2];
             *out_stream << ":" << events.buttUp[0] << events.buttUp[1] << events.buttUp[2];
 

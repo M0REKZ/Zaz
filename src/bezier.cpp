@@ -92,8 +92,8 @@ std::vector<XY> Bezier::GenerateUniform(double step)
 
 
         double stepping = 0.01 / (((veclen(p1, p0) +
-                                   veclen(p2, p1) +
-                                   veclen(p3, p2)) / 3.0) / step);
+                                    veclen(p2, p1) +
+                                    veclen(p3, p2)) / 3.0) / step);
 
         XY lp = p0;
         for (double t = 0; t < 1.0; t+= stepping)
@@ -128,8 +128,8 @@ std::vector<XY> Bezier::GenerateBalls(double dist, int steps)
     std::vector<BezierPoint>::iterator iter2;
 
     bool first = true;
-	bool firstDist = true;
-	int s = 0;
+    bool firstDist = true;
+    int s = 0;
     for (iter = points.begin(), iter2 = points.begin(), ++iter2; iter2 != points.end(); ++iter, ++iter2)
     {
         XY p0(iter->x, iter->y);
@@ -146,10 +146,10 @@ std::vector<XY> Bezier::GenerateBalls(double dist, int steps)
 
 
 
-		double step = dist / (double)steps;
+        double step = dist / (double)steps;
         double stepping = 0.01 / (((veclen(p1, p0) +
-                                   veclen(p2, p1) +
-                                   veclen(p3, p2)) / 3.0) / step);
+                                    veclen(p2, p1) +
+                                    veclen(p3, p2)) / 3.0) / step);
 
         XY lp = p0;
         first = false;
@@ -165,26 +165,28 @@ std::vector<XY> Bezier::GenerateBalls(double dist, int steps)
 
             XY np = MIDP(m1, m2, t);
 
-			if ((firstDist) && (s <= dist * steps))
-			{
-				if (veclen(lp, np) >= step)
-				{
-					ret.push_back(np);
-					lp = np;
-					++s;
-				}
-			} else {
-	            double len = veclen(np, ret[s - steps]);
-	            if (len >= dist)
-	            {
-	                ret.push_back(np);
-					++s;
-					lp = np;
-	            }
-			}
+            if ((firstDist) && (s <= dist * steps))
+            {
+                if (veclen(lp, np) >= step)
+                {
+                    ret.push_back(np);
+                    lp = np;
+                    ++s;
+                }
+            }
+            else
+            {
+                double len = veclen(np, ret[s - steps]);
+                if (len >= dist)
+                {
+                    ret.push_back(np);
+                    ++s;
+                    lp = np;
+                }
+            }
         }
 
-		firstDist = false;
+        firstDist = false;
 
         ret.push_back(XY(iter2->x, iter2->y));
     }

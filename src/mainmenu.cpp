@@ -207,9 +207,9 @@ void MainMenu::Render(ulong frame)
         bp[p].Render();
     }
 
-	// logo
+    // logo
     glLoadIdentity( );
-	glPushMatrix();
+    glPushMatrix();
     glEnable(GL_TEXTURE_2D);
     glTranslatef(vleft + 5, 95, 5);
     glBindTexture(GL_TEXTURE_2D, logoTex);
@@ -227,8 +227,8 @@ void MainMenu::Render(ulong frame)
     glDisable(GL_TEXTURE_2D);
     glPopMatrix();
 
-	currentMenu->Render();
-	
+    currentMenu->Render();
+
     if ((renderHiscores) && (!hiScores.scores.empty()))
     {
         glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
@@ -273,23 +273,23 @@ void MainMenu::Render(ulong frame)
         CenterMsg("Nine Inch Nails", 34.5, font, 0.1);
         CenterMsg("[http://nin.com] Released under Creative Commons Attribution Non-Commercial Share Alike License", 32.5, font, 0.08);
 
-		glLoadIdentity();                    
-	    glEnable(GL_TEXTURE_2D);
-	    glTranslatef(50, 22, 5);
-	    glBindTexture(GL_TEXTURE_2D, logoGpl);
-	    glScalef(20, 10, 1);
-    	glBegin(GL_QUADS);
-    	glTexCoord2d(0, 0);
-	    glVertex3d(-.5, .5, 0);
-	    glTexCoord2d(0, 1);
-	    glVertex3d(-.5, -.5, 0);
-	    glTexCoord2d(1, 1);
-	    glVertex3d(.5, -.5, 0);
-	    glTexCoord2d(1, 0);
-	    glVertex3d(.5, .5, 0);
-	    glEnd();
-	    glDisable(GL_TEXTURE_2D);
-	}
+        glLoadIdentity();
+        glEnable(GL_TEXTURE_2D);
+        glTranslatef(50, 22, 5);
+        glBindTexture(GL_TEXTURE_2D, logoGpl);
+        glScalef(20, 10, 1);
+        glBegin(GL_QUADS);
+        glTexCoord2d(0, 0);
+        glVertex3d(-.5, .5, 0);
+        glTexCoord2d(0, 1);
+        glVertex3d(-.5, -.5, 0);
+        glTexCoord2d(1, 1);
+        glVertex3d(.5, -.5, 0);
+        glTexCoord2d(1, 0);
+        glVertex3d(.5, .5, 0);
+        glEnd();
+        glDisable(GL_TEXTURE_2D);
+    }
 }
 
 void MainMenu::Logic(ulong frame)

@@ -703,11 +703,10 @@ void BallPath::Attract()
 
 void BallPath::Render()
 {
-    glPushMatrix();
-
+	glLoadIdentity();
     // balls
     glEnable(GL_TEXTURE_2D);
-
+	glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
     for (uint i = 0; i < balls.size(); ++i)
     {
         int pos = (int)balls[i].pos;
@@ -740,7 +739,7 @@ void BallPath::Render()
 
         if (pos <= pthLen)
         {
-            glPushMatrix();
+			glLoadIdentity();
             glTranslated(ballPath[pos].x, ballPath[pos].y, 1);
             glBindTexture(GL_TEXTURE_2D, tex[balls[i].col]);
             glScaled(bs, bs, bs);
@@ -755,11 +754,11 @@ void BallPath::Render()
             glTexCoord2d(tx + ts, ty);
             glVertex3d(0.5, 0.5, 0);
             glEnd();
-            glPopMatrix();
+
 
             if (balls[i].bonus != BONUS_NONE)
             {
-                glPushMatrix();
+				glLoadIdentity();
                 glTranslated(ballPath[pos].x, ballPath[pos].y, 2);
                 glScaled(bs, bs, bs);
                 glRotated(ballPath[pos].r, 0, 0, 1.0);
@@ -774,8 +773,6 @@ void BallPath::Render()
                 glTexCoord2d(1, 0);
                 glVertex3d(0.5, 0.5, 0);
                 glEnd();
-                glPopMatrix();
-
             }
         }
     }
@@ -793,7 +790,7 @@ void BallPath::Render()
         double ts = ((ballOneTextureSize * 10.0) / double(ballTextureSize)) * 0.1;
 
 
-        glPushMatrix();
+		glLoadIdentity();
         glTranslated(x, y, 5);
         glRotated(ballPath[pos].r, 0, 0, 1.0);
         glScaled(bs, bs, bs);
@@ -810,17 +807,13 @@ void BallPath::Render()
         glTexCoord2d(ts, 0);
         glVertex3d(0.5, 0.5, 0);
         glEnd();
-
-
-
         glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
-        glPopMatrix();
     }
 
     // explosions
     vector<Explosion>::iterator expl;
 
-    double z = 10;
+	double z = 20;
     for (expl = explosions.begin(); expl != explosions.end(); ++expl)
     {
         if (expl->frame < 17)
@@ -831,14 +824,13 @@ void BallPath::Render()
             tx*=0.25;
             ty*=0.25;
 
-
-            glPushMatrix();
-            glTranslated(expl->x, expl->y, z+=0.1);
+			glLoadIdentity();
+			glTranslated(expl->x, expl->y, z);
             glRotated(expl->r, 0.0, 0.0, 1.0);
             glBindTexture(GL_TEXTURE_2D, tex[NBALLCOLORS + BONUS_BOMB]);
-            glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
-            glColor4d(1.0, 1.0, 1.0, 1.0);
-            glScaled(expl->s, expl->s, expl->s);
+            glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
+            glColor4d(1.0, 1.0, 1.0, 0.5);
+            glScaled(expl->s, expl->s, 1.0);
 
             glBegin(GL_QUADS);
             glTexCoord2d(tx, ty);
@@ -851,8 +843,8 @@ void BallPath::Render()
             glVertex3d(0.5, 0.5, 0);
 
             glEnd();
-            glPopMatrix();
         }
+		z+=1.0;
     }
 
 
@@ -866,7 +858,7 @@ void BallPath::Render()
             float alpha = float(psi->time) / float(pointSpriteFadeoutTime);
 
             glColor4f(1.0, 1.0, 1.0, alpha);
-            glPushMatrix();
+			glLoadIdentity();
             glTranslated(psi->x, psi->y, 50);
             glScaled(0.1, 0.1, 0.1);
 
@@ -875,15 +867,10 @@ void BallPath::Render()
             glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
             font3->Render(scoretxt);
             glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
-
-            glPopMatrix();
         }
     }
 
-
-
     glDisable(GL_TEXTURE_2D);
-    glPopMatrix();
 }
 
 int BallPath::Pick(double x, double y, double vx, double vy)

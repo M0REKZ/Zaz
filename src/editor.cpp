@@ -416,7 +416,7 @@ void Editor::Logic(ulong frame)
 
                 if (*i == SDLK_SPACE)
                 {
-                    Game game(settings, surface, level, 0, desiredFPS, true);
+                    Game game(settings, surface, level, 0, 0, 0, 0, true);
                     game.Run();
                     GLSetup();
                     SDL_ShowCursor(SDL_ENABLE);
@@ -426,7 +426,7 @@ void Editor::Logic(ulong frame)
 
                 if ((*i == SDLK_RETURN) || (*i == SDLK_KP_ENTER))
                 {
-                    Game game(settings, surface, level, 0, (uint)time(0), 5);
+                    Game game(settings, surface, level, 0, (uint)time(0), 5, 0, false);
                     game.Run();
                     GLSetup();
                     SDL_ShowCursor(SDL_ENABLE);

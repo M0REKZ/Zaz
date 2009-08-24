@@ -484,7 +484,7 @@ void MainMenu::Render(ulong frame)
 			glLoadIdentity();
 	        glTranslated(xx * tw + spc + xmv, 30 - (th / 2), 7);
 			glColor4d(0, 0, 0, 1);
-			glLineWidth(1.0);
+			glLineWidth(2.0);
 			glBegin(GL_LINE_STRIP);
 		    glVertex3d(0, 0, 0);
 		    glVertex3d(0, th, 0);

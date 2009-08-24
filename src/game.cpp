@@ -511,7 +511,8 @@ void Game::Render(ulong frame)
     }
 
     // render lives
-    for (uint l = 0; l < lives; l++)
+    if (!editor)
+	for (uint l = 0; l < lives; l++)
     {
         glPushMatrix();
         glEnable(GL_TEXTURE_2D);
@@ -559,7 +560,8 @@ void Game::Render(ulong frame)
 	};
 	
     // render level name
-    if (displayLevelName)
+    if (!editor)
+	if (displayLevelName)
     {
         glLoadIdentity( );
         glPushMatrix();
@@ -596,6 +598,7 @@ void Game::Render(ulong frame)
     glTranslated((100 - tw) / 2, 95, 50);
     glScaled(0.2, 0.2, 0.2);
 
+	if (!editor)
 	font3->Render(tbuff);
 
 	if (timeBonus) // we're adding time bonus !

@@ -330,7 +330,7 @@ void Player::Render()
 {
     double ts = ((BallPath::ballOneTextureSize * 10.0)/ double(BallPath::ballTextureSize)) * 0.1; // size of one ball in texture coordinates
 
-    glPushMatrix();
+	glLoadIdentity();
 
     glEnable(GL_TEXTURE_2D);
     glTranslated(pts[currPt].x, pts[currPt].y, 40);
@@ -348,12 +348,11 @@ void Player::Render()
     glVertex3d(0.5, 0.5, 0);
     glEnd();
     glDisable(GL_TEXTURE_2D);
-    glPopMatrix();
 
     if (shooting)
     {
-        glEnable(GL_TEXTURE_2D);
-        glPushMatrix();
+		glLoadIdentity();
+		glEnable(GL_TEXTURE_2D);
         glTranslated(shootPoint.x, shootPoint.y, 40);
         glBindTexture(GL_TEXTURE_2D, shootTex);
         glScaled(5, 5, 5);
@@ -367,13 +366,11 @@ void Player::Render()
         glTexCoord2d(ts, 0.0);
         glVertex3d(0.5, 0.5, 0);
         glEnd();
-        glPopMatrix();
-
-
+    
         if (pickedBonus)
         {
-            glPushMatrix();
-            glTranslated(shootPoint.x, shootPoint.y, 40);
+			glLoadIdentity();
+			glTranslated(shootPoint.x, shootPoint.y, 40);
             glBindTexture(GL_TEXTURE_2D, shootBonusTex);
             glScaled(5, 5, 5);
             glBegin(GL_QUADS);
@@ -386,7 +383,6 @@ void Player::Render()
             glTexCoord2d(1, 0.0);
             glVertex3d(0.5, 0.5, 0);
             glEnd();
-            glPopMatrix();
         }
 
         glDisable(GL_TEXTURE_2D);
@@ -402,8 +398,8 @@ void Player::Render()
         double bps = (double)BallPath::ballSize / 1.5;
         double bs = (double)BallPath::ballSize - (((double)BallPath::ballSize - bps) * pickT);
 
-        glEnable(GL_TEXTURE_2D);
-        glPushMatrix();
+		glLoadIdentity();
+		glEnable(GL_TEXTURE_2D);
         glTranslated(bx, by, 40);
         glRotated(rot, 0, 0, 1.0);
         glBindTexture(GL_TEXTURE_2D, pickedTex);
@@ -418,12 +414,11 @@ void Player::Render()
         glTexCoord2d(ts, 0.0);
         glVertex3d(0.5, 0.5, 0);
         glEnd();
-        glPopMatrix();
-
+    
         if (pickedBonus)
         {
-            glPushMatrix();
-            glTranslated(bx, by, 40);
+			glLoadIdentity();
+	        glTranslated(bx, by, 40);
             glRotated(rot, 0, 0, 1.0);
             glBindTexture(GL_TEXTURE_2D, pickedBonusTex);
             glScaled(bs, bs, bs);
@@ -437,7 +432,6 @@ void Player::Render()
             glTexCoord2d(1, 0);
             glVertex3d(0.5, 0.5, 0);
             glEnd();
-            glPopMatrix();
         }
 
         glDisable(GL_TEXTURE_2D);
@@ -445,8 +439,8 @@ void Player::Render()
 
     if (accuracyShot)
     {
-        glPushMatrix();
-        glLineWidth(3.0);
+		glLoadIdentity();
+		glLineWidth(3.0);
         glTranslated(pts[currPt].x, pts[currPt].y, 40);
         glRotated(rot, 0, 0, 1.0);
         glTranslatef(0, 5, 0);
@@ -459,9 +453,6 @@ void Player::Render()
 
         glColor4d(0, 0, 0, 0);
         glEnd();
-        glPopMatrix();
     }
-
-
 }
 

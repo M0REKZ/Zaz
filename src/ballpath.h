@@ -51,7 +51,7 @@ struct Explosion
             :x(x), y(y), frame(frame), fc(0)
     {
         r = rand()%360;
-        s = rand()%20 + 20;
+        s = (rand()%10) + 10;
     };
 };
 

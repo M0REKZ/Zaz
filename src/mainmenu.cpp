@@ -426,9 +426,12 @@ void MainMenu::Render(ulong frame)
         CenterMsg("Nine Inch Nails", 34.5, font, 0.1);
         CenterMsg("[http://nin.com] Released under Creative Commons Attribution Non-Commercial Share Alike License", 32.5, font, 0.08);
 
+        CenterMsg("quality assurance:", 28, font, 0.08);
+        CenterMsg("Irena Klon & Kamil Krzyspiak", 25.5, font, 0.1);
+
         glLoadIdentity();
         glEnable(GL_TEXTURE_2D);
-        glTranslatef(50, 22, 5);
+        glTranslatef(50, 18, 5);
         glBindTexture(GL_TEXTURE_2D, logoGpl);
         glScalef(20, 10, 1);
         glBegin(GL_QUADS);

@@ -44,7 +44,7 @@ Game::Game(Scenes::Settings *settings, SDL_Surface *surf, Level &level, GLuint *
         : Scene(settings, surf), settings(settings), surface(surf),
         dying(false), randomSeed(randomSeed), randomSeedSet(false), finishCountdown(false), level(level),
         editor(fromEditor), ownTextures(false), gameOver(false), escaped(false), lives(lives), displayExtraLife(false), extraLifeLastScore(0), score(score),
-		stopTimer(false), timeBonus(false)
+        stopTimer(false), timeBonus(false)
 {
     if (textures == NULL)
     {
@@ -101,8 +101,8 @@ Game::Game(Scenes::Settings *settings, SDL_Surface *surf, Level &level, GLuint *
     sfx_bonus = (Sample *)new Scenes::OggSample("bonus.ogg");
     sfx_extraball = (Sample *)new Scenes::OggSample("extraball.ogg");
     sfx_extralife = (Sample *)new Scenes::OggSample("extralife.ogg");
-	sfx_timebonus = (Sample *)new Scenes::OggSample("timebonus.ogg");
-	
+    sfx_timebonus = (Sample *)new Scenes::WaveSample("timebonus.wav");
+
     // create paths
     nPaths = level.paths.size() - 1;
 
@@ -128,7 +128,7 @@ Game::Game(Scenes::Settings *settings, SDL_Surface *surf, Level &level, GLuint *
     displayLevelName = true;
     levelNameDisplayTime = levelNameDisplayTimeout;
 
-	extraLifeLastScore = (score/pointsForNewLife) * pointsForNewLife;
+    extraLifeLastScore = (score/pointsForNewLife) * pointsForNewLife;
 }
 
 const string Game::getRandomMusic()
@@ -165,9 +165,9 @@ Game::~Game()
 
 void Game::Logic(ulong frame)
 {
-	if (!stopTimer)
-		levelSeconds = frame / desiredFPS;
-	
+    if (!stopTimer)
+        levelSeconds = frame / desiredFPS;
+
     if (!randomSeedSet)
     {
         srand(randomSeed);
@@ -309,31 +309,34 @@ void Game::Logic(ulong frame)
         score = 0;
 
 
-	// fix extra life 
-	if ((score - extraLifeLastScore) > pointsForNewLife)
-	{
-		extraLifeLastScore = (score/pointsForNewLife) * pointsForNewLife;
-		lives++;
+    // fix extra life
+    if ((score - extraLifeLastScore) > pointsForNewLife)
+    {
+        extraLifeLastScore = (score/pointsForNewLife) * pointsForNewLife;
+        lives++;
 
-		extraLifeDisplayTime = extraLifeDisplayTimeout;
-		displayExtraLife = true;
+        extraLifeDisplayTime = extraLifeDisplayTimeout;
+        displayExtraLife = true;
 
-		mixer->EnqueueSample (sfx_extralife, sfxVol, 0, false);
-	}
+        mixer->EnqueueSample (sfx_extralife, sfxVol, 0, false);
+    }
 
-	if (displayExtraLife)
-	{
-		extraLifeDisplayTime--;
+    if (displayExtraLife)
+    {
+        extraLifeDisplayTime--;
 
-		if (extraLifeDisplayTime < 0)
-			displayExtraLife = false;
-	}
-	
+        if (extraLifeDisplayTime < 0)
+            displayExtraLife = false;
+    }
+
     // do we need extra balls to finish this level ?
     bool finishedDrawing = true;
     for (int b = 0; b < nPaths; ++b)
     {
         if (ballPaths[b]->state.ballsToDraw != 0)
+            finishedDrawing = false;
+
+        if (!ballPaths[b]->reversedBalls.empty())
             finishedDrawing = false;
     }
 
@@ -370,9 +373,10 @@ void Game::Logic(ulong frame)
             if (extraCol != -1)
             {
                 int p = rand() % nPaths;
-				if (!ballPaths[p]->balls.empty())
-                if (ballPaths[p]->state.extraBall == -1)
-                    ballPaths[p]->state.extraBall = extraCol;
+                if (!ballPaths[p]->balls.empty())
+                    if (ballPaths[p]->reversedBalls.empty())
+                        if (ballPaths[p]->state.extraBall == -1)
+                            ballPaths[p]->state.extraBall = extraCol;
             }
         }
 
@@ -424,25 +428,26 @@ void Game::Logic(ulong frame)
 
     if (finished)
     {
-		stopTimer = true;
-		
-		if (!finishCountdown)
+        stopTimer = true;
+
+        if (!finishCountdown)
         {
             finishedTimer = waitAfterFinished;
             finishCountdown = true;
         }
 
-		if (levelSeconds < level.time)
-		{
-			timeBonus = true;
-			levelSeconds++;
-			score+=timeBonusScorePerSecond;
-			mixer->EnqueueSample (sfx_timebonus, sfxVol, 0, false);
-		}
+        if (levelSeconds < level.time)
+        {
+            timeBonus = true;
+            levelSeconds++;
+            score+=timeBonusScorePerSecond;
+            if (levelSeconds%4 == 0)
+                mixer->EnqueueSample (sfx_timebonus, sfxVol, 0, false);
+        }
 
-		if (levelSeconds >= level.time)				
-	        finishedTimer--;
-		
+        if (levelSeconds >= level.time)
+            finishedTimer--;
+
         if (finishedTimer < 0)
         {
             gameOver = false;
@@ -512,33 +517,33 @@ void Game::Render(ulong frame)
 
     // render lives
     if (!editor)
-	for (uint l = 0; l < lives; l++)
+        for (uint l = 0; l < lives; l++)
+        {
+            glPushMatrix();
+            glEnable(GL_TEXTURE_2D);
+            glBindTexture(GL_TEXTURE_2D, pl->tex);
+            glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
+            glTranslated(5 + (l * 5) + vleft, 95, 50);
+            glScaled(6.0, 6.0, 6.0);
+            glBegin(GL_QUADS);
+            glTexCoord2d(0, 0);
+            glVertex3d(-0.5, 0.5, 0);
+            glTexCoord2d(0, 1);
+            glVertex3d(-0.5, -0.5, 0);
+            glTexCoord2d(1, 1);
+            glVertex3d(0.5, -0.5, 0);
+            glTexCoord2d(1, 0);
+            glVertex3d(0.5, 0.5, 0);
+            glEnd();
+            glDisable(GL_TEXTURE_2D);
+
+            glPopMatrix();
+        }
+
+    if (displayExtraLife)
     {
-        glPushMatrix();
-        glEnable(GL_TEXTURE_2D);
-        glBindTexture(GL_TEXTURE_2D, pl->tex);
-        glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
-        glTranslated(5 + (l * 5) + vleft, 95, 50);
-        glScaled(6.0, 6.0, 6.0);
-        glBegin(GL_QUADS);
-        glTexCoord2d(0, 0);
-        glVertex3d(-0.5, 0.5, 0);
-        glTexCoord2d(0, 1);
-        glVertex3d(-0.5, -0.5, 0);
-        glTexCoord2d(1, 1);
-        glVertex3d(0.5, -0.5, 0);
-        glTexCoord2d(1, 0);
-        glVertex3d(0.5, 0.5, 0);
-        glEnd();
-        glDisable(GL_TEXTURE_2D);
-
-        glPopMatrix();
-    }
-
-	if (displayExtraLife)
-	{
-		glLoadIdentity( );
-		FTBBox b = font3->BBox("Extra Life !");
+        glLoadIdentity( );
+        FTBBox b = font3->BBox("Extra Life !");
         double tw = b.Upper().X() / 5;
 
         glTranslated((100 - tw) / 2, 50, 50);
@@ -557,40 +562,40 @@ void Game::Render(ulong frame)
         glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
 
         glPopMatrix();
-	};
-	
+    };
+
     // render level name
     if (!editor)
-	if (displayLevelName)
-    {
-        glLoadIdentity( );
-        glPushMatrix();
-
-        FTBBox b = font3->BBox(level.name.c_str());
-        double tw = b.Upper().X() / 5;
-
-        glTranslated((100 - tw) / 2, 50, 50);
-        glScaled(0.2, 0.2, 0.2);
-
-        double alpha = 1.0;
-        if (levelNameDisplayTime < levelNameDisplayTimeout / 3)
+        if (displayLevelName)
         {
-            alpha = (double)levelNameDisplayTime / ((double)levelNameDisplayTimeout / 3.0);
+            glLoadIdentity( );
+            glPushMatrix();
+
+            FTBBox b = font3->BBox(level.name.c_str());
+            double tw = b.Upper().X() / 5;
+
+            glTranslated((100 - tw) / 2, 50, 50);
+            glScaled(0.2, 0.2, 0.2);
+
+            double alpha = 1.0;
+            if (levelNameDisplayTime < levelNameDisplayTimeout / 3)
+            {
+                alpha = (double)levelNameDisplayTime / ((double)levelNameDisplayTimeout / 3.0);
+            }
+
+            glColor4d(1.0, 1.0, 1.0, alpha);
+
+            glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
+            font3->Render(level.name.c_str());
+            glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
+
+            glPopMatrix();
         }
 
-        glColor4d(1.0, 1.0, 1.0, alpha);
-
-        glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
-        font3->Render(level.name.c_str());
-        glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
-
-        glPopMatrix();
-    }
-
-	// time
-	char tbuff[256];
-	sprintf(tbuff, "%02d:%02d", levelSeconds/60, levelSeconds%60);
-	glLoadIdentity( );
+    // time
+    char tbuff[256];
+    sprintf(tbuff, "%02d:%02d", levelSeconds/60, levelSeconds%60);
+    glLoadIdentity( );
     glPushMatrix();
 
     FTBBox b = font3->BBox(tbuff);
@@ -598,14 +603,14 @@ void Game::Render(ulong frame)
     glTranslated((100 - tw) / 2, 95, 50);
     glScaled(0.2, 0.2, 0.2);
 
-	if (!editor)
-	font3->Render(tbuff);
+    if (!editor)
+        font3->Render(tbuff);
 
-	if (timeBonus) // we're adding time bonus !
-	{
+    if (timeBonus) // we're adding time bonus !
+    {
 
-		glLoadIdentity( );
-		FTBBox b = font3->BBox("Time bonus !");
+        glLoadIdentity( );
+        FTBBox b = font3->BBox("Time bonus !");
         double tw = b.Upper().X() / 5;
 
         glTranslated((100 - tw) / 2, 50, 50);
@@ -618,8 +623,8 @@ void Game::Render(ulong frame)
         glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
 
         glPopMatrix();
-	}
-	
+    }
+
 }
 
 void Game::GLSetup()

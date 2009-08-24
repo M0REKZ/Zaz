@@ -31,7 +31,7 @@ class MenuItem
 {
         friend class Menu;
 
-	public:
+    public:
         float x;
         float y;
         float width;
@@ -143,7 +143,7 @@ class Menu
 
     public:
         std::vector<MenuItem *>items;
-		int lastClickedItem;
+        int lastClickedItem;
         Menu();
         ~Menu();
         Menu(float x, float y, float width);

@@ -23,7 +23,7 @@
 #include <fstream>
 #include <cstring>
 
-#ifndef WIN32 
+#ifndef WIN32
 #include <dirent.h>
 #endif
 
@@ -79,15 +79,17 @@ namespace Scenes
 
         Load();
 
-		installed = true;
-#ifndef WIN32 
-		DIR *d = opendir((string(PACKAGE_DATA_DIR) + SEPARATOR + PACKAGE_NAME).c_str());
-		if (d == NULL)
-		{
-			installed = false;
-		} else {
-			closedir(d);
-		}
+        installed = true;
+#ifndef WIN32
+        DIR *d = opendir((string(PACKAGE_DATA_DIR) + SEPARATOR + PACKAGE_NAME).c_str());
+        if (d == NULL)
+        {
+            installed = false;
+        }
+        else
+        {
+            closedir(d);
+        }
 #endif
     }
 
@@ -198,12 +200,14 @@ namespace Scenes
     const string Settings::getDataDir()
     {
 #ifndef WIN32
-		if (installed)
-		{
-			return string(PACKAGE_DATA_DIR) + SEPARATOR + PACKAGE_NAME;
-		} else {
-			return "data";
-		}
+        if (installed)
+        {
+            return string(PACKAGE_DATA_DIR) + SEPARATOR + PACKAGE_NAME;
+        }
+        else
+        {
+            return "data";
+        }
 #else
         return "data";
 #endif

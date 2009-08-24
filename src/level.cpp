@@ -49,7 +49,7 @@ void Level::NewLevel()
     ballsFromStart = 20;
     colors = 5;
     backgroundTex = 0;
-	time = 180;
+    time = 180;
 };
 
 void Level::Save()
@@ -85,7 +85,7 @@ void Level::Save(const char *philename)
     out << ballsFromStart << endl;
     out << colors << endl;
     out << time << endl;
-	
+
 }
 
 void Level::LoadData(string philename)
@@ -188,7 +188,7 @@ void Level::LoadData(string philename)
     sl.clear();
     sl.str(l);
     sl >> time;
-	
+
 }
 
 Level::Level(const char *philename, bool skipGfx)

@@ -79,7 +79,7 @@ GameLoop::GameLoop(Scenes::Settings *settings, SDL_Surface *surf, GLuint *gameTe
     lifeLostMenu.Add(new GenericMenuItem("Export video", nextLevelMenuExportVideoHandler, this));
 
     lifeLostMenu.SetDimensions(30, 40, 40);
-	
+
     pwned = false;
 
 #ifdef WIN32
@@ -120,8 +120,8 @@ void GameLoop::ViewReplay()
 
 void lifeLostMenuRetryLevelHandler(void *ptr)
 {
-	GameLoop *p = (GameLoop*)ptr;
-	p->showLifeLostMenu = false;
+    GameLoop *p = (GameLoop*)ptr;
+    p->showLifeLostMenu = false;
 }
 
 void GameLoop::NextLevel()
@@ -229,8 +229,8 @@ void GameLoop::GLSetup()
 {
     SDL_ShowCursor(SDL_ENABLE);
     SDL_WM_GrabInput(SDL_GRAB_OFF);
-	
-	int width = surface->w;
+
+    int width = surface->w;
     int height = surface->h;
 
     //    float ratio = (float) width / (float) height;
@@ -308,9 +308,9 @@ void GameLoop::Logic(ulong frame)
         if (events.buttDown[0])
             click = true;
 
-		if (showLifeLostMenu)
-			lifeLostMenu.Logic(mx, my, click);
-		
+        if (showLifeLostMenu)
+            lifeLostMenu.Logic(mx, my, click);
+
         if (showPauseMenu)
             pauseMenu.Logic(mx, my, click);
 
@@ -324,7 +324,7 @@ void GameLoop::Logic(ulong frame)
     if (quit)
     {
         ClearGame();
-		return;
+        return;
     }
 
     if (hiScore)
@@ -350,15 +350,15 @@ void GameLoop::Logic(ulong frame)
             game->escaped = false;
             game->Record(tempRecording, pausedFrame);
             continueGame = false;
-			GenScreenShotTexture();
-			GLSetup();
+            GenScreenShotTexture();
+            GLSetup();
         }
         else
         {
-			livesLeftInReplay = livesLeft;
+            livesLeftInReplay = livesLeft;
             game->Record(tempRecording, 0);
-			GenScreenShotTexture();
-			GLSetup();
+            GenScreenShotTexture();
+            GLSetup();
         }
 
         if (game->escaped)
@@ -370,15 +370,15 @@ void GameLoop::Logic(ulong frame)
         {
             if (!game->gameOver)
             { // finished level
-				lastscore = score;
+                lastscore = score;
                 score=game->score;
-				livesLeft = game->lives;
-								
+                livesLeft = game->lives;
+
                 stringstream cfgs;
                 cfgs << "level" << (currentLevelName + 1) << "_completed";
 
                 settings->setb(cfgs.str(), true);
-				
+
                 if (currentLevelName < levelNames.size() - 1)
                 {
                     showMenu = true;
@@ -398,21 +398,21 @@ void GameLoop::Logic(ulong frame)
             { // lost a life
                 lastscore = score;
                 score=game->score;
-				livesLeft = (int)game->lives;
-				livesLeft--;
+                livesLeft = (int)game->lives;
+                livesLeft--;
 
-				if (livesLeft >= 0)
-				{
-					showLifeLostMenu = true;
-	                recording = tempRecording.str();
-					return;
-				};
-				
+                if (livesLeft >= 0)
+                {
+                    showLifeLostMenu = true;
+                    recording = tempRecording.str();
+                    return;
+                };
+
                 gameOver = true;
                 if (hiScores.GoodEnough (score))
                     hiScore = true;
 
-				livesLeft = nLives;
+                livesLeft = nLives;
                 recording = tempRecording.str();
             }
         }
@@ -464,21 +464,21 @@ void GameLoop::Render(ulong frame)
         glPopMatrix();
     }
 
-	if (showLifeLostMenu)
-	{
-		lifeLostMenu.Render();
+    if (showLifeLostMenu)
+    {
+        lifeLostMenu.Render();
         glLoadIdentity( );
         glColor3d(1.0, 1.0, 1.0);
-		
+
         char msgscore[256];
         sprintf(msgscore, "Lives left: %d", livesLeft);
-	    CenterMsg(msgscore, 50, font);
-		
+        CenterMsg(msgscore, 50, font);
+
         sprintf(msgscore, "Current score: %05d", score);
 
         CenterMsg(msgscore, 45, font);
-	}
-	
+    }
+
     if (showPauseMenu)
     {
         pauseMenu.Render();

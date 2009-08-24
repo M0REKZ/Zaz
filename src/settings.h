@@ -61,7 +61,7 @@ namespace Scenes
             static string getDefaultDirectory(void);
             static string getDefaultFileName(void);
             static string getHighscoreFileName(void);
-			bool installed;
+            bool installed;
 
         private:
             void Load();

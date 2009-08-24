@@ -30,12 +30,12 @@
 
 struct LevelDesc
 {
-	Level lev;
-	GLuint tex;
-	bool locked;
-	
-	LevelDesc(const char *philename)
-		: lev(philename, true), tex(0), locked(true){};
+    Level lev;
+    GLuint tex;
+    bool locked;
+
+    LevelDesc(const char *philename)
+            : lev(philename, true), tex(0), locked(true) {};
 };
 
 class MainMenu : public Scenes::Scene
@@ -45,21 +45,21 @@ class MainMenu : public Scenes::Scene
         friend void startMenuExitHandler(void *ptr);
         friend void startMenuStartHandler(void *ptr);
         friend void startMenuCreditsHandler(void *ptr);
-		friend void browserMenuLeftHandler(void *ptr);
-		friend void browserMenuRightHandler(void *ptr);
-		const static uint browserNLevelsPerPage = 3;
-		const static uint browserThumbSpacing = 5;
-	
+        friend void browserMenuLeftHandler(void *ptr);
+        friend void browserMenuRightHandler(void *ptr);
+        const static uint browserNLevelsPerPage = 3;
+        const static uint browserThumbSpacing = 5;
+
         double vwidth;
         double vleft;
         double vheight;
-		double mx;
-		double my;
-	
+        double mx;
+        double my;
+
         Menu startMenu;
         Menu optionsMenu;
         Menu creditsMenu;
-		Menu browserMenu;
+        Menu browserMenu;
 
         Menu *currentMenu;
 
@@ -75,7 +75,7 @@ class MainMenu : public Scenes::Scene
         Scenes::Sample *music;
         bool renderHiscores;
         bool showCredits;
-		bool showBrowser;
+        bool showBrowser;
 
         void StartMusic();
         void StopMusic();
@@ -83,27 +83,27 @@ class MainMenu : public Scenes::Scene
         bool oldFullscreen;
         string oldRes;
         void CenterMsg(string msg, double y, FTFont *font, double size = 0.2);
-		void LoadTextures();
-	
-        GLuint logoGpl;
-		vector<LevelDesc>levels;
+        void LoadTextures();
 
-		bool startup;
-		float startupProgress;
-		float startupProgressSteps;
+        GLuint logoGpl;
+        vector<LevelDesc>levels;
+
+        bool startup;
+        float startupProgress;
+        float startupProgressSteps;
         void RenderStartupProgress();
 
-		double browserScrollOffset;
-		int browserScrollOffsetDest;
-		int browserSelectedLevel;
-	
+        double browserScrollOffset;
+        int browserScrollOffsetDest;
+        int browserSelectedLevel;
+
     public:
         MainMenu(Scenes::Settings *settings, SDL_Surface *surf, uint fps = Scenes::DEFAULT_FPS);
         ~MainMenu();
         void GLSetup();
         void Render(ulong frame);
 
-		
+
         void Logic(ulong frame);
 };
 

@@ -703,10 +703,10 @@ void BallPath::Attract()
 
 void BallPath::Render()
 {
-	glLoadIdentity();
+    glLoadIdentity();
     // balls
     glEnable(GL_TEXTURE_2D);
-	glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
+    glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
     for (uint i = 0; i < balls.size(); ++i)
     {
         int pos = (int)balls[i].pos;
@@ -739,7 +739,7 @@ void BallPath::Render()
 
         if (pos <= pthLen)
         {
-			glLoadIdentity();
+            glLoadIdentity();
             glTranslated(ballPath[pos].x, ballPath[pos].y, 1);
             glBindTexture(GL_TEXTURE_2D, tex[balls[i].col]);
             glScaled(bs, bs, bs);
@@ -758,7 +758,7 @@ void BallPath::Render()
 
             if (balls[i].bonus != BONUS_NONE)
             {
-				glLoadIdentity();
+                glLoadIdentity();
                 glTranslated(ballPath[pos].x, ballPath[pos].y, 2);
                 glScaled(bs, bs, bs);
                 glRotated(ballPath[pos].r, 0, 0, 1.0);
@@ -778,42 +778,42 @@ void BallPath::Render()
     }
 
     // extraball
+    if (!balls.empty())
+        if (extraBallFading && balls[0].pos > stepsPerBall)
+        {
+            float alpha = float((extraBallFadeinTime - extraBallFadeinTimeout)) / float(extraBallFadeinTime);
+            int pos = (int)(alpha * (balls[0].pos - stepsPerBall));
 
-    if (extraBallFading && !balls.empty())
-    {
-        float alpha = float((extraBallFadeinTime - extraBallFadeinTimeout)) / float(extraBallFadeinTime);
-        int pos = (int)(alpha * (balls[0].pos - stepsPerBall));
-
-        double bs = ((double)balls[0].size / (stepsPerBall)) * ballSize;
-        double x = ballPath[pos].x;
-        double y = ballPath[pos].y;
-        double ts = ((ballOneTextureSize * 10.0) / double(ballTextureSize)) * 0.1;
+            double bs = ((double)balls[0].size / (stepsPerBall)) * ballSize;
+            double x = ballPath[pos].x;
+            double y = ballPath[pos].y;
+            double ts = ((ballOneTextureSize * 10.0) / double(ballTextureSize)) * 0.1;
 
 
-		glLoadIdentity();
-        glTranslated(x, y, 5);
-        glRotated(ballPath[pos].r, 0, 0, 1.0);
-        glScaled(bs, bs, bs);
-        glColor4f(1.0f, 1.0f, 1.0f, alpha);
-        glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
-        glBindTexture(GL_TEXTURE_2D, tex[state.extraBall]);
-        glBegin(GL_QUADS);
-        glTexCoord2d(0, 0);
-        glVertex3d(-0.5, 0.5, 0);
-        glTexCoord2d(0, ts);
-        glVertex3d(-0.5, -0.5, 0);
-        glTexCoord2d(ts, ts);
-        glVertex3d(0.5, -0.5, 0);
-        glTexCoord2d(ts, 0);
-        glVertex3d(0.5, 0.5, 0);
-        glEnd();
-        glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
-    }
+            glLoadIdentity();
+            glTranslated(x, y, 5);
+            glRotated(ballPath[pos].r, 0, 0, 1.0);
+            glScaled(bs, bs, bs);
+            glColor4f(1.0f, 1.0f, 1.0f, alpha);
+            glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
+            glBindTexture(GL_TEXTURE_2D, tex[state.extraBall]);
+            glBegin(GL_QUADS);
+            glTexCoord2d(0, 0);
+            glVertex3d(-0.5, 0.5, 0);
+            glTexCoord2d(0, ts);
+            glVertex3d(-0.5, -0.5, 0);
+            glTexCoord2d(ts, ts);
+            glVertex3d(0.5, -0.5, 0);
+            glTexCoord2d(ts, 0);
+            glVertex3d(0.5, 0.5, 0);
+            glEnd();
+            glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
+        }
 
     // explosions
     vector<Explosion>::iterator expl;
 
-	double z = 20;
+    double z = 20;
     for (expl = explosions.begin(); expl != explosions.end(); ++expl)
     {
         if (expl->frame < 17)
@@ -824,8 +824,8 @@ void BallPath::Render()
             tx*=0.25;
             ty*=0.25;
 
-			glLoadIdentity();
-			glTranslated(expl->x, expl->y, z);
+            glLoadIdentity();
+            glTranslated(expl->x, expl->y, z);
             glRotated(expl->r, 0.0, 0.0, 1.0);
             glBindTexture(GL_TEXTURE_2D, tex[NBALLCOLORS + BONUS_BOMB]);
             glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
@@ -844,7 +844,7 @@ void BallPath::Render()
 
             glEnd();
         }
-		z+=1.0;
+        z+=1.0;
     }
 
 
@@ -858,7 +858,7 @@ void BallPath::Render()
             float alpha = float(psi->time) / float(pointSpriteFadeoutTime);
 
             glColor4f(1.0, 1.0, 1.0, alpha);
-			glLoadIdentity();
+            glLoadIdentity();
             glTranslated(psi->x, psi->y, 50);
             glScaled(0.1, 0.1, 0.1);
 

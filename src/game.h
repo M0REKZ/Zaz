@@ -52,10 +52,10 @@ class Game : public Scene
 
         static const int levelNameDisplayTimeout=500;
         static const int waitAfterFinished=300;
-		static const int pointsForNewLife = 10000;
+        static const int pointsForNewLife = 10000;
         static const int extraLifeDisplayTimeout=250;
-		static const int timeBonusScorePerSecond = 25;
-	
+        static const int timeBonusScorePerSecond = 50;
+
         Settings *settings;
         SDL_Surface *surface;
         void CleanupSounds();
@@ -90,13 +90,13 @@ class Game : public Scene
 
         uint lives;
 
-		bool displayExtraLife;
-		int extraLifeDisplayTime;
-		uint extraLifeLastScore;
+        bool displayExtraLife;
+        int extraLifeDisplayTime;
+        uint extraLifeLastScore;
 
-		uint levelSeconds;
-		bool stopTimer;
-		bool timeBonus;
+        uint levelSeconds;
+        bool stopTimer;
+        bool timeBonus;
 
     public:
         Game(Scenes::Settings *settings, SDL_Surface *surf,  Level &level, GLuint *textures, uint randomSeed, uint lives, int score = 0, bool fromEditor = false);

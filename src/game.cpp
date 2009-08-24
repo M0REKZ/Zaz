@@ -159,8 +159,17 @@ const string Game::getRandomMusic()
 Game::~Game()
 {
     CleanupSounds();
+
+	for (int b = 0; b < nPaths; ++b)
+    {
+        delete ballPaths[b];
+	}
+
+	delete ballPaths;
     if (ownTextures)
         glDeleteTextures(14, ballText);
+
+	delete pl;
 }
 
 void Game::Logic(ulong frame)
@@ -631,8 +640,8 @@ void Game::GLSetup()
 {
     if ((mode == RUN) || (mode == RECORD))
     {
-        SDL_ShowCursor(SDL_DISABLE);
-        SDL_WM_GrabInput(SDL_GRAB_ON);
+        //SDL_ShowCursor(SDL_DISABLE);
+        //SDL_WM_GrabInput(SDL_GRAB_ON);
     }
 
     int width = surface->w;

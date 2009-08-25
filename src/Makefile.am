@@ -62,7 +62,8 @@ zaz_SOURCES = \
 	hiscores.h \
 	hiscores.cpp \
 	lineeditor.h \
-	lineeditor.cpp
+	lineeditor.cpp \
+	gettext.h
 
 
 zaz_LDFLAGS = 

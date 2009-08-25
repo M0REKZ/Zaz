@@ -54,29 +54,29 @@ GameLoop::GameLoop(Scenes::Settings *settings, SDL_Surface *surf, GLuint *gameTe
         }
     };
 
-    pauseMenu.Add(new GenericMenuItem("End game", pauseMenuEndGameHandler, this));
-    pauseMenu.Add(new GenericMenuItem("Continue", pauseMenuContinueHandler, this));
+    pauseMenu.Add(new GenericMenuItem(_("End game"), pauseMenuEndGameHandler, this));
+    pauseMenu.Add(new GenericMenuItem(_("Continue"), pauseMenuContinueHandler, this));
 
     pauseMenu.SetDimensions(30, 40, 40);
 
-    nextLevelMenu.Add(new GenericMenuItem("Next level", nextLevelMenuNextLevelHandler, this));
-    nextLevelMenu.Add(new GenericMenuItem("End game", pauseMenuEndGameHandler, this));
-    nextLevelMenu.Add(new GenericMenuItem("View replay", nextLevelMenuViewReplayHandler, this));
-    nextLevelMenu.Add(new GenericMenuItem("Export video", nextLevelMenuExportVideoHandler, this));
+    nextLevelMenu.Add(new GenericMenuItem(_("Next level"), nextLevelMenuNextLevelHandler, this));
+    nextLevelMenu.Add(new GenericMenuItem(_("End game"), pauseMenuEndGameHandler, this));
+    nextLevelMenu.Add(new GenericMenuItem(_("View replay"), nextLevelMenuViewReplayHandler, this));
+    nextLevelMenu.Add(new GenericMenuItem(_("Export video"), nextLevelMenuExportVideoHandler, this));
 
     nextLevelMenu.SetDimensions(30, 40, 40);
 
-    gameOverMenu.Add(new GenericMenuItem("Back to main menu", pauseMenuEndGameHandler, this));
-    gameOverMenu.Add(new GenericMenuItem("Restart game", gameOverMenuRestartHandler, this));
-    gameOverMenu.Add(new GenericMenuItem("View replay", nextLevelMenuViewReplayHandler, this));
-    gameOverMenu.Add(new GenericMenuItem("Export video", nextLevelMenuExportVideoHandler, this));
+    gameOverMenu.Add(new GenericMenuItem(_("Back to main menu"), pauseMenuEndGameHandler, this));
+    gameOverMenu.Add(new GenericMenuItem(_("Restart game"), gameOverMenuRestartHandler, this));
+    gameOverMenu.Add(new GenericMenuItem(_("View replay"), nextLevelMenuViewReplayHandler, this));
+    gameOverMenu.Add(new GenericMenuItem(_("Export video"), nextLevelMenuExportVideoHandler, this));
 
     gameOverMenu.SetDimensions(30, 40, 40);
 
-    lifeLostMenu.Add(new GenericMenuItem("Retry level", lifeLostMenuRetryLevelHandler, this));
-    lifeLostMenu.Add(new GenericMenuItem("End game", pauseMenuEndGameHandler, this));
-    lifeLostMenu.Add(new GenericMenuItem("View replay", nextLevelMenuViewReplayHandler, this));
-    lifeLostMenu.Add(new GenericMenuItem("Export video", nextLevelMenuExportVideoHandler, this));
+    lifeLostMenu.Add(new GenericMenuItem(_("Retry level"), lifeLostMenuRetryLevelHandler, this));
+    lifeLostMenu.Add(new GenericMenuItem(_("End game"), pauseMenuEndGameHandler, this));
+    lifeLostMenu.Add(new GenericMenuItem(_("View replay"), nextLevelMenuViewReplayHandler, this));
+    lifeLostMenu.Add(new GenericMenuItem(_("Export video"), nextLevelMenuExportVideoHandler, this));
 
     lifeLostMenu.SetDimensions(30, 40, 40);
 
@@ -471,10 +471,10 @@ void GameLoop::Render(ulong frame)
         glColor3d(1.0, 1.0, 1.0);
 
         char msgscore[256];
-        sprintf(msgscore, "Lives left: %d", livesLeft);
+        sprintf(msgscore, _("Lives left: %d"), livesLeft);
         CenterMsg(msgscore, 50, font);
 
-        sprintf(msgscore, "Current score: %05d", score);
+        sprintf(msgscore, _("Current score: %05d"), score);
 
         CenterMsg(msgscore, 45, font);
     }
@@ -482,7 +482,7 @@ void GameLoop::Render(ulong frame)
     if (showPauseMenu)
     {
         pauseMenu.Render();
-        string msg = "Game paused";
+        string msg = _("Game paused");
         glColor3d(1.0, 0.0, 0.0);
 
         CenterMsg(msg, 45, font);
@@ -495,10 +495,10 @@ void GameLoop::Render(ulong frame)
         glLoadIdentity( );
 
         glColor3d(1.0, 1.0, 1.0);
-        CenterMsg("Level cleared", 50, font);
+        CenterMsg(_("Level cleared"), 50, font);
 
         char msgscore[256];
-        sprintf(msgscore, "Current score: %05d", score);
+        sprintf(msgscore, _("Current score: %05d"), score);
 
         CenterMsg(msgscore, 45, font);
     }
@@ -509,13 +509,13 @@ void GameLoop::Render(ulong frame)
         gameOverMenu.Render();
 
         glLoadIdentity( );
-        string msg = "Game Over";
+        string msg = _("Game Over");
 
         glColor3d(1.0, 0.0, 0.0);
 
         CenterMsg(msg, 50, font);
         char msgscore[256];
-        sprintf(msgscore, "Score: %05d", score);
+        sprintf(msgscore, _("Score: %05d"), score);
         glColor3d(1.0, 1.0, 1.0);
         CenterMsg(msgscore, 45, font);
     }
@@ -523,7 +523,7 @@ void GameLoop::Render(ulong frame)
     if (pwned && !hiScore)
     {
         glColor3d(1.0, 1.0, 1.0);
-        CenterMsg("Congratulations !!! You just pwned", 90, font3);
+        CenterMsg(_("Congratulations !!! You just pwned"), 90, font3);
 
         // logo
         glLoadIdentity();
@@ -548,8 +548,8 @@ void GameLoop::Render(ulong frame)
     if (hiScore)
     {
         glColor3d(1.0, 1.0, 1.0);
-        CenterMsg("You have a new hi score", 65, font);
-        CenterMsg("please enter your name", 60, font);
+        CenterMsg(_("You have a new hi score"), 65, font);
+        CenterMsg(_("please enter your name"), 60, font);
         editor.Render();
     }
 }

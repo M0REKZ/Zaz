@@ -930,23 +930,24 @@ ShotAddr BallPath::PickShot(double x, double y)
         double bx = ballPath[(uint)balls[b].pos].x;
         double by = ballPath[(uint)balls[b].pos].y;
 
-		
+
         if (fabs(x - bx) < ((double)ballSize) && fabs(y - by) < ((double)ballSize))
         {
             double dist = sqrt(pow(fabs(bx - x), 2.0) + pow(fabs(by - y), 2.0));
 
-			double distf;
-			if (balls[b].pos > 0)
-			{
-	            bx = ballPath[(uint)balls[b].pos - 1].x;
-    	        by = ballPath[(uint)balls[b].pos - 1].y;
-    	        distf = sqrt(pow(fabs(bx - x), 2.0) + pow(fabs(by - y), 2.0));
-			} else 
-			{
-	            bx = ballPath[(uint)balls[b].pos].x;
-    	        by = ballPath[(uint)balls[b].pos].y;
-    	        distf = sqrt(pow(fabs(bx - x), 2.0) + pow(fabs(by - y), 2.0));
-			}
+            double distf;
+            if (balls[b].pos > 0)
+            {
+                bx = ballPath[(uint)balls[b].pos - 1].x;
+                by = ballPath[(uint)balls[b].pos - 1].y;
+                distf = sqrt(pow(fabs(bx - x), 2.0) + pow(fabs(by - y), 2.0));
+            }
+            else
+            {
+                bx = ballPath[(uint)balls[b].pos].x;
+                by = ballPath[(uint)balls[b].pos].y;
+                distf = sqrt(pow(fabs(bx - x), 2.0) + pow(fabs(by - y), 2.0));
+            }
 
             bx = ballPath[(uint)balls[b].pos + 1].x;
             by = ballPath[(uint)balls[b].pos + 1].y;

@@ -1,3 +1,9 @@
+Zaz 0.2.9 2009-08-25
+ * added internationalization
+ * dropped use of font2 (the cool one) where _("strings") could be
+ * fixed game start without audio
+ * added polish translation
+
 Zaz 0.2.8 2009-08-24
  * fixed video initialization for desktops running 16bit colors
  * fixed mouse grabbing while exporting video - you can now

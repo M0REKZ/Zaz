@@ -28,10 +28,10 @@ MainMenu::MainMenu(Scenes::Settings *settings, SDL_Surface *surf, uint fps)
         renderHiscores(true), showCredits(false), showBrowser(false), oldFullscreen(settings->getb("fullscreen", false)),
         oldRes(settings->get("resolution", "")), startup(true), browserSelectedLevel(-1)
 {
-    startMenu.Add(new GenericMenuItem("Start game", startMenuStartHandler, this));
-    startMenu.Add(new GenericMenuItem("Options", startMenuOptionsHandler, this));
-    startMenu.Add(new GenericMenuItem("Credits", startMenuCreditsHandler, this));
-    startMenu.Add(new GenericMenuItem("Exit", startMenuExitHandler, this));
+    startMenu.Add(new GenericMenuItem(_("Start game"), startMenuStartHandler, this));
+    startMenu.Add(new GenericMenuItem(_("Options"), startMenuOptionsHandler, this));
+    startMenu.Add(new GenericMenuItem(_("Credits"), startMenuCreditsHandler, this));
+    startMenu.Add(new GenericMenuItem(_("Exit"), startMenuExitHandler, this));
 
     startMenu.SetDimensions(60, 40, 40);
 
@@ -45,21 +45,21 @@ MainMenu::MainMenu(Scenes::Settings *settings, SDL_Surface *surf, uint fps)
         resolutions.push_back(sm.str());
     }
 
-    optionsMenu.Add(new OptionMenuItem("Resolution", resolutions, settings, "resolution"));
-    optionsMenu.Add(new BooleanMenuItem("Fullscreen", settings, "fullscreen"));
-    optionsMenu.Add(new BooleanMenuItem("Show FPS", settings, "showFps"));
-    optionsMenu.Add(new ValueMenuItem("Mouse sensivity", 1, 10, settings, "mouseSensivity"));
-    optionsMenu.Add(new ValueMenuItem("SFX volume", 0, 100, settings, "sfxVolume"));
-    optionsMenu.Add(new ValueMenuItem("Music volume", 0, 100, settings, "musicVolume"));
-    optionsMenu.Add(new GenericMenuItem("Back to main menu", optionsMenuBackHandler, this));
+    optionsMenu.Add(new OptionMenuItem(_("Resolution"), resolutions, settings, "resolution"));
+    optionsMenu.Add(new BooleanMenuItem(_("Fullscreen"), settings, "fullscreen"));
+    optionsMenu.Add(new BooleanMenuItem(_("Show FPS"), settings, "showFps"));
+    optionsMenu.Add(new ValueMenuItem(_("Mouse sensivity"), 1, 10, settings, "mouseSensivity"));
+    optionsMenu.Add(new ValueMenuItem(_("SFX volume"), 0, 100, settings, "sfxVolume"));
+    optionsMenu.Add(new ValueMenuItem(_("Music volume"), 0, 100, settings, "musicVolume"));
+    optionsMenu.Add(new GenericMenuItem(_("Back to main menu"), optionsMenuBackHandler, this));
 
     optionsMenu.SetDimensions(55, 45, 60);
 
-    creditsMenu.Add(new GenericMenuItem("Back", optionsMenuBackHandler, this));
+    creditsMenu.Add(new GenericMenuItem(_("Back"), optionsMenuBackHandler, this));
     creditsMenu.SetDimensions(30, 10, 40);
 
 
-    browserMenu.Add(new GenericMenuItem("Back", optionsMenuBackHandler, this));
+    browserMenu.Add(new GenericMenuItem(_("Back"), optionsMenuBackHandler, this));
     browserMenu.Add(new GenericMenuItem("<<", browserMenuRightHandler, this));
     browserMenu.Add(new GenericMenuItem(">>", browserMenuLeftHandler, this));
     browserMenu.SetDimensions(30, 10, 40);
@@ -392,7 +392,7 @@ void MainMenu::Render(ulong frame)
         glScalef(0.15f, 0.15f, 0.15f);
         glColor4d(1.0, 1.0, 1.0, 1.0);
 
-        font3->Render("Hall of Fame", -1);
+        font->Render(_("Hall of Fame"), -1);
         glPopMatrix();
 
         float y = 35;
@@ -418,16 +418,16 @@ void MainMenu::Render(ulong frame)
     if (showCredits)
     {
         glColor4f(1.0, 1.0, 1.0, 1.0);
-        CenterMsg("code, gfx, snd & design:", 46, font, 0.08);
-        CenterMsg("Remigiusz Dybka", 43.5, font, 0.1);
-        CenterMsg("[remigiusz.dybka@gmail.com]", 41.5, font, 0.08);
+        CenterMsg(_("code, gfx, snd & design:"), 46, font, 0.08);
+        CenterMsg(_("Remigiusz Dybka"), 43.5, font, 0.1);
+        CenterMsg(_("[remigiusz.dybka@gmail.com]"), 41.5, font, 0.08);
 
-        CenterMsg("music:", 37, font, 0.08);
-        CenterMsg("Nine Inch Nails", 34.5, font, 0.1);
-        CenterMsg("[http://nin.com] Released under Creative Commons Attribution Non-Commercial Share Alike License", 32.5, font, 0.08);
+        CenterMsg(_("music:"), 37, font, 0.08);
+        CenterMsg(_("Nine Inch Nails"), 34.5, font, 0.1);
+        CenterMsg(_("[http://nin.com] Released under Creative Commons Attribution Non-Commercial Share Alike License"), 32.5, font, 0.08);
 
-        CenterMsg("quality assurance:", 28, font, 0.08);
-        CenterMsg("Irena Klon & Kamil Krzyspiak", 25.5, font, 0.1);
+        CenterMsg(_("quality assurance:"), 28, font, 0.08);
+        CenterMsg(_("Irena Klon & Kamil Krzyspiak"), 25.5, font, 0.1);
 
         glLoadIdentity();
         glEnable(GL_TEXTURE_2D);
@@ -526,16 +526,19 @@ void MainMenu::Render(ulong frame)
 
             if (levels[f].locked)
             {
+                char lockedTxt[256];
+
+                sprintf(lockedTxt, "%s", _("locked"));
                 size = 0.3;
                 glLoadIdentity( );
                 glColor4d(1.0, 0, 0, 1);
-                b = font->BBox("locked");
+                b = font->BBox(lockedTxt);
                 txtw = b.Upper().X() / (1.0 / size);
                 glTranslated((xx * tw + spc) + (tw / 2) - (txtw / 2) + xmv, 28, 7);
                 glScaled(size, size, size);
 
                 glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
-                font->Render("locked");
+                font->Render(lockedTxt);
                 glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
             }
 

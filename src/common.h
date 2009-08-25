@@ -40,6 +40,7 @@ typedef unsigned long ulong;
 #include <FTGL/ftgl.h>
 #include <GL/gl.h>
 
+#include "gettext.h"
 #include "error.h"
 #include "settings.h"
 #include "hiscores.h"
@@ -60,6 +61,7 @@ void Strip(string &str);
 
 #define iround(x) floor((x)+0.5)
 
+#define _(string) gettext(string)
 
 #define __COMMON_H__
 #endif // __COMMON_H__

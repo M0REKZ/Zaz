@@ -31,6 +31,8 @@ namespace Scenes
         mixBufferSize = 0;
         mixBuffer = 0;
 
+        audioHWInitialized = true;
+
         if (mode == Realtime)
         {
             SDL_AudioSpec desiredSpec;
@@ -42,10 +44,10 @@ namespace Scenes
             desiredSpec.callback = MixerCallBack;
             desiredSpec.userdata = (void *)this;
 
+
             if ( SDL_OpenAudio(&desiredSpec, &audioSpec) < 0 )
             {
-                fprintf(stderr, "Couldn't open audio: %s\n", SDL_GetError());
-                exit(-1);
+                audioHWInitialized = false;
             }
 
             return;
@@ -59,7 +61,8 @@ namespace Scenes
 
         if (mode == Realtime)
         {
-            SDL_CloseAudio();
+            if (audioHWInitialized)
+                SDL_CloseAudio();
         }
 
         disposeSamples();

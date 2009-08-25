@@ -44,7 +44,7 @@ Game::Game(Scenes::Settings *settings, SDL_Surface *surf, Level &level, GLuint *
         : Scene(settings, surf), settings(settings), surface(surf),
         dying(false), randomSeed(randomSeed), randomSeedSet(false), finishCountdown(false), level(level),
         editor(fromEditor), ownTextures(false), gameOver(false), escaped(false), lives(lives), displayExtraLife(false), extraLifeLastScore(0), score(score),
-        stopTimer(false), timeBonus(false)
+        stopTimer(false), timeBonus(false), timeBonusSecondsAdded(0)
 {
     if (textures == NULL)
     {
@@ -160,16 +160,16 @@ Game::~Game()
 {
     CleanupSounds();
 
-	for (int b = 0; b < nPaths; ++b)
+    for (int b = 0; b < nPaths; ++b)
     {
         delete ballPaths[b];
-	}
+    }
 
-	delete ballPaths;
+    delete ballPaths;
     if (ownTextures)
         glDeleteTextures(14, ballText);
 
-	delete pl;
+    delete pl;
 }
 
 void Game::Logic(ulong frame)
@@ -449,6 +449,7 @@ void Game::Logic(ulong frame)
         {
             timeBonus = true;
             levelSeconds++;
+            timeBonusSecondsAdded++;
             score+=timeBonusScorePerSecond;
             if (levelSeconds%4 == 0)
                 mixer->EnqueueSample (sfx_timebonus, sfxVol, 0, false);
@@ -551,8 +552,10 @@ void Game::Render(ulong frame)
 
     if (displayExtraLife)
     {
+        char extraLifeTxt[256];
+        sprintf(extraLifeTxt, "%s", _("Extra Life !"));
         glLoadIdentity( );
-        FTBBox b = font3->BBox("Extra Life !");
+        FTBBox b = font->BBox(extraLifeTxt);
         double tw = b.Upper().X() / 5;
 
         glTranslated((100 - tw) / 2, 50, 50);
@@ -567,7 +570,7 @@ void Game::Render(ulong frame)
         glColor4d(1.0, 0.0, 0.0, alpha);
 
         glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
-        font3->Render("Extra life !");
+        font->Render(extraLifeTxt);
         glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
 
         glPopMatrix();
@@ -617,9 +620,12 @@ void Game::Render(ulong frame)
 
     if (timeBonus) // we're adding time bonus !
     {
+        char buff[256];
 
+        sprintf(buff, _("Time Bonus ! (%d sec * %d = %d)"), timeBonusSecondsAdded, timeBonusScorePerSecond,
+                timeBonusScorePerSecond * timeBonusSecondsAdded);
         glLoadIdentity( );
-        FTBBox b = font3->BBox("Time bonus !");
+        FTBBox b = font3->BBox(buff);
         double tw = b.Upper().X() / 5;
 
         glTranslated((100 - tw) / 2, 50, 50);
@@ -628,7 +634,7 @@ void Game::Render(ulong frame)
         glColor4d(1.0, 0.0, 0.0, 1.0);
 
         glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
-        font3->Render("Time bonus !");
+        font3->Render(buff);
         glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
 
         glPopMatrix();

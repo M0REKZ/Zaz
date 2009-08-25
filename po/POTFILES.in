@@ -1,0 +1,6 @@
+# List of source files which contain translatable strings.
+src/game.cpp
+src/mainmenu.cpp
+src/gameloop.cpp
+src/main.cpp
+

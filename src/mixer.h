@@ -43,6 +43,7 @@ namespace Scenes
             vector<Sample *>disposeList;
             SDL_mutex *mut_disposeList;
             void disposeSamples();
+            bool audioHWInitialized;
 
         public:
             Mixer(MixerMode mmode);

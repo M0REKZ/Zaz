@@ -1,12 +1,12 @@
 dnl Process this file with autoconf to produce a configure script.
 dnl Created by Anjuta application wizard.
 
-AC_INIT(zaz, 0.2.8)
+AC_INIT(zaz, 0.2.9)
 
 AM_INIT_AUTOMAKE(AC_PACKAGE_NAME, AC_PACKAGE_VERSION)
-AC_CONFIG_HEADERS([config.h])
+AM_CONFIG_HEADER([config.h])
 AM_MAINTAINER_MODE
-
+AM_GNU_GETTEXT([external])
 AC_ISC_POSIX
 AC_PROG_CXX
 AM_PROG_CC_STDC
@@ -22,7 +22,7 @@ AC_CHECK_LIB(vorbisenc, vorbis_encode_init, [], AC_MSG_ERROR(no vorbisenc found)
 AC_CHECK_HEADER(GL/glu.h, [], AC_MSG_ERROR(no GL/glu.h found))
 AC_CHECK_HEADER(SDL/SDL_image.h, [], AC_MSG_ERROR(no SDL/SDL_image.h found))
 
-AC_OUTPUT([
+AC_OUTPUT([ po/Makefile.in
 Makefile
 data/Makefile
 src/Makefile

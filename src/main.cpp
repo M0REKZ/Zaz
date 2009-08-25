@@ -35,6 +35,7 @@ FTFont *font2;
 FTFont *font3;
 
 bool wantReinit;
+bool audioHardwareInitialized;
 SDL_Rect **screenModes;
 
 int main (int argc, char *argv[])
@@ -43,6 +44,11 @@ int main (int argc, char *argv[])
     bool testplay = false;
     char *editorPhilename = 0;
     char *testplayPhilename = 0;
+
+    setlocale(LC_CTYPE, "");
+    setlocale(LC_MESSAGES, "");
+    bindtextdomain(PACKAGE, LOCALEDIR);
+    textdomain(PACKAGE);
 
     if (argc > 1)
     {

@@ -40,7 +40,7 @@ namespace Scenes
         show_fps = settings->getb("showFps", false);
         owns_mixer = false;
         restartFromFrame = 0;
-		screenshotRequested = false;
+        screenshotRequested = false;
     }
 
     void Scene::RestartTimers()

@@ -1,0 +1,185 @@
+# Polish translations for zaz package.
+# Copyright (C) 2009 Free Software Foundation, Inc.
+# This file is distributed under the same license as the zaz package.
+# mal1ce <remigiusz.dybka@gmail.com>, 2009.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: zaz 0.2.9\n"
+"Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
+"POT-Creation-Date: 2009-08-25 23:14+0100\n"
+"PO-Revision-Date: 2009-08-25 21:05+0100\n"
+"Last-Translator: mal1ce <remigiusz.dybka@gmail.com>\n"
+"Language-Team: Polish\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
+"|| n%100>=20) ? 1 : 2);\n"
+
+#: src/game.cpp:556
+msgid "Extra Life !"
+msgstr "Dodatkowe życie!"
+
+#: src/game.cpp:625
+#, c-format
+msgid "Time Bonus ! (%d sec * %d = %d)"
+msgstr "Bonus czasowy ! (%d sek * %d = %d)"
+
+#: src/mainmenu.cpp:31
+msgid "Start game"
+msgstr "Start gry"
+
+#: src/mainmenu.cpp:32
+msgid "Options"
+msgstr "Opcje"
+
+#: src/mainmenu.cpp:33
+msgid "Credits"
+msgstr "Zasługi"
+
+#: src/mainmenu.cpp:34
+msgid "Exit"
+msgstr "Wyjście"
+
+#: src/mainmenu.cpp:48
+msgid "Resolution"
+msgstr "Rozdzielczość"
+
+#: src/mainmenu.cpp:49
+msgid "Fullscreen"
+msgstr "Pełny ekran"
+
+#: src/mainmenu.cpp:50
+msgid "Show FPS"
+msgstr "Pokazuj ilość klatek"
+
+#: src/mainmenu.cpp:51
+msgid "Mouse sensivity"
+msgstr "Czułość myszki"
+
+#: src/mainmenu.cpp:52
+msgid "SFX volume"
+msgstr "Gł. dźwięków"
+
+#: src/mainmenu.cpp:53
+msgid "Music volume"
+msgstr "Gł. muzyki"
+
+#: src/mainmenu.cpp:54 src/gameloop.cpp:69
+msgid "Back to main menu"
+msgstr "Powrót do menu głównego"
+
+#: src/mainmenu.cpp:58 src/mainmenu.cpp:62
+msgid "Back"
+msgstr "Powrót"
+
+#: src/mainmenu.cpp:395
+msgid "Hall of Fame"
+msgstr "Najlepsze wyniki"
+
+#: src/mainmenu.cpp:421
+msgid "code, gfx, snd & design:"
+msgstr "programowanie, grafika, dźwięk i plansze"
+
+#: src/mainmenu.cpp:422
+msgid "Remigiusz Dybka"
+msgstr ""
+
+#: src/mainmenu.cpp:423
+msgid "[remigiusz.dybka@gmail.com]"
+msgstr ""
+
+#: src/mainmenu.cpp:425
+msgid "music:"
+msgstr "muzyka:"
+
+#: src/mainmenu.cpp:426
+msgid "Nine Inch Nails"
+msgstr ""
+
+#: src/mainmenu.cpp:427
+msgid ""
+"[http://nin.com] Released under Creative Commons Attribution Non-Commercial "
+"Share Alike License"
+msgstr ""
+
+#: src/mainmenu.cpp:429
+msgid "quality assurance:"
+msgstr ""
+
+#: src/mainmenu.cpp:430
+msgid "Irena Klon & Kamil Krzyspiak"
+msgstr ""
+
+#: src/mainmenu.cpp:531
+msgid "locked"
+msgstr "zablokowane"
+
+#: src/gameloop.cpp:57 src/gameloop.cpp:63 src/gameloop.cpp:77
+msgid "End game"
+msgstr "Koniec gry"
+
+#: src/gameloop.cpp:58
+msgid "Continue"
+msgstr "Kontynuuj"
+
+#: src/gameloop.cpp:62
+msgid "Next level"
+msgstr "Następna plansza"
+
+#: src/gameloop.cpp:64 src/gameloop.cpp:71 src/gameloop.cpp:78
+msgid "View replay"
+msgstr "Pokaż powtórkę"
+
+#: src/gameloop.cpp:65 src/gameloop.cpp:72 src/gameloop.cpp:79
+msgid "Export video"
+msgstr "Eksport wideo"
+
+#: src/gameloop.cpp:70
+#, fuzzy
+msgid "Restart game"
+msgstr "Od początku"
+
+#: src/gameloop.cpp:76
+msgid "Retry level"
+msgstr "Spróbuj jeszcze raz"
+
+#: src/gameloop.cpp:474
+#, c-format
+msgid "Lives left: %d"
+msgstr "Pozostało żyć: %d"
+
+#: src/gameloop.cpp:477 src/gameloop.cpp:501
+#, c-format
+msgid "Current score: %05d"
+msgstr "Aktualny wynik: %05d"
+
+#: src/gameloop.cpp:485
+msgid "Game paused"
+msgstr "Pauza"
+
+#: src/gameloop.cpp:498
+msgid "Level cleared"
+msgstr "Koniec planszy"
+
+#: src/gameloop.cpp:512
+msgid "Game Over"
+msgstr "Koniec gry"
+
+#: src/gameloop.cpp:518
+#, c-format
+msgid "Score: %05d"
+msgstr "Wynik: %05d"
+
+#: src/gameloop.cpp:526
+msgid "Congratulations !!! You just pwned"
+msgstr "Gratulacje !!! Właśnie rozwaliłeś grę"
+
+#: src/gameloop.cpp:551
+msgid "You have a new hi score"
+msgstr "Masz nowy wynik na listę"
+
+#: src/gameloop.cpp:552
+msgid "please enter your name"
+msgstr "wpisz imię"

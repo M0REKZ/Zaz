@@ -13,6 +13,10 @@ AM_CFLAGS =\
 	 -g
 
 
+datadir = @datadir@
+localedir = $(datadir)/locale
+DEFS = -DLOCALEDIR=\"$(localedir)\" @DEFS@
+
 bin_PROGRAMS = zaz
 
 zaz_SOURCES = \
@@ -63,6 +67,5 @@ zaz_SOURCES = \
 
 zaz_LDFLAGS = 
 
-zaz_LDADD = $(ZAZ_LIBS)
-
+zaz_LDADD = $(ZAZ_LIBS) @LIBINTL@
 

@@ -1,0 +1,203 @@
+# translation of es.po to español
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+#
+# Miriam Ruiz <miriam@debian.org>, 2009.
+msgid ""
+msgstr ""
+"Project-Id-Version: es\n"
+"Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
+"POT-Creation-Date: 2009-08-25 23:14+0100\n"
+"PO-Revision-Date: 2009-08-25 01:04+0200\n"
+"Last-Translator: Miriam Ruiz <miriam@debian.org>\n"
+"Language-Team: español <es@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: KBabel 1.11.4\n"
+"Plural-Forms:  nplurals=2; plural=(n != 1);\n"
+
+#: src/game.cpp:556
+msgid "Extra Life !"
+msgstr ""
+
+#: src/game.cpp:625
+#, c-format
+msgid "Time Bonus ! (%d sec * %d = %d)"
+msgstr ""
+
+#: src/mainmenu.cpp:31
+msgid "Start game"
+msgstr "Comenzar el juego"
+
+#: src/mainmenu.cpp:32
+msgid "Options"
+msgstr "Opciones"
+
+#: src/mainmenu.cpp:33
+msgid "Credits"
+msgstr "Créditos"
+
+#: src/mainmenu.cpp:34
+msgid "Exit"
+msgstr "Salir"
+
+#: src/mainmenu.cpp:48
+msgid "Resolution"
+msgstr "Resolución"
+
+#: src/mainmenu.cpp:49
+msgid "Fullscreen"
+msgstr "Pantalla completa"
+
+#: src/mainmenu.cpp:50
+msgid "Show FPS"
+msgstr "Mostrar FPS"
+
+#: src/mainmenu.cpp:51
+msgid "Mouse sensivity"
+msgstr "Sensib. ratón"
+
+#: src/mainmenu.cpp:52
+msgid "SFX volume"
+msgstr "Vol. de sonidos"
+
+#: src/mainmenu.cpp:53
+msgid "Music volume"
+msgstr "Vol. de música"
+
+#: src/mainmenu.cpp:54 src/gameloop.cpp:69
+msgid "Back to main menu"
+msgstr "Volver al menú principal"
+
+#: src/mainmenu.cpp:58 src/mainmenu.cpp:62
+msgid "Back"
+msgstr "Volver"
+
+#: src/mainmenu.cpp:395
+msgid "Hall of Fame"
+msgstr "Mejores"
+
+#: src/mainmenu.cpp:421
+msgid "code, gfx, snd & design:"
+msgstr "código, gráficos, sonido y diseño"
+
+#: src/mainmenu.cpp:422
+msgid "Remigiusz Dybka"
+msgstr ""
+
+#: src/mainmenu.cpp:423
+msgid "[remigiusz.dybka@gmail.com]"
+msgstr ""
+
+#: src/mainmenu.cpp:425
+msgid "music:"
+msgstr "música"
+
+#: src/mainmenu.cpp:426
+msgid "Nine Inch Nails"
+msgstr ""
+
+#: src/mainmenu.cpp:427
+msgid ""
+"[http://nin.com] Released under Creative Commons Attribution Non-Commercial "
+"Share Alike License"
+msgstr ""
+"[http://nin.com] Publicado bajo la licencia Creative Commons Reconocimiento-"
+"No comercial-Compartir bajo la misma licencia"
+
+#: src/mainmenu.cpp:429
+msgid "quality assurance:"
+msgstr ""
+
+#: src/mainmenu.cpp:430
+msgid "Irena Klon & Kamil Krzyspiak"
+msgstr ""
+
+#: src/mainmenu.cpp:531
+msgid "locked"
+msgstr ""
+
+#: src/gameloop.cpp:57 src/gameloop.cpp:63 src/gameloop.cpp:77
+msgid "End game"
+msgstr "Terminar el juego"
+
+#: src/gameloop.cpp:58
+msgid "Continue"
+msgstr "Continuar"
+
+#: src/gameloop.cpp:62
+msgid "Next level"
+msgstr "Siguiente nivel"
+
+#: src/gameloop.cpp:64 src/gameloop.cpp:71 src/gameloop.cpp:78
+msgid "View replay"
+msgstr "Ver repetición"
+
+#: src/gameloop.cpp:65 src/gameloop.cpp:72 src/gameloop.cpp:79
+msgid "Export video"
+msgstr "Exportar vídeo"
+
+#: src/gameloop.cpp:70
+msgid "Restart game"
+msgstr "Volver a empezar"
+
+#: src/gameloop.cpp:76
+#, fuzzy
+msgid "Retry level"
+msgstr "Siguiente nivel"
+
+#: src/gameloop.cpp:474
+#, c-format
+msgid "Lives left: %d"
+msgstr ""
+
+#: src/gameloop.cpp:477 src/gameloop.cpp:501
+#, c-format
+msgid "Current score: %05d"
+msgstr "Puntuación actual: %05d"
+
+#: src/gameloop.cpp:485
+msgid "Game paused"
+msgstr "Juego parado"
+
+#: src/gameloop.cpp:498
+msgid "Level cleared"
+msgstr "Nivel superado"
+
+#: src/gameloop.cpp:512
+msgid "Game Over"
+msgstr "Fin del juego"
+
+#: src/gameloop.cpp:518
+#, c-format
+msgid "Score: %05d"
+msgstr "Puntuación: %05d"
+
+#: src/gameloop.cpp:526
+msgid "Congratulations !!! You just pwned"
+msgstr "¡¡Enhorabuena!! ¡¡Has triunfado!!"
+
+#: src/gameloop.cpp:551
+#, fuzzy
+msgid "You have a new hi score"
+msgstr "¡Cuidado! ¡ojo!"
+
+#: src/gameloop.cpp:552
+msgid "please enter your name"
+msgstr "por favor, introduce tu nombre"
+
+#~ msgid "Zatlantiz"
+#~ msgstr "Zatlántida"
+
+#~ msgid "Bendlantiz"
+#~ msgstr "Torzlántida"
+
+#~ msgid "You have been warned"
+#~ msgstr "¡Cuidado! ¡ojo!"
+
+#~ msgid "Double D"
+#~ msgstr "Doble D"
+
+#~ msgid "SuperZaz"
+#~ msgstr "Super Zaz"

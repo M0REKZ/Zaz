@@ -298,6 +298,7 @@ void GameLoop::Logic(ulong frame)
                         hiScores.SubmitHiScore(HiScoreEntry(score, editor.txt, level->name));
                         settings->set("lastHighscoreName", editor.txt);
                         hiScore = false;
+						SDL_EnableUNICODE(SDL_DISABLE);
                     }
             }
 
@@ -388,7 +389,10 @@ void GameLoop::Logic(ulong frame)
                     gameOver = true;
                     pwned = true;
                     if (hiScores.GoodEnough (score))
+					{
                         hiScore = true;
+						SDL_EnableUNICODE(SDL_ENABLE);
+					}
                 }
                 GenScreenShotTexture();
                 GLSetup();
@@ -410,7 +414,10 @@ void GameLoop::Logic(ulong frame)
 
                 gameOver = true;
                 if (hiScores.GoodEnough (score))
-                    hiScore = true;
+				{
+					SDL_EnableUNICODE(SDL_ENABLE);
+					hiScore = true;
+				}
 
                 livesLeft = nLives;
                 recording = tempRecording.str();

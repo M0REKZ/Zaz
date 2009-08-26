@@ -100,7 +100,7 @@ void LineEditor::Logic(FrameEvents events)
             if (*i == SDLK_BACKSPACE)
                 txt = txt.substr(0, txt.size() - 1);
 
-            if (*i >= SDLK_a && *i <= SDLK_z) // add a char
+			if (*i >= SDLK_a && *i <= SDLK_z) // add a char
             {
                 c = (*i - SDLK_a) + (shift?'A':'a');
             }
@@ -110,12 +110,8 @@ void LineEditor::Logic(FrameEvents events)
                 c = (*i - SDLK_0) + '0';
             }
 
-
-
             if (*i == SDLK_SPACE)
                 c = ' ';
-
-
         }
 
         if (c != 0)

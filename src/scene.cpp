@@ -297,6 +297,7 @@ namespace Scenes
             case SDL_KEYDOWN:
                 ev.keyDown.push_back(event.key.keysym.sym);
                 ev.empty = false;
+				ev.unicode.push_back(event.key.keysym.unicode);
                 break;
             case SDL_KEYUP:
                 ev.keyUp.push_back(event.key.keysym.sym);

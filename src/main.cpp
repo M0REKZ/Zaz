@@ -45,10 +45,12 @@ int main (int argc, char *argv[])
     char *editorPhilename = 0;
     char *testplayPhilename = 0;
 
+#ifdef ENABLE_NLS
     setlocale(LC_CTYPE, "");
     setlocale(LC_MESSAGES, "");
     bindtextdomain(PACKAGE, LOCALEDIR);
     textdomain(PACKAGE);
+#endif
 
     if (argc > 1)
     {

@@ -31,6 +31,7 @@ namespace Scenes
             FrameEvents(vector<SDLKey>kup, vector<SDLKey>kdn, double mx, double my, int relmx, int relmy, bool bup[], bool bdn[]);
             FrameEvents();
 
+			vector<Uint16>unicode;
             vector<SDLKey>keyUp;
             vector<SDLKey>keyDown;
             double mouseX, mouseY;

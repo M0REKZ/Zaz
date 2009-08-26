@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: es\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2009-08-25 23:14+0100\n"
+"POT-Creation-Date: 2009-08-26 01:10+0100\n"
 "PO-Revision-Date: 2009-08-25 01:04+0200\n"
 "Last-Translator: Miriam Ruiz <miriam@debian.org>\n"
 "Language-Team: español <es@li.org>\n"
@@ -186,6 +186,10 @@ msgstr "¡Cuidado! ¡ojo!"
 #: src/gameloop.cpp:552
 msgid "please enter your name"
 msgstr "por favor, introduce tu nombre"
+
+#: src/scene.cpp:236
+msgid "Exporting video [press ESC to cancel]"
+msgstr ""
 
 #~ msgid "Zatlantiz"
 #~ msgstr "Zatlántida"

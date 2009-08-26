@@ -232,10 +232,18 @@ namespace Scenes
                     exportedFrame++;
 
                     // add progress before showing the buffer
-                    char msg[] = "Exporting video [press ESC to cancel]";
+                    char msg[256];
+                    sprintf(msg, "%s", _("Exporting video [press ESC to cancel]"));
+                    glLoadIdentity( );
+                    FTBBox b = font->BBox(msg);
+                    double tw = b.Upper().X() / 7;
 
-                    FTBBox b = font2->BBox(msg);
-                    font2->Render(msg, -1, FTPoint((surface->w - b.Upper().X()) / 2, (surface->h - b.Lower().Y()) / 2));
+                    glTranslated((100 - tw) / 2, 40, 50);
+                    glScaled(1.0/7.0, 1.0/7.0, 1.0/7.0);
+
+                    glColor3f(1.0f, 1.0f, 1.0f);
+                    glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
+                    font->Render(msg);
                     SDL_GL_SwapBuffers();
                     rfpsc++;
                 }

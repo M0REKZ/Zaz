@@ -50,8 +50,10 @@ struct Level
     void Save();
     void LoadData(string philename);
     void NewLevel();
-
-
 };
+
+/*
+_("ZazTrlasldk")
+*/
 
 #endif //__LEVEL_H__

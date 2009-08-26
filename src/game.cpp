@@ -583,7 +583,7 @@ void Game::Render(ulong frame)
             glLoadIdentity( );
             glPushMatrix();
 
-            FTBBox b = font3->BBox(level.name.c_str());
+            FTBBox b = font->BBox(gettext(level.name.c_str()));
             double tw = b.Upper().X() / 5;
 
             glTranslated((100 - tw) / 2, 50, 50);
@@ -598,7 +598,7 @@ void Game::Render(ulong frame)
             glColor4d(1.0, 1.0, 1.0, alpha);
 
             glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
-            font3->Render(level.name.c_str());
+            font->Render(gettext(level.name.c_str()));
             glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
 
             glPopMatrix();

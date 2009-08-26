@@ -515,13 +515,13 @@ void MainMenu::Render(ulong frame)
             double size = 0.08;
             glLoadIdentity( );
             glColor4d(1.0, 1.0, 1.0, 1);
-            FTBBox b = font->BBox(levels[f].lev.name.c_str());
+            FTBBox b = font->BBox(gettext(levels[f].lev.name.c_str()));
             double txtw = b.Upper().X() / (1.0 / size);
             glTranslated((xx * tw + spc) + (tw / 2) - (txtw / 2) + xmv, 16, 5);
             glScaled(size, size, size);
 
             glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
-            font->Render(levels[f].lev.name.c_str());
+            font->Render(gettext(levels[f].lev.name.c_str()));
             glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
 
             if (levels[f].locked)

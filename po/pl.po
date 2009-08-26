@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zaz 0.2.9\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2009-08-25 23:14+0100\n"
+"POT-Creation-Date: 2009-08-26 01:10+0100\n"
 "PO-Revision-Date: 2009-08-25 21:05+0100\n"
 "Last-Translator: mal1ce <remigiusz.dybka@gmail.com>\n"
 "Language-Team: Polish\n"
@@ -106,7 +106,7 @@ msgstr ""
 
 #: src/mainmenu.cpp:429
 msgid "quality assurance:"
-msgstr ""
+msgstr "kontrola jakości"
 
 #: src/mainmenu.cpp:430
 msgid "Irena Klon & Kamil Krzyspiak"
@@ -114,7 +114,7 @@ msgstr ""
 
 #: src/mainmenu.cpp:531
 msgid "locked"
-msgstr "zablokowane"
+msgstr "blokada"
 
 #: src/gameloop.cpp:57 src/gameloop.cpp:63 src/gameloop.cpp:77
 msgid "End game"
@@ -183,3 +183,7 @@ msgstr "Masz nowy wynik na listę"
 #: src/gameloop.cpp:552
 msgid "please enter your name"
 msgstr "wpisz imię"
+
+#: src/scene.cpp:236
+msgid "Exporting video [press ESC to cancel]"
+msgstr "Eksportuję wideo [naciśnij ESC by przerwać]"

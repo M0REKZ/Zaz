@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zaz 0.2.9\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2009-08-25 23:14+0100\n"
+"POT-Creation-Date: 2009-08-26 01:10+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -180,4 +180,8 @@ msgstr ""
 
 #: src/gameloop.cpp:552
 msgid "please enter your name"
+msgstr ""
+
+#: src/scene.cpp:236
+msgid "Exporting video [press ESC to cancel]"
 msgstr ""

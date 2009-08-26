@@ -24,6 +24,7 @@ shared_DATA = \
 	mus2.ogg\
 	mus3.ogg\
 	mus4.ogg\
+	mus5.ogg\
 	pull.ogg\
 	push.ogg\
 	ouch.ogg\

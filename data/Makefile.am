@@ -35,6 +35,7 @@ shared_DATA = \
 	extralife.ogg\
 	timebonus.wav\
 	menu.lvl\
+	levels.list\
 	level1.lvl\
 	level1.png\
 	level1_thumb.png\

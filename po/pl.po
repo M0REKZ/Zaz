@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zaz 0.2.9\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2009-08-26 01:10+0100\n"
+"POT-Creation-Date: 2009-08-26 02:02+0100\n"
 "PO-Revision-Date: 2009-08-25 21:05+0100\n"
 "Last-Translator: mal1ce <remigiusz.dybka@gmail.com>\n"
 "Language-Team: Polish\n"
@@ -112,7 +112,7 @@ msgstr "kontrola jakości"
 msgid "Irena Klon & Kamil Krzyspiak"
 msgstr ""
 
-#: src/mainmenu.cpp:531
+#: src/mainmenu.cpp:534
 msgid "locked"
 msgstr "blokada"
 
@@ -187,3 +187,43 @@ msgstr "wpisz imię"
 #: src/scene.cpp:236
 msgid "Exporting video [press ESC to cancel]"
 msgstr "Eksportuję wideo [naciśnij ESC by przerwać]"
+
+#: data/levels.list:1
+msgid "Zatlantiz"
+msgstr "Zatlantyda"
+
+#: data/levels.list:2
+msgid "Zuza"
+msgstr ""
+
+#: data/levels.list:3
+msgid "Bendlantiz"
+msgstr "Zgjętlantyda"
+
+#: data/levels.list:4
+msgid "You have been warned"
+msgstr "Dostałeś ostrzeżenie"
+
+#: data/levels.list:5
+msgid "Double D"
+msgstr "Podwójne D"
+
+#: data/levels.list:6
+msgid "SuperZaz"
+msgstr "Super Zaz"
+
+#: data/levels.list:7
+msgid "Bacteria"
+msgstr "Bakterie"
+
+#: data/levels.list:8
+msgid "Midnight Queen"
+msgstr "Królowa Północy"
+
+#: data/levels.list:9
+msgid "Joker"
+msgstr "Dżoker"
+
+#: data/levels.list:10
+msgid "The Three Dragonz"
+msgstr "Trzy Smoki"

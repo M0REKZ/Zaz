@@ -4,3 +4,4 @@ src/mainmenu.cpp
 src/gameloop.cpp
 src/main.cpp
 src/scene.cpp
+data/levels.list

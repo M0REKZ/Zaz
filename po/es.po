@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: es\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2009-08-26 01:10+0100\n"
+"POT-Creation-Date: 2009-08-26 02:02+0100\n"
 "PO-Revision-Date: 2009-08-25 01:04+0200\n"
 "Last-Translator: Miriam Ruiz <miriam@debian.org>\n"
 "Language-Team: español <es@li.org>\n"
@@ -114,7 +114,7 @@ msgstr ""
 msgid "Irena Klon & Kamil Krzyspiak"
 msgstr ""
 
-#: src/mainmenu.cpp:531
+#: src/mainmenu.cpp:534
 msgid "locked"
 msgstr ""
 
@@ -191,17 +191,42 @@ msgstr "por favor, introduce tu nombre"
 msgid "Exporting video [press ESC to cancel]"
 msgstr ""
 
-#~ msgid "Zatlantiz"
-#~ msgstr "Zatlántida"
+#: data/levels.list:1
+msgid "Zatlantiz"
+msgstr "Zatlántida"
 
-#~ msgid "Bendlantiz"
-#~ msgstr "Torzlántida"
+#: data/levels.list:2
+msgid "Zuza"
+msgstr ""
 
-#~ msgid "You have been warned"
-#~ msgstr "¡Cuidado! ¡ojo!"
+#: data/levels.list:3
+msgid "Bendlantiz"
+msgstr "Torzlántida"
 
-#~ msgid "Double D"
-#~ msgstr "Doble D"
+#: data/levels.list:4
+msgid "You have been warned"
+msgstr "¡Cuidado! ¡ojo!"
 
-#~ msgid "SuperZaz"
-#~ msgstr "Super Zaz"
+#: data/levels.list:5
+msgid "Double D"
+msgstr "Doble D"
+
+#: data/levels.list:6
+msgid "SuperZaz"
+msgstr "Super Zaz"
+
+#: data/levels.list:7
+msgid "Bacteria"
+msgstr ""
+
+#: data/levels.list:8
+msgid "Midnight Queen"
+msgstr ""
+
+#: data/levels.list:9
+msgid "Joker"
+msgstr ""
+
+#: data/levels.list:10
+msgid "The Three Dragonz"
+msgstr ""

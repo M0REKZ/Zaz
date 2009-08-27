@@ -21,8 +21,8 @@
 #include "editor.h"
 #include "textureloader.h"
 
-Editor::Editor(Scenes::Settings *settings, SDL_Surface *surf, Level &level, uint fps)
-        : Scene(settings, surf, fps), level(level), mx(0), my(0), msgTime(0),
+Editor::Editor(SDL_Surface *surf, Level &level, uint fps)
+        : Scene(surf, fps), level(level), mx(0), my(0), msgTime(0),
         selectedPoint(-1), hoverPoint(-1), selPointIsControl(false), hoverPointIsControl(false),
         hoverPointIsInvertedControl(false), grab(false), snap(false), showHelp(false)
 {
@@ -416,7 +416,7 @@ void Editor::Logic(ulong frame)
 
                 if (*i == SDLK_SPACE)
                 {
-                    Game game(settings, surface, level, 0, 0, 0, 0, true);
+                    Game game(surface, level, 0, 0, 0, 0, true);
                     game.Run();
                     GLSetup();
                     SDL_ShowCursor(SDL_ENABLE);
@@ -426,7 +426,7 @@ void Editor::Logic(ulong frame)
 
                 if ((*i == SDLK_RETURN) || (*i == SDLK_KP_ENTER))
                 {
-                    Game game(settings, surface, level, 0, (uint)time(0), 5, 0, false);
+                    Game game(surface, level, 0, (uint)time(0), 5, 0, false);
                     game.Run();
                     GLSetup();
                     SDL_ShowCursor(SDL_ENABLE);

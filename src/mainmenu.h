@@ -98,7 +98,7 @@ class MainMenu : public Scenes::Scene
         int browserSelectedLevel;
 
     public:
-        MainMenu(Scenes::Settings *settings, SDL_Surface *surf, uint fps = Scenes::DEFAULT_FPS);
+        MainMenu(SDL_Surface *surf, uint fps = Scenes::DEFAULT_FPS);
         ~MainMenu();
         void GLSetup();
         void Render(ulong frame);

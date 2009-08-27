@@ -49,14 +49,14 @@ extern int musicVol;
 class Game : public Scene
 {
         friend class GameLoop;
-
+		friend class MainMenu;
+	
         static const int levelNameDisplayTimeout=500;
         static const int waitAfterFinished=300;
         static const int pointsForNewLife = 10000;
         static const int extraLifeDisplayTimeout=250;
         static const int timeBonusScorePerSecond = 50;
 
-        Settings *settings;
         SDL_Surface *surface;
         void CleanupSounds();
 
@@ -86,7 +86,7 @@ class Game : public Scene
 
         bool editor;
         bool ownTextures;
-        const string getRandomMusic();
+        static const string getRandomMusic();
 
         uint lives;
 
@@ -100,7 +100,7 @@ class Game : public Scene
         int timeBonusSecondsAdded;
 
     public:
-        Game(Scenes::Settings *settings, SDL_Surface *surf,  Level &level, GLuint *textures, uint randomSeed, uint lives, int score = 0, bool fromEditor = false);
+        Game(SDL_Surface *surf,  Level &level, GLuint *textures, uint randomSeed, uint lives, int score = 0, bool fromEditor = false);
         ~Game();
         void Render(ulong frame);
         void Logic(ulong frame);

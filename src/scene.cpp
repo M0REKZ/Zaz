@@ -29,15 +29,14 @@ namespace Scenes
 {
     Mixer *Scene::mixer = NULL;
 
-    Scene::Scene(Settings *settings, SDL_Surface *surf, uint fps)
+    Scene::Scene(SDL_Surface *surf, uint fps)
     {
-        this->settings = settings;
         surface = surf;
         desiredFPS = fps;
         quit = resync = false;
         logicInputFrame = 0;
         renderframedecimator = 1;
-        show_fps = settings->getb("showFps", false);
+        show_fps = settings.getb("showFps", false);
         owns_mixer = false;
         restartFromFrame = 0;
         screenshotRequested = false;

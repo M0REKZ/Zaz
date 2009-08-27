@@ -58,7 +58,7 @@ class Editor : public Scenes::Scene
         const char *StatusLine();
 
     public:
-        Editor(Scenes::Settings *settings, SDL_Surface *surf, Level &level, uint fps = 100);
+        Editor(SDL_Surface *surf, Level &level, uint fps = 100);
         ~Editor();
         void Render(ulong frame);
         void Logic(ulong frame);

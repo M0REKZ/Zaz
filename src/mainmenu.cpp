@@ -22,11 +22,11 @@
 #include "sample.h"
 #include "gameloop.h"
 
-MainMenu::MainMenu(Scenes::Settings *settings, SDL_Surface *surf, uint fps)
-        :Scenes::Scene(settings, surf, fps), currentMenu(&startMenu),
-        menuLev(settings->getCFilename("menu"), true), nBallPaths(menuLev.paths.size() - 1), music(NULL),
-        renderHiscores(true), showCredits(false), showBrowser(false), oldFullscreen(settings->getb("fullscreen", false)),
-        oldRes(settings->get("resolution", "")), startup(true), browserSelectedLevel(-1)
+MainMenu::MainMenu(SDL_Surface *surf, uint fps)
+        :Scenes::Scene(surf, fps), currentMenu(&startMenu),
+        menuLev(settings.getCFilename("menu"), true), nBallPaths(menuLev.paths.size() - 1), music(NULL),
+        renderHiscores(true), showCredits(false), showBrowser(false), oldFullscreen(settings.getb("fullscreen", false)),
+        oldRes(settings.get("resolution", "")), startup(true), browserSelectedLevel(-1)
 {
     startMenu.Add(new GenericMenuItem(_("Start game"), startMenuStartHandler, this));
     startMenu.Add(new GenericMenuItem(_("Options"), startMenuOptionsHandler, this));
@@ -45,12 +45,12 @@ MainMenu::MainMenu(Scenes::Settings *settings, SDL_Surface *surf, uint fps)
         resolutions.push_back(sm.str());
     }
 
-    optionsMenu.Add(new OptionMenuItem(_("Resolution"), resolutions, settings, "resolution"));
-    optionsMenu.Add(new BooleanMenuItem(_("Fullscreen"), settings, "fullscreen"));
-    optionsMenu.Add(new BooleanMenuItem(_("Show FPS"), settings, "showFps"));
-    optionsMenu.Add(new ValueMenuItem(_("Mouse sensivity"), 1, 10, settings, "mouseSensivity"));
-    optionsMenu.Add(new ValueMenuItem(_("SFX volume"), 0, 100, settings, "sfxVolume"));
-    optionsMenu.Add(new ValueMenuItem(_("Music volume"), 0, 100, settings, "musicVolume"));
+    optionsMenu.Add(new OptionMenuItem(_("Resolution"), resolutions, &settings, "resolution"));
+    optionsMenu.Add(new BooleanMenuItem(_("Fullscreen"), &settings, "fullscreen"));
+    optionsMenu.Add(new BooleanMenuItem(_("Show FPS"), &settings, "showFps"));
+    optionsMenu.Add(new ValueMenuItem(_("Mouse sensivity"), 1, 10, &settings, "mouseSensivity"));
+    optionsMenu.Add(new ValueMenuItem(_("SFX volume"), 0, 100, &settings, "sfxVolume"));
+    optionsMenu.Add(new ValueMenuItem(_("Music volume"), 0, 100, &settings, "musicVolume"));
     optionsMenu.Add(new GenericMenuItem(_("Back to main menu"), optionsMenuBackHandler, this));
 
     optionsMenu.SetDimensions(55, 45, 60);
@@ -126,10 +126,10 @@ void MainMenu::LoadTextures()
         std::stringstream ss;
         ss << "level" << f << ".lvl";
 
-        std::ifstream inph(settings->getCFilename(ss.str()));
+        std::ifstream inph(settings.getCFilename(ss.str()));
         if (inph)
         {
-            levels.push_back(settings->getCFilename(ss.str()));
+            levels.push_back(settings.getCFilename(ss.str()));
             ++f;
         }
         else
@@ -194,7 +194,7 @@ void MainMenu::LoadTextures()
             setname = setname.substr(setname.find_last_of(SEPARATOR) + 1);
             setname += "_completed";
 
-            if (settings->getb(setname, false))
+            if (settings.getb(setname, false))
             {
                 levels[f+1].locked = false;
             }
@@ -212,7 +212,7 @@ void MainMenu::LoadTextures()
 
 void MainMenu::StartMusic()
 {
-    music = (Scenes::Sample *)new Scenes::StreamingOggSample("mus1.ogg");
+    music = (Scenes::Sample *)new Scenes::StreamingOggSample(Game::getRandomMusic());
     mixer->EnqueueSample(music, 100, 0, true);
 }
 
@@ -248,10 +248,10 @@ void optionsMenuBackHandler(void *ptr)
 
     wantReinit = false;
 
-    if (((MainMenu*)ptr)->oldFullscreen != ((MainMenu*)ptr)->settings->getb("fullscreen", false))
+    if (((MainMenu*)ptr)->oldFullscreen != settings.getb("fullscreen", false))
         wantReinit = true;
 
-    if (((MainMenu*)ptr)->oldRes != ((MainMenu*)ptr)->settings->get("resolution", ""))
+    if (((MainMenu*)ptr)->oldRes != settings.get("resolution", ""))
         wantReinit = true;
 
     if (wantReinit)
@@ -260,8 +260,8 @@ void optionsMenuBackHandler(void *ptr)
 
 void startMenuOptionsHandler(void *ptr)
 {
-    ((MainMenu*)ptr)->oldFullscreen = ((MainMenu*)ptr)->settings->getb("fullscreen", false);
-    ((MainMenu*)ptr)->oldRes = ((MainMenu*)ptr)->settings->get("resolution", "");
+    ((MainMenu*)ptr)->oldFullscreen = settings.getb("fullscreen", false);
+    ((MainMenu*)ptr)->oldRes = settings.get("resolution", "");
 
     ((MainMenu*)ptr)->currentMenu = &((MainMenu*)ptr)->optionsMenu;
     ((MainMenu*)ptr)->renderHiscores = true;
@@ -602,7 +602,7 @@ void MainMenu::Logic(ulong frame)
             showBrowser = false;
 
             StopMusic();
-            GameLoop(settings, surface, ballText, browserSelectedLevel).Run();
+            GameLoop(surface, ballText, browserSelectedLevel).Run();
             resync = true;
             for (uint f = 0; f < levels.size(); f++)
             {
@@ -613,7 +613,7 @@ void MainMenu::Logic(ulong frame)
 
                 if (f < levels.size() - 1)
                 {
-                    if (settings->getb(setname, false))
+                    if (settings.getb(setname, false))
                     {
                         levels[f+1].locked = false;
                     }

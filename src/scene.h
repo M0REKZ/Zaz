@@ -68,7 +68,6 @@ namespace Scenes
             SceneMode mode;
             SDL_Surface *surface;
             bool quit;
-            Settings *settings;
             FrameEvents events;
             static Mixer *mixer;
             bool owns_mixer;
@@ -76,7 +75,7 @@ namespace Scenes
             uint desiredFPS;
 
         public:
-            Scene(Settings *settings, SDL_Surface *surf, uint fps = DEFAULT_FPS);
+            Scene(SDL_Surface *surf, uint fps = DEFAULT_FPS);
             void Run();
             void Record(ostream &outstr, uint fromFrame);
             void Play(istream &instr);

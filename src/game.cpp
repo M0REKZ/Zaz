@@ -40,8 +40,8 @@ Mixer *mix;
 int sfxVol;
 int musicVol;
 
-Game::Game(Scenes::Settings *settings, SDL_Surface *surf, Level &level, GLuint *textures, uint randomSeed, uint lives, int score, bool fromEditor)
-        : Scene(settings, surf), settings(settings), surface(surf),
+Game::Game(SDL_Surface *surf, Level &level, GLuint *textures, uint randomSeed, uint lives, int score, bool fromEditor)
+        : Scene(surf), surface(surf),
         dying(false), randomSeed(randomSeed), randomSeedSet(false), finishCountdown(false), level(level),
         editor(fromEditor), ownTextures(false), gameOver(false), escaped(false), lives(lives), displayExtraLife(false), extraLifeLastScore(0), score(score),
         stopTimer(false), timeBonus(false), timeBonusSecondsAdded(0)
@@ -122,8 +122,8 @@ Game::Game(Scenes::Settings *settings, SDL_Surface *surf, Level &level, GLuint *
     pl = new Player(level.paths[0], ballPaths, level.loop, level.invert);
     dying = false;
 
-    sfxVol = atoi(settings->get("sfxVolume", "50").c_str());
-    musicVol = atoi(settings->get("musicVolume", "50").c_str());
+    sfxVol = atoi(settings.get("sfxVolume", "50").c_str());
+    musicVol = atoi(settings.get("musicVolume", "50").c_str());
 
     displayLevelName = true;
     levelNameDisplayTime = levelNameDisplayTimeout;
@@ -140,7 +140,7 @@ const string Game::getRandomMusic()
     {
         sprintf(phname, "mus%d.ogg", f);
 
-        ifstream inph(settings->getCFilename (phname));
+        ifstream inph(settings.getCFilename (phname));
         if (inph)
             maxM=f;
     }

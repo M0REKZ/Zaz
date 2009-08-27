@@ -169,7 +169,7 @@ int main (int argc, char *argv[])
                 if (testplayPhilename != 0)
                 {
                     Level level(settings.getCFilename(testplayPhilename));
-                    Game game(&settings, screen, level, 0, 3, 5);
+                    Game game(screen, level, 0, 3, 5);
                     game.Run();
                 }
                 else
@@ -189,13 +189,13 @@ int main (int argc, char *argv[])
                 }
 
                 Level level(editorPhilename);
-                Editor ed(&settings, screen, level);
+                Editor ed(screen, level);
                 ed.Run();
             }
 
             if (!editor && !testplay)
             {
-                MainMenu m(&settings, screen);
+                MainMenu m(screen);
                 m.Run();
             }
 

@@ -87,7 +87,7 @@ class GameLoop : public Scenes::Scene
         void CenterMsg(string msg, double y, FTFont *font);
 
     public:
-        GameLoop(Scenes::Settings *settings, SDL_Surface *surf, GLuint *gameTextures, uint startLevel, uint fps = Scenes::DEFAULT_FPS);
+        GameLoop(SDL_Surface *surf, GLuint *gameTextures, uint startLevel, uint fps = Scenes::DEFAULT_FPS);
         ~GameLoop();
         void GenScreenShotTexture();
         void GLSetup();

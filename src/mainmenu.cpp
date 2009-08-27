@@ -424,7 +424,7 @@ void MainMenu::Render(ulong frame)
 
         CenterMsg(_("music:"), 37, font, 0.08);
         CenterMsg(_("paniq"), 34.5, font, 0.1);
-        CenterMsg(_("[http://paniq.org] Released under CC BY-SA License"), 32.5, font, 0.08);
+        CenterMsg(_("[http://www.paniq.org] Released under CC BY-SA License"), 32.5, font, 0.08);
 
         CenterMsg(_("quality assurance:"), 28, font, 0.08);
         CenterMsg(_("Irena Klon & Kamil Krzyspiak"), 25.5, font, 0.1);

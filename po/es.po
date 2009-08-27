@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: es\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2009-08-27 20:58+0100\n"
+"POT-Creation-Date: 2009-08-27 21:19+0100\n"
 "PO-Revision-Date: 2009-08-25 01:04+0200\n"
 "Last-Translator: Miriam Ruiz <miriam@debian.org>\n"
 "Language-Team: español <es@li.org>\n"
@@ -99,7 +99,7 @@ msgid "paniq"
 msgstr ""
 
 #: src/mainmenu.cpp:427
-msgid "[http://paniq.org] Released under CC BY-SA License"
+msgid "[http://www.paniq.org] Released under CC BY-SA License"
 msgstr ""
 
 #: src/mainmenu.cpp:429
@@ -183,7 +183,7 @@ msgstr "¡Cuidado! ¡ojo!"
 msgid "please enter your name"
 msgstr "por favor, introduce tu nombre"
 
-#: src/scene.cpp:236
+#: src/scene.cpp:235
 msgid "Exporting video [press ESC to cancel]"
 msgstr ""
 

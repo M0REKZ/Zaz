@@ -67,7 +67,6 @@ shared_DATA = \
 	level10.png\
 	level10_thumb.png
 
-
 shareddir = \
 	$(pkgdatadir)
 

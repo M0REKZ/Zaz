@@ -370,7 +370,7 @@ void Player::Render()
         if (pickedBonus)
         {
             glLoadIdentity();
-            glTranslated(shootPoint.x, shootPoint.y, 40);
+            glTranslated(shootPoint.x, shootPoint.y, 45);
             glBindTexture(GL_TEXTURE_2D, shootBonusTex);
             glScaled(5, 5, 5);
             glBegin(GL_QUADS);
@@ -418,7 +418,7 @@ void Player::Render()
         if (pickedBonus)
         {
             glLoadIdentity();
-            glTranslated(bx, by, 40);
+            glTranslated(bx, by, 45);
             glRotated(rot, 0, 0, 1.0);
             glBindTexture(GL_TEXTURE_2D, pickedBonusTex);
             glScaled(bs, bs, bs);
@@ -441,7 +441,7 @@ void Player::Render()
     {
         glLoadIdentity();
         glLineWidth(3.0);
-        glTranslated(pts[currPt].x, pts[currPt].y, 40);
+        glTranslated(pts[currPt].x, pts[currPt].y, 30);
         glRotated(rot, 0, 0, 1.0);
         glTranslatef(0, 5, 0);
         glBegin(GL_TRIANGLES);

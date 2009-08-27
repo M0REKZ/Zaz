@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zaz 0.2.9\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2009-08-26 02:02+0100\n"
+"POT-Creation-Date: 2009-08-26 04:37+0100\n"
 "PO-Revision-Date: 2009-08-25 21:05+0100\n"
 "Last-Translator: mal1ce <remigiusz.dybka@gmail.com>\n"
 "Language-Team: Polish\n"
@@ -145,42 +145,42 @@ msgstr "Od początku"
 msgid "Retry level"
 msgstr "Spróbuj jeszcze raz"
 
-#: src/gameloop.cpp:474
+#: src/gameloop.cpp:481
 #, c-format
 msgid "Lives left: %d"
 msgstr "Pozostało żyć: %d"
 
-#: src/gameloop.cpp:477 src/gameloop.cpp:501
+#: src/gameloop.cpp:484 src/gameloop.cpp:508
 #, c-format
 msgid "Current score: %05d"
 msgstr "Aktualny wynik: %05d"
 
-#: src/gameloop.cpp:485
+#: src/gameloop.cpp:492
 msgid "Game paused"
 msgstr "Pauza"
 
-#: src/gameloop.cpp:498
+#: src/gameloop.cpp:505
 msgid "Level cleared"
 msgstr "Koniec planszy"
 
-#: src/gameloop.cpp:512
+#: src/gameloop.cpp:519
 msgid "Game Over"
 msgstr "Koniec gry"
 
-#: src/gameloop.cpp:518
+#: src/gameloop.cpp:525
 #, c-format
 msgid "Score: %05d"
 msgstr "Wynik: %05d"
 
-#: src/gameloop.cpp:526
+#: src/gameloop.cpp:533
 msgid "Congratulations !!! You just pwned"
 msgstr "Gratulacje !!! Właśnie rozwaliłeś grę"
 
-#: src/gameloop.cpp:551
+#: src/gameloop.cpp:558
 msgid "You have a new hi score"
 msgstr "Masz nowy wynik na listę"
 
-#: src/gameloop.cpp:552
+#: src/gameloop.cpp:559
 msgid "please enter your name"
 msgstr "wpisz imię"
 
@@ -194,11 +194,11 @@ msgstr "Zatlantyda"
 
 #: data/levels.list:2
 msgid "Zuza"
-msgstr ""
+msgstr "Zuźka"
 
 #: data/levels.list:3
 msgid "Bendlantiz"
-msgstr "Zgjętlantyda"
+msgstr "Zgiętlantyda"
 
 #: data/levels.list:4
 msgid "You have been warned"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: es\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2009-08-26 02:02+0100\n"
+"POT-Creation-Date: 2009-08-26 04:37+0100\n"
 "PO-Revision-Date: 2009-08-25 01:04+0200\n"
 "Last-Translator: Miriam Ruiz <miriam@debian.org>\n"
 "Language-Team: español <es@li.org>\n"
@@ -147,43 +147,43 @@ msgstr "Volver a empezar"
 msgid "Retry level"
 msgstr "Siguiente nivel"
 
-#: src/gameloop.cpp:474
+#: src/gameloop.cpp:481
 #, c-format
 msgid "Lives left: %d"
 msgstr ""
 
-#: src/gameloop.cpp:477 src/gameloop.cpp:501
+#: src/gameloop.cpp:484 src/gameloop.cpp:508
 #, c-format
 msgid "Current score: %05d"
 msgstr "Puntuación actual: %05d"
 
-#: src/gameloop.cpp:485
+#: src/gameloop.cpp:492
 msgid "Game paused"
 msgstr "Juego parado"
 
-#: src/gameloop.cpp:498
+#: src/gameloop.cpp:505
 msgid "Level cleared"
 msgstr "Nivel superado"
 
-#: src/gameloop.cpp:512
+#: src/gameloop.cpp:519
 msgid "Game Over"
 msgstr "Fin del juego"
 
-#: src/gameloop.cpp:518
+#: src/gameloop.cpp:525
 #, c-format
 msgid "Score: %05d"
 msgstr "Puntuación: %05d"
 
-#: src/gameloop.cpp:526
+#: src/gameloop.cpp:533
 msgid "Congratulations !!! You just pwned"
 msgstr "¡¡Enhorabuena!! ¡¡Has triunfado!!"
 
-#: src/gameloop.cpp:551
+#: src/gameloop.cpp:558
 #, fuzzy
 msgid "You have a new hi score"
 msgstr "¡Cuidado! ¡ojo!"
 
-#: src/gameloop.cpp:552
+#: src/gameloop.cpp:559
 msgid "please enter your name"
 msgstr "por favor, introduce tu nombre"
 

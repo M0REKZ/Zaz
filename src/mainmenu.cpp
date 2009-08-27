@@ -423,8 +423,8 @@ void MainMenu::Render(ulong frame)
         CenterMsg(_("[remigiusz.dybka@gmail.com]"), 41.5, font, 0.08);
 
         CenterMsg(_("music:"), 37, font, 0.08);
-        CenterMsg(_("Nine Inch Nails"), 34.5, font, 0.1);
-        CenterMsg(_("[http://nin.com] Released under Creative Commons Attribution Non-Commercial Share Alike License"), 32.5, font, 0.08);
+        CenterMsg(_("paniq"), 34.5, font, 0.1);
+        CenterMsg(_("[http://paniq.org] Released under CC BY-SA License"), 32.5, font, 0.08);
 
         CenterMsg(_("quality assurance:"), 28, font, 0.08);
         CenterMsg(_("Irena Klon & Kamil Krzyspiak"), 25.5, font, 0.1);

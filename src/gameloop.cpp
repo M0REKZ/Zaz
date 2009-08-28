@@ -530,7 +530,7 @@ void GameLoop::Render(ulong frame)
     if (pwned && !hiScore)
     {
         glColor3d(1.0, 1.0, 1.0);
-        CenterMsg(_("Congratulations !!! You just pwned"), 90, font3);
+        CenterMsg(_("Congratulations !!! You just pwned"), 90, font);
 
         // logo
         glLoadIdentity();

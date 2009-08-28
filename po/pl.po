@@ -68,7 +68,7 @@ msgstr "Gł. muzyki"
 
 #: src/mainmenu.cpp:54 src/gameloop.cpp:69
 msgid "Back to main menu"
-msgstr "Powrót do menu głównego"
+msgstr "Powrót do menu"
 
 #: src/mainmenu.cpp:58 src/mainmenu.cpp:62
 msgid "Back"

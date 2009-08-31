@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: es\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2009-08-27 21:19+0100\n"
-"PO-Revision-Date: 2009-08-25 01:04+0200\n"
+"POT-Creation-Date: 2009-08-31 09:25+0100\n"
+"PO-Revision-Date: 2009-08-30 16:35+0200\n"
 "Last-Translator: Miriam Ruiz <miriam@debian.org>\n"
 "Language-Team: español <es@li.org>\n"
 "MIME-Version: 1.0\n"
@@ -19,12 +19,12 @@ msgstr ""
 
 #: src/game.cpp:556
 msgid "Extra Life !"
-msgstr ""
+msgstr "¡ Vida extra !"
 
 #: src/game.cpp:625
 #, c-format
 msgid "Time Bonus ! (%d sec * %d = %d)"
-msgstr ""
+msgstr "¡ Tiempo extra ! (%d seg * %d = %d)"
 
 #: src/mainmenu.cpp:31
 msgid "Start game"
@@ -92,7 +92,7 @@ msgstr ""
 
 #: src/mainmenu.cpp:425
 msgid "music:"
-msgstr "música"
+msgstr "música:"
 
 #: src/mainmenu.cpp:426
 msgid "paniq"
@@ -112,7 +112,7 @@ msgstr ""
 
 #: src/mainmenu.cpp:534
 msgid "locked"
-msgstr ""
+msgstr "cerrado"
 
 #: src/gameloop.cpp:57 src/gameloop.cpp:63 src/gameloop.cpp:77
 msgid "End game"
@@ -139,14 +139,13 @@ msgid "Restart game"
 msgstr "Volver a empezar"
 
 #: src/gameloop.cpp:76
-#, fuzzy
 msgid "Retry level"
-msgstr "Siguiente nivel"
+msgstr "Reintentar nivel"
 
 #: src/gameloop.cpp:481
 #, c-format
 msgid "Lives left: %d"
-msgstr ""
+msgstr "Vidas restantes: %d"
 
 #: src/gameloop.cpp:484 src/gameloop.cpp:508
 #, c-format
@@ -155,7 +154,7 @@ msgstr "Puntuación actual: %05d"
 
 #: src/gameloop.cpp:492
 msgid "Game paused"
-msgstr "Juego parado"
+msgstr "Juego en pausa"
 
 #: src/gameloop.cpp:505
 msgid "Level cleared"
@@ -175,9 +174,8 @@ msgid "Congratulations !!! You just pwned"
 msgstr "¡¡Enhorabuena!! ¡¡Has triunfado!!"
 
 #: src/gameloop.cpp:558
-#, fuzzy
 msgid "You have a new hi score"
-msgstr "¡Cuidado! ¡ojo!"
+msgstr "Tienes un nuevo record"
 
 #: src/gameloop.cpp:559
 msgid "please enter your name"
@@ -193,7 +191,7 @@ msgstr "Zatlántida"
 
 #: data/levels.list:2
 msgid "Zuza"
-msgstr ""
+msgstr "Zuza"
 
 #: data/levels.list:3
 msgid "Bendlantiz"
@@ -213,19 +211,19 @@ msgstr "Super Zaz"
 
 #: data/levels.list:7
 msgid "Bacteria"
-msgstr ""
+msgstr "Bacteria"
 
 #: data/levels.list:8
 msgid "Midnight Queen"
-msgstr ""
+msgstr "Reina de la medianoche"
 
 #: data/levels.list:9
 msgid "Joker"
-msgstr ""
+msgstr "Bufón"
 
 #: data/levels.list:10
 msgid "The Three Dragonz"
-msgstr ""
+msgstr "Los tres dragones"
 
 #~ msgid ""
 #~ "[http://nin.com] Released under Creative Commons Attribution Non-"

@@ -80,7 +80,7 @@ msgstr "Najlepsze wyniki"
 
 #: src/mainmenu.cpp:421
 msgid "code, gfx, snd & design:"
-msgstr "programowanie, grafika, dźwięk i plansze"
+msgstr "programowanie, grafika, dźwięk i plansze:"
 
 #: src/mainmenu.cpp:422
 msgid "Remigiusz Dybka"
@@ -104,7 +104,7 @@ msgstr ""
 
 #: src/mainmenu.cpp:429
 msgid "quality assurance:"
-msgstr "kontrola jakości"
+msgstr "kontrola jakości:"
 
 #: src/mainmenu.cpp:430
 msgid "Irena Klon & Kamil Krzyspiak"

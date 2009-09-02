@@ -23,10 +23,18 @@ using namespace Scenes;
 
 LineEditor::LineEditor(std::string txt, double width, double y, uint maxLength)
         :txt(txt), pos(txt.size()), width(width), y(y), blinkOn(false), blinkCountdown(BLINK_RATE), shift(false),
-        maxLength(maxLength)
+        maxLength(maxLength), convdesc(iconv_open("UTF8", "UNICODE"))
 {
     if (txt.size() > maxLength)
         txt.erase(maxLength);
+
+    SDL_EnableUNICODE(SDL_ENABLE);
+}
+
+LineEditor::~LineEditor()
+{
+    SDL_EnableUNICODE(SDL_DISABLE);
+    iconv_close(convdesc);
 }
 
 void LineEditor::Render()
@@ -69,6 +77,20 @@ void LineEditor::Render()
 
 }
 
+uint LineEditor::utf8_strlen(const char *s)
+{
+    int i = 0;
+    int j = 0;
+
+    while (s[i])
+    {
+        if ((s[i] & 0xC0) != 0x80)
+            j++;
+        i++;
+    }
+    return (j);
+}
+
 void LineEditor::Logic(FrameEvents events)
 {
     blinkCountdown--;
@@ -95,12 +117,19 @@ void LineEditor::Logic(FrameEvents events)
         }
 
         char c = 0;
+        bool addchar = true;
         for (vector<SDLKey>::iterator i = events.keyDown.begin(); i != events.keyDown.end(); ++i)
         {
             if (*i == SDLK_BACKSPACE)
-                txt = txt.substr(0, txt.size() - 1);
+            {
+                if (txt[txt.size() -1] < 0)
+                    txt = txt.substr(0, txt.size() - 1);
 
-			if (*i >= SDLK_a && *i <= SDLK_z) // add a char
+                txt = txt.substr(0, txt.size() - 1);
+                addchar = false;
+            }
+
+            if (*i >= SDLK_a && *i <= SDLK_z) // add a char
             {
                 c = (*i - SDLK_a) + (shift?'A':'a');
             }
@@ -114,10 +143,38 @@ void LineEditor::Logic(FrameEvents events)
                 c = ' ';
         }
 
-        if (c != 0)
+        bool unicode_added = false;
+        if (addchar)
+            for (vector<Uint16>::iterator i = events.unicode.begin(); i != events.unicode.end(); ++i)
+            {
+                Uint16 uni = *i;
+                size_t in_left = 2;
+                size_t out_left = 2;
+                char *in_ptr = (char *)&uni;
+                char uc[3];
+                char *out_ptr = uc;
+
+                memset(uc, 0, 3);
+                int rc = iconv(convdesc, &in_ptr, &in_left, &out_ptr, &out_left);
+
+                if (rc != -1)
+                {
+                    txt.append(uc);
+                    unicode_added = true;
+                }
+            }
+
+        if (!unicode_added && c != 0)
         {
-            if (txt.size() < maxLength)
-                txt.append(&c, 1);
+            txt.append(&c, 1);
+        }
+
+        while (utf8_strlen(txt.c_str()) > maxLength)
+        {
+            if (txt[txt.size() -1] < 0)
+                txt = txt.substr(0, txt.size() - 1);
+
+            txt = txt.substr(0, txt.size() - 1);
         }
 
         pos = txt.size();

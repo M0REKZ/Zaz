@@ -22,8 +22,8 @@ namespace Scenes
 {
     FrameEvents::FrameEvents(vector<SDLKey>kup, vector<SDLKey>kdn, double mx, double my, int relmx, int relmy, bool bup[], bool bdn[])
     {
-		unicode.clear();
-		keyUp = kup;
+        unicode.clear();
+        keyUp = kup;
         keyDown = kdn;
         mouseX = mx;
         mouseY = my;

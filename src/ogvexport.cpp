@@ -14,6 +14,9 @@
 
  You should have received a copy of the GNU General Public License along
  with this program.  If not, see <http://www.gnu.org/licenses/>.
+
+ This file is based (as in cut and paste) on png2theora.c example
+ distributed with OggTheora
  */
 
 #include "common.h"
@@ -30,32 +33,33 @@ namespace Scenes
         audiosamples = 44100 / fps;
 
 
-        theora_info_init(&theora_ti);
+        th_info_init(&theora_ti);
 
-        theora_ti.width = ((width + 15) >>4)<<4;
-        theora_ti.height = ((height + 15)>>4)<<4;
-        theora_ti.frame_width = width;
-        theora_ti.frame_height = height;
-        theora_ti.offset_x = 0;
-        theora_ti.offset_y = 0;
+        theora_ti.pic_width = width;
+        theora_ti.pic_height = height;
+        theora_ti.frame_width = ((width + 15) >>4)<<4;
+        theora_ti.frame_height = ((height + 15)>>4)<<4;
+        theora_ti.pic_x = 0;
+        theora_ti.pic_y = 0;
         theora_ti.fps_numerator = fps;
         theora_ti.fps_denominator = 1;
         theora_ti.aspect_numerator = 0;
         theora_ti.aspect_denominator = 0;
-        theora_ti.colorspace = OC_CS_UNSPECIFIED;
-        theora_ti.pixelformat = OC_PF_420;
+        theora_ti.colorspace = TH_CS_UNSPECIFIED;
+        theora_ti.pixel_fmt = TH_PF_420;
         theora_ti.target_bitrate = videorate;
         theora_ti.quality = quality;
+        theora_ti.keyframe_granule_shift=6;
 
-        theora_ti.dropframes_p = 0;
-        theora_ti.quick_p = 1;
-        theora_ti.keyframe_auto_p = 1;
-        theora_ti.keyframe_frequency = 64;
-        theora_ti.keyframe_frequency_force = 64;
-        theora_ti.keyframe_data_target_bitrate = (ogg_uint32_t)(videorate * 1.5);
-        theora_ti.keyframe_mindistance = 8;
-        theora_ti.noise_sensitivity = 1;
-
+        /*        theora_ti.dropframes_p = 0;
+                theora_ti.quick_p = 1;
+                theora_ti.keyframe_auto_p = 1;
+                theora_ti.keyframe_frequency = 64;
+                theora_ti.keyframe_frequency_force = 64;
+                theora_ti.keyframe_data_target_bitrate = (ogg_uint32_t)(videorate * 1.5);
+                theora_ti.keyframe_mindistance = 8;
+                theora_ti.noise_sensitivity = 1;
+        */
         vorbis_info_init(&vi);
         if (vorbis_encode_init(&vi, 2, 44100, audiorate, audiorate, audiorate))
             ERR("Could not initialize vorbis encoder");
@@ -69,6 +73,7 @@ namespace Scenes
         OggWriteVideoFrame(1);
         OggClose();
         free(yuvbuffer);
+        th_info_clear(&theora_ti);
     }
 
     void OgvExport::FeedFrame(void *gfx, void *snd)
@@ -121,7 +126,7 @@ namespace Scenes
     {
         ogg_packet op;
         ogg_page og;
-        theora_comment tc;
+        th_comment tc;
 
         ogg_fp = fopen(pathname.c_str(), "wb");
         if (!ogg_fp)
@@ -130,33 +135,37 @@ namespace Scenes
         if (ogg_stream_init(&ogg_os_t, rand()))
             ERR(pathname + ":could not init stream");
 
-        if (theora_encode_init(&theora_td, &theora_ti))
+        if ((theora_td = th_encode_alloc(&theora_ti)) == NULL)
             ERR(pathname + ":could not init theora encoder");
 
-        theora_encode_header(&theora_td, &op);
-        ogg_stream_packetin(&ogg_os_t, &op);
-        if (ogg_stream_pageout(&ogg_os_t, &og))
-        {
-            fwrite(og.header, og.header_len, 1, ogg_fp);
-            fwrite(og.body, og.body_len, 1, ogg_fp);
-        }
-        /* libogg flushes automatically after the first header */
 
-        theora_comment_init(&tc);
-        theora_encode_comment(&tc, &op);
-        ogg_stream_packetin(&ogg_os_t, &op);
-        while (ogg_stream_pageout(&ogg_os_t, &og))
+        th_comment_init(&tc);
+        if (th_encode_flushheader(theora_td,&tc,&op)<=0)
         {
-            fwrite(og.header, og.header_len, 1, ogg_fp);
-            fwrite(og.body, og.body_len, 1, ogg_fp);
+            ERR(pathname + ":Internal Theora library error.");
         }
 
-        theora_encode_tables(&theora_td, &op);
-        ogg_stream_packetin(&ogg_os_t, &op);
-        while (ogg_stream_pageout(&ogg_os_t, &og))
+        ogg_stream_packetin(&ogg_os_t,&op);
+
+        if (ogg_stream_pageout(&ogg_os_t,&og)!=1)
         {
-            fwrite(og.header, og.header_len, 1, ogg_fp);
-            fwrite(og.body, og.body_len, 1, ogg_fp);
+            ERR(pathname + ":Internal Ogg library error.");
+        }
+
+        fwrite(og.header,1,og.header_len,ogg_fp);
+        fwrite(og.body,1,og.body_len,ogg_fp);
+
+        /* create the remaining theora headers */
+        int ret;
+        for (;;)
+        {
+            ret=th_encode_flushheader(theora_td,&tc,&op);
+            if (ret<0)
+            {
+                ERR(pathname + ":Internal Theora library error.");
+            }
+            else if (!ret)break;
+            ogg_stream_packetin(&ogg_os_t,&op);
         }
 
         // vorbis headers
@@ -204,7 +213,7 @@ namespace Scenes
         ogg_packet op;
         ogg_page og;
 
-        theora_encode_packetout(&theora_td, 1, &op);
+        th_encode_packetout(theora_td, 1, &op);
         while (ogg_stream_pageout(&ogg_os_t, &og))
         {
             fwrite(og.header, og.header_len, 1, ogg_fp);
@@ -216,8 +225,8 @@ namespace Scenes
             fwrite(og.body, og.body_len, 1, ogg_fp);
         }
 
-        theora_info_clear(&theora_ti);
-        theora_clear(&theora_td);
+        th_info_clear(&theora_ti);
+        th_encode_free(theora_td);
 
         fflush(ogg_fp);
         fclose(ogg_fp);
@@ -266,7 +275,7 @@ namespace Scenes
 
     void OgvExport::OggWriteVideoFrame(int last)
     {
-        yuv_buffer yuv_buf;
+        th_ycbcr_buffer yuv_buf;
         ogg_packet op;
         ogg_page og;
 
@@ -290,16 +299,32 @@ namespace Scenes
         yuv_u = (unsigned char *)malloc(yuv_w * yuv_h / 4);
         yuv_v = (unsigned char *)malloc(yuv_w * yuv_h / 4);
 
-        yuv_buf.y_width = yuv_w;
-        yuv_buf.y_height = yuv_h;
-        yuv_buf.y_stride = yuv_w;
-        yuv_buf.uv_width = yuv_w >> 1;
-        yuv_buf.uv_height = yuv_h >> 1;
-        yuv_buf.uv_stride = yuv_w >> 1;
-        yuv_buf.y = yuv_y;
-        yuv_buf.u = yuv_u;
-        yuv_buf.v = yuv_v;
 
+        yuv_buf[0].width = yuv_w;
+        yuv_buf[0].height = yuv_h;
+        yuv_buf[0].stride = yuv_w;
+        yuv_buf[0].data = yuv_y;
+
+        yuv_buf[1].width = yuv_w >> 1;
+        yuv_buf[1].height = yuv_h >> 1;
+        yuv_buf[1].stride = yuv_w >> 1;
+        yuv_buf[1].data = yuv_u;
+
+        yuv_buf[2].width = yuv_w >> 1;
+        yuv_buf[2].height = yuv_h >> 1;
+        yuv_buf[2].stride = yuv_w >> 1;
+        yuv_buf[2].data = yuv_v;
+        /*
+        		yuv_buf.y_width = yuv_w;
+                yuv_buf.y_height = yuv_h;
+                yuv_buf.y_stride = yuv_w;
+                yuv_buf.uv_width = yuv_w >> 1;
+                yuv_buf.uv_height = yuv_h >> 1;
+                yuv_buf.uv_stride = yuv_w >> 1;
+                yuv_buf.y = yuv_y;
+                yuv_buf.u = yuv_u;
+                yuv_buf.v = yuv_v;
+        */
         for (y = 0; y < yuv_h; y++)
         {
             for (x = 0; x < yuv_w; x++)
@@ -336,10 +361,10 @@ namespace Scenes
             }
         }
 
-        if (theora_encode_YUVin(&theora_td, &yuv_buf))
+        if (th_encode_ycbcr_in(theora_td, yuv_buf))
             ERR("Could not encode frame");
 
-        if (!theora_encode_packetout(&theora_td, last, &op))
+        if (!th_encode_packetout(theora_td, last, &op))
             ERR("could not read packets");
 
         ogg_stream_packetin(&ogg_os_t, &op);

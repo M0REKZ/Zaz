@@ -14,6 +14,9 @@
 
  You should have received a copy of the GNU General Public License along
  with this program.  If not, see <http://www.gnu.org/licenses/>.
+
+ This file is based (as in cut and paste) on png2theora.c example
+ distributed with OggTheora
  */
 
 #ifndef __OGVEXPORT_H__
@@ -22,7 +25,7 @@
 #include <cstdlib>
 #include <iostream>
 #include <ogg/ogg.h>
-#include <theora/theora.h>
+#include <theora/theoraenc.h>
 #include <vorbis/codec.h>
 #include <vorbis/vorbisenc.h>
 
@@ -40,8 +43,8 @@ namespace Scenes
             ogg_stream_state ogg_os_t;
             ogg_stream_state ogg_os_v;
 
-            theora_state theora_td;
-            theora_info theora_ti;
+            th_enc_ctx *theora_td;
+            th_info theora_ti;
             vorbis_info      vi;
             vorbis_comment   vc;
             vorbis_block     vb;

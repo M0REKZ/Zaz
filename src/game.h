@@ -49,8 +49,8 @@ extern int musicVol;
 class Game : public Scene
 {
         friend class GameLoop;
-		friend class MainMenu;
-	
+        friend class MainMenu;
+
         static const int levelNameDisplayTimeout=500;
         static const int waitAfterFinished=300;
         static const int pointsForNewLife = 10000;

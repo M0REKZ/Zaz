@@ -20,13 +20,14 @@
 #define __LINEEDITOR_H__
 
 #include "scene.h"
-
+#include <iconv.h>
 #define BLINK_RATE 50
 
 namespace Scenes
 {
     struct LineEditor
     {
+        iconv_t convdesc;
         std::string txt;
         uint pos;
         double width;
@@ -35,8 +36,9 @@ namespace Scenes
         int blinkCountdown;
         bool shift;
         uint maxLength;
-
+        uint utf8_strlen(const char *s);
         LineEditor(std::string txt, double width, double y, uint maxLength);
+        ~LineEditor();
         void Render();
         void Logic(FrameEvents events);
     };

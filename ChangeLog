@@ -1,8 +1,14 @@
+Zaz 0.3.0
+ * added unicode support in line-editor (for hiscores name)
+ * added russian translation
+ * dropped legacy theora API calls from ogvexport
+
 Zaz 0.2.9 2009-08-25
  * added internationalization
  * dropped use of font2 (the cool one) where _("strings") could be
  * fixed game start without audio
  * added polish translation
+ * added spanich translation
 
 Zaz 0.2.8 2009-08-24
  * fixed video initialization for desktops running 16bit colors

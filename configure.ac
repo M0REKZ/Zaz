@@ -13,7 +13,7 @@ AM_PROG_CC_STDC
 AC_HEADER_STDC
 AC_PROG_RANLIB
 
-PKG_CHECK_MODULES(ZAZ, [sdl vorbisfile gl theora ftgl])
+PKG_CHECK_MODULES(ZAZ, [sdl vorbisfile gl theoraenc theoradec ftgl])
 
 AC_CHECK_LIB(GLU, gluLookAt, [], AC_MSG_ERROR(no libGLU found))
 AC_CHECK_LIB(SDL_image, IMG_Load, [], AC_MSG_ERROR(no SDL_image found))

@@ -205,6 +205,13 @@ void Game::Logic(ulong frame)
                     escaped = true;
                 }
 
+                /*                if (*i == SDLK_F1)
+                                {
+                					gameOver = false;
+                					quit = true;
+                					return;
+                				}
+                */
                 if (*i == SDLK_F12)
                 {
                     time_t theTime;
@@ -247,7 +254,7 @@ void Game::Logic(ulong frame)
                     }
 
                     string exportphname = tempbuff;
-                    cout << exportphname << endl;
+//                    cout << exportphname << endl;
                     Screenshot(exportphname);
                 }
             }

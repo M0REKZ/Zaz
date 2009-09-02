@@ -581,7 +581,7 @@ void MainMenu::Logic(ulong frame)
                         currentMenu = &startMenu;
                         renderHiscores = true;
                         showBrowser = false;
-						showCredits = false;
+                        showCredits = false;
                     }
                 }
             }

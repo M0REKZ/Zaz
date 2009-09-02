@@ -21,6 +21,7 @@
 #include "gameloop.h"
 #include "mainmenu.h"
 #include "hiscores.h"
+#include "tests.h"
 #include <fstream>
 #include <vector>
 #include <sys/stat.h>
@@ -42,6 +43,7 @@ int main (int argc, char *argv[])
 {
     bool editor = false;
     bool testplay = false;
+    bool tests = false;
     char *editorPhilename = 0;
     char *testplayPhilename = 0;
 
@@ -69,6 +71,9 @@ int main (int argc, char *argv[])
         {
             testplayPhilename = argv[2];
         }
+
+        if (strcmp(argv[1], "-t") == 0)
+            tests = true;
     }
 
     // create a game directory
@@ -193,7 +198,13 @@ int main (int argc, char *argv[])
                 ed.Run();
             }
 
-            if (!editor && !testplay)
+            if (tests)
+            {
+                Tests t(screen);
+                t.Run();
+            }
+
+            if (!editor && !testplay && !tests)
             {
                 MainMenu m(screen);
                 m.Run();

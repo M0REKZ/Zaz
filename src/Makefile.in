@@ -36,7 +36,11 @@ bin_PROGRAMS = zaz$(EXEEXT)
 subdir = src
 DIST_COMMON = $(srcdir)/Makefile.am $(srcdir)/Makefile.in
 ACLOCAL_M4 = $(top_srcdir)/aclocal.m4
-am__aclocal_m4_deps = $(top_srcdir)/configure.ac
+am__aclocal_m4_deps = $(top_srcdir)/m4/gettext.m4 \
+	$(top_srcdir)/m4/iconv.m4 $(top_srcdir)/m4/lib-ld.m4 \
+	$(top_srcdir)/m4/lib-link.m4 $(top_srcdir)/m4/lib-prefix.m4 \
+	$(top_srcdir)/m4/nls.m4 $(top_srcdir)/m4/po.m4 \
+	$(top_srcdir)/m4/progtest.m4 $(top_srcdir)/configure.ac
 am__configure_deps = $(am__aclocal_m4_deps) $(CONFIGURE_DEPENDENCIES) \
 	$(ACLOCAL_M4)
 mkinstalldirs = $(install_sh) -d
@@ -52,7 +56,7 @@ am_zaz_OBJECTS = main.$(OBJEXT) audiobuffer.$(OBJEXT) mixer.$(OBJEXT) \
 	textureloader.$(OBJEXT) player.$(OBJEXT) level.$(OBJEXT) \
 	ballpath.$(OBJEXT) game.$(OBJEXT) editor.$(OBJEXT) \
 	mainmenu.$(OBJEXT) menu.$(OBJEXT) gameloop.$(OBJEXT) \
-	hiscores.$(OBJEXT) lineeditor.$(OBJEXT)
+	hiscores.$(OBJEXT) lineeditor.$(OBJEXT) tests.$(OBJEXT)
 zaz_OBJECTS = $(am_zaz_OBJECTS)
 am__DEPENDENCIES_1 =
 zaz_DEPENDENCIES = $(am__DEPENDENCIES_1)
@@ -248,7 +252,9 @@ zaz_SOURCES = \
 	hiscores.cpp \
 	lineeditor.h \
 	lineeditor.cpp \
-	gettext.h
+	gettext.h \
+	tests.h \
+	tests.cpp
 
 zaz_LDFLAGS = 
 zaz_LDADD = $(ZAZ_LIBS) @LIBINTL@
@@ -338,6 +344,7 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/scene.Po@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/settings.Po@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/streamingoggsample.Po@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/tests.Po@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/textureloader.Po@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/wavesample.Po@am__quote@
 

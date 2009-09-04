@@ -2,6 +2,13 @@ Zaz 0.3.0
  * added unicode support in line-editor (for hiscores name)
  * added russian translation
  * dropped legacy theora API calls from ogvexport
+ * added check for ftgl 2.1.3
+ * added german translation
+ 
+ * added yes/no question to finish the game
+ * added keyboard support
+ * added overlays
+ * added 2 new levels
 
 Zaz 0.2.9 2009-08-25
  * added internationalization

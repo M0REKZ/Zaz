@@ -6,7 +6,8 @@ AM_CPPFLAGS = \
 	-DPACKAGE_LOCALE_DIR=\""$(prefix)/$(DATADIRNAME)/locale"\" \
 	-DPACKAGE_SRC_DIR=\""$(srcdir)"\" \
 	-DPACKAGE_DATA_DIR=\""$(datadir)"\"\
-	-I/usr/include/freetype2
+	-I/usr/include/freetype2\
+	$(FTGL_CFLAGS)
 
 AM_CFLAGS =\
 	 -Wall\
@@ -70,5 +71,5 @@ zaz_SOURCES = \
 
 zaz_LDFLAGS = 
 
-zaz_LDADD = $(ZAZ_LIBS) @LIBINTL@
+zaz_LDADD = $(ZAZ_LIBS) $(FTGL_LIBS) @LIBINTL@
 

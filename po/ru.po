@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zaz 0.2.9\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2009-08-31 09:25+0100\n"
+"POT-Creation-Date: 2009-09-04 21:44+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Nikolay Roschupkin <nik@puppyrus.org>\n"
 "Language-Team: RUSSIA <ru@li.org>\n"
@@ -16,11 +16,11 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/game.cpp:556
+#: src/game.cpp:563
 msgid "Extra Life !"
 msgstr "Дополнительная жизнь!"
 
-#: src/game.cpp:625
+#: src/game.cpp:632
 #, c-format
 msgid "Time Bonus ! (%d sec * %d = %d)"
 msgstr "Бонус времени!(%d sec * %d = %d)"

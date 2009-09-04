@@ -36,11 +36,7 @@ bin_PROGRAMS = zaz$(EXEEXT)
 subdir = src
 DIST_COMMON = $(srcdir)/Makefile.am $(srcdir)/Makefile.in
 ACLOCAL_M4 = $(top_srcdir)/aclocal.m4
-am__aclocal_m4_deps = $(top_srcdir)/m4/gettext.m4 \
-	$(top_srcdir)/m4/iconv.m4 $(top_srcdir)/m4/lib-ld.m4 \
-	$(top_srcdir)/m4/lib-link.m4 $(top_srcdir)/m4/lib-prefix.m4 \
-	$(top_srcdir)/m4/nls.m4 $(top_srcdir)/m4/po.m4 \
-	$(top_srcdir)/m4/progtest.m4 $(top_srcdir)/configure.ac
+am__aclocal_m4_deps = $(top_srcdir)/configure.ac
 am__configure_deps = $(am__aclocal_m4_deps) $(CONFIGURE_DEPENDENCIES) \
 	$(ACLOCAL_M4)
 mkinstalldirs = $(install_sh) -d
@@ -59,7 +55,7 @@ am_zaz_OBJECTS = main.$(OBJEXT) audiobuffer.$(OBJEXT) mixer.$(OBJEXT) \
 	hiscores.$(OBJEXT) lineeditor.$(OBJEXT) tests.$(OBJEXT)
 zaz_OBJECTS = $(am_zaz_OBJECTS)
 am__DEPENDENCIES_1 =
-zaz_DEPENDENCIES = $(am__DEPENDENCIES_1)
+zaz_DEPENDENCIES = $(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1)
 zaz_LINK = $(CXXLD) $(AM_CXXFLAGS) $(CXXFLAGS) $(zaz_LDFLAGS) \
 	$(LDFLAGS) -o $@
 DEFAULT_INCLUDES = -I.@am__isrc@ -I$(top_builddir)
@@ -101,6 +97,8 @@ ECHO_N = @ECHO_N@
 ECHO_T = @ECHO_T@
 EGREP = @EGREP@
 EXEEXT = @EXEEXT@
+FTGL_CFLAGS = @FTGL_CFLAGS@
+FTGL_LIBS = @FTGL_LIBS@
 GETTEXT_MACRO_VERSION = @GETTEXT_MACRO_VERSION@
 GMSGFMT = @GMSGFMT@
 GMSGFMT_015 = @GMSGFMT_015@
@@ -202,7 +200,8 @@ AM_CPPFLAGS = \
 	-DPACKAGE_LOCALE_DIR=\""$(prefix)/$(DATADIRNAME)/locale"\" \
 	-DPACKAGE_SRC_DIR=\""$(srcdir)"\" \
 	-DPACKAGE_DATA_DIR=\""$(datadir)"\"\
-	-I/usr/include/freetype2
+	-I/usr/include/freetype2\
+	$(FTGL_CFLAGS)
 
 AM_CFLAGS = \
 	 -Wall\
@@ -257,7 +256,7 @@ zaz_SOURCES = \
 	tests.cpp
 
 zaz_LDFLAGS = 
-zaz_LDADD = $(ZAZ_LIBS) @LIBINTL@
+zaz_LDADD = $(ZAZ_LIBS) $(FTGL_LIBS) @LIBINTL@
 all: all-am
 
 .SUFFIXES:

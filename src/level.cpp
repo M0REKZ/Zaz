@@ -189,6 +189,13 @@ void Level::LoadData(string philename)
     sl.str(l);
     sl >> time;
 
+    // boundary checks
+    clamp(startFeedRate, 0.0, 10.0);
+    clamp(endFeedRate, 0.0, 10.0);
+    clamp(ballsToDraw, 1, 9999);
+    clamp(ballsFromStart, 0, 9999);
+    clamp(colors, 2, 8);
+    clamp(time, 10, 9999);
 }
 
 Level::Level(const char *philename, bool skipGfx)

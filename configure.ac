@@ -23,6 +23,15 @@ AC_CHECK_LIB(vorbisenc, vorbis_encode_init, [], AC_MSG_ERROR(no vorbisenc found)
 AC_CHECK_HEADER(GL/glu.h, [], AC_MSG_ERROR(no GL/glu.h found))
 AC_CHECK_HEADER(SDL/SDL_image.h, [], AC_MSG_ERROR(no SDL/SDL_image.h found))
 
+AC_ARG_WITH(icondir,
+	AS_HELP_STRING([--with-icondir=DIR],[icon files [DATAROOTDIR/icons]]),
+	[ with_icondir=${withval} ], [ with_icondir=${datadir}/icons ])
+AC_SUBST([icondir], [${with_icondir}])
+
+AC_ARG_WITH(applicationdir,
+	AS_HELP_STRING([--with-applicationdir=DIR],[application files [DATAROOTDIR/applications]]),
+	[ with_applicationdir=${withval} ], [ with_applicationdir=${datadir}/applications ])
+AC_SUBST([applicationdir], [${with_applicationdir}])
 
 AC_OUTPUT([ po/Makefile.in
 Makefile

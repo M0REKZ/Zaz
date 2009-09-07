@@ -1,7 +1,7 @@
-pkgdesktopdatadir = $(datadir)/applications
+pkgdesktopdatadir = $(applicationdir)
 pkgdesktopdata_DATA = zaz.desktop
 
-pkgpixmapdatadir = $(datadir)/pixmaps
+pkgpixmapdatadir = $(icondir)
 pkgpixmapdata_DATA = zaz.xpm
 
 EXTRA_DIST = \

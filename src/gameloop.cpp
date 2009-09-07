@@ -29,7 +29,8 @@
 
 GameLoop::GameLoop(SDL_Surface *surf, GLuint *gameTextures, uint startLevel, uint randomSeed)
         : Scene(surf), score(0), lastscore(0), currentLevelName(startLevel), randomSeed((uint)time(0)), gameTextures(gameTextures),
-        showMenu(false), gameOver(false), showPauseMenu(false), continueGame(false), showLifeLostMenu(false), pwned(false), hiScore(false), game(0),
+        showMenu(false), gameOver(false), showPauseMenu(false), continueGame(false), showLifeLostMenu(false), showSureQuitMenu(false),
+        pwned(false), hiScore(false), game(0),
         logoTexture(LoadTexture ("logo.png")),screenShotTexture(0), pwnedr(0), editor(settings.get("lastHighscoreName", ""), 60, 50, 16),
         livesLeft(nLives), livesLeftInReplay(nLives)
 {
@@ -80,6 +81,11 @@ GameLoop::GameLoop(SDL_Surface *surf, GLuint *gameTextures, uint startLevel, uin
 
     lifeLostMenu.SetDimensions(30, 40, 40);
 
+    sureQuitMenu.Add(new GenericMenuItem(_("No"), sureQuitMenuNoHandler, this));
+    sureQuitMenu.Add(new GenericMenuItem(_("Yes"), sureQuitMenuYesHandler, this));
+
+    sureQuitMenu.SetDimensions(30, 45, 40);
+
     pwned = false;
 
 #ifdef WIN32
@@ -96,6 +102,19 @@ void GameLoop::ClearGame()
 
         game = 0;
     }
+}
+
+void sureQuitMenuNoHandler(void *ptr)
+{
+    GameLoop *p = (GameLoop*)ptr;
+    p->showSureQuitMenu = false;
+}
+
+void sureQuitMenuYesHandler(void *ptr)
+{
+    GameLoop *p = (GameLoop*)ptr;
+    p->quit = true;
+    p->ClearGame();
 }
 
 void gameOverMenuRestartHandler(void *ptr)
@@ -212,7 +231,7 @@ void pauseMenuContinueHandler(void *ptr)
 void pauseMenuEndGameHandler(void *ptr)
 {
     GameLoop *p = (GameLoop*)ptr;
-    p->quit = true;
+    p->showSureQuitMenu = true;
 };
 
 
@@ -280,11 +299,14 @@ void GameLoop::Logic(ulong frame)
                     {
                         quit = true;
                     }
-                    else if (showPauseMenu)
+                    else if ((showPauseMenu) && (!showSureQuitMenu))
                     {
                         continueGame = true;
                         showPauseMenu = false;
                     }
+
+                    if (showSureQuitMenu)
+                        showSureQuitMenu = false;
 
                     if (hiScore)
                     {
@@ -306,20 +328,31 @@ void GameLoop::Logic(ulong frame)
         double my = vheight - (vheight * events.mouseY);
         bool click = false;
 
+        // we have to translate mouse events to local coords for the menu
+        FrameEvents tempEvents = events;
+        tempEvents.mouseX = mx;
+        tempEvents.mouseY = my;
+
         if (events.buttDown[0])
             click = true;
 
         if (showLifeLostMenu)
-            lifeLostMenu.Logic(mx, my, click);
+            lifeLostMenu.Logic(tempEvents);
 
-        if (showPauseMenu)
-            pauseMenu.Logic(mx, my, click);
+        if (showSureQuitMenu)
+        {
+            sureQuitMenu.Logic(tempEvents);
+            return;
+        }
+
+        if ((showPauseMenu) && (!showSureQuitMenu))
+            pauseMenu.Logic(tempEvents);
 
         if (showMenu)
-            nextLevelMenu.Logic(mx, my, click);
+            nextLevelMenu.Logic(tempEvents);
 
         if (gameOver)
-            gameOverMenu.Logic(mx, my, click);
+            gameOverMenu.Logic(tempEvents);
     }
 
     if (quit)
@@ -486,7 +519,16 @@ void GameLoop::Render(ulong frame)
         CenterMsg(msgscore, 45, font);
     }
 
-    if (showPauseMenu)
+    if (showSureQuitMenu)
+    {
+        sureQuitMenu.Render();
+        string msg = _("Sure you want to end game?");
+        glColor3d(1.0, 0.0, 0.0);
+
+        CenterMsg(msg, 50, font);
+    }
+
+    if ((showPauseMenu) && (!showSureQuitMenu))
     {
         pauseMenu.Render();
         string msg = _("Game paused");

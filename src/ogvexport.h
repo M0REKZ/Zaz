@@ -60,7 +60,7 @@ namespace Scenes
             void OggWriteVideoFrame(int last);
             void OggWriteAudioFrame(char *buff);
 
-            unsigned char clamp(double d)
+            unsigned char clampd(double d)
             {
                 if (d < 0)  return 0;
                 if (d > 255)  return (unsigned char)255;

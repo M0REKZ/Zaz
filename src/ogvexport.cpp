@@ -106,15 +106,15 @@ namespace Scenes
                 b = rgb[((height - 1 - y) * width * 3) + (x * 3) + 2];
 
                 /* XXX: Cringe. */
-                yuvbuffer[3 * (x + width * y) + 0] = clamp(
+                yuvbuffer[3 * (x + width * y) + 0] = clampd(
                                                          0.299 * r
                                                          + 0.587 * g
                                                          + 0.114 * b);
-                yuvbuffer[3 * (x + width * y) + 1] = clamp((0.436 * 255
+                yuvbuffer[3 * (x + width * y) + 1] = clampd((0.436 * 255
                                                      - 0.14713 * r
                                                      - 0.28886 * g
                                                      + 0.436 * b) / 0.872);
-                yuvbuffer[3 * (x + width * y) + 2] = clamp((0.615 * 255
+                yuvbuffer[3 * (x + width * y) + 2] = clampd((0.615 * 255
                                                      + 0.615 * r
                                                      - 0.51499 * g
                                                      - 0.10001 * b) / 1.230);

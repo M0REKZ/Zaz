@@ -4,12 +4,12 @@ Zaz 0.3.0
  * dropped legacy theora API calls from ogvexport
  * added check for ftgl 2.1.3
  * added german translation
+ * added boundary checks in level loading
+ * added end game confirmation
+ * added keyboard support in menus
+ * added configuration options --with-applicationdir, --with-icondir
+ * compressed all data
  
- * added yes/no question to finish the game
- * added keyboard support
- * added overlays
- * added 2 new levels
-
 Zaz 0.2.9 2009-08-25
  * added internationalization
  * dropped use of font2 (the cool one) where _("strings") could be

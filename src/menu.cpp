@@ -17,17 +17,18 @@
  */
 
 #include <iostream>
+
 #include "menu.h"
 
 #define RENDERHEIGHT 5
 
 Menu::Menu(float x, float y, float width)
-        : x(x), y(y), width(width), posCalculated(false), lastClickedItem(0)
+        : x(x), y(y), width(width), posCalculated(false), lastClickedItem(0), hoverItem(0), lmx(0.0), lmy(0.0)
 {
 };
 
 Menu::Menu()
-        : posCalculated(false)
+        : posCalculated(false), lastClickedItem(0), hoverItem(0), lmx(0.0), lmy(0.0)
 {
 
 };
@@ -81,7 +82,7 @@ void Menu::CalculatePositions()
     }
 };
 
-void Menu::Logic(double mx, double my, bool click)
+void Menu::Logic(Scenes::FrameEvents events)//double mx, double my, bool click)
 {
     if (!posCalculated)
     {
@@ -89,23 +90,76 @@ void Menu::Logic(double mx, double my, bool click)
         posCalculated = true;
     }
 
-    // fix hovers
+    double mx = events.mouseX;
+    double my = events.mouseY;
+    bool click = false;
+    bool mouseMoved = false;
+
+    if (lmx != mx)
+        mouseMoved = true;
+
+    if (lmy != my)
+        mouseMoved = true;
+
+    if (events.buttDown[0])
+    {
+        click = true;
+        mouseMoved = true;
+    }
+
+    // fix hovers triggered by mouse
+    if (mouseMoved)
+        for (uint f = 0; f < items.size(); ++f)
+        {
+            //std::cout << items[f]->x << ":" << items[f]->y << " - " << items[f]->width << ":" << items[f]->height << " --- " << mx << ":" << my << std::endl;
+
+            if ((items[f]->x < mx)
+                    && (items[f]->x + width > mx)
+                    && (items[f]->y > my)
+                    && (items[f]->y - items[f]->height < my))
+            {
+                hoverItem = f;
+            }
+        }
+
+    // fix hovers by keyboard
+    if (!events.empty)
+    {
+        if (events.keyDown.size() > 0)
+            for (vector<SDLKey>::iterator i = events.keyDown.begin(); i != events.keyDown.end(); ++i)
+            {
+                bool sendKey = true;
+
+                if (*i == SDLK_UP)
+                {
+                    sendKey = false;
+                    if (hoverItem > 0)
+                    {
+                        hoverItem--;
+                    }
+                    else hoverItem = items.size() - 1;
+                }
+
+                if (*i == SDLK_DOWN)
+                {
+                    sendKey = false;
+                    hoverItem++;
+                    if (hoverItem == items.size())
+                        hoverItem = 0;
+                }
+
+                if (sendKey)
+                    items[hoverItem]->Key(*i);
+            }
+    }
+
     for (uint f = 0; f < items.size(); ++f)
     {
-        //std::cout << items[f]->x << ":" << items[f]->y << " - " << items[f]->width << ":" << items[f]->height << " --- " << mx << ":" << my << std::endl;
-
-        if ((items[f]->x < mx)
-                && (items[f]->x + width > mx)
-                && (items[f]->y > my)
-                && (items[f]->y - items[f]->height < my))
-        {
-            items[f]->hover = true;
-        }
-        else
-        {
-            items[f]->hover = false;
-        }
+        items[f]->hover = false;
     }
+
+    if (items.size() > 0)
+        items[hoverItem]->hover = true;
 
     if (click)
     {
@@ -122,6 +176,9 @@ void Menu::Logic(double mx, double my, bool click)
             lastClickedItem = f;
         }
     }
+
+    lmx = mx;
+    lmy = my;
 };
 
 void OptionMenuItem::Render()
@@ -223,6 +280,26 @@ void ValueMenuItem::Click(float x, float y)
     settings->set(option, vs.str());
 };
 
+void ValueMenuItem::Key(SDLKey k)
+{
+    std::stringstream vs;
+
+    if (k == SDLK_RIGHT)
+        value++;
+
+    if (k == SDLK_LEFT)
+        value--;
+
+    if (value < minimum)
+        value = minimum;
+
+    if (value > maximum)
+        value = maximum;
+
+    vs << value;
+
+    settings->set(option, vs.str());
+}
 
 void GenericMenuItem::Render()
 {

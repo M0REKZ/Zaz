@@ -63,5 +63,7 @@ void Strip(string &str);
 
 #define _(string) gettext(string)
 
+#define clamp(a, b, c) if (a < b) a = b; if (a > c) a = c;
+
 #define __COMMON_H__
 #endif // __COMMON_H__

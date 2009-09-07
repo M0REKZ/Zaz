@@ -36,13 +36,20 @@ MainMenu::MainMenu(SDL_Surface *surf, uint fps)
     startMenu.SetDimensions(60, 40, 40);
 
     std::vector<std::string>resolutions;
+    std::vector<std::string>tempRes;
 
     for (uint m = 0; screenModes[m]; ++m)
     {
         stringstream sm;
         sm << screenModes[m]->w << "x" << screenModes[m]->h;
 
-        resolutions.push_back(sm.str());
+        tempRes.push_back(sm.str());
+    }
+
+    // reverse the resolutions
+    for (int m = (unsigned int)tempRes.size() - 1; m >= 0; m--)
+    {
+        resolutions.push_back(tempRes[m]);
     }
 
     optionsMenu.Add(new OptionMenuItem(_("Resolution"), resolutions, &settings, "resolution"));
@@ -594,7 +601,12 @@ void MainMenu::Logic(ulong frame)
         if (events.buttDown[0])
             click = true;
 
-        currentMenu->Logic(mx, my, click);
+        // we have to translate mouse events to local coords for the menu
+        FrameEvents tempEvents = events;
+        tempEvents.mouseX = mx;
+        tempEvents.mouseY = my;
+
+        currentMenu->Logic(tempEvents);
 
         if (showBrowser && browserSelectedLevel > -1 && click)
         {

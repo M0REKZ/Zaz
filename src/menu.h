@@ -42,6 +42,7 @@ class MenuItem
                 :hover(false) {};
         virtual void Render() = 0;
         virtual void Click(float x, float y) = 0;
+        virtual void Key(SDLKey k) {};
 };
 
 class GenericMenuItem : public MenuItem
@@ -62,6 +63,13 @@ class GenericMenuItem : public MenuItem
                 func(ptr);
         };
 
+        virtual void Key(SDLKey k)
+        {
+            if (k == SDLK_RETURN || k == SDLK_KP_ENTER)
+                if (func != NULL)
+                    func(ptr);
+        }
+
         virtual void Render();
 };
 
@@ -81,6 +89,12 @@ class BooleanMenuItem : public GenericMenuItem
             value = !value;
             settings->setb(option, value);
         };
+
+        void Key(SDLKey k)
+        {
+            if (k == SDLK_RETURN || k == SDLK_KP_ENTER || k == SDLK_SPACE)
+                Click(0, 0);
+        }
 
         void Render();
 };
@@ -110,6 +124,25 @@ class OptionMenuItem : public GenericMenuItem
             settings->set(option, values[v]);
         };
 
+        void Key(SDLKey k)
+        {
+            if (k == SDLK_RETURN || k == SDLK_KP_ENTER || k == SDLK_RIGHT)
+                Click(0,0);
+
+            if (k == SDLK_LEFT)
+            {
+                if (v > 0)
+                {
+                    v--;
+                }
+                else v = values.size() - 1;
+
+                settings->set(option, values[v]);
+            }
+
+
+        }
+
         void Render();
 };
 
@@ -128,6 +161,7 @@ class ValueMenuItem : public GenericMenuItem
                 minimum(minimum), maximum(maximum) {};
 
         void Click(float x, float y);
+        void Key(SDLKey k);
 
         void Render();
 };
@@ -136,9 +170,10 @@ class Menu
 {
         float x;
         float y;
+        double lmx, lmy;
         float width;
         const static int itemHeight = 5;
-
+        uint hoverItem;
         bool posCalculated;
 
     public:
@@ -156,7 +191,7 @@ class Menu
 
         void Add(const std::string txt);
         void Render();
-        void Logic(double mx, double my, bool click);
+        void Logic(Scenes::FrameEvents events);
         void CalculatePositions();
 };
 

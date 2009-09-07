@@ -38,6 +38,8 @@ class GameLoop : public Scenes::Scene
         friend void nextLevelMenuExportVideoHandler(void *ptr);
         friend void gameOverMenuRestartHandler(void *ptr);
         friend void lifeLostMenuRetryLevelHandler(void *ptr);
+        friend void sureQuitMenuNoHandler(void *ptr);
+        friend void sureQuitMenuYesHandler(void *ptr);
 
         static const uint nLives = 3;
         static const uint screenShotTextureSize = 512;
@@ -60,6 +62,7 @@ class GameLoop : public Scenes::Scene
         bool showPauseMenu;
         bool continueGame;
         bool showLifeLostMenu;
+        bool showSureQuitMenu;
         bool pwned;
         bool hiScore;
         Game *game;
@@ -74,6 +77,7 @@ class GameLoop : public Scenes::Scene
         Menu nextLevelMenu;
         Menu gameOverMenu;
         Menu lifeLostMenu;
+        Menu sureQuitMenu;
         LineEditor editor;
 
         stringstream tempRecording;
@@ -100,6 +104,8 @@ class GameLoop : public Scenes::Scene
         void CenterMsg();
 };
 
+void sureQuitMenuNoHandler(void *ptr);
+void sureQuitMenuYesHandler(void *ptr);
 void pauseMenuContinueHandler(void *ptr);
 void pauseMenuEndGameHandler(void *ptr);
 void nextLevelMenuNextLevelHandler(void *ptr);

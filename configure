@@ -637,6 +637,8 @@ ac_includes_default="\
 
 ac_subst_vars='LTLIBOBJS
 LIBOBJS
+applicationdir
+icondir
 FTGL_LIBS
 FTGL_CFLAGS
 ZAZ_LIBS
@@ -766,6 +768,8 @@ with_gnu_ld
 enable_rpath
 with_libiconv_prefix
 with_libintl_prefix
+with_icondir
+with_applicationdir
 '
       ac_precious_vars='build_alias
 host_alias
@@ -1429,6 +1433,9 @@ Optional Packages:
   --without-libiconv-prefix     don't search for libiconv in includedir and libdir
   --with-libintl-prefix[=DIR]  search for libintl in DIR/include and DIR/lib
   --without-libintl-prefix     don't search for libintl in includedir and libdir
+  --with-icondir=DIR      icon files DATAROOTDIR/icons
+  --with-applicationdir=DIR
+                          application files DATAROOTDIR/applications
 
 Some influential environment variables:
   CC          C compiler command
@@ -8685,6 +8692,27 @@ $as_echo "$as_me: error: no SDL/SDL_image.h found" >&2;}
 fi
 
 
+
+
+# Check whether --with-icondir was given.
+if test "${with_icondir+set}" = set; then
+  withval=$with_icondir;  with_icondir=${withval}
+else
+   with_icondir=${datadir}/icons
+fi
+
+icondir=${with_icondir}
+
+
+
+# Check whether --with-applicationdir was given.
+if test "${with_applicationdir+set}" = set; then
+  withval=$with_applicationdir;  with_applicationdir=${withval}
+else
+   with_applicationdir=${datadir}/applications
+fi
+
+applicationdir=${with_applicationdir}
 
 
 ac_config_files="$ac_config_files po/Makefile.in Makefile data/Makefile src/Makefile extra/Makefile"

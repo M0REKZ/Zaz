@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: de\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2009-09-05 09:55+0100\n"
+"POT-Creation-Date: 2009-09-13 22:19+0100\n"
 "PO-Revision-Date: 2009-09-03 16:26+0200\n"
 "Last-Translator: Frederik Schwarzer <schwarzerf@gmail.com>\n"
 "Language-Team: Frederik Schwarzer <schwarzerf@gmail.com>\n"
@@ -17,11 +17,11 @@ msgstr ""
 "X-Generator: Vim\n"
 "Plural-Forms:  nplurals=2; plural=(n != 1);\n"
 
-#: src/game.cpp:563
+#: src/game.cpp:588
 msgid "Extra Life !"
 msgstr "Zusätzliches Leben!"
 
-#: src/game.cpp:632
+#: src/game.cpp:657
 #, c-format
 msgid "Time Bonus ! (%d sec * %d = %d)"
 msgstr "Zeitbonus! (%d sek * %d = %d)"
@@ -42,75 +42,80 @@ msgstr "Credits"
 msgid "Exit"
 msgstr "Beenden"
 
-#: src/mainmenu.cpp:48
+#: src/mainmenu.cpp:55
 msgid "Resolution"
 msgstr "Auflösung"
 
-#: src/mainmenu.cpp:49
+#: src/mainmenu.cpp:56
 msgid "Fullscreen"
 msgstr "Vollbild"
 
-#: src/mainmenu.cpp:50
+#: src/mainmenu.cpp:57
 msgid "Show FPS"
 msgstr "FPS anzeigen"
 
-#: src/mainmenu.cpp:51
+#: src/mainmenu.cpp:58
 msgid "Mouse sensivity"
 msgstr "Mausgeschwindigkeit"
 
-#: src/mainmenu.cpp:52
+#: src/mainmenu.cpp:59
+#, fuzzy
+msgid "Keyb. sensivity"
+msgstr "Mausgeschwindigkeit"
+
+#: src/mainmenu.cpp:60
 msgid "SFX volume"
 msgstr "SFX-Lautstärke"
 
-#: src/mainmenu.cpp:53
+#: src/mainmenu.cpp:61
 msgid "Music volume"
 msgstr "Musiklautstärke"
 
-#: src/mainmenu.cpp:54 src/gameloop.cpp:70
+#: src/mainmenu.cpp:62 src/gameloop.cpp:70
 msgid "Back to main menu"
 msgstr "Zurück zum Hauptmenü"
 
-#: src/mainmenu.cpp:58 src/mainmenu.cpp:62
+#: src/mainmenu.cpp:66 src/mainmenu.cpp:70
 msgid "Back"
 msgstr "Zurück"
 
-#: src/mainmenu.cpp:395
+#: src/mainmenu.cpp:403
 msgid "Hall of Fame"
 msgstr "Bestenliste"
 
-#: src/mainmenu.cpp:421
+#: src/mainmenu.cpp:429
 msgid "code, gfx, snd & design:"
 msgstr "Code, Grafik, Sound und Design:"
 
-#: src/mainmenu.cpp:422
+#: src/mainmenu.cpp:430
 msgid "Remigiusz Dybka"
 msgstr "Remigiusz Dybka"
 
-#: src/mainmenu.cpp:423
+#: src/mainmenu.cpp:431
 msgid "[remigiusz.dybka@gmail.com]"
 msgstr "[remigiusz.dybka@gmail.com]"
 
-#: src/mainmenu.cpp:425
+#: src/mainmenu.cpp:433
 msgid "music:"
 msgstr "Musik:"
 
-#: src/mainmenu.cpp:426
+#: src/mainmenu.cpp:434
 msgid "paniq"
 msgstr "paniq"
 
-#: src/mainmenu.cpp:427
+#: src/mainmenu.cpp:435
 msgid "[http://www.paniq.org] Released under CC BY-SA License"
 msgstr "[http://www.paniq.org] Released under CC BY-SA License"
 
-#: src/mainmenu.cpp:429
+#: src/mainmenu.cpp:437
 msgid "quality assurance:"
 msgstr "Qualitätssicherung:"
 
-#: src/mainmenu.cpp:430
+#: src/mainmenu.cpp:438
 msgid "Irena Klon & Kamil Krzyspiak"
 msgstr "Irena Klon & Kamil Krzyspiak"
 
-#: src/mainmenu.cpp:534
+#: src/mainmenu.cpp:542
 msgid "locked"
 msgstr "gesperrt"
 
@@ -150,46 +155,46 @@ msgstr ""
 msgid "Yes"
 msgstr ""
 
-#: src/gameloop.cpp:508
+#: src/gameloop.cpp:531
 #, c-format
 msgid "Lives left: %d"
 msgstr "Verbleibende Leben: %d"
 
-#: src/gameloop.cpp:511 src/gameloop.cpp:544
+#: src/gameloop.cpp:534 src/gameloop.cpp:567
 #, c-format
 msgid "Current score: %05d"
 msgstr "Aktuelle Punktzahl: %05d"
 
-#: src/gameloop.cpp:519
+#: src/gameloop.cpp:542
 msgid "Sure you want to end game?"
 msgstr ""
 
-#: src/gameloop.cpp:528
+#: src/gameloop.cpp:551
 msgid "Game paused"
 msgstr "Spiel pausiert"
 
-#: src/gameloop.cpp:541
+#: src/gameloop.cpp:564
 msgid "Level cleared"
 msgstr "Level geschafft"
 
-#: src/gameloop.cpp:555
+#: src/gameloop.cpp:578
 msgid "Game Over"
 msgstr "Spiel beendet"
 
-#: src/gameloop.cpp:561
+#: src/gameloop.cpp:584
 #, c-format
 msgid "Score: %05d"
 msgstr "Punkte: %05d"
 
-#: src/gameloop.cpp:569
+#: src/gameloop.cpp:592
 msgid "Congratulations !!! You just pwned"
 msgstr "Glückwunsch! Sie haben gewonnen."
 
-#: src/gameloop.cpp:594
+#: src/gameloop.cpp:617
 msgid "You have a new hi score"
 msgstr "Sie haben es in die Bestenliste geschafft"
 
-#: src/gameloop.cpp:595
+#: src/gameloop.cpp:618
 msgid "please enter your name"
 msgstr "Geben Sie bitte Ihren Namen ein"
 

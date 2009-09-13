@@ -71,5 +71,5 @@ zaz_SOURCES = \
 
 zaz_LDFLAGS = 
 
-zaz_LDADD = $(ZAZ_LIBS) $(FTGL_LIBS) @LIBINTL@
+zaz_LDADD = $(ZAZ_LIBS) $(FTGL_LIBS) $(GL_LIBS) @LIBINTL@
 

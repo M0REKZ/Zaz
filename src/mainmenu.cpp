@@ -56,11 +56,12 @@ MainMenu::MainMenu(SDL_Surface *surf, uint fps)
     optionsMenu.Add(new BooleanMenuItem(_("Fullscreen"), &settings, "fullscreen"));
     optionsMenu.Add(new BooleanMenuItem(_("Show FPS"), &settings, "showFps"));
     optionsMenu.Add(new ValueMenuItem(_("Mouse sensivity"), 1, 10, &settings, "mouseSensivity"));
+    optionsMenu.Add(new ValueMenuItem(_("Keyb. sensivity"), 1, 10, &settings, "keyboardSensivity"));
     optionsMenu.Add(new ValueMenuItem(_("SFX volume"), 0, 100, &settings, "sfxVolume"));
     optionsMenu.Add(new ValueMenuItem(_("Music volume"), 0, 100, &settings, "musicVolume"));
     optionsMenu.Add(new GenericMenuItem(_("Back to main menu"), optionsMenuBackHandler, this));
 
-    optionsMenu.SetDimensions(55, 45, 60);
+    optionsMenu.SetDimensions(55, 50, 60);
 
     creditsMenu.Add(new GenericMenuItem(_("Back"), optionsMenuBackHandler, this));
     creditsMenu.SetDimensions(30, 10, 40);

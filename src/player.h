@@ -72,6 +72,12 @@ class Player
         bool accuracyShot;
         int accuracyShotTime;
 
+        double keyVelocity;
+        double keySensivity;
+        bool buttPressed;
+        bool leftPressed;
+        bool rightPressed;
+
     public:
         Player(Bezier path, BallPath **ballPaths, bool pathLooped = false, bool invert = false, bool drawPath = false);
         ~Player();

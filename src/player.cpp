@@ -44,6 +44,11 @@ Player::Player(Bezier path, BallPath **ballPaths, bool pathLooped, bool invert, 
         mouseSens = 1;
 
     mouseDiv = (mouseSens / 10.0) / 500;
+
+    keyVelocity = 0.0;
+    keySensivity = atof(settings.get("keyboardSensivity", "5").c_str());
+    leftPressed = rightPressed = false;
+    buttPressed = false;
 }
 
 Player::~Player()
@@ -209,102 +214,80 @@ void Player::Logic(Scenes::FrameEvents events)
             pickT = 1.0;
     }
 
+    // fix keyboard
+    bool movedByKeyboard = false;
+    bool buttReleased = false;
+    bool enterMouseEvents = false;
+
     if (!events.empty)
     {
+        if (events.keyDown.size() > 0)
+            for (vector<SDLKey>::iterator i = events.keyDown.begin(); i != events.keyDown.end(); ++i)
+            {
+                if (*i == SDLK_LEFT)
+                    leftPressed = true;
+                if (*i == SDLK_RIGHT)
+                    rightPressed = true;
+                if (*i == SDLK_SPACE || *i == SDLK_RETURN || *i == SDLK_DOWN || *i == SDLK_UP)
+                {
+                    buttPressed = true;
+                    enterMouseEvents = true;
+                }
+            }
+
+        if (events.keyUp.size() > 0)
+            for (vector<SDLKey>::iterator i = events.keyUp.begin(); i != events.keyUp.end(); ++i)
+            {
+                if (*i == SDLK_LEFT)
+                    leftPressed = false;
+                if (*i == SDLK_RIGHT)
+                    rightPressed = false;
+
+                if (*i == SDLK_SPACE || *i == SDLK_RETURN || *i == SDLK_DOWN || *i == SDLK_UP)
+                {
+                    buttPressed = false;
+                    buttReleased = true;
+                    enterMouseEvents = true;
+                }
+            }
+    }
+
+    if (leftPressed)
+        keyVelocity -= 0.5 * keySensivity;
+
+    if (rightPressed)
+        keyVelocity += 0.5 * keySensivity;
+
+    if (keyVelocity != 0.0)
+    {
+        movedByKeyboard = true;
         if (!invert)
         {
-            Move(double(events.relmouseX) * mouseDiv);
+            Move(keyVelocity * 0.001);
         }
-        else
-            Move(double(-1 * events.relmouseX) * mouseDiv);
+        else Move(keyVelocity * -0.001);
+    }
 
-        if (events.buttDown[0] && picking && !shooting)
+    keyVelocity = keyVelocity * 0.8;
+
+    if (abs(keyVelocity) < 0.01)
+        keyVelocity = 0.0;
+
+    if (!buttPressed && !movedByKeyboard && !buttReleased)
+        enterMouseEvents = true;
+
+    if (enterMouseEvents)
+        if (!events.empty)
         {
-            shootCol = pickedCol;
-            shootTex = pickedTex;
-            shootBonus = pickedBonus;
-            shootBonusTex = pickedBonusTex;
-
-            shootVel.x = -sin(rot / (180.0 / PI));
-            shootVel.y = cos(rot / (180.0 / PI));
-
-            shootPoint.x = pts[currPt].x + holdingDist * shootVel.x;
-            shootPoint.y = pts[currPt].y + holdingDist * shootVel.y;
-
-            shooting = true;
-            picking = false;
-            reshooting = true;
-
-            mix->EnqueueSample(sfx_push, sfxVol);
-        }
-
-
-        if (events.buttDown[0] && !shooting && !picking)
-        { // we're shoootin :)
-            int p = 0;
-            XY pt1 = pts[currPt - 1];
-            XY pt2 = pts[currPt + 1];
-
-            double vx = -sin(rot / (180.0 / PI));
-            double vy = cos(rot / (180.0 / PI));
-
-            double x = pts[currPt].x;
-            double y = pts[currPt].y;
-
-            int nBall = -1;
-            pickedPath = -1;
-            double ldist = 200.0;
-            pickedBall = -1;
-
-            while (ballPaths[p] != NULL)
+            if (!invert)
             {
-                nBall = ballPaths[p]->Pick(x, y, vx, vy);
 
-                if (nBall != -1)
-                {
-                    double bx = ballPaths[p]->ballPath[(uint)ballPaths[p]->balls[nBall].pos].x;
-                    double by = ballPaths[p]->ballPath[(uint)ballPaths[p]->balls[nBall].pos].y;
-                    double dist = sqrt(pow(fabs(bx - x), 2.0) + pow(fabs(by - y), 2.0));
-
-                    if (dist < ldist)
-                    {
-                        pickedBall = nBall;
-                        pickedPath = p;
-                        ldist = dist;
-                    }
-                }
-
-                ++p;
+                Move(double(events.relmouseX) * mouseDiv);
             }
+            else
+                Move(double(-1 * events.relmouseX) * mouseDiv);
 
-            if (pickedBall != -1)
-            {
-                pickedCol = ballPaths[pickedPath]->balls[pickedBall].col;
-                pickedBonus = ballPaths[pickedPath]->balls[pickedBall].bonus;
-                pickedTex = ballPaths[pickedPath]->tex[pickedCol];
-                pickedBonusTex = ballPaths[pickedPath]->tex[NBALLCOLORS + (pickedBonus) - 1];
-                pickPoint.x = ballPaths[pickedPath]->ballPath[(uint)ballPaths[pickedPath]->balls[pickedBall].pos].x;
-                pickPoint.y = ballPaths[pickedPath]->ballPath[(uint)ballPaths[pickedPath]->balls[pickedBall].pos].y;
-
-                picking = true;
-                reshooting = false;
-                pickT = 0.0;
-                pickV = 1.0 / (double)pickSpeed;
-
-                deque<Ball>::iterator i;
-                i = ballPaths[pickedPath]->balls.begin();
-                i += pickedBall;
-
-                ballPaths[pickedPath]->balls.erase(i);
-                ballPaths[pickedPath]->state.comboCnt = 0;
-
-                mix->EnqueueSample(sfx_pull, sfxVol);
-            }
-        }
-
-        if (events.buttUp[0])
-        {
-            if (picking && !shooting && !reshooting)
+            if ((events.buttDown[0] || buttPressed) && picking && !shooting)
             {
                 shootCol = pickedCol;
                 shootTex = pickedTex;
@@ -319,11 +302,97 @@ void Player::Logic(Scenes::FrameEvents events)
 
                 shooting = true;
                 picking = false;
-                reshooting = false;
+                reshooting = true;
+
                 mix->EnqueueSample(sfx_push, sfxVol);
             }
+
+
+            if ((events.buttDown[0] || buttPressed) && !shooting && !picking)
+            { // we're shoootin :)
+                int p = 0;
+                XY pt1 = pts[currPt - 1];
+                XY pt2 = pts[currPt + 1];
+
+                double vx = -sin(rot / (180.0 / PI));
+                double vy = cos(rot / (180.0 / PI));
+
+                double x = pts[currPt].x;
+                double y = pts[currPt].y;
+
+                int nBall = -1;
+                pickedPath = -1;
+                double ldist = 200.0;
+                pickedBall = -1;
+
+                while (ballPaths[p] != NULL)
+                {
+                    nBall = ballPaths[p]->Pick(x, y, vx, vy);
+
+                    if (nBall != -1)
+                    {
+                        double bx = ballPaths[p]->ballPath[(uint)ballPaths[p]->balls[nBall].pos].x;
+                        double by = ballPaths[p]->ballPath[(uint)ballPaths[p]->balls[nBall].pos].y;
+                        double dist = sqrt(pow(fabs(bx - x), 2.0) + pow(fabs(by - y), 2.0));
+
+                        if (dist < ldist)
+                        {
+                            pickedBall = nBall;
+                            pickedPath = p;
+                            ldist = dist;
+                        }
+                    }
+
+                    ++p;
+                }
+
+                if (pickedBall != -1)
+                {
+                    pickedCol = ballPaths[pickedPath]->balls[pickedBall].col;
+                    pickedBonus = ballPaths[pickedPath]->balls[pickedBall].bonus;
+                    pickedTex = ballPaths[pickedPath]->tex[pickedCol];
+                    pickedBonusTex = ballPaths[pickedPath]->tex[NBALLCOLORS + (pickedBonus) - 1];
+                    pickPoint.x = ballPaths[pickedPath]->ballPath[(uint)ballPaths[pickedPath]->balls[pickedBall].pos].x;
+                    pickPoint.y = ballPaths[pickedPath]->ballPath[(uint)ballPaths[pickedPath]->balls[pickedBall].pos].y;
+
+                    picking = true;
+                    reshooting = false;
+                    pickT = 0.0;
+                    pickV = 1.0 / (double)pickSpeed;
+
+                    deque<Ball>::iterator i;
+                    i = ballPaths[pickedPath]->balls.begin();
+                    i += pickedBall;
+
+                    ballPaths[pickedPath]->balls.erase(i);
+                    ballPaths[pickedPath]->state.comboCnt = 0;
+
+                    mix->EnqueueSample(sfx_pull, sfxVol);
+                }
+            }
+
+            if (events.buttUp[0] || buttReleased)
+            {
+                if (picking && !shooting && !reshooting)
+                {
+                    shootCol = pickedCol;
+                    shootTex = pickedTex;
+                    shootBonus = pickedBonus;
+                    shootBonusTex = pickedBonusTex;
+
+                    shootVel.x = -sin(rot / (180.0 / PI));
+                    shootVel.y = cos(rot / (180.0 / PI));
+
+                    shootPoint.x = pts[currPt].x + holdingDist * shootVel.x;
+                    shootPoint.y = pts[currPt].y + holdingDist * shootVel.y;
+
+                    shooting = true;
+                    picking = false;
+                    reshooting = false;
+                    mix->EnqueueSample(sfx_push, sfxVol);
+                }
+            }
         }
-    }
 }
 
 void Player::Render()
@@ -437,7 +506,7 @@ void Player::Render()
         glDisable(GL_TEXTURE_2D);
     }
 
-    if (accuracyShot)
+    if (accuracyShot || allowCheats)
     {
         glLoadIdentity();
         glLineWidth(3.0);
@@ -446,12 +515,33 @@ void Player::Render()
         glTranslatef(0, 5, 0);
         glBegin(GL_TRIANGLES);
 
-        glColor4d(1, 0, 0, 0.5 * double(accuracyShotTime) / double(accuracyShotTimeout));
+        if (!drawPath)
+        {
+            glColor4d(1, 0, 0, 0.5 * double(accuracyShotTime) / double(accuracyShotTimeout));
+        }
+        else
+        {
+            glColor4d(1, 0, 0, 0.5);
+        }
+
         glVertex3d(-1,0,0);
         glVertex3d(1,0,0);
         glVertex3d(0, 100, 0);
 
         glColor4d(0, 0, 0, 0);
+        glEnd();
+    }
+
+    if (drawPath)
+    {
+        glLoadIdentity();
+        glPointSize(2.5);
+        glColor3f(0.0, 0.0, 0.0);
+        glBegin(GL_POINTS);
+
+        for (std::vector<XY>::iterator i = pts.begin(); i != pts.end(); ++i)
+            glVertex3d(i->x, i->y, 0.0);
+
         glEnd();
     }
 }

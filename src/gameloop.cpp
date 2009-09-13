@@ -67,7 +67,7 @@ GameLoop::GameLoop(SDL_Surface *surf, GLuint *gameTextures, uint startLevel, uin
 
     nextLevelMenu.SetDimensions(30, 40, 40);
 
-    gameOverMenu.Add(new GenericMenuItem(_("Back to main menu"), pauseMenuEndGameHandler, this));
+    gameOverMenu.Add(new GenericMenuItem(_("Back to main menu"), gameOverMenuEndGameHandler, this));
     gameOverMenu.Add(new GenericMenuItem(_("Restart game"), gameOverMenuRestartHandler, this));
     gameOverMenu.Add(new GenericMenuItem(_("View replay"), nextLevelMenuViewReplayHandler, this));
     gameOverMenu.Add(new GenericMenuItem(_("Export video"), nextLevelMenuExportVideoHandler, this));
@@ -111,6 +111,13 @@ void sureQuitMenuNoHandler(void *ptr)
 }
 
 void sureQuitMenuYesHandler(void *ptr)
+{
+    GameLoop *p = (GameLoop*)ptr;
+    p->quit = true;
+    p->ClearGame();
+}
+
+void gameOverMenuEndGameHandler(void *ptr)
 {
     GameLoop *p = (GameLoop*)ptr;
     p->quit = true;
@@ -295,14 +302,24 @@ void GameLoop::Logic(ulong frame)
             {
                 if (*i == SDLK_ESCAPE)
                 {
-                    if (!showPauseMenu && !hiScore)
+                    if (!showSureQuitMenu)
+                    {
+                        if (showMenu)
+                        {
+                            NextLevel();
+                        }
+
+                        if (showPauseMenu)
+                        {
+                            continueGame = true;
+                            showPauseMenu =	false;
+                        }
+                    }
+
+                    if (gameOver)
                     {
                         quit = true;
-                    }
-                    else if ((showPauseMenu) && (!showSureQuitMenu))
-                    {
-                        continueGame = true;
-                        showPauseMenu = false;
+                        ClearGame();
                     }
 
                     if (showSureQuitMenu)
@@ -537,7 +554,7 @@ void GameLoop::Render(ulong frame)
         CenterMsg(msg, 45, font);
     }
 
-    if (showMenu)
+    if (showMenu && !showSureQuitMenu)
     {
         nextLevelMenu.Render();
 

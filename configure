@@ -7892,12 +7892,12 @@ if test -n "$PKG_CONFIG"; then
         pkg_cv_ZAZ_CFLAGS="$ZAZ_CFLAGS"
     else
         if test -n "$PKG_CONFIG" && \
-    { ($as_echo "$as_me:$LINENO: \$PKG_CONFIG --exists --print-errors \"sdl vorbisfile gl theoraenc theoradec\"") >&5
-  ($PKG_CONFIG --exists --print-errors "sdl vorbisfile gl theoraenc theoradec") 2>&5
+    { ($as_echo "$as_me:$LINENO: \$PKG_CONFIG --exists --print-errors \"sdl vorbisfile theoraenc theoradec\"") >&5
+  ($PKG_CONFIG --exists --print-errors "sdl vorbisfile theoraenc theoradec") 2>&5
   ac_status=$?
   $as_echo "$as_me:$LINENO: \$? = $ac_status" >&5
   (exit $ac_status); }; then
-  pkg_cv_ZAZ_CFLAGS=`$PKG_CONFIG --cflags "sdl vorbisfile gl theoraenc theoradec" 2>/dev/null`
+  pkg_cv_ZAZ_CFLAGS=`$PKG_CONFIG --cflags "sdl vorbisfile theoraenc theoradec" 2>/dev/null`
 else
   pkg_failed=yes
 fi
@@ -7910,12 +7910,12 @@ if test -n "$PKG_CONFIG"; then
         pkg_cv_ZAZ_LIBS="$ZAZ_LIBS"
     else
         if test -n "$PKG_CONFIG" && \
-    { ($as_echo "$as_me:$LINENO: \$PKG_CONFIG --exists --print-errors \"sdl vorbisfile gl theoraenc theoradec\"") >&5
-  ($PKG_CONFIG --exists --print-errors "sdl vorbisfile gl theoraenc theoradec") 2>&5
+    { ($as_echo "$as_me:$LINENO: \$PKG_CONFIG --exists --print-errors \"sdl vorbisfile theoraenc theoradec\"") >&5
+  ($PKG_CONFIG --exists --print-errors "sdl vorbisfile theoraenc theoradec") 2>&5
   ac_status=$?
   $as_echo "$as_me:$LINENO: \$? = $ac_status" >&5
   (exit $ac_status); }; then
-  pkg_cv_ZAZ_LIBS=`$PKG_CONFIG --libs "sdl vorbisfile gl theoraenc theoradec" 2>/dev/null`
+  pkg_cv_ZAZ_LIBS=`$PKG_CONFIG --libs "sdl vorbisfile theoraenc theoradec" 2>/dev/null`
 else
   pkg_failed=yes
 fi
@@ -7934,14 +7934,14 @@ else
         _pkg_short_errors_supported=no
 fi
         if test $_pkg_short_errors_supported = yes; then
-	        ZAZ_PKG_ERRORS=`$PKG_CONFIG --short-errors --errors-to-stdout --print-errors "sdl vorbisfile gl theoraenc theoradec"`
+	        ZAZ_PKG_ERRORS=`$PKG_CONFIG --short-errors --errors-to-stdout --print-errors "sdl vorbisfile theoraenc theoradec"`
         else
-	        ZAZ_PKG_ERRORS=`$PKG_CONFIG --errors-to-stdout --print-errors "sdl vorbisfile gl theoraenc theoradec"`
+	        ZAZ_PKG_ERRORS=`$PKG_CONFIG --errors-to-stdout --print-errors "sdl vorbisfile theoraenc theoradec"`
         fi
 	# Put the nasty error message in config.log where it belongs
 	echo "$ZAZ_PKG_ERRORS" >&5
 
-	{ { $as_echo "$as_me:$LINENO: error: Package requirements (sdl vorbisfile gl theoraenc theoradec) were not met:
+	{ { $as_echo "$as_me:$LINENO: error: Package requirements (sdl vorbisfile theoraenc theoradec) were not met:
 
 $ZAZ_PKG_ERRORS
 
@@ -7952,7 +7952,7 @@ Alternatively, you may set the environment variables ZAZ_CFLAGS
 and ZAZ_LIBS to avoid the need to call pkg-config.
 See the pkg-config man page for more details.
 " >&5
-$as_echo "$as_me: error: Package requirements (sdl vorbisfile gl theoraenc theoradec) were not met:
+$as_echo "$as_me: error: Package requirements (sdl vorbisfile theoraenc theoradec) were not met:
 
 $ZAZ_PKG_ERRORS
 
@@ -8107,85 +8107,6 @@ else
         { $as_echo "$as_me:$LINENO: result: yes" >&5
 $as_echo "yes" >&6; }
 	:
-fi
-
-
-{ $as_echo "$as_me:$LINENO: checking for gluLookAt in -lGLU" >&5
-$as_echo_n "checking for gluLookAt in -lGLU... " >&6; }
-if test "${ac_cv_lib_GLU_gluLookAt+set}" = set; then
-  $as_echo_n "(cached) " >&6
-else
-  ac_check_lib_save_LIBS=$LIBS
-LIBS="-lGLU  $LIBS"
-cat >conftest.$ac_ext <<_ACEOF
-/* confdefs.h.  */
-_ACEOF
-cat confdefs.h >>conftest.$ac_ext
-cat >>conftest.$ac_ext <<_ACEOF
-/* end confdefs.h.  */
-
-/* Override any GCC internal prototype to avoid an error.
-   Use char because int might match the return type of a GCC
-   builtin and then its argument prototype would still apply.  */
-#ifdef __cplusplus
-extern "C"
-#endif
-char gluLookAt ();
-int
-main ()
-{
-return gluLookAt ();
-  ;
-  return 0;
-}
-_ACEOF
-rm -f conftest.$ac_objext conftest$ac_exeext
-if { (ac_try="$ac_link"
-case "(($ac_try" in
-  *\"* | *\`* | *\\*) ac_try_echo=\$ac_try;;
-  *) ac_try_echo=$ac_try;;
-esac
-eval ac_try_echo="\"\$as_me:$LINENO: $ac_try_echo\""
-$as_echo "$ac_try_echo") >&5
-  (eval "$ac_link") 2>conftest.er1
-  ac_status=$?
-  grep -v '^ *+' conftest.er1 >conftest.err
-  rm -f conftest.er1
-  cat conftest.err >&5
-  $as_echo "$as_me:$LINENO: \$? = $ac_status" >&5
-  (exit $ac_status); } && {
-	 test -z "$ac_c_werror_flag" ||
-	 test ! -s conftest.err
-       } && test -s conftest$ac_exeext && {
-	 test "$cross_compiling" = yes ||
-	 $as_test_x conftest$ac_exeext
-       }; then
-  ac_cv_lib_GLU_gluLookAt=yes
-else
-  $as_echo "$as_me: failed program was:" >&5
-sed 's/^/| /' conftest.$ac_ext >&5
-
-	ac_cv_lib_GLU_gluLookAt=no
-fi
-
-rm -rf conftest.dSYM
-rm -f core conftest.err conftest.$ac_objext conftest_ipa8_conftest.oo \
-      conftest$ac_exeext conftest.$ac_ext
-LIBS=$ac_check_lib_save_LIBS
-fi
-{ $as_echo "$as_me:$LINENO: result: $ac_cv_lib_GLU_gluLookAt" >&5
-$as_echo "$ac_cv_lib_GLU_gluLookAt" >&6; }
-if test "x$ac_cv_lib_GLU_gluLookAt" = x""yes; then
-  cat >>confdefs.h <<_ACEOF
-#define HAVE_LIBGLU 1
-_ACEOF
-
-  LIBS="-lGLU $LIBS"
-
-else
-  { { $as_echo "$as_me:$LINENO: error: no libGLU found" >&5
-$as_echo "$as_me: error: no libGLU found" >&2;}
-   { (exit 1); exit 1; }; }
 fi
 
 
@@ -8347,6 +8268,80 @@ $as_echo "$as_me: error: no vorbisenc found" >&2;}
 fi
 
 
+{ $as_echo "$as_me:$LINENO: checking for main in -lGL" >&5
+$as_echo_n "checking for main in -lGL... " >&6; }
+if test "${ac_cv_lib_GL_main+set}" = set; then
+  $as_echo_n "(cached) " >&6
+else
+  ac_check_lib_save_LIBS=$LIBS
+LIBS="-lGL  $LIBS"
+cat >conftest.$ac_ext <<_ACEOF
+/* confdefs.h.  */
+_ACEOF
+cat confdefs.h >>conftest.$ac_ext
+cat >>conftest.$ac_ext <<_ACEOF
+/* end confdefs.h.  */
+
+
+int
+main ()
+{
+return main ();
+  ;
+  return 0;
+}
+_ACEOF
+rm -f conftest.$ac_objext conftest$ac_exeext
+if { (ac_try="$ac_link"
+case "(($ac_try" in
+  *\"* | *\`* | *\\*) ac_try_echo=\$ac_try;;
+  *) ac_try_echo=$ac_try;;
+esac
+eval ac_try_echo="\"\$as_me:$LINENO: $ac_try_echo\""
+$as_echo "$ac_try_echo") >&5
+  (eval "$ac_link") 2>conftest.er1
+  ac_status=$?
+  grep -v '^ *+' conftest.er1 >conftest.err
+  rm -f conftest.er1
+  cat conftest.err >&5
+  $as_echo "$as_me:$LINENO: \$? = $ac_status" >&5
+  (exit $ac_status); } && {
+	 test -z "$ac_c_werror_flag" ||
+	 test ! -s conftest.err
+       } && test -s conftest$ac_exeext && {
+	 test "$cross_compiling" = yes ||
+	 $as_test_x conftest$ac_exeext
+       }; then
+  ac_cv_lib_GL_main=yes
+else
+  $as_echo "$as_me: failed program was:" >&5
+sed 's/^/| /' conftest.$ac_ext >&5
+
+	ac_cv_lib_GL_main=no
+fi
+
+rm -rf conftest.dSYM
+rm -f core conftest.err conftest.$ac_objext conftest_ipa8_conftest.oo \
+      conftest$ac_exeext conftest.$ac_ext
+LIBS=$ac_check_lib_save_LIBS
+fi
+{ $as_echo "$as_me:$LINENO: result: $ac_cv_lib_GL_main" >&5
+$as_echo "$ac_cv_lib_GL_main" >&6; }
+if test "x$ac_cv_lib_GL_main" = x""yes; then
+  cat >>confdefs.h <<_ACEOF
+#define HAVE_LIBGL 1
+_ACEOF
+
+  LIBS="-lGL $LIBS"
+
+else
+  { { $as_echo "$as_me:$LINENO: error: OpenGL library not found." >&5
+$as_echo "$as_me: error: OpenGL library not found." >&2;}
+   { (exit 1); exit 1; }; }
+fi
+
+
+
 # On IRIX 5.3, sys/types and inttypes.h are conflicting.
 
 
@@ -8420,18 +8415,18 @@ fi
 done
 
 
-if test "${ac_cv_header_GL_glu_h+set}" = set; then
-  { $as_echo "$as_me:$LINENO: checking for GL/glu.h" >&5
-$as_echo_n "checking for GL/glu.h... " >&6; }
-if test "${ac_cv_header_GL_glu_h+set}" = set; then
+if test "${ac_cv_header_GL_gl_h+set}" = set; then
+  { $as_echo "$as_me:$LINENO: checking for GL/gl.h" >&5
+$as_echo_n "checking for GL/gl.h... " >&6; }
+if test "${ac_cv_header_GL_gl_h+set}" = set; then
   $as_echo_n "(cached) " >&6
 fi
-{ $as_echo "$as_me:$LINENO: result: $ac_cv_header_GL_glu_h" >&5
-$as_echo "$ac_cv_header_GL_glu_h" >&6; }
+{ $as_echo "$as_me:$LINENO: result: $ac_cv_header_GL_gl_h" >&5
+$as_echo "$ac_cv_header_GL_gl_h" >&6; }
 else
   # Is the header compilable?
-{ $as_echo "$as_me:$LINENO: checking GL/glu.h usability" >&5
-$as_echo_n "checking GL/glu.h usability... " >&6; }
+{ $as_echo "$as_me:$LINENO: checking GL/gl.h usability" >&5
+$as_echo_n "checking GL/gl.h usability... " >&6; }
 cat >conftest.$ac_ext <<_ACEOF
 /* confdefs.h.  */
 _ACEOF
@@ -8439,7 +8434,7 @@ cat confdefs.h >>conftest.$ac_ext
 cat >>conftest.$ac_ext <<_ACEOF
 /* end confdefs.h.  */
 $ac_includes_default
-#include <GL/glu.h>
+#include <GL/gl.h>
 _ACEOF
 rm -f conftest.$ac_objext
 if { (ac_try="$ac_compile"
@@ -8472,15 +8467,15 @@ rm -f core conftest.err conftest.$ac_objext conftest.$ac_ext
 $as_echo "$ac_header_compiler" >&6; }
 
 # Is the header present?
-{ $as_echo "$as_me:$LINENO: checking GL/glu.h presence" >&5
-$as_echo_n "checking GL/glu.h presence... " >&6; }
+{ $as_echo "$as_me:$LINENO: checking GL/gl.h presence" >&5
+$as_echo_n "checking GL/gl.h presence... " >&6; }
 cat >conftest.$ac_ext <<_ACEOF
 /* confdefs.h.  */
 _ACEOF
 cat confdefs.h >>conftest.$ac_ext
 cat >>conftest.$ac_ext <<_ACEOF
 /* end confdefs.h.  */
-#include <GL/glu.h>
+#include <GL/gl.h>
 _ACEOF
 if { (ac_try="$ac_cpp conftest.$ac_ext"
 case "(($ac_try" in
@@ -8514,44 +8509,44 @@ $as_echo "$ac_header_preproc" >&6; }
 # So?  What about this header?
 case $ac_header_compiler:$ac_header_preproc:$ac_c_preproc_warn_flag in
   yes:no: )
-    { $as_echo "$as_me:$LINENO: WARNING: GL/glu.h: accepted by the compiler, rejected by the preprocessor!" >&5
-$as_echo "$as_me: WARNING: GL/glu.h: accepted by the compiler, rejected by the preprocessor!" >&2;}
-    { $as_echo "$as_me:$LINENO: WARNING: GL/glu.h: proceeding with the compiler's result" >&5
-$as_echo "$as_me: WARNING: GL/glu.h: proceeding with the compiler's result" >&2;}
+    { $as_echo "$as_me:$LINENO: WARNING: GL/gl.h: accepted by the compiler, rejected by the preprocessor!" >&5
+$as_echo "$as_me: WARNING: GL/gl.h: accepted by the compiler, rejected by the preprocessor!" >&2;}
+    { $as_echo "$as_me:$LINENO: WARNING: GL/gl.h: proceeding with the compiler's result" >&5
+$as_echo "$as_me: WARNING: GL/gl.h: proceeding with the compiler's result" >&2;}
     ac_header_preproc=yes
     ;;
   no:yes:* )
-    { $as_echo "$as_me:$LINENO: WARNING: GL/glu.h: present but cannot be compiled" >&5
-$as_echo "$as_me: WARNING: GL/glu.h: present but cannot be compiled" >&2;}
-    { $as_echo "$as_me:$LINENO: WARNING: GL/glu.h:     check for missing prerequisite headers?" >&5
-$as_echo "$as_me: WARNING: GL/glu.h:     check for missing prerequisite headers?" >&2;}
-    { $as_echo "$as_me:$LINENO: WARNING: GL/glu.h: see the Autoconf documentation" >&5
-$as_echo "$as_me: WARNING: GL/glu.h: see the Autoconf documentation" >&2;}
-    { $as_echo "$as_me:$LINENO: WARNING: GL/glu.h:     section \"Present But Cannot Be Compiled\"" >&5
-$as_echo "$as_me: WARNING: GL/glu.h:     section \"Present But Cannot Be Compiled\"" >&2;}
-    { $as_echo "$as_me:$LINENO: WARNING: GL/glu.h: proceeding with the preprocessor's result" >&5
-$as_echo "$as_me: WARNING: GL/glu.h: proceeding with the preprocessor's result" >&2;}
-    { $as_echo "$as_me:$LINENO: WARNING: GL/glu.h: in the future, the compiler will take precedence" >&5
-$as_echo "$as_me: WARNING: GL/glu.h: in the future, the compiler will take precedence" >&2;}
+    { $as_echo "$as_me:$LINENO: WARNING: GL/gl.h: present but cannot be compiled" >&5
+$as_echo "$as_me: WARNING: GL/gl.h: present but cannot be compiled" >&2;}
+    { $as_echo "$as_me:$LINENO: WARNING: GL/gl.h:     check for missing prerequisite headers?" >&5
+$as_echo "$as_me: WARNING: GL/gl.h:     check for missing prerequisite headers?" >&2;}
+    { $as_echo "$as_me:$LINENO: WARNING: GL/gl.h: see the Autoconf documentation" >&5
+$as_echo "$as_me: WARNING: GL/gl.h: see the Autoconf documentation" >&2;}
+    { $as_echo "$as_me:$LINENO: WARNING: GL/gl.h:     section \"Present But Cannot Be Compiled\"" >&5
+$as_echo "$as_me: WARNING: GL/gl.h:     section \"Present But Cannot Be Compiled\"" >&2;}
+    { $as_echo "$as_me:$LINENO: WARNING: GL/gl.h: proceeding with the preprocessor's result" >&5
+$as_echo "$as_me: WARNING: GL/gl.h: proceeding with the preprocessor's result" >&2;}
+    { $as_echo "$as_me:$LINENO: WARNING: GL/gl.h: in the future, the compiler will take precedence" >&5
+$as_echo "$as_me: WARNING: GL/gl.h: in the future, the compiler will take precedence" >&2;}
 
     ;;
 esac
-{ $as_echo "$as_me:$LINENO: checking for GL/glu.h" >&5
-$as_echo_n "checking for GL/glu.h... " >&6; }
-if test "${ac_cv_header_GL_glu_h+set}" = set; then
+{ $as_echo "$as_me:$LINENO: checking for GL/gl.h" >&5
+$as_echo_n "checking for GL/gl.h... " >&6; }
+if test "${ac_cv_header_GL_gl_h+set}" = set; then
   $as_echo_n "(cached) " >&6
 else
-  ac_cv_header_GL_glu_h=$ac_header_preproc
+  ac_cv_header_GL_gl_h=$ac_header_preproc
 fi
-{ $as_echo "$as_me:$LINENO: result: $ac_cv_header_GL_glu_h" >&5
-$as_echo "$ac_cv_header_GL_glu_h" >&6; }
+{ $as_echo "$as_me:$LINENO: result: $ac_cv_header_GL_gl_h" >&5
+$as_echo "$ac_cv_header_GL_gl_h" >&6; }
 
 fi
-if test "x$ac_cv_header_GL_glu_h" = x""yes; then
+if test "x$ac_cv_header_GL_gl_h" = x""yes; then
   :
 else
-  { { $as_echo "$as_me:$LINENO: error: no GL/glu.h found" >&5
-$as_echo "$as_me: error: no GL/glu.h found" >&2;}
+  { { $as_echo "$as_me:$LINENO: error: no GL/gl.h found" >&5
+$as_echo "$as_me: error: no GL/gl.h found" >&2;}
    { (exit 1); exit 1; }; }
 fi
 

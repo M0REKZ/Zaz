@@ -119,7 +119,7 @@ Game::Game(SDL_Surface *surf, Level &level, GLuint *textures, uint randomSeed, u
     ballPaths[nPaths] = 0;
 
     // create the player
-    pl = new Player(level.paths[0], ballPaths, level.loop, level.invert);
+    pl = new Player(level.paths[0], ballPaths, level.loop, level.invert, fromEditor);
     dying = false;
 
     sfxVol = atoi(settings.get("sfxVolume", "50").c_str());
@@ -158,7 +158,8 @@ const string Game::getRandomMusic()
 
 Game::~Game()
 {
-    CleanupSounds();
+    if (!owns_mixer) // if this is the instance that owns the mixer, the mixer will be long gone now
+        CleanupSounds();
 
     for (int b = 0; b < nPaths; ++b)
     {
@@ -204,14 +205,21 @@ void Game::Logic(ulong frame)
                     quit = true;
                     escaped = true;
                 }
-
-                /*                if (*i == SDLK_F1)
-                                {
-                					gameOver = false;
-                					quit = true;
-                					return;
+                /*
+                				if (*i == SDLK_F1)
+                				{
+                                	gameOver = false;
+                                	quit = true;
+                                	return;
                 				}
-                */
+
+                				if (*i == SDLK_F2)
+                				{
+                                	gameOver = true;
+                                	quit = true;
+                                	return;
+                				}
+                	*/
                 if (*i == SDLK_F12)
                 {
                     time_t theTime;
@@ -530,6 +538,23 @@ void Game::Render(ulong frame)
 
         font3->Render(scoretxt);
         glPopMatrix();
+    }
+
+    if (editor)
+    {
+        for (int b = 0; b < nPaths; ++b)
+        {
+            glPushMatrix();
+            glPointSize(2.5);
+            glColor3f(0.0, 0.0, 0.0);
+            glBegin(GL_POINTS);
+
+            for (std::vector<PathStep>::iterator i = ballPaths[b]->ballPath.begin(); i != ballPaths[b]->ballPath.end(); ++i)
+                glVertex3d(i->x, i->y, 0.0);
+
+            glEnd();
+            glPopMatrix();
+        }
     }
 
     // render lives

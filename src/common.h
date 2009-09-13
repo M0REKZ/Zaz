@@ -54,6 +54,7 @@ extern FTFont *font4;
 extern Scenes::Settings settings;
 extern Scenes::HiScores hiScores;
 extern bool wantReinit;
+extern bool allowCheats;
 extern SDL_Rect **screenModes;
 void Strip(string &str);
 

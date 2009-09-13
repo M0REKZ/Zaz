@@ -37,6 +37,7 @@ class GameLoop : public Scenes::Scene
         friend void nextLevelMenuViewReplayHandler(void *ptr);
         friend void nextLevelMenuExportVideoHandler(void *ptr);
         friend void gameOverMenuRestartHandler(void *ptr);
+        friend void gameOverMenuEndGameHandler(void *ptr);
         friend void lifeLostMenuRetryLevelHandler(void *ptr);
         friend void sureQuitMenuNoHandler(void *ptr);
         friend void sureQuitMenuYesHandler(void *ptr);
@@ -112,6 +113,7 @@ void nextLevelMenuNextLevelHandler(void *ptr);
 void nextLevelMenuViewReplayHandler(void *ptr);
 void nextLevelMenuExportVideoHandler(void *ptr);
 void gameOverMenuRestartHandler(void *ptr);
+void gameOverMenuEndGameHandler(void *ptr);
 void lifeLostMenuRetryLevelHandler(void *ptr);
 
 #endif //__GAMELOOP_H__

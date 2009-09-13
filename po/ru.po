@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zaz 0.2.9\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2009-09-05 09:55+0100\n"
+"POT-Creation-Date: 2009-09-13 22:19+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Nikolay Roschupkin <nik@puppyrus.org>\n"
 "Language-Team: RUSSIA <ru@li.org>\n"
@@ -16,11 +16,11 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/game.cpp:563
+#: src/game.cpp:588
 msgid "Extra Life !"
 msgstr "Дополнительная жизнь!"
 
-#: src/game.cpp:632
+#: src/game.cpp:657
 #, c-format
 msgid "Time Bonus ! (%d sec * %d = %d)"
 msgstr "Бонус времени!(%d sec * %d = %d)"
@@ -41,75 +41,80 @@ msgstr "Кредит"
 msgid "Exit"
 msgstr "Выход"
 
-#: src/mainmenu.cpp:48
+#: src/mainmenu.cpp:55
 msgid "Resolution"
 msgstr "Разрешение"
 
-#: src/mainmenu.cpp:49
+#: src/mainmenu.cpp:56
 msgid "Fullscreen"
 msgstr "Во весь экран"
 
-#: src/mainmenu.cpp:50
+#: src/mainmenu.cpp:57
 msgid "Show FPS"
 msgstr "Показывать FPS"
 
-#: src/mainmenu.cpp:51
+#: src/mainmenu.cpp:58
 msgid "Mouse sensivity"
 msgstr "Чувствительность мыши"
 
-#: src/mainmenu.cpp:52
+#: src/mainmenu.cpp:59
+#, fuzzy
+msgid "Keyb. sensivity"
+msgstr "Чувствительность мыши"
+
+#: src/mainmenu.cpp:60
 msgid "SFX volume"
 msgstr "Громкость звуков"
 
-#: src/mainmenu.cpp:53
+#: src/mainmenu.cpp:61
 msgid "Music volume"
 msgstr "Громкость музыки"
 
-#: src/mainmenu.cpp:54 src/gameloop.cpp:70
+#: src/mainmenu.cpp:62 src/gameloop.cpp:70
 msgid "Back to main menu"
 msgstr "Вернуться в меню"
 
-#: src/mainmenu.cpp:58 src/mainmenu.cpp:62
+#: src/mainmenu.cpp:66 src/mainmenu.cpp:70
 msgid "Back"
 msgstr "Назад"
 
-#: src/mainmenu.cpp:395
+#: src/mainmenu.cpp:403
 msgid "Hall of Fame"
 msgstr "Зал славы"
 
-#: src/mainmenu.cpp:421
+#: src/mainmenu.cpp:429
 msgid "code, gfx, snd & design:"
 msgstr "код, графика и дизайн:"
 
-#: src/mainmenu.cpp:422
+#: src/mainmenu.cpp:430
 msgid "Remigiusz Dybka"
 msgstr ""
 
-#: src/mainmenu.cpp:423
+#: src/mainmenu.cpp:431
 msgid "[remigiusz.dybka@gmail.com]"
 msgstr ""
 
-#: src/mainmenu.cpp:425
+#: src/mainmenu.cpp:433
 msgid "music:"
 msgstr "музыка"
 
-#: src/mainmenu.cpp:426
+#: src/mainmenu.cpp:434
 msgid "paniq"
 msgstr ""
 
-#: src/mainmenu.cpp:427
+#: src/mainmenu.cpp:435
 msgid "[http://www.paniq.org] Released under CC BY-SA License"
 msgstr ""
 
-#: src/mainmenu.cpp:429
+#: src/mainmenu.cpp:437
 msgid "quality assurance:"
 msgstr "проверка качества:"
 
-#: src/mainmenu.cpp:430
+#: src/mainmenu.cpp:438
 msgid "Irena Klon & Kamil Krzyspiak"
 msgstr ""
 
-#: src/mainmenu.cpp:534
+#: src/mainmenu.cpp:542
 msgid "locked"
 msgstr "Закрыто"
 
@@ -149,46 +154,46 @@ msgstr ""
 msgid "Yes"
 msgstr ""
 
-#: src/gameloop.cpp:508
+#: src/gameloop.cpp:531
 #, c-format
 msgid "Lives left: %d"
 msgstr ""
 
-#: src/gameloop.cpp:511 src/gameloop.cpp:544
+#: src/gameloop.cpp:534 src/gameloop.cpp:567
 #, c-format
 msgid "Current score: %05d"
 msgstr "Текущий счет: %05d"
 
-#: src/gameloop.cpp:519
+#: src/gameloop.cpp:542
 msgid "Sure you want to end game?"
 msgstr ""
 
-#: src/gameloop.cpp:528
+#: src/gameloop.cpp:551
 msgid "Game paused"
 msgstr "Пауза"
 
-#: src/gameloop.cpp:541
+#: src/gameloop.cpp:564
 msgid "Level cleared"
 msgstr ""
 
-#: src/gameloop.cpp:555
+#: src/gameloop.cpp:578
 msgid "Game Over"
 msgstr "Игра закончена"
 
-#: src/gameloop.cpp:561
+#: src/gameloop.cpp:584
 #, c-format
 msgid "Score: %05d"
 msgstr "Счет: %05d"
 
-#: src/gameloop.cpp:569
+#: src/gameloop.cpp:592
 msgid "Congratulations !!! You just pwned"
 msgstr "Поздравляем!!!"
 
-#: src/gameloop.cpp:594
+#: src/gameloop.cpp:617
 msgid "You have a new hi score"
 msgstr "Ваш новый счёт"
 
-#: src/gameloop.cpp:595
+#: src/gameloop.cpp:618
 msgid "please enter your name"
 msgstr "пожалуйста введите свое имя"
 

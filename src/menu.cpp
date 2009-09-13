@@ -290,6 +290,18 @@ void ValueMenuItem::Key(SDLKey k)
     if (k == SDLK_LEFT)
         value--;
 
+    if (k == SDLK_END)
+        value = maximum;
+
+    if (k == SDLK_HOME)
+        value = minimum;
+
+    if (k == SDLK_PAGEUP)
+        value += (maximum - minimum) / 10;
+
+    if (k == SDLK_PAGEDOWN)
+        value -= (maximum - minimum) / 10;
+
     if (value < minimum)
         value = minimum;
 

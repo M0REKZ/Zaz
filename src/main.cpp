@@ -36,6 +36,7 @@ FTFont *font2;
 FTFont *font3;
 
 bool wantReinit;
+bool allowCheats;
 bool audioHardwareInitialized;
 SDL_Rect **screenModes;
 
@@ -44,6 +45,7 @@ int main (int argc, char *argv[])
     bool editor = false;
     bool testplay = false;
     bool tests = false;
+    allowCheats = false;
     char *editorPhilename = 0;
     char *testplayPhilename = 0;
 
@@ -171,6 +173,7 @@ int main (int argc, char *argv[])
         {
             if (testplay)
             {
+                allowCheats = true;
                 if (testplayPhilename != 0)
                 {
                     Level level(settings.getCFilename(testplayPhilename));
@@ -186,6 +189,7 @@ int main (int argc, char *argv[])
 
             if (editor)
             {
+                allowCheats = true;
                 char defPhn[] = "default";
 
                 if (editorPhilename == 0)

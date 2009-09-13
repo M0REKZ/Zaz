@@ -353,7 +353,7 @@ void GameLoop::Logic(ulong frame)
         if (events.buttDown[0])
             click = true;
 
-        if (showLifeLostMenu)
+        if (showLifeLostMenu && !showSureQuitMenu)
             lifeLostMenu.Logic(tempEvents);
 
         if (showSureQuitMenu)
@@ -521,7 +521,7 @@ void GameLoop::Render(ulong frame)
         glPopMatrix();
     }
 
-    if (showLifeLostMenu)
+    if (showLifeLostMenu && !showSureQuitMenu)
     {
         lifeLostMenu.Render();
         glLoadIdentity( );

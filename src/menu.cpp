@@ -53,7 +53,10 @@ void Menu::SetDimensions(float x, float y, float width)
     this->width = width;
     CalculatePositions();
     posCalculated = true;
-};
+
+    if (items.size() > 0)
+        items[hoverItem]->hover = true;
+}
 
 void Menu::Render()
 {

@@ -26,7 +26,7 @@ MainMenu::MainMenu(SDL_Surface *surf, uint fps)
         :Scenes::Scene(surf, fps), currentMenu(&startMenu),
         menuLev(settings.getCFilename("menu"), true), nBallPaths(menuLev.paths.size() - 1), music(NULL),
         renderHiscores(true), showCredits(false), showBrowser(false), oldFullscreen(settings.getb("fullscreen", false)),
-        oldRes(settings.get("resolution", "")), startup(true), browserSelectedLevel(-1)
+        oldRes(settings.get("resolution", "")), startup(true), browserSelectedLevel(-1), browserUsedKeyboard(false)
 {
     startMenu.Add(new GenericMenuItem(_("Start game"), startMenuStartHandler, this));
     startMenu.Add(new GenericMenuItem(_("Options"), startMenuOptionsHandler, this));
@@ -296,7 +296,7 @@ void startMenuStartHandler(void *ptr)
     p->showBrowser = true;
     p->renderHiscores = false;
     p->currentMenu = &((MainMenu*)ptr)->browserMenu;
-
+    p->browserUsedKeyboard = false;
 
     /*MainMenu *p = (MainMenu *)ptr;
     p->StopMusic();
@@ -435,7 +435,7 @@ void MainMenu::Render(ulong frame)
         CenterMsg(_("[http://www.paniq.org] Released under CC BY-SA License"), 32.5, font, 0.08);
 
         CenterMsg(_("quality assurance:"), 28, font, 0.08);
-        CenterMsg(_("Irena Klon & Kamil Krzyspiak"), 25.5, font, 0.1);
+        CenterMsg(_("Kinga Dybka"), 25.5, font, 0.1);
 
         glLoadIdentity();
         glEnable(GL_TEXTURE_2D);
@@ -472,20 +472,24 @@ void MainMenu::Render(ulong frame)
 
         double xx = 0;
         double spc = 0;
-        browserSelectedLevel = -1;
+
+        if (!browserUsedKeyboard)
+            browserSelectedLevel = -1;
+
         for (int f = lstart; f < lend; f++)
         {
             glLoadIdentity();
             glTranslated(xx * tw + spc + xmv, 30 - (th / 2), 5);
 
-            if ((mx > xx * tw + spc + xmv) &&
-                    (mx < xx * tw + spc + xmv + tw) &&
-                    (my > 30 - (th / 2)) &&
-                    (my < 30 + (th / 2)))
-            {
-                if (!levels[f].locked && iround(browserScrollOffset) >= 0)
-                    browserSelectedLevel = f;
-            }
+            if (!browserUsedKeyboard)
+                if ((mx > xx * tw + spc + xmv) &&
+                        (mx < xx * tw + spc + xmv + tw) &&
+                        (my > 30 - (th / 2)) &&
+                        (my < 30 + (th / 2)))
+                {
+                    if (!levels[f].locked && iround(browserScrollOffset) >= 0)
+                        browserSelectedLevel = f;
+                }
 
             glColor4d(.7, .7, .7, 1.0);
             if (browserSelectedLevel == f)
@@ -573,6 +577,8 @@ void MainMenu::Logic(ulong frame)
     if (music == NULL)
         StartMusic ();
 
+    bool click = false;
+
     if (!events.empty)
     {
         if (events.keyDown.size() > 0)
@@ -592,12 +598,52 @@ void MainMenu::Logic(ulong frame)
                         showCredits = false;
                     }
                 }
-            }
 
+                if (showBrowser)
+                {
+                    if (*i == SDLK_LEFT)
+                    {
+                        browserSelectedLevel--;
+                        browserUsedKeyboard = true;
+                    }
+
+                    if (*i == SDLK_RIGHT)
+                    {
+                        browserSelectedLevel++;
+                        browserUsedKeyboard = true;
+                    }
+
+                    clamp(browserSelectedLevel, 0, levels.size() - 1)
+
+                    if (browserUsedKeyboard)
+                    {
+                        if (browserSelectedLevel < browserScrollOffsetDest)
+                        {
+                            browserScrollOffsetDest-=browserNLevelsPerPage;
+                            if (browserScrollOffsetDest < 0)
+                                browserScrollOffsetDest = 0;
+                        }
+
+                        if (browserSelectedLevel == browserScrollOffsetDest + browserNLevelsPerPage)
+                            browserScrollOffsetDest+=browserNLevelsPerPage;
+
+                    }
+
+                    if (*i == SDLK_RETURN || *i == SDLK_KP_ENTER)
+                    {
+                        click = true;
+                    }
+                }
+            }
 
         mx = (vwidth * events.mouseX) + vleft;
         my = vheight - (vheight * events.mouseY);
-        bool click = false;
+
+        if (lmx != mx || lmy != my)
+            browserUsedKeyboard = false;
+
+        lmx = mx;
+        lmy = my;
 
         if (events.buttDown[0])
             click = true;
@@ -607,7 +653,17 @@ void MainMenu::Logic(ulong frame)
         tempEvents.mouseX = mx;
         tempEvents.mouseY = my;
 
-        currentMenu->Logic(tempEvents);
+        // have to strip the key events from browser menu
+        if (!showBrowser)
+        {
+            currentMenu->Logic(tempEvents);
+        }
+        else
+        {
+            tempEvents.keyUp.clear();
+            tempEvents.keyDown.clear();
+            currentMenu->Logic(tempEvents);
+        }
 
         if (showBrowser && browserSelectedLevel > -1 && click)
         {

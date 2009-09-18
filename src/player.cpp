@@ -20,10 +20,10 @@
 #include "game.h"
 #include <deque>
 
-Player::Player(Bezier path, BallPath **ballPaths, bool pathLooped, bool invert, bool drawPath)
+Player::Player(Bezier path, BallPath **ballPaths, bool pathLooped, bool invert, bool drawPath, bool alwaysAccuracy)
         : tex(LoadTexture("player.png")), path(path), drawPath(drawPath), pathLooped(pathLooped), invert(invert),
         ballPaths(ballPaths),  pickedCol(-1), pickedBonus(BONUS_NONE), picking(false), shooting(false), score(0),
-        accuracyShot(false)
+        accuracyShot(false), alwaysAccuracy(alwaysAccuracy)
 {
     BezierPoint p0 = path.points[0];
 
@@ -506,7 +506,7 @@ void Player::Render()
         glDisable(GL_TEXTURE_2D);
     }
 
-    if (accuracyShot || allowCheats)
+    if (accuracyShot || alwaysAccuracy)
     {
         glLoadIdentity();
         glLineWidth(3.0);
@@ -515,7 +515,7 @@ void Player::Render()
         glTranslatef(0, 5, 0);
         glBegin(GL_TRIANGLES);
 
-        if (!drawPath)
+        if (!alwaysAccuracy)
         {
             glColor4d(1, 0, 0, 0.5 * double(accuracyShotTime) / double(accuracyShotTimeout));
         }

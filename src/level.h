@@ -33,14 +33,17 @@ struct Level
     bool loop;
     string name;
     bool invert;
-    double startFeedRate;
-    double endFeedRate;
+    vector<double>startFeedRates;
+    vector<double>endFeedRates;
     int ballsToDraw;
     int ballsFromStart;
     int colors;
     int time;
+    int bonusFrequency;
+    bool kidsMode;
 
     GLuint backgroundTex;
+    GLuint overlayTex;
 
     Level(Bezier paths[] = NULL, int npaths = 3, bool loop = false, bool invert = false, string name = "New level");
     Level(const char *philename, bool skipGfx = false);

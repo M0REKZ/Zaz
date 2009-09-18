@@ -18,7 +18,7 @@
 
 #include "bezier.h"
 
-#define MIDP(a, b, t) XY(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t)
+#define MIDP(a, b, t) XY(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t, a.under, a.hidden)
 
 std::vector<XY> Bezier::Generate(int steps)
 {
@@ -31,17 +31,17 @@ std::vector<XY> Bezier::Generate(int steps)
     bool first = true;
     for (iter = points.begin(), iter2 = points.begin(), ++iter2; iter2 != points.end(); ++iter, ++iter2)
     {
-        XY p0(iter->x, iter->y);
-        XY p1(iter->cx, iter->cy);
-        XY p2(iter2->cx, iter2->cy);
-        XY p3(iter2->x, iter2->y);
+        XY p0(iter->x, iter->y, iter->under, iter->hidden);
+        XY p1(iter->cx, iter->cy, iter->under, iter->hidden);
+        XY p2(iter2->cx, iter2->cy, iter2->under, iter2->hidden);
+        XY p3(iter2->x, iter2->y, iter2->under, iter2->hidden);
 
         // if not first point, the controls for in p1 are inverse
 
         if (!first)
         {
             p1 = XY((iter->x - iter->cx) + iter->x,
-                    (iter->y - iter->cy) + iter->y);
+                    (iter->y - iter->cy) + iter->y, iter->under, iter->hidden);
         }
         first = false;
 
@@ -57,7 +57,7 @@ std::vector<XY> Bezier::Generate(int steps)
             ret.push_back(MIDP(m1, m2, t));
         }
 
-        ret.push_back(XY(iter2->x, iter2->y));
+        ret.push_back(XY(iter2->x, iter2->y, iter2->under, iter2->hidden));
     }
 
     return ret;
@@ -77,16 +77,16 @@ std::vector<XY> Bezier::GenerateUniform(double step)
     bool first = true;
     for (iter = points.begin(), iter2 = points.begin(), ++iter2; iter2 != points.end(); ++iter, ++iter2)
     {
-        XY p0(iter->x, iter->y);
-        XY p1(iter->cx, iter->cy);
-        XY p2(iter2->cx, iter2->cy);
-        XY p3(iter2->x, iter2->y);
+        XY p0(iter->x, iter->y, iter->under, iter->hidden);
+        XY p1(iter->cx, iter->cy, iter->under, iter->hidden);
+        XY p2(iter2->cx, iter2->cy, iter2->under, iter2->hidden);
+        XY p3(iter2->x, iter2->y, iter2->under, iter2->hidden);
 
         // if not first point, the controls for in p1 are inverse
         if (!first)
         {
             p1 = XY((iter->x - iter->cx) + iter->x,
-                    (iter->y - iter->cy) + iter->y);
+                    (iter->y - iter->cy) + iter->y, iter->under, iter->hidden);
         }
         first = false;
 
@@ -115,7 +115,7 @@ std::vector<XY> Bezier::GenerateUniform(double step)
             }
         }
 
-        ret.push_back(XY(iter2->x, iter2->y));
+        ret.push_back(XY(iter2->x, iter2->y, iter2->under, iter2->hidden));
     }
 
     return ret;
@@ -132,16 +132,16 @@ std::vector<XY> Bezier::GenerateBalls(double dist, int steps)
     int s = 0;
     for (iter = points.begin(), iter2 = points.begin(), ++iter2; iter2 != points.end(); ++iter, ++iter2)
     {
-        XY p0(iter->x, iter->y);
-        XY p1(iter->cx, iter->cy);
-        XY p2(iter2->cx, iter2->cy);
-        XY p3(iter2->x, iter2->y);
+        XY p0(iter->x, iter->y, iter->under, iter->hidden);
+        XY p1(iter->cx, iter->cy, iter->under, iter->hidden);
+        XY p2(iter2->cx, iter2->cy, iter2->under, iter2->hidden);
+        XY p3(iter2->x, iter2->y, iter2->under, iter2->hidden);
 
         // if not first point, the controls for in p1 are inverse
         if (!first)
         {
             p1 = XY((iter->x - iter->cx) + iter->x,
-                    (iter->y - iter->cy) + iter->y);
+                    (iter->y - iter->cy) + iter->y, iter->under, iter->hidden);
         }
 
 
@@ -188,7 +188,7 @@ std::vector<XY> Bezier::GenerateBalls(double dist, int steps)
 
         firstDist = false;
 
-        ret.push_back(XY(iter2->x, iter2->y));
+        ret.push_back(XY(iter2->x, iter2->y, iter2->under, iter2->hidden));
     }
 
     return ret;

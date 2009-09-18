@@ -28,26 +28,31 @@ struct BezierPoint
 {
     double x, y;   // centre
     double cx, cy; // control point
+    bool hidden;
+    bool under;
 
     BezierPoint() {};
 
     BezierPoint(double x, double y)
-            : x(x), y(y), cx(0.0), cy(0.0) {};
+            : x(x), y(y), cx(0.0), cy(0.0), under(false), hidden(false) {};
 
-    BezierPoint(double x, double y, double cx, double cy)
-            : x(x), y(y), cx(cx), cy(cy) {};
+    BezierPoint(double x, double y, double cx, double cy, bool under = false, bool hidden = false)
+            : x(x), y(y), cx(cx), cy(cy), under(under), hidden(hidden) {};
 
 //	BezierPoint operator~(void) { return BezierPoint(x, y, -cx, -cy);}
 };
 
 struct XY
 {
+    bool under;
+    bool hidden;
+
     double x, y;
     XY()
-            :x(0), y(0) {};
+            :x(0), y(0), under(false), hidden(false) {};
 
-    XY(double x, double y)
-            : x(x), y(y) {};
+    XY(double x, double y, bool under = false, bool hidden = false)
+            : x(x), y(y), under(under), hidden(hidden) {};
 };
 
 struct Bezier

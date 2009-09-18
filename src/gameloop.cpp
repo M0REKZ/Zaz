@@ -81,8 +81,8 @@ GameLoop::GameLoop(SDL_Surface *surf, GLuint *gameTextures, uint startLevel, uin
 
     lifeLostMenu.SetDimensions(30, 40, 40);
 
-    sureQuitMenu.Add(new GenericMenuItem(_("No"), sureQuitMenuNoHandler, this));
     sureQuitMenu.Add(new GenericMenuItem(_("Yes"), sureQuitMenuYesHandler, this));
+    sureQuitMenu.Add(new GenericMenuItem(_("No"), sureQuitMenuNoHandler, this));
 
     sureQuitMenu.SetDimensions(30, 45, 40);
 
@@ -130,6 +130,7 @@ void gameOverMenuRestartHandler(void *ptr)
     p->score = 0;
     p->currentLevelName = 0;
     p->gameOver = false;
+    p->pwned = false;
 };
 
 void GameLoop::ViewReplay()
@@ -353,14 +354,14 @@ void GameLoop::Logic(ulong frame)
         if (events.buttDown[0])
             click = true;
 
-        if (showLifeLostMenu && !showSureQuitMenu)
-            lifeLostMenu.Logic(tempEvents);
-
         if (showSureQuitMenu)
         {
             sureQuitMenu.Logic(tempEvents);
             return;
         }
+
+        if (showLifeLostMenu && !showSureQuitMenu)
+            lifeLostMenu.Logic(tempEvents);
 
         if ((showPauseMenu) && (!showSureQuitMenu))
             pauseMenu.Logic(tempEvents);

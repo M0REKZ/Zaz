@@ -40,7 +40,7 @@ Mixer *mix;
 int sfxVol;
 int musicVol;
 
-Game::Game(SDL_Surface *surf, Level &level, GLuint *textures, uint randomSeed, uint lives, int score, bool fromEditor)
+Game::Game(SDL_Surface *surf, Level &level, GLuint *textures, uint randomSeed, uint lives, int score, bool fromEditor, bool alwaysAccuracy)
         : Scene(surf), surface(surf),
         dying(false), randomSeed(randomSeed), randomSeedSet(false), finishCountdown(false), level(level),
         editor(fromEditor), ownTextures(false), gameOver(false), escaped(false), lives(lives), displayExtraLife(false), extraLifeLastScore(0), score(score),
@@ -112,14 +112,16 @@ Game::Game(SDL_Surface *surf, Level &level, GLuint *textures, uint randomSeed, u
         ballPaths[b] = new BallPath(level.paths[b + 1], ballText, &mix, false);
         ballPaths[b]->state.ballsToDraw = level.ballsToDraw;
         ballPaths[b]->state.colors = level.colors;
-        ballPaths[b]->state.feedRate = 1;
+        ballPaths[b]->state.feedRate = level.startFeedRates[b];
         ballPaths[b]->state.ballsFromStart = level.ballsFromStart;
+        ballPaths[b]->state.kidsMode = level.kidsMode;
+        ballPaths[b]->state.bonusFrequency = level.bonusFrequency;
     }
 
     ballPaths[nPaths] = 0;
 
     // create the player
-    pl = new Player(level.paths[0], ballPaths, level.loop, level.invert, fromEditor);
+    pl = new Player(level.paths[0], ballPaths, level.loop, level.invert, fromEditor, level.kidsMode || alwaysAccuracy);
     dying = false;
 
     sfxVol = atoi(settings.get("sfxVolume", "50").c_str());
@@ -205,21 +207,21 @@ void Game::Logic(ulong frame)
                     quit = true;
                     escaped = true;
                 }
-                /*
-                				if (*i == SDLK_F1)
-                				{
-                                	gameOver = false;
-                                	quit = true;
-                                	return;
-                				}
 
-                				if (*i == SDLK_F2)
-                				{
-                                	gameOver = true;
-                                	quit = true;
-                                	return;
-                				}
-                	*/
+                /*                				if (*i == SDLK_F1)
+                                				{
+                                                	gameOver = false;
+                                                	quit = true;
+                                                	return;
+                                				}
+
+                                				if (*i == SDLK_F2)
+                                				{
+                                                	gameOver = true;
+                                                	quit = true;
+                                                	return;
+                                				}
+                */
                 if (*i == SDLK_F12)
                 {
                     time_t theTime;
@@ -296,7 +298,6 @@ void Game::Logic(ulong frame)
         return;
     }
 
-
     for (int b = 0; b < nPaths; ++b)
     {
         ballPaths[b]->Logic();
@@ -307,11 +308,14 @@ void Game::Logic(ulong frame)
     {
         if (ballPaths[p]->state.ballsToDraw != -1)
         {
-            double fs = level.startFeedRate;
-            double fe = level.endFeedRate;
+            double fs = level.startFeedRates[p];
+            double fe = level.endFeedRates[p];
 
-            double bd = ballPaths[p]->state.ballsToDraw;
-            double b2d = level.ballsToDraw;
+            double bd = ballPaths[p]->state.ballsToDraw - ballPaths[p]->state.ballsFromStart;
+            double b2d = level.ballsToDraw - level.ballsFromStart;
+
+            if (bd < 0)
+                bd = 0.0;
 
             bd = b2d - bd;
 
@@ -497,6 +501,8 @@ void Game::Render(ulong frame)
     glMatrixMode( GL_MODELVIEW );
     glLoadIdentity( );
 
+    glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
+
     // render level background
     glPushMatrix();
     glTranslatef(0.0, 0.0, -5);
@@ -516,15 +522,46 @@ void Game::Render(ulong frame)
     glDisable(GL_TEXTURE_2D);
     glPopMatrix();
 
+    for (int b = 0; b < nPaths; ++b)
+    {
+        ballPaths[b]->Render(true, false);
+    }
+
+    glLoadIdentity();
+    // render overlay
+    if (level.overlayTex)
+    {
+        glPushMatrix();
+        glTranslatef(0.0, 0.0, 1);
+        glEnable(GL_TEXTURE_2D);
+        glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
+        glBindTexture(GL_TEXTURE_2D, level.overlayTex);
+        glColor4f(1.0, 1.0, 1.0, 1.0);
+        glBegin(GL_QUADS);
+        glTexCoord2d(0, 0);
+        glVertex3d(vleft, 100, 0);
+        glTexCoord2d(0, 1);
+        glVertex3d(vleft, 0, 0);
+        glTexCoord2d(1, 1);
+        glVertex3d(vleft + vwidth, 0, 0);
+        glTexCoord2d(1, 0);
+        glVertex3d(vleft + vwidth, 100, 0);
+
+        glEnd();
+        glDisable(GL_TEXTURE_2D);
+        glPopMatrix();
+    }
+
+    glLoadIdentity();
+    pl->Render();
     glLoadIdentity( );
 
     for (int b = 0; b < nPaths; ++b)
     {
-        ballPaths[b]->Render();
+        ballPaths[b]->Render(false, true);
     }
-    pl->Render();
+    glLoadIdentity( );
 
-    glLoadIdentity();
     // render score
     if (!editor)
     {

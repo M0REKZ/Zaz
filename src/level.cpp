@@ -24,8 +24,8 @@
 #include "textureloader.h"
 
 Level::Level(Bezier paths[], int npaths, bool loop, bool invert, string name)
-        :loop(loop), name(name), invert(invert), startFeedRate(1), endFeedRate(1),
-        ballsToDraw(10), ballsFromStart(0), colors(3), backgroundTex(0)
+        :loop(loop), name(name), invert(invert), ballsToDraw(10), ballsFromStart(0), colors(3), backgroundTex(0)
+        , overlayTex(0), bonusFrequency(-1), kidsMode(false)
 {
 
 }
@@ -36,15 +36,22 @@ Level::~Level()
     {
         glDeleteTextures(1, &backgroundTex);
     }
+
+    if (overlayTex)
+    {
+        glDeleteTextures(1, &overlayTex);
+    }
 }
 
 void Level::NewLevel()
 {
     loop = false;
     invert = false;
+    kidsMode = false;
+    bonusFrequency = -1;
     name = "New Level";
-    startFeedRate = 1.0;
-    endFeedRate = 1.0;
+    startFeedRates.push_back(1.0);
+    endFeedRates.push_back(1.0);
     ballsToDraw = 20;
     ballsFromStart = 20;
     colors = 5;
@@ -72,6 +79,15 @@ void Level::Save(const char *philename)
         out << paths[i].points.size() << endl;
         for (uint p = 0; p < paths[i].points.size(); ++p)
         {
+            if (paths[i].points[p].hidden)
+            {
+                out << 'H';
+            }
+            else if (paths[i].points[p].under)
+            {
+                out << 'U';
+            }
+
             BezierPoint pt = paths[i].points[p];
             out << pt.x << " " << pt.y << " " << pt.cx << " " << pt.cy << endl;
         }
@@ -79,13 +95,19 @@ void Level::Save(const char *philename)
 
     out << loop << endl;
     out << invert << endl;
-    out << startFeedRate << endl;
-    out << endFeedRate << endl;
+    for (int p = 0; p < startFeedRates.size(); p++)
+        out << startFeedRates[p] << ":";
+    out << endl;
+    for (int p = 0; p < endFeedRates.size(); p++)
+        out << endFeedRates[p] << ":";
+    out << endl;
+
     out << ballsToDraw << endl;
     out << ballsFromStart << endl;
     out << colors << endl;
     out << time << endl;
-
+    out << bonusFrequency << endl;
+    out << kidsMode << endl;
 }
 
 void Level::LoadData(string philename)
@@ -131,12 +153,28 @@ void Level::LoadData(string philename)
         for (int p = 0; p < pl; ++p)
         {
             getline(in, l);
+            bool under = false;
+            bool hidden = false;
+            if (l[0] == 'H')
+            {
+                hidden = true;
+                under = true;
+            }
+
+            if (l[0] == 'U')
+                under = true;
+
+            if (hidden || under)
+            {
+                l = l.substr(1);
+            }
+
             sl.clear();
             sl.str(l);
 
             double x, y, cx, cy;
             sl >> x >> y >> cx >> cy;
-            paths[i].points.push_back(BezierPoint (x, y, cx, cy));
+            paths[i].points.push_back(BezierPoint (x, y, cx, cy, under, hidden));
         }
 
     }
@@ -154,16 +192,47 @@ void Level::LoadData(string philename)
     sl >> invert;
 
     // startFeedRate
+    double startFeedRate;
+    startFeedRates.clear();
     getline(in, l);
     sl.clear();
     sl.str(l);
     sl >> startFeedRate;
+    startFeedRates.push_back(startFeedRate);
+
+    size_t found;
+    while ((found = l.find_first_of(":")) != string::npos)
+    {
+        l = l.substr(found + 1);
+        sl.clear();
+        sl.str(l);
+        sl >> startFeedRate;
+        startFeedRates.push_back(startFeedRate);
+    }
+
+    while (startFeedRates.size() < npaths - 1)
+        startFeedRates.push_back(startFeedRate);
 
     // endFeedRate
+    double endFeedRate;
+    endFeedRates.clear();
     getline(in, l);
     sl.clear();
     sl.str(l);
     sl >> endFeedRate;
+    endFeedRates.push_back(endFeedRate);
+
+    while ((found = l.find_first_of(":")) != string::npos)
+    {
+        l = l.substr(found + 1);
+        sl.clear();
+        sl.str(l);
+        sl >> endFeedRate;
+        endFeedRates.push_back(endFeedRate);
+    }
+
+    while (endFeedRates.size() < npaths - 1)
+        endFeedRates.push_back(endFeedRate);
 
     // ballsToDraw
     getline(in, l);
@@ -189,6 +258,22 @@ void Level::LoadData(string philename)
     sl.str(l);
     sl >> time;
 
+    // bonus frequency
+    if (getline(in, l))
+    {
+        sl.clear();
+        sl.str(l);
+        sl >> bonusFrequency;
+    }
+
+    // kids mode
+    if (getline(in, l))
+    {
+        sl.clear();
+        sl.str(l);
+        sl >> kidsMode;
+    }
+
     // boundary checks
     clamp(startFeedRate, 0.0, 10.0);
     clamp(endFeedRate, 0.0, 10.0);
@@ -210,7 +295,17 @@ Level::Level(const char *philename, bool skipGfx)
 
     if (!skipGfx)
     {
-        phn+=".png";
-        backgroundTex = LoadTextureFile(phn.c_str());
+        string bckPhname = phn+".png";
+        backgroundTex = LoadTextureFile(bckPhname.c_str());
+
+        string ovlPhname = phn+"_overlay.png";
+        try
+        {
+            overlayTex = LoadTextureFile(ovlPhname.c_str());
+        }
+        catch (Error e)
+        {
+            overlayTex = 0;
+        };
     }
 }

@@ -77,9 +77,10 @@ class Player
         bool buttPressed;
         bool leftPressed;
         bool rightPressed;
+        bool alwaysAccuracy;
 
     public:
-        Player(Bezier path, BallPath **ballPaths, bool pathLooped = false, bool invert = false, bool drawPath = false);
+        Player(Bezier path, BallPath **ballPaths, bool pathLooped = false, bool invert = false, bool drawPath = false, bool alwaysAccuracy = false);
         ~Player();
         void Move(double t);
         void Render();

@@ -29,7 +29,7 @@ BallPath::BallPath(Bezier path, GLuint *textures, Scenes::Mixer **mixer, bool dr
 
     std::vector<XY>::iterator i;
     for (i = pts.begin(); i != pts.end(); ++i)
-        ballPath.push_back(PathStep(i->x, i->y));
+        ballPath.push_back(PathStep(i->x, i->y, 0, i->under, i->hidden));
 
     GenRotation();
 }
@@ -54,15 +54,19 @@ void BallPath::GenRotation()
 
 Bonus BallPath::DrawBonus()
 {
+    int freq = bonusFrequency;
+    if (state.bonusFrequency > 0)
+        freq = state.bonusFrequency;
+
     int b = (rand()%(int(BONUS_BOMB))) + 1;
 
     int d = rand()%100;
 
-    if (d > 100 - bonusFrequency)
+    if (d > 100 - freq)
     {
         if (b == BONUS_BOMB)
         {
-            if (!state.hadBonusBomb)
+            if (!state.hadBonusBomb || state.kidsMode)
             {
                 state.hadBonusBomb = true;
                 return BONUS_BOMB;
@@ -73,7 +77,7 @@ Bonus BallPath::DrawBonus()
 
         if (b == BONUS_REVERSE)
         {
-            if (!state.hadBonusReverse)
+            if (!state.hadBonusReverse || state.kidsMode)
             {
                 state.hadBonusReverse = true;
                 return BONUS_REVERSE;
@@ -81,6 +85,9 @@ Bonus BallPath::DrawBonus()
 
             return BONUS_NONE;
         }
+
+        if (b == BONUS_ACCURACY || state.kidsMode)
+            return BONUS_NONE;
 
         return Bonus(b);
     }
@@ -98,7 +105,12 @@ Ball BallPath::DrawBall()
     }
 
     if (balls.size() < 2)
+    {
+        if (state.ballsToDraw > 0)
+            state.ballsToDraw--;
+
         return Ball(rand() % state.colors, DrawBonus(), 0);
+    }
 
     bool ok = false;
     int b = 0;
@@ -112,6 +124,9 @@ Ball BallPath::DrawBall()
                 && (b == balls[1].col))
             ok = false;
     }
+
+    if (state.ballsToDraw > 0)
+        state.ballsToDraw--;
 
     return Ball(b, DrawBonus(), 0);
 }
@@ -275,8 +290,6 @@ void BallPath::Logic()
             {
                 Ball db = DrawBall();
                 balls.push_front(Ball(db.col, db.bonus, 0));
-                if (state.ballsToDraw > 0)
-                    state.ballsToDraw--;
             }
         }
 
@@ -287,8 +300,6 @@ void BallPath::Logic()
                 {
                     Ball db = DrawBall();
                     balls.push_front(Ball(db.col, db.bonus, 0));
-                    if (state.ballsToDraw > 0)
-                        state.ballsToDraw--;
                 }
                 else
                 {
@@ -519,8 +530,12 @@ void BallPath::Eliminate()
 
             if (balls[b].bonus == BONUS_BOMB)
             {
-                int bs = (int)balls[b].pos - bombDistance * stepsPerBall;
-                int be = (int)balls[b].pos + bombDistance * stepsPerBall;
+                int bdist = bombDistance;
+//				if (state.kidsMode)
+//					bdist *= 1.5;
+
+                int bs = (int)balls[b].pos - bdist * stepsPerBall;
+                int be = (int)balls[b].pos + bdist * stepsPerBall;
 
                 if (bs < 0)
                     bs = 0;
@@ -701,174 +716,187 @@ void BallPath::Attract()
     }
 }
 
-void BallPath::Render()
+void BallPath::Render(bool render_balls, bool render_sprites)
 {
     glLoadIdentity();
     // balls
     glEnable(GL_TEXTURE_2D);
     glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
-    for (uint i = 0; i < balls.size(); ++i)
-    {
-        int pos = (int)balls[i].pos;
-
-        int fr = (int)balls[i].frame;
-        if (fr > 99)
-            fr = 0;
-
-        double ts = (ballOneTextureSize * 10.0) / double(ballTextureSize);
-        double tx = (double)((fr % 10) / 10.0f) * ts;
-        double ty = (double)((fr / 10) / 10.0f) * ts;
-        ts *= 0.1;
-
-        double bs = ((double)balls[i].size / (stepsPerBall)) * ballSize;
-
-        if (balls[i].pos < stepsPerBall)
+    if (render_balls)
+        for (uint i = 0; i < balls.size(); ++i)
         {
-            bs = ((double)balls[i].pos / (stepsPerBall / 4)) * ballSize;
-            if (bs > 5.0)
-                bs = 5.0;
-        }
+            int pos = (int)balls[i].pos;
 
-        if (balls[i].pos > pthLen - stepsPerBall)
-        {
-            bs = ((double)(balls[i].pos - (pthLen - stepsPerBall))/ (stepsPerBall / 4)) * ballSize;
-            bs = ballSize - bs;
-            if (bs < 0.0)
-                bs = 0.0;
-        }
+            int fr = (int)balls[i].frame;
+            if (fr > 99)
+                fr = 0;
 
-        if (pos <= pthLen)
-        {
-            glLoadIdentity();
-            glTranslated(ballPath[pos].x, ballPath[pos].y, 1);
-            glBindTexture(GL_TEXTURE_2D, tex[balls[i].col]);
-            glScaled(bs, bs, bs);
-            glRotated(ballPath[pos].r, 0, 0, 1.0);
-            glBegin(GL_QUADS);
-            glTexCoord2d(tx, ty);
-            glVertex3d(-0.5, 0.5, 0);
-            glTexCoord2d(tx, ty + ts);
-            glVertex3d(-0.5, -0.5, 0);
-            glTexCoord2d(tx + ts, ty + ts);
-            glVertex3d(0.5, -0.5, 0);
-            glTexCoord2d(tx + ts, ty);
-            glVertex3d(0.5, 0.5, 0);
-            glEnd();
+            double ts = (ballOneTextureSize * 10.0) / double(ballTextureSize);
+            double tx = (double)((fr % 10) / 10.0f) * ts;
+            double ty = (double)((fr / 10) / 10.0f) * ts;
+            ts *= 0.1;
 
+            double bs = ((double)balls[i].size / (stepsPerBall)) * ballSize;
 
-            if (balls[i].bonus != BONUS_NONE)
+            if (balls[i].pos < stepsPerBall)
+            {
+                bs = ((double)balls[i].pos / (stepsPerBall / 4)) * ballSize;
+                if (bs > 5.0)
+                    bs = 5.0;
+            }
+
+            if (balls[i].pos > pthLen - stepsPerBall)
+            {
+                bs = ((double)(balls[i].pos - (pthLen - stepsPerBall))/ (stepsPerBall / 4)) * ballSize;
+                bs = ballSize - bs;
+                if (bs < 0.0)
+                    bs = 0.0;
+            }
+
+            if (pos <= pthLen)
             {
                 glLoadIdentity();
-                glTranslated(ballPath[pos].x, ballPath[pos].y, 2);
+                glTranslated(ballPath[pos].x, ballPath[pos].y, 1);
+                glBindTexture(GL_TEXTURE_2D, tex[balls[i].col]);
                 glScaled(bs, bs, bs);
+
+                if (ballPath[pos].under || ballPath[pos].hidden)
+                    glTranslated(0.0, 0.0, -1);
+
                 glRotated(ballPath[pos].r, 0, 0, 1.0);
-                glBindTexture(GL_TEXTURE_2D, tex[NBALLCOLORS + (balls[i].bonus - 1) ]);
+                glBegin(GL_QUADS);
+                glTexCoord2d(tx, ty);
+                glVertex3d(-0.5, 0.5, 0);
+                glTexCoord2d(tx, ty + ts);
+                glVertex3d(-0.5, -0.5, 0);
+                glTexCoord2d(tx + ts, ty + ts);
+                glVertex3d(0.5, -0.5, 0);
+                glTexCoord2d(tx + ts, ty);
+                glVertex3d(0.5, 0.5, 0);
+                glEnd();
+
+                if (balls[i].bonus != BONUS_NONE)
+                {
+                    glLoadIdentity();
+                    glTranslated(ballPath[pos].x, ballPath[pos].y, 1.1);
+
+                    if (ballPath[pos].under || ballPath[pos].hidden)
+                        glTranslated(0.0, 0.0, -1);
+
+                    glScaled(bs, bs, bs);
+                    glRotated(ballPath[pos].r, 0, 0, 1.0);
+                    glBindTexture(GL_TEXTURE_2D, tex[NBALLCOLORS + (balls[i].bonus - 1) ]);
+                    glBegin(GL_QUADS);
+                    glTexCoord2d(0, 0);
+                    glVertex3d(-0.5, 0.5, 0);
+                    glTexCoord2d(0, 1);
+                    glVertex3d(-0.5, -0.5, 0);
+                    glTexCoord2d(1, 1);
+                    glVertex3d(0.5, -0.5, 0);
+                    glTexCoord2d(1, 0);
+                    glVertex3d(0.5, 0.5, 0);
+                    glEnd();
+                }
+            }
+        }
+
+    // extraball
+    if (render_balls)
+        if (!balls.empty())
+            if (extraBallFading && balls[0].pos > stepsPerBall)
+            {
+                float alpha = float((extraBallFadeinTime - extraBallFadeinTimeout)) / float(extraBallFadeinTime);
+                int pos = (int)(alpha * (balls[0].pos - stepsPerBall));
+
+                double bs = ((double)balls[0].size / (stepsPerBall)) * ballSize;
+                double x = ballPath[pos].x;
+                double y = ballPath[pos].y;
+                double ts = ((ballOneTextureSize * 10.0) / double(ballTextureSize)) * 0.1;
+
+                glLoadIdentity();
+                glTranslated(x, y, 1);
+                if (ballPath[pos].under || ballPath[pos].hidden)
+                    glTranslated(0.0, 0.0, -1);
+
+                glRotated(ballPath[pos].r, 0, 0, 1.0);
+                glScaled(bs, bs, bs);
+                glColor4f(1.0f, 1.0f, 1.0f, alpha);
+                glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
+                glBindTexture(GL_TEXTURE_2D, tex[state.extraBall]);
                 glBegin(GL_QUADS);
                 glTexCoord2d(0, 0);
                 glVertex3d(-0.5, 0.5, 0);
-                glTexCoord2d(0, 1);
+                glTexCoord2d(0, ts);
                 glVertex3d(-0.5, -0.5, 0);
-                glTexCoord2d(1, 1);
+                glTexCoord2d(ts, ts);
                 glVertex3d(0.5, -0.5, 0);
-                glTexCoord2d(1, 0);
+                glTexCoord2d(ts, 0);
                 glVertex3d(0.5, 0.5, 0);
                 glEnd();
+                glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
             }
-        }
-    }
-
-    // extraball
-    if (!balls.empty())
-        if (extraBallFading && balls[0].pos > stepsPerBall)
-        {
-            float alpha = float((extraBallFadeinTime - extraBallFadeinTimeout)) / float(extraBallFadeinTime);
-            int pos = (int)(alpha * (balls[0].pos - stepsPerBall));
-
-            double bs = ((double)balls[0].size / (stepsPerBall)) * ballSize;
-            double x = ballPath[pos].x;
-            double y = ballPath[pos].y;
-            double ts = ((ballOneTextureSize * 10.0) / double(ballTextureSize)) * 0.1;
-
-
-            glLoadIdentity();
-            glTranslated(x, y, 5);
-            glRotated(ballPath[pos].r, 0, 0, 1.0);
-            glScaled(bs, bs, bs);
-            glColor4f(1.0f, 1.0f, 1.0f, alpha);
-            glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
-            glBindTexture(GL_TEXTURE_2D, tex[state.extraBall]);
-            glBegin(GL_QUADS);
-            glTexCoord2d(0, 0);
-            glVertex3d(-0.5, 0.5, 0);
-            glTexCoord2d(0, ts);
-            glVertex3d(-0.5, -0.5, 0);
-            glTexCoord2d(ts, ts);
-            glVertex3d(0.5, -0.5, 0);
-            glTexCoord2d(ts, 0);
-            glVertex3d(0.5, 0.5, 0);
-            glEnd();
-            glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
-        }
 
     // explosions
     vector<Explosion>::iterator expl;
 
     double z = 20;
-    for (expl = explosions.begin(); expl != explosions.end(); ++expl)
-    {
-        if (expl->frame < 17)
+    if (render_sprites)
+        for (expl = explosions.begin(); expl != explosions.end(); ++expl)
         {
-            double tx = (expl->frame % 4);
-            double ty = (expl->frame / 4);
+            if (expl->frame < 17)
+            {
+                double tx = (expl->frame % 4);
+                double ty = (expl->frame / 4);
 
-            tx*=0.25;
-            ty*=0.25;
+                tx*=0.25;
+                ty*=0.25;
 
-            glLoadIdentity();
-            glTranslated(expl->x, expl->y, z);
-            glRotated(expl->r, 0.0, 0.0, 1.0);
-            glBindTexture(GL_TEXTURE_2D, tex[NBALLCOLORS + BONUS_BOMB]);
-            glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
-            glColor4d(1.0, 1.0, 1.0, 0.5);
-            glScaled(expl->s, expl->s, 1.0);
+                glLoadIdentity();
+                glTranslated(expl->x, expl->y, z);
+                glRotated(expl->r, 0.0, 0.0, 1.0);
+                glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
+                glBindTexture(GL_TEXTURE_2D, tex[NBALLCOLORS + BONUS_BOMB]);
+//            glBindTexture(GL_TEXTURE_2D, tex[NBALLCOLORS + 1]);
+                glColor4d(1.0, 1.0, 1.0, 0.7);
+                glScaled(expl->s, expl->s, 1.0);
 
-            glBegin(GL_QUADS);
-            glTexCoord2d(tx, ty);
-            glVertex3d(-0.5, 0.5, 0);
-            glTexCoord2d(tx, ty + 0.25);
-            glVertex3d(-0.5, -0.5, 0);
-            glTexCoord2d(tx + 0.25, ty + 0.25);
-            glVertex3d(0.5, -0.5, 0);
-            glTexCoord2d(tx + 0.25, ty);
-            glVertex3d(0.5, 0.5, 0);
+                glBegin(GL_QUADS);
+                glTexCoord2d(tx, ty);
+                glVertex3d(-0.5, 0.5, 0);
+                glTexCoord2d(tx, ty + 0.25);
+                glVertex3d(-0.5, -0.5, 0);
+                glTexCoord2d(tx + 0.25, ty + 0.25);
+                glVertex3d(0.5, -0.5, 0);
+                glTexCoord2d(tx + 0.25, ty);
+                glVertex3d(0.5, 0.5, 0);
 
-            glEnd();
+                glEnd();
+                glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
+            }
+            z+=1.0;
         }
-        z+=1.0;
-    }
-
 
     // pointsprites
     vector<PointSprite>::iterator psi;
-
-    for (psi = pointSprites.begin(); psi != pointSprites.end(); ++psi)
-    {
-        if (psi->time)
+    if (render_sprites)
+        for (psi = pointSprites.begin(); psi != pointSprites.end(); ++psi)
         {
-            float alpha = float(psi->time) / float(pointSpriteFadeoutTime);
+            if (psi->time)
+            {
+                float alpha = float(psi->time) / float(pointSpriteFadeoutTime);
 
-            glColor4f(1.0, 1.0, 1.0, alpha);
-            glLoadIdentity();
-            glTranslated(psi->x, psi->y, 50);
-            glScaled(0.1, 0.1, 0.1);
+                glColor4f(1.0, 1.0, 1.0, alpha);
+                glLoadIdentity();
+                glTranslated(psi->x, psi->y, 50);
+                glScaled(0.1, 0.1, 0.1);
 
-            char scoretxt[256];
-            sprintf(scoretxt, "%d", psi->points);
-            glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
-            font3->Render(scoretxt);
-            glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
+                char scoretxt[256];
+                sprintf(scoretxt, "%d", psi->points);
+                glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
+                font3->Render(scoretxt);
+                glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
+            }
         }
-    }
 
     glDisable(GL_TEXTURE_2D);
 }
@@ -895,6 +923,9 @@ int BallPath::Pick(double x, double y, double vx, double vy)
         for (uint b = 0; b < nballs; ++b)
         {
             if (balls[b].elim)
+                continue;
+
+            if (ballPath[(uint)balls[b].pos].hidden)
                 continue;
 
             double bx = ballPath[(uint)balls[b].pos].x;
@@ -930,6 +961,8 @@ ShotAddr BallPath::PickShot(double x, double y)
         double bx = ballPath[(uint)balls[b].pos].x;
         double by = ballPath[(uint)balls[b].pos].y;
 
+        if (ballPath[(uint)balls[b].pos].hidden)
+            continue;
 
         if (fabs(x - bx) < ((double)ballSize) && fabs(y - by) < ((double)ballSize))
         {

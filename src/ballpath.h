@@ -51,7 +51,7 @@ struct Explosion
             :x(x), y(y), frame(frame), fc(0)
     {
         r = rand()%360;
-        s = (rand()%20) + 20;
+        s = (rand()%60) + 30;
     };
 };
 
@@ -111,9 +111,11 @@ struct PathStep
     double x;
     double y;
     double r;
+    bool under;
+    bool hidden;
 
-    PathStep(double x, double y, double r = 0.0)
-            : x(x), y(y), r(r) {};
+    PathStep(double x, double y, double r = 0.0, bool under = false, bool hidden = false)
+            : x(x), y(y), r(r), under(under), hidden(hidden) {};
 };
 
 struct PathState
@@ -136,10 +138,12 @@ struct PathState
     int bonusReverseBallsLeft;
     bool hadBonusBomb;
     bool hadBonusReverse;
+    bool kidsMode;
+    int bonusFrequency;
 
     PathState() : ballOut(false), score(0), feedRate(1), ballsToDraw(-1), extraBall(-1),
             colors(NBALLCOLORS), comboCnt(0), accuracyShotTriggered(false), bonusPause(false), bonusSlow(false),
-            bonusReverseBallsLeft(0), hadBonusBomb(false), hadBonusReverse(false) {};
+            bonusReverseBallsLeft(0), hadBonusBomb(false), hadBonusReverse(false), kidsMode(false), bonusFrequency(-1) {};
 };
 
 class BallPath
@@ -203,7 +207,7 @@ class BallPath
         ~BallPath();
         void Drive(double d);
         void NewBall();
-        void Render();
+        void Render(bool render_balls = true, bool render_sprites = true);
         void Logic();
 };
 

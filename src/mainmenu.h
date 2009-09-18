@@ -55,6 +55,8 @@ class MainMenu : public Scenes::Scene
         double vheight;
         double mx;
         double my;
+        double lmx;
+        double lmy;
 
         Menu startMenu;
         Menu optionsMenu;
@@ -96,6 +98,7 @@ class MainMenu : public Scenes::Scene
         double browserScrollOffset;
         int browserScrollOffsetDest;
         int browserSelectedLevel;
+        bool browserUsedKeyboard;
 
     public:
         MainMenu(SDL_Surface *surf, uint fps = Scenes::DEFAULT_FPS);

@@ -100,7 +100,8 @@ class Game : public Scene
         int timeBonusSecondsAdded;
 
     public:
-        Game(SDL_Surface *surf,  Level &level, GLuint *textures, uint randomSeed, uint lives, int score = 0, bool fromEditor = false);
+        Game(SDL_Surface *surf,  Level &level, GLuint *textures, uint randomSeed, uint lives, int score = 0,
+             bool fromEditor = false, bool alwaysAccuracy = false);
         ~Game();
         void Render(ulong frame);
         void Logic(ulong frame);

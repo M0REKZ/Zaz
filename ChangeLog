@@ -7,14 +7,20 @@ Zaz 0.3.0
  * added boundary checks in level loading
  * added end game confirmation
  * added keyboard support in menus
+ * added keyboard support in level browser
  * added configuration options --with-applicationdir, --with-icondir
- * compressed all data files
  * all textures are now _really_ pow2 :)
  * added in-game keyboard support
  * removed check for GL.pc in configure.ac
  * added check for GL/gl.h and GL-lib in configure.ac
  * added drawing of paths when started in test mode from editor
  * accuracy shot always on then started from editor
+ * fixed sudden jumps of feed rate
+ * added different feed rates for different paths in lvl
+ * added kids mode (always accuracy shot, no bonus restrictions) in lvl
+ * added bonus frequency in lvl
+ * fixed rendering of explosions and sprites
+ * added overlays for levels
  
 Zaz 0.2.9 2009-08-25
  * added internationalization

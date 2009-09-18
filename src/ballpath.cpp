@@ -86,7 +86,7 @@ Bonus BallPath::DrawBonus()
             return BONUS_NONE;
         }
 
-        if (b == BONUS_ACCURACY || state.kidsMode)
+        if (b == BONUS_ACCURACY && state.kidsMode)
             return BONUS_NONE;
 
         return Bonus(b);

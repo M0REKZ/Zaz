@@ -89,6 +89,8 @@ MainMenu::MainMenu(SDL_Surface *surf, uint fps)
         bp[p].state.ballsToDraw = -1;
         bp[p].state.ballsFromStart = 0;
     }
+
+    lmx = lmy = 0;
 }
 
 void MainMenu::RenderStartupProgress()
@@ -613,20 +615,11 @@ void MainMenu::Logic(ulong frame)
                         browserUsedKeyboard = true;
                     }
 
-                    clamp(browserSelectedLevel, 0, levels.size() - 1)
+                    clamp(browserSelectedLevel, 0, (int)(levels.size() - 1))
 
                     if (browserUsedKeyboard)
                     {
-                        if (browserSelectedLevel < browserScrollOffsetDest)
-                        {
-                            browserScrollOffsetDest-=browserNLevelsPerPage;
-                            if (browserScrollOffsetDest < 0)
-                                browserScrollOffsetDest = 0;
-                        }
-
-                        if (browserSelectedLevel == browserScrollOffsetDest + browserNLevelsPerPage)
-                            browserScrollOffsetDest+=browserNLevelsPerPage;
-
+                        browserScrollOffsetDest=(browserSelectedLevel/browserNLevelsPerPage) * browserNLevelsPerPage;
                     }
 
                     if (*i == SDLK_RETURN || *i == SDLK_KP_ENTER)
@@ -665,7 +658,7 @@ void MainMenu::Logic(ulong frame)
             currentMenu->Logic(tempEvents);
         }
 
-        if (showBrowser && browserSelectedLevel > -1 && click)
+        if (showBrowser && browserSelectedLevel >= 0 && click)
         {
             currentMenu = &startMenu;
             renderHiscores = true;

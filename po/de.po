@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: de\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2009-09-13 22:19+0100\n"
+"POT-Creation-Date: 2009-09-26 23:57+0100\n"
 "PO-Revision-Date: 2009-09-03 16:26+0200\n"
 "Last-Translator: Frederik Schwarzer <schwarzerf@gmail.com>\n"
 "Language-Team: Frederik Schwarzer <schwarzerf@gmail.com>\n"
@@ -17,11 +17,11 @@ msgstr ""
 "X-Generator: Vim\n"
 "Plural-Forms:  nplurals=2; plural=(n != 1);\n"
 
-#: src/game.cpp:588
+#: src/game.cpp:625
 msgid "Extra Life !"
 msgstr "Zusätzliches Leben!"
 
-#: src/game.cpp:657
+#: src/game.cpp:698
 #, c-format
 msgid "Time Bonus ! (%d sec * %d = %d)"
 msgstr "Zeitbonus! (%d sek * %d = %d)"
@@ -79,43 +79,44 @@ msgstr "Zurück zum Hauptmenü"
 msgid "Back"
 msgstr "Zurück"
 
-#: src/mainmenu.cpp:403
+#: src/mainmenu.cpp:405
 msgid "Hall of Fame"
 msgstr "Bestenliste"
 
-#: src/mainmenu.cpp:429
+#: src/mainmenu.cpp:431
 msgid "code, gfx, snd & design:"
 msgstr "Code, Grafik, Sound und Design:"
 
-#: src/mainmenu.cpp:430
+#: src/mainmenu.cpp:432
 msgid "Remigiusz Dybka"
 msgstr "Remigiusz Dybka"
 
-#: src/mainmenu.cpp:431
+#: src/mainmenu.cpp:433
 msgid "[remigiusz.dybka@gmail.com]"
 msgstr "[remigiusz.dybka@gmail.com]"
 
-#: src/mainmenu.cpp:433
+#: src/mainmenu.cpp:435
 msgid "music:"
 msgstr "Musik:"
 
-#: src/mainmenu.cpp:434
+#: src/mainmenu.cpp:436
 msgid "paniq"
 msgstr "paniq"
 
-#: src/mainmenu.cpp:435
+#: src/mainmenu.cpp:437
 msgid "[http://www.paniq.org] Released under CC BY-SA License"
 msgstr "[http://www.paniq.org] Released under CC BY-SA License"
 
-#: src/mainmenu.cpp:437
+#: src/mainmenu.cpp:439
 msgid "quality assurance:"
 msgstr "Qualitätssicherung:"
 
-#: src/mainmenu.cpp:438
-msgid "Irena Klon & Kamil Krzyspiak"
-msgstr "Irena Klon & Kamil Krzyspiak"
+#: src/mainmenu.cpp:440
+#, fuzzy
+msgid "Kinga Dybka"
+msgstr "Remigiusz Dybka"
 
-#: src/mainmenu.cpp:542
+#: src/mainmenu.cpp:548
 msgid "locked"
 msgstr "gesperrt"
 
@@ -148,53 +149,53 @@ msgid "Retry level"
 msgstr "Level erneut probieren"
 
 #: src/gameloop.cpp:84
-msgid "No"
-msgstr ""
-
-#: src/gameloop.cpp:85
 msgid "Yes"
 msgstr ""
 
-#: src/gameloop.cpp:531
+#: src/gameloop.cpp:85
+msgid "No"
+msgstr ""
+
+#: src/gameloop.cpp:532
 #, c-format
 msgid "Lives left: %d"
 msgstr "Verbleibende Leben: %d"
 
-#: src/gameloop.cpp:534 src/gameloop.cpp:567
+#: src/gameloop.cpp:535 src/gameloop.cpp:568
 #, c-format
 msgid "Current score: %05d"
 msgstr "Aktuelle Punktzahl: %05d"
 
-#: src/gameloop.cpp:542
+#: src/gameloop.cpp:543
 msgid "Sure you want to end game?"
 msgstr ""
 
-#: src/gameloop.cpp:551
+#: src/gameloop.cpp:552
 msgid "Game paused"
 msgstr "Spiel pausiert"
 
-#: src/gameloop.cpp:564
+#: src/gameloop.cpp:565
 msgid "Level cleared"
 msgstr "Level geschafft"
 
-#: src/gameloop.cpp:578
+#: src/gameloop.cpp:579
 msgid "Game Over"
 msgstr "Spiel beendet"
 
-#: src/gameloop.cpp:584
+#: src/gameloop.cpp:585
 #, c-format
 msgid "Score: %05d"
 msgstr "Punkte: %05d"
 
-#: src/gameloop.cpp:592
+#: src/gameloop.cpp:593
 msgid "Congratulations !!! You just pwned"
 msgstr "Glückwunsch! Sie haben gewonnen."
 
-#: src/gameloop.cpp:617
+#: src/gameloop.cpp:618
 msgid "You have a new hi score"
 msgstr "Sie haben es in die Bestenliste geschafft"
 
-#: src/gameloop.cpp:618
+#: src/gameloop.cpp:619
 msgid "please enter your name"
 msgstr "Geben Sie bitte Ihren Namen ein"
 
@@ -241,6 +242,9 @@ msgstr "Joker"
 #: data/levels.list:10
 msgid "The Three Dragonz"
 msgstr "Die drei Drachen"
+
+#~ msgid "Irena Klon & Kamil Krzyspiak"
+#~ msgstr "Irena Klon & Kamil Krzyspiak"
 
 #~ msgid ""
 #~ "[http://nin.com] Released under Creative Commons Attribution Non-"

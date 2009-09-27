@@ -24,8 +24,8 @@
 #include "textureloader.h"
 
 Level::Level(Bezier paths[], int npaths, bool loop, bool invert, string name)
-        :loop(loop), name(name), invert(invert), ballsToDraw(10), ballsFromStart(0), colors(3), backgroundTex(0)
-        , overlayTex(0), bonusFrequency(-1), kidsMode(false)
+        :loop(loop), name(name), invert(invert), ballsToDraw(10), ballsFromStart(0), colors(3),
+        bonusFrequency(-1), kidsMode(false), backgroundTex(0), overlayTex(0)
 {
 
 }
@@ -52,10 +52,11 @@ void Level::NewLevel()
     name = "New Level";
     startFeedRates.push_back(1.0);
     endFeedRates.push_back(1.0);
-    ballsToDraw = 20;
-    ballsFromStart = 20;
+    ballsToDraw.push_back(50);
+    ballsFromStart.push_back(20);
     colors = 5;
     backgroundTex = 0;
+    overlayTex = 0;
     time = 180;
 };
 
@@ -95,15 +96,21 @@ void Level::Save(const char *philename)
 
     out << loop << endl;
     out << invert << endl;
-    for (int p = 0; p < startFeedRates.size(); p++)
+    for (uint p = 0; p < startFeedRates.size(); p++)
         out << startFeedRates[p] << ":";
     out << endl;
-    for (int p = 0; p < endFeedRates.size(); p++)
+    for (uint p = 0; p < endFeedRates.size(); p++)
         out << endFeedRates[p] << ":";
     out << endl;
 
-    out << ballsToDraw << endl;
-    out << ballsFromStart << endl;
+    for (uint p = 0; p < ballsToDraw.size(); p++)
+        out << ballsToDraw[p] << ":";
+    out << endl;
+
+    for (uint p = 0; p < ballsFromStart.size(); p++)
+        out << ballsFromStart[p] << ":";
+    out << endl;
+
     out << colors << endl;
     out << time << endl;
     out << bonusFrequency << endl;
@@ -122,7 +129,7 @@ void Level::LoadData(string philename)
     }
 
     paths.clear();
-    int npaths;
+    uint npaths;
 
     istringstream sl;
     string l;
@@ -138,7 +145,7 @@ void Level::LoadData(string philename)
     sl >> npaths;
 
     // paths
-    for (int i = 0; i < npaths; ++i)
+    for (uint i = 0; i < npaths; ++i)
     {
         paths.push_back(Bezier());
 
@@ -234,17 +241,52 @@ void Level::LoadData(string philename)
     while (endFeedRates.size() < npaths - 1)
         endFeedRates.push_back(endFeedRate);
 
-    // ballsToDraw
+    // // ballsToDraw
+    int balls2d;
+    ballsToDraw.clear();
     getline(in, l);
     sl.clear();
     sl.str(l);
-    sl >> ballsToDraw;
+    sl >> balls2d;
+    clamp(balls2d, 1, 9999);
+    ballsToDraw.push_back(balls2d);
+
+    while ((found = l.find_first_of(":")) != string::npos)
+    {
+        l = l.substr(found + 1);
+        sl.clear();
+        sl.str(l);
+        sl >> balls2d;
+        clamp(balls2d, 1, 9999);
+        ballsToDraw.push_back(balls2d);
+    }
+
+    while (ballsToDraw.size() < npaths - 1)
+        ballsToDraw.push_back(balls2d);
+
 
     // ballsFromStart
+    int ballsfs;
+    ballsFromStart.clear();
     getline(in, l);
     sl.clear();
     sl.str(l);
-    sl >> ballsFromStart;
+    sl >> ballsfs;
+    clamp(ballsfs, 0, 9999);
+    ballsFromStart.push_back(ballsfs);
+
+    while ((found = l.find_first_of(":")) != string::npos)
+    {
+        l = l.substr(found + 1);
+        sl.clear();
+        sl.str(l);
+        sl >> ballsfs;
+        clamp(ballsfs, 0, 9999);
+        ballsFromStart.push_back(ballsfs);
+    }
+
+    while (ballsFromStart.size() < npaths - 1)
+        ballsFromStart.push_back(ballsfs);
 
     // colours
     getline(in, l);
@@ -277,8 +319,6 @@ void Level::LoadData(string philename)
     // boundary checks
     clamp(startFeedRate, 0.0, 10.0);
     clamp(endFeedRate, 0.0, 10.0);
-    clamp(ballsToDraw, 1, 9999);
-    clamp(ballsFromStart, 0, 9999);
     clamp(colors, 2, 8);
     clamp(time, 10, 9999);
 }

@@ -104,6 +104,14 @@ struct Ball
 
     Ball(int col, Bonus bonus, uint pos)
             : col(col), bonus(bonus), frame(rand()%BALLANIMFRAMES), pos(pos), size(STEPSPERBALL), elim(false), elbomb(false), explode(false) {};
+
+    uint upos()
+    {
+        if (pos > 0)
+            return (uint)pos;
+
+        return 0;
+    }
 };
 
 struct PathStep
@@ -140,10 +148,12 @@ struct PathState
     bool hadBonusReverse;
     bool kidsMode;
     int bonusFrequency;
+    bool speedUp;
 
     PathState() : ballOut(false), score(0), feedRate(1), ballsToDraw(-1), extraBall(-1),
             colors(NBALLCOLORS), comboCnt(0), accuracyShotTriggered(false), bonusPause(false), bonusSlow(false),
-            bonusReverseBallsLeft(0), hadBonusBomb(false), hadBonusReverse(false), kidsMode(false), bonusFrequency(-1) {};
+            bonusReverseBallsLeft(0), hadBonusBomb(false), hadBonusReverse(false), kidsMode(false), bonusFrequency(-1),
+            speedUp(false) {};
 };
 
 class BallPath
@@ -166,12 +176,13 @@ class BallPath
         const static int extraBallFadeinTime = 150;
         const static int ballTextureSize = 1024;
         const static int ballOneTextureSize = 102;
+        const static int speedUpMultiplier = 10;
 
         Bezier path;
         bool drawPath;
         bool pathLooped;
 
-        int pthLen;
+        uint pthLen;
         int currPt;
         double pullSpeed;
         int waitAttract;

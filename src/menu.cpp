@@ -23,12 +23,12 @@
 #define RENDERHEIGHT 5
 
 Menu::Menu(float x, float y, float width)
-        : x(x), y(y), width(width), posCalculated(false), lastClickedItem(0), hoverItem(0), lmx(0.0), lmy(0.0)
+        : x(x), y(y), lmx(0.0), lmy(0.0), width(width), hoverItem(0), posCalculated(false), lastClickedItem(0)
 {
 };
 
 Menu::Menu()
-        : posCalculated(false), lastClickedItem(0), hoverItem(0), lmx(0.0), lmy(0.0)
+        : lmx(0.0), lmy(0.0), hoverItem(0), posCalculated(false), lastClickedItem(0)
 {
 
 };

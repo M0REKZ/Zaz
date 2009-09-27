@@ -23,10 +23,14 @@ using namespace Scenes;
 
 LineEditor::LineEditor(std::string txt, double width, double y, uint maxLength)
         :txt(txt), pos(txt.size()), width(width), y(y), blinkOn(false), blinkCountdown(BLINK_RATE), shift(false),
-        maxLength(maxLength), convdesc(iconv_open("UTF8", "UNICODE"))
+        maxLength(maxLength)
 {
     if (txt.size() > maxLength)
         txt.erase(maxLength);
+
+#ifndef WIN32
+    convdesc = iconv_open("UTF8", "UNICODE");
+#endif
 
     SDL_EnableUNICODE(SDL_ENABLE);
 }
@@ -34,7 +38,9 @@ LineEditor::LineEditor(std::string txt, double width, double y, uint maxLength)
 LineEditor::~LineEditor()
 {
     SDL_EnableUNICODE(SDL_DISABLE);
+#ifndef WIN32
     iconv_close(convdesc);
+#endif
 }
 
 void LineEditor::Render()
@@ -122,10 +128,14 @@ void LineEditor::Logic(FrameEvents events)
         {
             if (*i == SDLK_BACKSPACE)
             {
-                if (txt[txt.size() -1] < 0)
-                    txt = txt.substr(0, txt.size() - 1);
+                if (txt.size())
+                {
+                    if (txt[txt.size() -1] < 0)
+                        txt = txt.substr(0, txt.size() - 1);
 
-                txt = txt.substr(0, txt.size() - 1);
+
+                    txt = txt.substr(0, txt.size() - 1);
+                }
                 addchar = false;
             }
 
@@ -144,6 +154,7 @@ void LineEditor::Logic(FrameEvents events)
         }
 
         bool unicode_added = false;
+#ifndef WIN32
         if (addchar)
             for (vector<Uint16>::iterator i = events.unicode.begin(); i != events.unicode.end(); ++i)
             {
@@ -163,7 +174,7 @@ void LineEditor::Logic(FrameEvents events)
                     unicode_added = true;
                 }
             }
-
+#endif
         if (!unicode_added && c != 0)
         {
             txt.append(&c, 1);

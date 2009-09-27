@@ -51,11 +51,11 @@ class Game : public Scene
         friend class GameLoop;
         friend class MainMenu;
 
-        static const int levelNameDisplayTimeout=500;
-        static const int waitAfterFinished=300;
-        static const int pointsForNewLife = 10000;
-        static const int extraLifeDisplayTimeout=250;
-        static const int timeBonusScorePerSecond = 50;
+        static const uint levelNameDisplayTimeout=500;
+        static const uint waitAfterFinished=300;
+        static const uint pointsForNewLife = 20000;
+        static const uint extraLifeDisplayTimeout=250;
+        static const uint timeBonusScorePerSecond = 50;
 
         SDL_Surface *surface;
         void CleanupSounds();
@@ -71,7 +71,7 @@ class Game : public Scene
         uint randomSeed;
         bool randomSeedSet;
 
-        int levelNameDisplayTime;
+        uint levelNameDisplayTime;
         bool displayLevelName;
 
         int finishedTimer;
@@ -91,7 +91,7 @@ class Game : public Scene
         uint lives;
 
         bool displayExtraLife;
-        int extraLifeDisplayTime;
+        uint extraLifeDisplayTime;
         uint extraLifeLastScore;
 
         uint levelSeconds;

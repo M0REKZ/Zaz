@@ -146,8 +146,8 @@ void Player::Logic(Scenes::FrameEvents events)
 
             if (nBall.pos != -1)
             {
-                double bx = ballPaths[p]->ballPath[(uint)ballPaths[p]->balls[nBall.pos].pos].x;
-                double by = ballPaths[p]->ballPath[(uint)ballPaths[p]->balls[nBall.pos].pos].y;
+                double bx = ballPaths[p]->ballPath[ballPaths[p]->balls[nBall.pos].upos()].x;
+                double by = ballPaths[p]->ballPath[ballPaths[p]->balls[nBall.pos].upos()].y;
 
                 double dist = sqrt(pow(fabs(bx - shootPoint.x), 2.0) + pow(fabs(by - shootPoint.y), 2.0));
                 if (dist < ldist)
@@ -167,13 +167,13 @@ void Player::Logic(Scenes::FrameEvents events)
             if (ballPaths[shotPath]->balls[shotBall.pos].pos >= BallPath::stepsPerBall)
             {
                 // if yes.... was the shot on the right side ?
-                double bx = ballPaths[shotPath]->ballPath[(uint)ballPaths[shotPath]->balls[shotBall.pos].pos].x;
-                double by = ballPaths[shotPath]->ballPath[(uint)ballPaths[shotPath]->balls[shotBall.pos].pos].y;
+                double bx = ballPaths[shotPath]->ballPath[ballPaths[shotPath]->balls[shotBall.pos].upos()].x;
+                double by = ballPaths[shotPath]->ballPath[ballPaths[shotPath]->balls[shotBall.pos].upos()].y;
 
                 double distBall = sqrt(pow(fabs(bx - shootPoint.x), 2.0) + pow(fabs(by - shootPoint.y), 2.0));
 
-                bx = ballPaths[shotPath]->ballPath[(uint)ballPaths[shotPath]->balls[shotBall.pos].pos - BallPath::stepsPerBall].x;
-                by = ballPaths[shotPath]->ballPath[(uint)ballPaths[shotPath]->balls[shotBall.pos].pos - BallPath::stepsPerBall].y;
+                bx = ballPaths[shotPath]->ballPath[ballPaths[shotPath]->balls[shotBall.pos].upos() - BallPath::stepsPerBall].x;
+                by = ballPaths[shotPath]->ballPath[ballPaths[shotPath]->balls[shotBall.pos].upos() - BallPath::stepsPerBall].y;
 
                 double distFirst = sqrt(pow(fabs(bx - shootPoint.x), 2.0) + pow(fabs(by - shootPoint.y), 2.0));
 
@@ -218,6 +218,7 @@ void Player::Logic(Scenes::FrameEvents events)
     bool movedByKeyboard = false;
     bool buttReleased = false;
     bool enterMouseEvents = false;
+    int speedUp = 0;
 
     if (!events.empty)
     {
@@ -228,10 +229,14 @@ void Player::Logic(Scenes::FrameEvents events)
                     leftPressed = true;
                 if (*i == SDLK_RIGHT)
                     rightPressed = true;
-                if (*i == SDLK_SPACE || *i == SDLK_RETURN || *i == SDLK_DOWN || *i == SDLK_UP)
+                if (*i == SDLK_SPACE || *i == SDLK_RETURN || *i == SDLK_DOWN)
                 {
                     buttPressed = true;
                     enterMouseEvents = true;
+                }
+                if (*i == SDLK_UP)
+                {
+                    speedUp = 1;
                 }
             }
 
@@ -243,11 +248,16 @@ void Player::Logic(Scenes::FrameEvents events)
                 if (*i == SDLK_RIGHT)
                     rightPressed = false;
 
-                if (*i == SDLK_SPACE || *i == SDLK_RETURN || *i == SDLK_DOWN || *i == SDLK_UP)
+                if (*i == SDLK_SPACE || *i == SDLK_RETURN || *i == SDLK_DOWN)
                 {
                     buttPressed = false;
                     buttReleased = true;
                     enterMouseEvents = true;
+                }
+
+                if (*i == SDLK_UP)
+                {
+                    speedUp = -1;
                 }
             }
     }
@@ -307,6 +317,16 @@ void Player::Logic(Scenes::FrameEvents events)
                 mix->EnqueueSample(sfx_push, sfxVol);
             }
 
+            if (events.buttDown[1])
+            {
+                speedUp = 1;
+            }
+
+            if (events.buttUp[1])
+            {
+                speedUp = -1;
+            }
+
 
             if ((events.buttDown[0] || buttPressed) && !shooting && !picking)
             { // we're shoootin :)
@@ -331,8 +351,8 @@ void Player::Logic(Scenes::FrameEvents events)
 
                     if (nBall != -1)
                     {
-                        double bx = ballPaths[p]->ballPath[(uint)ballPaths[p]->balls[nBall].pos].x;
-                        double by = ballPaths[p]->ballPath[(uint)ballPaths[p]->balls[nBall].pos].y;
+                        double bx = ballPaths[p]->ballPath[ballPaths[p]->balls[nBall].upos()].x;
+                        double by = ballPaths[p]->ballPath[ballPaths[p]->balls[nBall].upos()].y;
                         double dist = sqrt(pow(fabs(bx - x), 2.0) + pow(fabs(by - y), 2.0));
 
                         if (dist < ldist)
@@ -352,8 +372,8 @@ void Player::Logic(Scenes::FrameEvents events)
                     pickedBonus = ballPaths[pickedPath]->balls[pickedBall].bonus;
                     pickedTex = ballPaths[pickedPath]->tex[pickedCol];
                     pickedBonusTex = ballPaths[pickedPath]->tex[NBALLCOLORS + (pickedBonus) - 1];
-                    pickPoint.x = ballPaths[pickedPath]->ballPath[(uint)ballPaths[pickedPath]->balls[pickedBall].pos].x;
-                    pickPoint.y = ballPaths[pickedPath]->ballPath[(uint)ballPaths[pickedPath]->balls[pickedBall].pos].y;
+                    pickPoint.x = ballPaths[pickedPath]->ballPath[ballPaths[pickedPath]->balls[pickedBall].upos()].x;
+                    pickPoint.y = ballPaths[pickedPath]->ballPath[ballPaths[pickedPath]->balls[pickedBall].upos()].y;
 
                     picking = true;
                     reshooting = false;
@@ -393,6 +413,18 @@ void Player::Logic(Scenes::FrameEvents events)
                 }
             }
         }
+
+    if (speedUp != 0)
+    {
+        bool s = speedUp==1?true:false;
+
+        int p = 0;
+        while (ballPaths[p] != NULL)
+        {
+            ballPaths[p]->state.speedUp = s;
+            ++p;
+        }
+    }
 }
 
 void Player::Render()

@@ -26,6 +26,7 @@
 #include <vector>
 #include <sys/stat.h>
 #include <ctime>
+#include <sstream>
 
 Scenes::Settings settings;
 HiScores hiScores;
@@ -76,110 +77,110 @@ int main (int argc, char *argv[])
             tests = true;
     }
 
-    // create a game directory
+    try
+    {
+        char err[256];
+        // create a game directory
 #ifndef WIN32
-    string dir = Settings::getDefaultDirectory ();
-    mkdir(dir.c_str(), S_IRUSR | S_IWUSR | S_IXUSR);
+        string dir = Settings::getDefaultDirectory ();
+        mkdir(dir.c_str(), S_IRUSR | S_IWUSR | S_IXUSR);
 #else
-    _mkdir(Settings::getDefaultDirectory().c_str());
+        _mkdir(Settings::getDefaultDirectory().c_str());
 #endif
 
-    // load default settings for things we might not ask too quickly about
-    settings.get("mouseSensivity", "5");
-    settings.get("musicVolume", "80");
-    settings.get("sfxVolume", "80");
+        // load default settings for things we might not ask too quickly about
+        settings.get("mouseSensivity", "5");
+        settings.get("musicVolume", "80");
+        settings.get("sfxVolume", "80");
 
-    do
-    {
-        wantReinit = false;
-        if (SDL_Init(SDL_INIT_AUDIO | SDL_INIT_VIDEO | SDL_INIT_TIMER) < 0)
+        do
         {
-            printf("Could not initialize SDL:%s\n", SDL_GetError());
-            SDL_Quit();
+            wantReinit = false;
+            if (SDL_Init(SDL_INIT_AUDIO | SDL_INIT_VIDEO | SDL_INIT_TIMER) < 0)
+            {
+                sprintf(err, "Could not initialize SDL:%s\n", SDL_GetError());
+                ERR(err);
+            }
 
-            return 1;
-        }
+            Uint32 fullscreen_flag = 0;
 
-        Uint32 fullscreen_flag = 0;
+            if (settings.getb("fullscreen", false))
+                fullscreen_flag = SDL_FULLSCREEN;
 
-        if (settings.getb("fullscreen", false))
-            fullscreen_flag = SDL_FULLSCREEN;
+            const SDL_VideoInfo *vi = SDL_GetVideoInfo();
+            uint bpp = vi->vfmt->BitsPerPixel;
 
-        const SDL_VideoInfo *vi = SDL_GetVideoInfo();
-        uint bpp = vi->vfmt->BitsPerPixel;
+            switch (bpp)
+            {
+            case 16:
+                SDL_GL_SetAttribute( SDL_GL_RED_SIZE, 4 );
+                SDL_GL_SetAttribute( SDL_GL_GREEN_SIZE, 4 );
+                SDL_GL_SetAttribute( SDL_GL_BLUE_SIZE, 4 );
+                SDL_GL_SetAttribute( SDL_GL_DEPTH_SIZE, 16 );
+                SDL_GL_SetAttribute( SDL_GL_DOUBLEBUFFER, 1 );
+                break;
 
-        switch (bpp)
-        {
-        case 16:
-            SDL_GL_SetAttribute( SDL_GL_RED_SIZE, 4 );
-            SDL_GL_SetAttribute( SDL_GL_GREEN_SIZE, 4 );
-            SDL_GL_SetAttribute( SDL_GL_BLUE_SIZE, 4 );
-            SDL_GL_SetAttribute( SDL_GL_DEPTH_SIZE, 16 );
-            SDL_GL_SetAttribute( SDL_GL_DOUBLEBUFFER, 1 );
-            break;
-
-        case 24:
-        case 32:
-            SDL_GL_SetAttribute( SDL_GL_RED_SIZE, 8 );
-            SDL_GL_SetAttribute( SDL_GL_GREEN_SIZE, 8 );
-            SDL_GL_SetAttribute( SDL_GL_BLUE_SIZE, 8 );
+            case 24:
+            case 32:
+                SDL_GL_SetAttribute( SDL_GL_RED_SIZE, 8 );
+                SDL_GL_SetAttribute( SDL_GL_GREEN_SIZE, 8 );
+                SDL_GL_SetAttribute( SDL_GL_BLUE_SIZE, 8 );
 //		        SDL_GL_SetAttribute( SDL_GL_ALPHA_SIZE, 8 );
-            SDL_GL_SetAttribute( SDL_GL_DEPTH_SIZE, 16 );
-            SDL_GL_SetAttribute( SDL_GL_DOUBLEBUFFER, 1 );
-            break;
+                SDL_GL_SetAttribute( SDL_GL_DEPTH_SIZE, 16 );
+                SDL_GL_SetAttribute( SDL_GL_DOUBLEBUFFER, 1 );
+                break;
 
-        default:
-            cout << "This program requires at least 16bit display" << endl;
-            return 1;
-        }
+            default:
+                ERR("This program requires at least 16bit display");
+            }
 
-        screenModes=SDL_ListModes(NULL, SDL_OPENGL | SDL_FULLSCREEN|SDL_HWSURFACE);
-        string res = settings.get("resolution", "640x480");
+            screenModes=SDL_ListModes(NULL, SDL_OPENGL | SDL_FULLSCREEN|SDL_HWSURFACE);
+            string res = settings.get("resolution", "640x480");
 
-        int vmx = atoi(res.c_str());
-        int vmy = atoi(res.substr(res.find_first_of("x") + 1).c_str());
+            int vmx = atoi(res.c_str());
+            int vmy = atoi(res.substr(res.find_first_of("x") + 1).c_str());
 
-        screen = SDL_SetVideoMode(vmx, vmy, bpp, SDL_OPENGL | fullscreen_flag);
+            screen = SDL_SetVideoMode(vmx, vmy, bpp, SDL_OPENGL | fullscreen_flag);
 
-        if (screen == NULL)
-        {
-            printf("%s \n", SDL_GetError());
-            return 1;
-        }
+            if (screen == NULL)
+            {
+                sprintf(err, "%s \n", SDL_GetError());
+                ERR(err);
+                return 1;
+            }
 
-        SDL_WM_SetCaption("Zaz", NULL);
+            SDL_WM_SetCaption("Zaz", NULL);
 
-        glColor3f(1.0, 0, 1.0);
-        font = new FTTextureFont(settings.getCFilename ("FreeSans.ttf"));
-        if (font->Error())
-            return 1;
+            glColor3f(1.0, 0, 1.0);
+            font = new FTTextureFont(settings.getCFilename ("FreeSans.ttf"));
+            if (font->Error())
+                ERR("Could not open:" + settings.getFilename ("FreeSans.ttf"));
 
 
-        font2 = new FTPixmapFont(settings.getCFilename ("FreeMonoBold.ttf"));
-        if (font->Error())
-            return 1;
+            font2 = new FTPixmapFont(settings.getCFilename ("FreeMonoBold.ttf"));
+            if (font->Error())
+                ERR("Could not open:" + settings.getFilename ("FreeMonoBold.ttf"));
 
-        font3 = new FTTextureFont(settings.getCFilename ("font1.ttf"));
-        if (font->Error())
-            return 1;
+            font3 = new FTTextureFont(settings.getCFilename ("font1.ttf"));
+            if (font->Error())
+                ERR("Could not open:" + settings.getFilename ("font1.ttf"));
 
-        font->FaceSize(24);
-        font2->FaceSize(12);
-        font3->FaceSize(24);
+            font->FaceSize(24);
+            font2->FaceSize(12);
+            font3->FaceSize(24);
 
-        try
-        {
             if (testplay)
             {
                 if (testplayPhilename != 0)
                 {
+                    cout << "Testing:" << settings.getCFilename(testplayPhilename) << endl;
                     Level level(settings.getCFilename(testplayPhilename));
                     Game game(screen, level, 0, 3, 5);
                     game.Run();
                 }
                 else
                 {
-                    cout << "Must give a level to play" << endl;
+                    ERR("Must give a level to play");
                 }
 
             };
@@ -210,18 +211,23 @@ int main (int argc, char *argv[])
                 m.Run();
             }
 
+            delete font;
+            delete font2;
+            delete font3;
+            SDL_Quit();
         }
-        catch (Error e)
-        {
-            cout << e.file << ":" << e.line << ":" << e.msg << endl;
-        }
-
-        delete font;
-        delete font2;
-        delete font3;
-        SDL_Quit();
+        while (wantReinit);
     }
-    while (wantReinit);
+    catch (Error e)
+    {
+        ostringstream ss;
+        ss << e.file << ":" << e.line << ":" << e.msg;
+#ifdef WIN32
+		MessageBox(0, ss.str().c_str(), "Zaz exception", MB_OK | MB_ICONERROR);
+#endif
+        cout << ss.str() << endl;
+        return(1);
+    }
 
     settings.Save();
 

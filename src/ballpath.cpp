@@ -25,12 +25,11 @@ BallPath::BallPath(Bezier path, GLuint *textures, Scenes::Mixer **mixer, bool dr
 {
 //    std::vector<XY> pts = path.GenerateBalls(ballSize, stepsPerBall);
     std::vector<XY> pts = path.GenerateUniform((double)ballSize / (double)stepsPerBall);
-    pthLen = pts.size() -1;
-
     std::vector<XY>::iterator i;
     for (i = pts.begin(); i != pts.end(); ++i)
         ballPath.push_back(PathStep(i->x, i->y, 0, i->under, i->hidden));
 
+    pthLen = ballPath.size();
     GenRotation();
 }
 
@@ -40,7 +39,7 @@ BallPath::~BallPath()
 
 void BallPath::GenRotation()
 {
-    for (int i = 1; i < pthLen - 1; ++i)
+    for (uint i = 1; i < pthLen - 1; ++i)
     {
         XY pt1 = XY(ballPath[i - 1].x, ballPath[i - 1].y);
         XY pt2 = XY(ballPath[i + 1].x, ballPath[i + 1].y);
@@ -142,7 +141,7 @@ void BallPath::Logic()
             if (extraBallFadeinTimeout == 0)
             {
                 extraBallFading = false;
-                balls.push_front(Ball(state.extraBall, BONUS_NONE, (uint)balls[0].pos - (stepsPerBall)));
+                balls.push_front(Ball(state.extraBall, BONUS_NONE, balls[0].upos() - (stepsPerBall)));
                 balls[0].size = stepsPerBall;
                 state.extraBall = -1;
             }
@@ -176,7 +175,6 @@ void BallPath::Logic()
         if (clear)
             explosions.clear();
     }
-
 
     if (!pointSprites.empty())
     {
@@ -216,7 +214,7 @@ void BallPath::Logic()
             state.bonusSlow = false;
     }
 
-    if (playRoll)
+    if (playRoll || state.speedUp)
     {
         if (rollSound == 0)
             if (mixer != NULL)
@@ -304,28 +302,24 @@ void BallPath::Logic()
                 else
                 {
                     if (state.extraBall != -1)
-                    {
-                        if (balls.empty() && !extraBallFading)
-                        {
-                            InsertBall (ShotAddr (-1), state.extraBall);
-                            state.extraBall = -1;
-                        }
-                        else
-                        {
-                            if (balls[0].pos > STEPSPERBALL * 2)
+                        if (balls[0].pos > STEPSPERBALL * 2)
+                            if (!extraBallFading)
                             {
-                                if (!extraBallFading)
-                                {
-                                    extraBallFadeinTimeout = extraBallFadeinTime;
-                                    extraBallFading = true;
-                                    if (mixer != NULL)
-                                        (*mixer)->EnqueueSample(sfx_extraball, sfxVol);
-                                }
+                                extraBallFadeinTimeout = extraBallFadeinTime;
+                                extraBallFading = true;
+                                if (mixer != NULL)
+                                    (*mixer)->EnqueueSample(sfx_extraball, sfxVol);
                             }
-                        }
-                    }
                 }
             }
+    }
+
+
+    // this could happen...
+    if (state.extraBall != -1 && balls.empty())
+    {
+        extraBallFading = false;
+        state.extraBall = -1;
     }
 
     if (state.ballsFromStart > 0)
@@ -334,7 +328,16 @@ void BallPath::Logic()
     }
     else
     {
-        Drive(state.feedRate);
+        if (state.speedUp)
+        {
+            Drive(state.feedRate * speedUpMultiplier);
+            state.bonusPause = false;
+            state.bonusSlow = false;
+        }
+        else
+        {
+            Drive(state.feedRate);
+        }
         Attract();
         Eliminate();
     }
@@ -388,7 +391,7 @@ void BallPath::Drive(double d)
 
         if ((balls[b].pos - balls[b - 1].pos) < balls[b - 1].size)
         {
-            balls[b].pos = balls[b - 1].pos + balls[b - 1].size;
+            balls[b].				pos = balls[b - 1].pos + balls[b - 1].size;
             balls[b].frame += ((double)BALLANIMFRAMES/(double)STEPSPERBALL/2.0) * (double)d;
             if (balls[b].frame > BALLANIMFRAMES)
                 balls[b].frame -= (double)BALLANIMFRAMES;
@@ -496,7 +499,7 @@ void BallPath::Eliminate()
             i = balls.begin();
             i += b;
 
-            int pan = (int)ballPath[(uint)balls[b].pos].x - 50;
+            int pan = (int)ballPath[balls[b].upos()].x - 50;
 
             if (balls[b].bonus == BONUS_PAUSE)
             {
@@ -540,7 +543,7 @@ void BallPath::Eliminate()
                 if (bs < 0)
                     bs = 0;
 
-                if (be >= pthLen)
+                if (be >= (int)pthLen)
                     be = pthLen;
 
                 for (uint f = 0; f < balls.size(); ++f)
@@ -578,8 +581,8 @@ void BallPath::Eliminate()
                 state.score += score;
             }
 
-            double x = ballPath[(uint)balls[b].pos].x;
-            double y = ballPath[(uint)balls[b].pos].y;
+            double x = ballPath[balls[b].upos()].x;
+            double y = ballPath[balls[b].upos()].y;
 
             pointSprites.push_back(PointSprite(score, x, y));
             balls.erase(i);
@@ -602,19 +605,24 @@ void BallPath::Eliminate()
 
         if ((balls[b + 1].col == col)
                 && (balls[b + 2].col == col)
-                && (balls[b].size == stepsPerBall)
-                && (balls[b + 1].size == stepsPerBall)
-                && (balls[b + 2].size == stepsPerBall)
-                && (balls[b + 2].pos - balls[b + 1].pos < (double)STEPSPERBALL * 1.01)
+                /*                && (balls[b].size == stepsPerBall)
+                                && (balls[b + 1].size == stepsPerBall)
+                                && (balls[b + 2].size == stepsPerBall)
+                */                && (balls[b + 2].pos - balls[b + 1].pos < (double)STEPSPERBALL * 1.01)
                 && (balls[b + 1].pos - balls[b].pos < (double)STEPSPERBALL * 1.01))
         {
+            if (!balls[b].elim)
+                balls[b].explode = true;
+
+            if (!balls[b + 1].elim)
+                balls[b + 1].explode = true;
+
+            if (!balls[b + 2].elim)
+                balls[b + 2].explode = true;
+
             balls[b].elim = true;
             balls[b + 1].elim = true;
             balls[b + 2].elim = true;
-
-            balls[b].explode = true;
-            balls[b + 1].explode = true;
-            balls[b + 2].explode = true;
         }
     }
 
@@ -624,8 +632,8 @@ void BallPath::Eliminate()
         if (balls[b].explode)
         {
             balls[b].explode = false;
-            double x = ballPath[(uint)balls[b].pos].x;
-            double y = ballPath[(uint)balls[b].pos].y;
+            double x = ballPath[balls[b].upos()].x;
+            double y = ballPath[balls[b].upos()].y;
 
             explosions.push_back(Explosion(x, y));
 
@@ -725,7 +733,7 @@ void BallPath::Render(bool render_balls, bool render_sprites)
     if (render_balls)
         for (uint i = 0; i < balls.size(); ++i)
         {
-            int pos = (int)balls[i].pos;
+            uint pos = balls[i].upos();
 
             int fr = (int)balls[i].frame;
             if (fr > 99)
@@ -753,7 +761,7 @@ void BallPath::Render(bool render_balls, bool render_sprites)
                     bs = 0.0;
             }
 
-            if (pos <= pthLen)
+            if (pos < pthLen)
             {
                 glLoadIdentity();
                 glTranslated(ballPath[pos].x, ballPath[pos].y, 1);
@@ -807,6 +815,9 @@ void BallPath::Render(bool render_balls, bool render_sprites)
             {
                 float alpha = float((extraBallFadeinTime - extraBallFadeinTimeout)) / float(extraBallFadeinTime);
                 int pos = (int)(alpha * (balls[0].pos - stepsPerBall));
+
+                if (pos < 0)
+                    pos = 0;
 
                 double bs = ((double)balls[0].size / (stepsPerBall)) * ballSize;
                 double x = ballPath[pos].x;
@@ -925,11 +936,11 @@ int BallPath::Pick(double x, double y, double vx, double vy)
             if (balls[b].elim)
                 continue;
 
-            if (ballPath[(uint)balls[b].pos].hidden)
+            if (ballPath[balls[b].upos()].hidden)
                 continue;
 
-            double bx = ballPath[(uint)balls[b].pos].x;
-            double by = ballPath[(uint)balls[b].pos].y;
+            double bx = ballPath[balls[b].upos()].x;
+            double by = ballPath[balls[b].upos()].y;
 
             if (fabs(px - bx) < ((double)ballSize / 1.5) && fabs(py - by) < ((double)ballSize / 1.5))
             {
@@ -958,10 +969,10 @@ ShotAddr BallPath::PickShot(double x, double y)
 
     for (uint b = 0; b < balls.size(); ++b)
     {
-        double bx = ballPath[(uint)balls[b].pos].x;
-        double by = ballPath[(uint)balls[b].pos].y;
+        double bx = ballPath[balls[b].upos()].x;
+        double by = ballPath[balls[b].upos()].y;
 
-        if (ballPath[(uint)balls[b].pos].hidden)
+        if (ballPath[balls[b].upos()].hidden)
             continue;
 
         if (fabs(x - bx) < ((double)ballSize) && fabs(y - by) < ((double)ballSize))
@@ -971,19 +982,19 @@ ShotAddr BallPath::PickShot(double x, double y)
             double distf;
             if (balls[b].pos > 0)
             {
-                bx = ballPath[(uint)balls[b].pos - 1].x;
-                by = ballPath[(uint)balls[b].pos - 1].y;
+                bx = ballPath[balls[b].upos() - 1].x;
+                by = ballPath[balls[b].upos() - 1].y;
                 distf = sqrt(pow(fabs(bx - x), 2.0) + pow(fabs(by - y), 2.0));
             }
             else
             {
-                bx = ballPath[(uint)balls[b].pos].x;
-                by = ballPath[(uint)balls[b].pos].y;
+                bx = ballPath[balls[b].upos()].x;
+                by = ballPath[balls[b].upos()].y;
                 distf = sqrt(pow(fabs(bx - x), 2.0) + pow(fabs(by - y), 2.0));
             }
 
-            bx = ballPath[(uint)balls[b].pos + 1].x;
-            by = ballPath[(uint)balls[b].pos + 1].y;
+            bx = ballPath[balls[b].upos() + 1].x;
+            by = ballPath[balls[b].upos() + 1].y;
             double distb = sqrt(pow(fabs(bx - x), 2.0) + pow(fabs(by - y), 2.0));
 
             if (dist < ldist)

@@ -47,7 +47,7 @@ class MainMenu : public Scenes::Scene
         friend void startMenuCreditsHandler(void *ptr);
         friend void browserMenuLeftHandler(void *ptr);
         friend void browserMenuRightHandler(void *ptr);
-        const static uint browserNLevelsPerPage = 3;
+        const static int browserNLevelsPerPage = 3;
         const static uint browserThumbSpacing = 5;
 
         double vwidth;

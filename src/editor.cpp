@@ -24,7 +24,7 @@
 Editor::Editor(SDL_Surface *surf, Level &level, uint fps)
         : Scene(surf, fps), level(level), mx(0), my(0), msgTime(0),
         selectedPoint(-1), hoverPoint(-1), selPointIsControl(false), hoverPointIsControl(false),
-        hoverPointIsInvertedControl(false), grab(false), snap(false), showHelp(false)
+        hoverPointIsInvertedControl(false), grab(false), snap(false), showHelp(false), showOverlay(true)
 {
 
     // if level empty - fill in some default data
@@ -34,8 +34,6 @@ Editor::Editor(SDL_Surface *surf, Level &level, uint fps)
     }
 
     currentPath = &level.paths[0];
-
-
 }
 
 void Editor::New()
@@ -124,6 +122,12 @@ void Editor::Render(ulong frame)
         {
             glColor3f(1.0, 1.0, 1.0);
 
+            if (iter->under)
+                glColor3f(1.0, 1.0, 0.0);
+
+            if (iter->hidden)
+                glColor3f(0.0, 0.0, 1.0);
+
             if ((f == selectedPoint) && (currentPath == &level.paths[p]))
             {
                 glColor3f(1.0, 0, 0);
@@ -193,6 +197,31 @@ void Editor::Render(ulong frame)
         }
     }
 
+    // render overlay
+    if (showOverlay)
+        if (level.overlayTex)
+        {
+            glPushMatrix();
+            glTranslatef(0.0, 0.0, 1);
+            glEnable(GL_TEXTURE_2D);
+            glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
+            glBindTexture(GL_TEXTURE_2D, level.overlayTex);
+            glColor4f(1.0, 1.0, 1.0, 1.0);
+            glBegin(GL_QUADS);
+            glTexCoord2d(0, 0);
+            glVertex3d(vleft, 100, 0);
+            glTexCoord2d(0, 1);
+            glVertex3d(vleft, 0, 0);
+            glTexCoord2d(1, 1);
+            glVertex3d(vleft + vwidth, 0, 0);
+            glTexCoord2d(1, 0);
+            glVertex3d(vleft + vwidth, 100, 0);
+
+            glEnd();
+            glDisable(GL_TEXTURE_2D);
+            glPopMatrix();
+        }
+
     if (showHelp)
     {
         double y = surface->h - 30;
@@ -204,6 +233,9 @@ void Editor::Render(ulong frame)
                         "tab   - switch path",
                         "l     - loop (for player)",
                         "i     - invert player",
+                        "o     - show overlay",
+                        "h     - hide/unhide node",
+                        "u     - underlay/un-underlay node",
                         "ctrl  - snap",
                         "space - run test",
                         "enter - run game",
@@ -470,6 +502,31 @@ void Editor::Logic(ulong frame)
                     Message(level.savePhilename + " saved");
                 }
 
+                if (*i == SDLK_h)
+                {
+                    if (currentPath != &level.paths[0])
+                    {
+                        if (selectedPoint != -1)
+                        {
+                            currentPath->points[selectedPoint].hidden = !currentPath->points[selectedPoint].hidden;
+                        }
+                    }
+                }
+
+                if (*i == SDLK_u)
+                {
+                    if (currentPath != &level.paths[0])
+                    {
+                        if (selectedPoint != -1)
+                        {
+                            currentPath->points[selectedPoint].under = !currentPath->points[selectedPoint].under;
+                            if (!currentPath->points[selectedPoint].under)
+                                currentPath->points[selectedPoint].hidden = false;
+                        }
+                    }
+                }
+
+
                 if (*i == SDLK_d)
                 {
                     if (currentPath != &level.paths[0])
@@ -499,6 +556,11 @@ void Editor::Logic(ulong frame)
                 if (*i == SDLK_F1)
                 {
                     showHelp = !showHelp;
+                }
+
+                if (*i == SDLK_o)
+                {
+                    showOverlay = !showOverlay;
                 }
 
             }

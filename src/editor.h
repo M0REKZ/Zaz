@@ -51,6 +51,7 @@ class Editor : public Scenes::Scene
         bool grab;
         bool snap;
         bool showHelp;
+        bool showOverlay;
         int grabl;
 
         void Message(string m);

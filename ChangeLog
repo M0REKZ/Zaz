@@ -21,6 +21,12 @@ Zaz 0.3.0
  * added bonus frequency in lvl
  * fixed rendering of explosions and sprites
  * added overlays for levels
+ * added speedup with second mouse button
+ * added current time / time to finish level in game display
+ * fixed accuracy shot interfering with explosions
+ * added different ball counts for different levels
+ * added overlay control in editor
+ * added messagebox for errors in win32
  
 Zaz 0.2.9 2009-08-25
  * added internationalization

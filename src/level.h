@@ -35,10 +35,10 @@ struct Level
     bool invert;
     vector<double>startFeedRates;
     vector<double>endFeedRates;
-    int ballsToDraw;
-    int ballsFromStart;
+    vector<int>ballsToDraw;
+    vector<int>ballsFromStart;
     int colors;
-    int time;
+    uint time;
     int bonusFrequency;
     bool kidsMode;
 

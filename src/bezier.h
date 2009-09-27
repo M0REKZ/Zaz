@@ -28,8 +28,9 @@ struct BezierPoint
 {
     double x, y;   // centre
     double cx, cy; // control point
-    bool hidden;
     bool under;
+    bool hidden;
+
 
     BezierPoint() {};
 
@@ -44,10 +45,10 @@ struct BezierPoint
 
 struct XY
 {
+    double x, y;
     bool under;
     bool hidden;
 
-    double x, y;
     XY()
             :x(0), y(0), under(false), hidden(false) {};
 

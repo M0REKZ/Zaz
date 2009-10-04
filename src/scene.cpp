@@ -222,6 +222,7 @@ namespace Scenes
                     Render(logicFrame);
 
                     glFlush();
+                    glPixelStorei(GL_PACK_ALIGNMENT, 1);
                     glReadPixels(0, 0, surface->w, surface->h,
                                  GL_RGB, GL_UNSIGNED_BYTE, pixels);
                     mixer->Fill((Uint8 *)pcmbuffer, pcmbuffersize);
@@ -484,6 +485,7 @@ namespace Scenes
         unsigned char *pixels;
 
         pixels = (unsigned char *)malloc(3 * surface->w * surface->h);
+        glPixelStorei(GL_PACK_ALIGNMENT, 1);
         glReadPixels(0, 0, surface->w, surface->h,
                      GL_RGB, GL_UNSIGNED_BYTE, pixels);
 

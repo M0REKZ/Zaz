@@ -44,7 +44,7 @@ Game::Game(SDL_Surface *surf, Level &level, GLuint *textures, uint randomSeed, u
         : Scene(surf), surface(surf),
         dying(false), randomSeed(randomSeed), randomSeedSet(false), finishCountdown(false), level(level),
         editor(fromEditor), ownTextures(false), lives(lives), displayExtraLife(false), extraLifeLastScore(0),
-        stopTimer(false), timeBonus(false), timeBonusSecondsAdded(0), score(score), gameOver(false), escaped(false)
+        stopTimer(false), timeBonus(false), timeBonusSecondsAdded(0), renderingForThumb(false), score(score), gameOver(false), escaped(false)
 {
     if (textures == NULL)
     {
@@ -266,13 +266,19 @@ void Game::Logic(ulong frame)
                     string exportphname = tempbuff;
 //                    cout << exportphname << endl;
                     Screenshot(exportphname);
+                    if (editor)
+                    {
+                        renderingForThumb = true;
+                        pl->alwaysAccuracy = false;
+                        pl->drawPath = false;
+                    }
                 }
             }
     }
 
     pl->Logic(events);
 
-    if (editor)
+    if (editor && !renderingForThumb)
     {
         for (int p = 0; p < nPaths; ++p)
         {
@@ -336,9 +342,8 @@ void Game::Logic(ulong frame)
     if (score < 0)
         score = 0;
 
-
     // fix extra life
-    if ((score - extraLifeLastScore) > pointsForNewLife)
+    if ((score > extraLifeLastScore) && ((score - extraLifeLastScore) > (int)pointsForNewLife))
     {
         extraLifeLastScore = (score/pointsForNewLife) * pointsForNewLife;
         lives++;
@@ -427,7 +432,7 @@ void Game::Logic(ulong frame)
     bool dead = dying;
     for (int p = 0; p < nPaths; ++p)
     {
-        if (ballPaths[0]->balls.size() != 0)
+        if (ballPaths[p]->balls.size() != 0)
             dead = false;
     }
 
@@ -524,7 +529,7 @@ void Game::Render(ulong frame)
 
     for (int b = 0; b < nPaths; ++b)
     {
-        ballPaths[b]->Render(true, false);
+        ballPaths[b]->Render(true, false, true, false);
     }
 
     glLoadIdentity();
@@ -532,7 +537,7 @@ void Game::Render(ulong frame)
     if (level.overlayTex)
     {
         glPushMatrix();
-        glTranslatef(0.0, 0.0, 1);
+        glTranslatef(0.0, 0.0, 1.5);
         glEnable(GL_TEXTURE_2D);
         glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
         glBindTexture(GL_TEXTURE_2D, level.overlayTex);
@@ -555,6 +560,12 @@ void Game::Render(ulong frame)
     glLoadIdentity();
     for (int b = 0; b < nPaths; ++b)
     {
+        ballPaths[b]->Render(true, false, false, true);
+    }
+
+    glLoadIdentity();
+    for (int b = 0; b < nPaths; ++b)
+    {
         ballPaths[b]->Render(false, true);
     }
 
@@ -563,7 +574,7 @@ void Game::Render(ulong frame)
 
     // render score
     glLoadIdentity( );
-    if (!editor)
+    if (!editor && !renderingForThumb)
     {
         glColor3f(1.0, 1.0, 1.0);
         glPushMatrix();
@@ -577,7 +588,7 @@ void Game::Render(ulong frame)
         glPopMatrix();
     }
 
-    if (editor)
+    if (editor && !renderingForThumb)
     {
         for (int b = 0; b < nPaths; ++b)
         {
@@ -595,7 +606,7 @@ void Game::Render(ulong frame)
     }
 
     // render lives
-    if (!editor)
+    if (!editor && !renderingForThumb)
         for (uint l = 0; l < lives; l++)
         {
             glPushMatrix();
@@ -649,7 +660,7 @@ void Game::Render(ulong frame)
     };
 
     // render level name
-    if (!editor)
+    if (!editor && !renderingForThumb)
         if (displayLevelName)
         {
             glLoadIdentity( );
@@ -688,7 +699,7 @@ void Game::Render(ulong frame)
     glScaled(0.2, 0.2, 0.2);
     glColor4d(1.0, 1.0, 1.0, 1.0);
 
-    if (!editor)
+    if (!editor && !renderingForThumb)
         font3->Render(tbuff);
 
     if (timeBonus) // we're adding time bonus !
@@ -712,6 +723,12 @@ void Game::Render(ulong frame)
         glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
 
         glPopMatrix();
+    }
+
+    if (renderingForThumb)
+    {
+        renderingForThumb = false;
+        pl->drawPath = false;
     }
 }
 

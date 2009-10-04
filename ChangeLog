@@ -27,6 +27,9 @@ Zaz 0.3.0
  * added different ball counts for different levels
  * added overlay control in editor
  * added messagebox for errors in win32
+ * fixed screenshot/background/video generation for "strange" resolutions (like 1366x738)
+ * fixed extra ball after penalties bug
+ * fixed taking screenshots for thumbnails from editor
  
 Zaz 0.2.9 2009-08-25
  * added internationalization

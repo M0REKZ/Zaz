@@ -724,7 +724,7 @@ void BallPath::Attract()
     }
 }
 
-void BallPath::Render(bool render_balls, bool render_sprites)
+void BallPath::Render(bool render_balls, bool render_sprites, bool render_under, bool render_over)
 {
     glLoadIdentity();
     // balls
@@ -761,10 +761,23 @@ void BallPath::Render(bool render_balls, bool render_sprites)
                     bs = 0.0;
             }
 
+            bool render_this_ball = false;
+
             if (pos < pthLen)
             {
+                render_this_ball = true;
+
+                if ((ballPath[pos].under || ballPath[pos].hidden) && !render_under)
+                    render_this_ball = false;
+
+                if ((!ballPath[pos].under && !ballPath[pos].hidden) && !render_over)
+                    render_this_ball = false;
+            }
+
+            if (render_this_ball)
+            {
                 glLoadIdentity();
-                glTranslated(ballPath[pos].x, ballPath[pos].y, 1);
+                glTranslated(ballPath[pos].x, ballPath[pos].y, 2);
                 glBindTexture(GL_TEXTURE_2D, tex[balls[i].col]);
                 glScaled(bs, bs, bs);
 
@@ -786,7 +799,7 @@ void BallPath::Render(bool render_balls, bool render_sprites)
                 if (balls[i].bonus != BONUS_NONE)
                 {
                     glLoadIdentity();
-                    glTranslated(ballPath[pos].x, ballPath[pos].y, 1.1);
+                    glTranslated(ballPath[pos].x, ballPath[pos].y, 2.1);
 
                     if (ballPath[pos].under || ballPath[pos].hidden)
                         glTranslated(0.0, 0.0, -1);
@@ -825,26 +838,38 @@ void BallPath::Render(bool render_balls, bool render_sprites)
                 double ts = ((ballOneTextureSize * 10.0) / double(ballTextureSize)) * 0.1;
 
                 glLoadIdentity();
-                glTranslated(x, y, 1);
-                if (ballPath[pos].under || ballPath[pos].hidden)
+                glTranslated(x, y, 2);
+
+                bool render_this_ball = true;
+
+                if ((ballPath[pos].under || ballPath[pos].hidden) && !render_under)
+                    render_this_ball = false;
+
+                if ((!ballPath[pos].under && !ballPath[pos].hidden) && !render_over)
+                    render_this_ball = false;
+				
+				if (ballPath[pos].under || ballPath[pos].hidden)
                     glTranslated(0.0, 0.0, -1);
 
-                glRotated(ballPath[pos].r, 0, 0, 1.0);
-                glScaled(bs, bs, bs);
-                glColor4f(1.0f, 1.0f, 1.0f, alpha);
-                glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
-                glBindTexture(GL_TEXTURE_2D, tex[state.extraBall]);
-                glBegin(GL_QUADS);
-                glTexCoord2d(0, 0);
-                glVertex3d(-0.5, 0.5, 0);
-                glTexCoord2d(0, ts);
-                glVertex3d(-0.5, -0.5, 0);
-                glTexCoord2d(ts, ts);
-                glVertex3d(0.5, -0.5, 0);
-                glTexCoord2d(ts, 0);
-                glVertex3d(0.5, 0.5, 0);
-                glEnd();
-                glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
+                if (render_this_ball)
+                {
+                    glRotated(ballPath[pos].r, 0, 0, 1.0);
+                    glScaled(bs, bs, bs);
+                    glColor4f(1.0f, 1.0f, 1.0f, alpha);
+                    glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
+                    glBindTexture(GL_TEXTURE_2D, tex[state.extraBall]);
+                    glBegin(GL_QUADS);
+                    glTexCoord2d(0, 0);
+                    glVertex3d(-0.5, 0.5, 0);
+                    glTexCoord2d(0, ts);
+                    glVertex3d(-0.5, -0.5, 0);
+                    glTexCoord2d(ts, ts);
+                    glVertex3d(0.5, -0.5, 0);
+                    glTexCoord2d(ts, 0);
+                    glVertex3d(0.5, 0.5, 0);
+                    glEnd();
+                    glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
+                }
             }
 
     // explosions
@@ -980,7 +1005,7 @@ ShotAddr BallPath::PickShot(double x, double y)
             double dist = sqrt(pow(fabs(bx - x), 2.0) + pow(fabs(by - y), 2.0));
 
             double distf;
-            if (balls[b].pos > 0)
+            if (balls[b].upos() > 0)
             {
                 bx = ballPath[balls[b].upos() - 1].x;
                 by = ballPath[balls[b].upos() - 1].y;

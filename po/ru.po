@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zaz 0.2.9\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2009-09-26 23:57+0100\n"
+"POT-Creation-Date: 2009-10-04 01:12+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Nikolay Roschupkin <nik@puppyrus.org>\n"
 "Language-Team: RUSSIA <ru@li.org>\n"
@@ -16,11 +16,11 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/game.cpp:625
+#: src/game.cpp:636
 msgid "Extra Life !"
 msgstr "Дополнительная жизнь!"
 
-#: src/game.cpp:698
+#: src/game.cpp:709
 #, c-format
 msgid "Time Bonus ! (%d sec * %d = %d)"
 msgstr "Бонус времени!(%d sec * %d = %d)"
@@ -197,7 +197,7 @@ msgstr "Ваш новый счёт"
 msgid "please enter your name"
 msgstr "пожалуйста введите свое имя"
 
-#: src/scene.cpp:235
+#: src/scene.cpp:236
 msgid "Exporting video [press ESC to cancel]"
 msgstr "Экспорт видео [для отмены нажмите ESC]"
 
@@ -214,8 +214,9 @@ msgid "Bendlantiz"
 msgstr ""
 
 #: data/levels.list:4
+#, fuzzy
 msgid "You have been warned"
-msgstr ""
+msgstr "Ваш новый счёт"
 
 #: data/levels.list:5
 msgid "Double D"
@@ -240,3 +241,7 @@ msgstr "Джокер"
 #: data/levels.list:10
 msgid "The Three Dragonz"
 msgstr "Трайной Dragonz"
+
+#: data/levels.list:11
+msgid "The Eye"
+msgstr ""

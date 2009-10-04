@@ -108,7 +108,7 @@ struct Ball
     uint upos()
     {
         if (pos > 0)
-            return (uint)pos;
+            return iround(pos);
 
         return 0;
     }
@@ -218,7 +218,7 @@ class BallPath
         ~BallPath();
         void Drive(double d);
         void NewBall();
-        void Render(bool render_balls = true, bool render_sprites = true);
+        void Render(bool render_balls = true, bool render_sprites = true, bool render_under = true, bool render_over = true);
         void Logic();
 };
 

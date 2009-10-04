@@ -636,6 +636,7 @@ void GameLoop::GenScreenShotTexture()
     pixels = (unsigned char *)malloc(3 * surface->w * surface->h);
     temp = (unsigned char *)malloc(3 * screenShotTextureSize * screenShotTextureSize);
 
+    glPixelStorei(GL_PACK_ALIGNMENT, 1);
     glReadPixels(0, 0, surface->w, surface->h,
                  GL_RGB, GL_UNSIGNED_BYTE, pixels);
 
@@ -647,6 +648,7 @@ void GameLoop::GenScreenShotTexture()
         {
             uint yy = (uint)iround(double(y) * sy);
             uint xx = (uint)iround(double(x) * sx);
+
             unsigned char *p = pixels + (((surface->h - 1) - yy) * 3 * surface->w) + (xx * 3);
             unsigned char *pt = temp + (y * 3 * screenShotTextureSize) + (x * 3);
 

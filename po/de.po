@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: de\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2009-09-26 23:57+0100\n"
+"POT-Creation-Date: 2009-10-04 01:12+0100\n"
 "PO-Revision-Date: 2009-09-03 16:26+0200\n"
 "Last-Translator: Frederik Schwarzer <schwarzerf@gmail.com>\n"
 "Language-Team: Frederik Schwarzer <schwarzerf@gmail.com>\n"
@@ -17,11 +17,11 @@ msgstr ""
 "X-Generator: Vim\n"
 "Plural-Forms:  nplurals=2; plural=(n != 1);\n"
 
-#: src/game.cpp:625
+#: src/game.cpp:636
 msgid "Extra Life !"
 msgstr "Zusätzliches Leben!"
 
-#: src/game.cpp:698
+#: src/game.cpp:709
 #, c-format
 msgid "Time Bonus ! (%d sec * %d = %d)"
 msgstr "Zeitbonus! (%d sek * %d = %d)"
@@ -199,7 +199,7 @@ msgstr "Sie haben es in die Bestenliste geschafft"
 msgid "please enter your name"
 msgstr "Geben Sie bitte Ihren Namen ein"
 
-#: src/scene.cpp:235
+#: src/scene.cpp:236
 msgid "Exporting video [press ESC to cancel]"
 msgstr "Das Video wird exportiert [ESC zum Abbrechen]"
 
@@ -242,6 +242,10 @@ msgstr "Joker"
 #: data/levels.list:10
 msgid "The Three Dragonz"
 msgstr "Die drei Drachen"
+
+#: data/levels.list:11
+msgid "The Eye"
+msgstr ""
 
 #~ msgid "Irena Klon & Kamil Krzyspiak"
 #~ msgstr "Irena Klon & Kamil Krzyspiak"

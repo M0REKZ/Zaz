@@ -223,7 +223,7 @@ int main (int argc, char *argv[])
         ostringstream ss;
         ss << e.file << ":" << e.line << ":" << e.msg;
 #ifdef WIN32
-		MessageBox(0, ss.str().c_str(), "Zaz exception", MB_OK | MB_ICONERROR);
+        MessageBox(0, ss.str().c_str(), "Zaz exception", MB_OK | MB_ICONERROR);
 #endif
         cout << ss.str() << endl;
         return(1);

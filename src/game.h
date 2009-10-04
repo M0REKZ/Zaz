@@ -92,12 +92,13 @@ class Game : public Scene
 
         bool displayExtraLife;
         uint extraLifeDisplayTime;
-        uint extraLifeLastScore;
+        int extraLifeLastScore;
 
         uint levelSeconds;
         bool stopTimer;
         bool timeBonus;
         int timeBonusSecondsAdded;
+        bool renderingForThumb;
 
     public:
         Game(SDL_Surface *surf,  Level &level, GLuint *textures, uint randomSeed, uint lives, int score = 0,

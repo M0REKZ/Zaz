@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: es\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2009-10-04 01:12+0100\n"
+"POT-Creation-Date: 2009-10-06 18:20+0100\n"
 "PO-Revision-Date: 2009-08-30 16:35+0200\n"
 "Last-Translator: Miriam Ruiz <miriam@debian.org>\n"
 "Language-Team: español <es@li.org>\n"
@@ -244,6 +244,10 @@ msgstr "Los tres dragones"
 
 #: data/levels.list:11
 msgid "The Eye"
+msgstr ""
+
+#: data/levels.list:12
+msgid "Messy Bedroom"
 msgstr ""
 
 #~ msgid ""

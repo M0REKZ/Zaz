@@ -63,16 +63,17 @@ shared_DATA = \
 	level9.lvl\
 	level9.png\
 	level9_thumb.png\
+	level9_overlay.png\
 	level10.lvl\
 	level10.png\
 	level10_thumb.png\
 	level11.lvl\
 	level11.png\
-	level11_overlay.png\
 	level11_thumb.png\
 	level12.lvl\
 	level12.png\
-	level12_thumb.png
+	level12_thumb.png\
+	level12_overlay.png
 
 shareddir = \
 	$(pkgdatadir)

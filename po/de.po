@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: de\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2009-10-04 01:12+0100\n"
+"POT-Creation-Date: 2009-10-06 18:20+0100\n"
 "PO-Revision-Date: 2009-09-03 16:26+0200\n"
 "Last-Translator: Frederik Schwarzer <schwarzerf@gmail.com>\n"
 "Language-Team: Frederik Schwarzer <schwarzerf@gmail.com>\n"
@@ -245,6 +245,10 @@ msgstr "Die drei Drachen"
 
 #: data/levels.list:11
 msgid "The Eye"
+msgstr ""
+
+#: data/levels.list:12
+msgid "Messy Bedroom"
 msgstr ""
 
 #~ msgid "Irena Klon & Kamil Krzyspiak"

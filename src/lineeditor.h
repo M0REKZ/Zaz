@@ -21,19 +21,12 @@
 
 #include "scene.h"
 
-#ifndef WIN32
-#include <iconv.h>
-#endif
-
 #define BLINK_RATE 50
 
 namespace Scenes
 {
     struct LineEditor
     {
-#ifndef WIN32
-        iconv_t convdesc;
-#endif
         std::string txt;
         uint pos;
         double width;

@@ -37,42 +37,42 @@ shared_DATA = \
 	menu.lvl\
 	levels.list\
 	level1.lvl\
-	level1.png\
-	level1_thumb.png\
+	level1.jpg\
+	level1_thumb.jpg\
 	level2.lvl\
-	level2.png\
-	level2_thumb.png\
+	level2.jpg\
+	level2_thumb.jpg\
 	level3.lvl\
-	level3.png\
-	level3_thumb.png\
+	level3.jpg\
+	level3_thumb.jpg\
 	level4.lvl\
-	level4.png\
-	level4_thumb.png\
+	level4.jpg\
+	level4_thumb.jpg\
 	level5.lvl\
-	level5.png\
-	level5_thumb.png\
+	level5.jpg\
+	level5_thumb.jpg\
 	level6.lvl\
-	level6.png\
-	level6_thumb.png\
+	level6.jpg\
+	level6_thumb.jpg\
 	level7.lvl\
-	level7.png\
-	level7_thumb.png\
+	level7.jpg\
+	level7_thumb.jpg\
 	level8.lvl\
-	level8.png\
-	level8_thumb.png\
+	level8.jpg\
+	level8_thumb.jpg\
 	level9.lvl\
-	level9.png\
-	level9_thumb.png\
+	level9.jpg\
+	level9_thumb.jpg\
 	level9_overlay.png\
 	level10.lvl\
-	level10.png\
-	level10_thumb.png\
+	level10.jpg\
+	level10_thumb.jpg\
 	level11.lvl\
-	level11.png\
-	level11_thumb.png\
+	level11.jpg\
+	level11_thumb.jpg\
 	level12.lvl\
-	level12.png\
-	level12_thumb.png\
+	level12.jpg\
+	level12_thumb.jpg\
 	level12_overlay.png
 
 shareddir = \

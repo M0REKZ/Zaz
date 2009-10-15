@@ -1,9 +1,5 @@
-## Process this file with automake to produce Makefile.in
-
-## Created by Anjuta
-
 AM_CPPFLAGS = \
-	-DPACKAGE_LOCALE_DIR=\""$(prefix)/$(DATADIRNAME)/locale"\" \
+	-DPACKAGE_LOCALE_DIR=\""$(localedir)"\" \
 	-DPACKAGE_SRC_DIR=\""$(srcdir)"\" \
 	-DPACKAGE_DATA_DIR=\""$(datadir)"\"\
 	-I/usr/include/freetype2\
@@ -14,9 +10,9 @@ AM_CFLAGS =\
 	 -g
 
 
-datadir = @datadir@
-localedir = $(datadir)/locale
-DEFS = -DLOCALEDIR=\"$(localedir)\" @DEFS@
+#datadir = @datadir@
+#localedir = $(datadir)/locale
+#DEFS = -DLOCALEDIR=\"$(localedir)\" @DEFS@
 
 bin_PROGRAMS = zaz
 

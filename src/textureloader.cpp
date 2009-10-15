@@ -34,7 +34,22 @@ int LoadTextureFile( const char *filename )
 #define GL_BGRA GL_RGBA
 #endif
 
-    if ( (surface = IMG_Load(filename)))
+    surface = IMG_Load(filename);
+
+    if (!surface)
+    { // try jpg instead
+        char phname[256];
+
+        strcpy(phname, filename);
+        while (phname[strlen(phname) - 1] != '.')
+            phname[strlen(phname) - 1] = 0;
+
+        strcat(phname, "jpg");
+
+        surface = IMG_Load(phname);
+    }
+
+    if (surface)
     {
 
         // get the number of channels in the SDL surface

@@ -26,10 +26,11 @@
 #ifdef WIN32
 #include <windows.h>
 #include <direct.h>
-typedef unsigned int uint;
-typedef unsigned long ulong;
 #pragma warning(disable:4996)
 #endif
+
+typedef unsigned int uint;
+typedef unsigned long ulong;
 
 #include <cmath>
 #include <cstdio>

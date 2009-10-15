@@ -847,8 +847,8 @@ void BallPath::Render(bool render_balls, bool render_sprites, bool render_under,
 
                 if ((!ballPath[pos].under && !ballPath[pos].hidden) && !render_over)
                     render_this_ball = false;
-				
-				if (ballPath[pos].under || ballPath[pos].hidden)
+
+                if (ballPath[pos].under || ballPath[pos].hidden)
                     glTranslated(0.0, 0.0, -1);
 
                 if (render_this_ball)

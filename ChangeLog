@@ -1,4 +1,10 @@
-Zaz 0.3.0
+Zaz 0.3.1
+ * compressed all data
+ * fixed localedir and docdir in configure scripts
+ * changed default icondir to DATAROOTDIR/pixmaps
+ * dropped use of iconv in lineeditor
+ 
+Zaz 0.3.0 2009-10-06
  * added unicode support in line-editor (for hiscores name)
  * added russian translation
  * dropped legacy theora API calls from ogvexport

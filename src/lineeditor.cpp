@@ -28,19 +28,12 @@ LineEditor::LineEditor(std::string txt, double width, double y, uint maxLength)
     if (txt.size() > maxLength)
         txt.erase(maxLength);
 
-#ifndef WIN32
-    convdesc = iconv_open("UTF8", "UNICODE");
-#endif
-
     SDL_EnableUNICODE(SDL_ENABLE);
 }
 
 LineEditor::~LineEditor()
 {
     SDL_EnableUNICODE(SDL_DISABLE);
-#ifndef WIN32
-    iconv_close(convdesc);
-#endif
 }
 
 void LineEditor::Render()
@@ -154,19 +147,15 @@ void LineEditor::Logic(FrameEvents events)
         }
 
         bool unicode_added = false;
-#ifndef WIN32
+
         if (addchar)
             for (vector<Uint16>::iterator i = events.unicode.begin(); i != events.unicode.end(); ++i)
             {
-                Uint16 uni = *i;
-                size_t in_left = 2;
-                size_t out_left = 2;
-                char *in_ptr = (char *)&uni;
-                char uc[3];
-                char *out_ptr = uc;
+                char uc[MB_CUR_MAX];
+                int rc = wctomb(uc, wchar_t(*i));
 
-                memset(uc, 0, 3);
-                int rc = iconv(convdesc, &in_ptr, &in_left, &out_ptr, &out_left);
+                if (rc > 0)
+                    uc[rc] = 0;
 
                 if (rc != -1)
                 {
@@ -174,7 +163,7 @@ void LineEditor::Logic(FrameEvents events)
                     unicode_added = true;
                 }
             }
-#endif
+
         if (!unicode_added && c != 0)
         {
             txt.append(&c, 1);

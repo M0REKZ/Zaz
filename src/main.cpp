@@ -51,7 +51,7 @@ int main (int argc, char *argv[])
 #ifdef ENABLE_NLS
     setlocale(LC_CTYPE, "");
     setlocale(LC_MESSAGES, "");
-    bindtextdomain(PACKAGE, LOCALEDIR);
+    bindtextdomain(PACKAGE, PACKAGE_LOCALE_DIR);
     textdomain(PACKAGE);
 #endif
 

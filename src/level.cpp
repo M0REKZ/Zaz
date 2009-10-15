@@ -97,18 +97,35 @@ void Level::Save(const char *philename)
     out << loop << endl;
     out << invert << endl;
     for (uint p = 0; p < startFeedRates.size(); p++)
-        out << startFeedRates[p] << ":";
+    {
+        out << startFeedRates[p];
+        if (p < startFeedRates.size() - 1)
+            out << ":";
+    }
     out << endl;
+
     for (uint p = 0; p < endFeedRates.size(); p++)
-        out << endFeedRates[p] << ":";
+    {
+        out << endFeedRates[p];
+        if (p < endFeedRates.size() - 1)
+            out << ":";
+    }
     out << endl;
 
     for (uint p = 0; p < ballsToDraw.size(); p++)
-        out << ballsToDraw[p] << ":";
+    {
+        out << ballsToDraw[p];
+        if (p < ballsToDraw.size() - 1)
+            out << ":";
+    }
     out << endl;
 
     for (uint p = 0; p < ballsFromStart.size(); p++)
-        out << ballsFromStart[p] << ":";
+    {
+        out << ballsFromStart[p];
+        if (p < ballsFromStart.size() - 1)
+            out << ":";
+    }
     out << endl;
 
     out << colors << endl;
@@ -211,10 +228,14 @@ void Level::LoadData(string philename)
     while ((found = l.find_first_of(":")) != string::npos)
     {
         l = l.substr(found + 1);
-        sl.clear();
-        sl.str(l);
-        sl >> startFeedRate;
-        startFeedRates.push_back(startFeedRate);
+        Strip(l);
+        if (l.size() > 0)
+        {
+            sl.clear();
+            sl.str(l);
+            sl >> startFeedRate;
+            startFeedRates.push_back(startFeedRate);
+        }
     }
 
     while (startFeedRates.size() < npaths - 1)
@@ -232,10 +253,14 @@ void Level::LoadData(string philename)
     while ((found = l.find_first_of(":")) != string::npos)
     {
         l = l.substr(found + 1);
-        sl.clear();
-        sl.str(l);
-        sl >> endFeedRate;
-        endFeedRates.push_back(endFeedRate);
+        Strip(l);
+        if (l.size() > 0)
+        {
+            sl.clear();
+            sl.str(l);
+            sl >> endFeedRate;
+            endFeedRates.push_back(endFeedRate);
+        }
     }
 
     while (endFeedRates.size() < npaths - 1)
@@ -254,11 +279,15 @@ void Level::LoadData(string philename)
     while ((found = l.find_first_of(":")) != string::npos)
     {
         l = l.substr(found + 1);
-        sl.clear();
-        sl.str(l);
-        sl >> balls2d;
-        clamp(balls2d, 1, 9999);
-        ballsToDraw.push_back(balls2d);
+        Strip(l);
+        if (l.size() > 0)
+        {
+            sl.clear();
+            sl.str(l);
+            sl >> balls2d;
+            clamp(balls2d, 1, 9999);
+            ballsToDraw.push_back(balls2d);
+        }
     }
 
     while (ballsToDraw.size() < npaths - 1)
@@ -278,11 +307,15 @@ void Level::LoadData(string philename)
     while ((found = l.find_first_of(":")) != string::npos)
     {
         l = l.substr(found + 1);
-        sl.clear();
-        sl.str(l);
-        sl >> ballsfs;
-        clamp(ballsfs, 0, 9999);
-        ballsFromStart.push_back(ballsfs);
+        Strip(l);
+        if (l.size() > 0)
+        {
+            sl.clear();
+            sl.str(l);
+            sl >> ballsfs;
+            clamp(ballsfs, 0, 9999);
+            ballsFromStart.push_back(ballsfs);
+        }
     }
 
     while (ballsFromStart.size() < npaths - 1)

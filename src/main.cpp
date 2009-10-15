@@ -52,7 +52,7 @@ int main (int argc, char *argv[])
     setlocale(LC_CTYPE, "");
     setlocale(LC_MESSAGES, "");
     bindtextdomain(PACKAGE, PACKAGE_LOCALE_DIR);
-	bind_textdomain_codeset(PACKAGE, "UTF-8");
+//	bind_textdomain_codeset(PACKAGE, "UTF-8");
     textdomain(PACKAGE);
 #endif
 

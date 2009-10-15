@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: es\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2009-10-14 23:13+0100\n"
+"POT-Creation-Date: 2009-10-15 02:13+0100\n"
 "PO-Revision-Date: 2009-08-30 16:35+0200\n"
 "Last-Translator: Miriam Ruiz <miriam@debian.org>\n"
 "Language-Team: español <es@li.org>\n"
@@ -17,11 +17,11 @@ msgstr ""
 "X-Generator: KBabel 1.11.4\n"
 "Plural-Forms:  nplurals=2; plural=(n != 1);\n"
 
-#: src/game.cpp:636
+#: src/game.cpp:640
 msgid "Extra Life !"
 msgstr "¡ Vida extra !"
 
-#: src/game.cpp:709
+#: src/game.cpp:713
 #, c-format
 msgid "Time Bonus ! (%d sec * %d = %d)"
 msgstr "¡ Tiempo extra ! (%d seg * %d = %d)"

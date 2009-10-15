@@ -3,6 +3,9 @@ Zaz 0.3.1
  * fixed localedir and docdir in configure scripts
  * changed default icondir to DATAROOTDIR/pixmaps
  * dropped use of iconv in lineeditor
+ * fixed paused/slowed down paths when loosing level
+ * fixed level saving bug
+ 
  
 Zaz 0.3.0 2009-10-06
  * added unicode support in line-editor (for hiscores name)

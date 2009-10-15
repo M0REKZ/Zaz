@@ -209,9 +209,9 @@ void Game::Logic(ulong frame)
                 }
 
                 /*                				if (*i == SDLK_F1)
-                                				{
-                                                	gameOver = false;
-                                                	quit = true;
+                {
+                	ballPaths[0]->state.ballOut = true;
+
                                                 	return;
                                 				}
 
@@ -426,7 +426,11 @@ void Game::Logic(ulong frame)
     if (dying)
     {
         for (int p = 0; p < nPaths; ++p)
+        {
             ballPaths[p]->state.feedRate = 50;
+            ballPaths[p]->state.bonusPause = false;
+            ballPaths[p]->state.bonusSlow = false;
+        }
     }
 
     bool dead = dying;

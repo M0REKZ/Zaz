@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: de\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2009-10-14 23:13+0100\n"
+"POT-Creation-Date: 2009-10-15 02:13+0100\n"
 "PO-Revision-Date: 2009-09-03 16:26+0200\n"
 "Last-Translator: Frederik Schwarzer <schwarzerf@gmail.com>\n"
 "Language-Team: Frederik Schwarzer <schwarzerf@gmail.com>\n"
@@ -17,11 +17,11 @@ msgstr ""
 "X-Generator: Vim\n"
 "Plural-Forms:  nplurals=2; plural=(n != 1);\n"
 
-#: src/game.cpp:636
+#: src/game.cpp:640
 msgid "Extra Life !"
 msgstr "Zusätzliches Leben!"
 
-#: src/game.cpp:709
+#: src/game.cpp:713
 #, c-format
 msgid "Time Bonus ! (%d sec * %d = %d)"
 msgstr "Zeitbonus! (%d sek * %d = %d)"

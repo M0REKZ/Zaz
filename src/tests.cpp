@@ -1,7 +1,7 @@
 #include "tests.h"
 
 Tests::Tests(SDL_Surface *surf)
-        : Scene(surf), ed("dupa", 20, 45, 10)
+        : Scene(surf), ed("test", 20, 45, 10)
 {
 }
 

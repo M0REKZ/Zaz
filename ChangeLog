@@ -5,7 +5,9 @@ Zaz 0.3.1
  * dropped use of iconv in lineeditor
  * fixed paused/slowed down paths when loosing level
  * fixed level saving bug
- 
+ * speed-up cancels reversing
+ * 64x64 textures for balls
+ * added player profiles
  
 Zaz 0.3.0 2009-10-06
  * added unicode support in line-editor (for hiscores name)

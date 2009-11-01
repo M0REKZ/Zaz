@@ -33,8 +33,8 @@
 
 #define NBALLCOLORS 8
 #define STEPSPERBALL 200
-#define BALLANIMFRAMES 100
 #define POINTSPRITEFADEOUTTIME 100
+#define BALLSIZE 5
 
 enum Bonus {BONUS_NONE = 0, BONUS_ACCURACY, BONUS_PAUSE, BONUS_SLOW, BONUS_REVERSE, BONUS_BOMB};
 
@@ -91,29 +91,6 @@ struct ShotAddr
             :pos(pos), front(front) {};
 };
 
-struct Ball
-{
-    int col;
-    Bonus bonus;
-    double frame;
-    double pos;
-    int size;
-    bool elim;
-    bool elbomb;
-    bool explode;
-
-    Ball(int col, Bonus bonus, uint pos)
-            : col(col), bonus(bonus), frame(rand()%BALLANIMFRAMES), pos(pos), size(STEPSPERBALL), elim(false), elbomb(false), explode(false) {};
-
-    uint upos()
-    {
-        if (pos > 0)
-            return iround(pos);
-
-        return 0;
-    }
-};
-
 struct PathStep
 {
     double x;
@@ -156,14 +133,17 @@ struct PathState
             speedUp(false) {};
 };
 
+struct Ball;
+
 class BallPath
 {
         friend class Player;
         friend class Game;
+        friend struct Ball;
         const static int stepsPerBall = STEPSPERBALL;
         const static int attractDelay = 0;
         const static int maxPullSpeed = 30;
-        const static int ballSize = 5;
+        int ballSize;
         const static int ballGrowSpeed = 10;
         const static int scoreElimination = 10;
         const static int maxBallDistanceToAttract = 200;
@@ -174,8 +154,10 @@ class BallPath
         const static int bonusFrequency = 5;
         const static int pointSpriteFadeoutTime = POINTSPRITEFADEOUTTIME;
         const static int extraBallFadeinTime = 150;
-        const static int ballTextureSize = 1024;
-        const static int ballOneTextureSize = 102;
+        const static int ballTextureSize = 512;
+        const static int ballTextureCount = 8;
+        const static int ballAnimFrames = ballTextureCount * ballTextureCount;
+        const static int ballOneTextureSize = ballTextureSize / ballTextureCount;
         const static int speedUpMultiplier = 10;
 
         Bezier path;
@@ -221,5 +203,29 @@ class BallPath
         void Render(bool render_balls = true, bool render_sprites = true, bool render_under = true, bool render_over = true);
         void Logic();
 };
+
+struct Ball
+{
+    int col;
+    Bonus bonus;
+    double frame;
+    double pos;
+    int size;
+    bool elim;
+    bool elbomb;
+    bool explode;
+
+    Ball(int col, Bonus bonus, uint pos)
+            : col(col), bonus(bonus), frame(rand()%BallPath::ballAnimFrames), pos(pos), size(STEPSPERBALL), elim(false), elbomb(false), explode(false) {};
+
+    uint upos()
+    {
+        if (pos > 0)
+            return iround(pos);
+
+        return 0;
+    }
+};
+
 
 #endif //__BALLPATH_H__

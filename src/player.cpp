@@ -496,8 +496,8 @@ void Player::Render()
         bx = bx + (pickPoint.x - bx) * (1.0 - pickT);
         by = by + (pickPoint.y - by) * (1.0 - pickT);
 
-        double bps = (double)BallPath::ballSize / 1.5;
-        double bs = (double)BallPath::ballSize - (((double)BallPath::ballSize - bps) * pickT);
+        double bps = (double)BALLSIZE / 1.5;
+        double bs = (double)BALLSIZE - (((double)BALLSIZE - bps) * pickT);
 
         glLoadIdentity();
         glEnable(GL_TEXTURE_2D);

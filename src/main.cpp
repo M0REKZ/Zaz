@@ -22,11 +22,14 @@
 #include "mainmenu.h"
 #include "hiscores.h"
 #include "tests.h"
+#include "profile.h"
 #include <fstream>
 #include <vector>
 #include <sys/stat.h>
 #include <ctime>
 #include <sstream>
+
+#include "directorylister.h"
 
 Scenes::Settings settings;
 HiScores hiScores;
@@ -78,6 +81,9 @@ int main (int argc, char *argv[])
             tests = true;
     }
 
+    /*vector<string> files = ListFiles(settings.getDataDir(), ".lvl");
+    return 0;
+    */
     try
     {
         char err[256];
@@ -170,6 +176,11 @@ int main (int argc, char *argv[])
             font2->FaceSize(12);
             font3->FaceSize(24);
 
+            // load profile
+            profile = Profile(settings.get("last_profile", ""));
+            settings.set("last_profile", profile.getName());
+            profile.Save();
+
             if (testplay)
             {
                 if (testplayPhilename != 0)
@@ -231,6 +242,7 @@ int main (int argc, char *argv[])
     }
 
     settings.Save();
+    profile.Save();
 
     return(0);
 }

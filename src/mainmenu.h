@@ -27,6 +27,7 @@
 #include "level.h"
 #include "ballpath.h"
 #include "game.h"
+#include "lineeditor.h"
 
 struct LevelDesc
 {
@@ -47,6 +48,11 @@ class MainMenu : public Scenes::Scene
         friend void startMenuCreditsHandler(void *ptr);
         friend void browserMenuLeftHandler(void *ptr);
         friend void browserMenuRightHandler(void *ptr);
+        friend void startMenuShowProfilesHandler(void *ptr);
+        friend void profileActionsMenuNewHandler(void *ptr);
+        friend void profileActionsMenuDeleteHandler(void *ptr);
+        friend void profileActionsMenuUseHandler(void *ptr);
+
         const static int browserNLevelsPerPage = 3;
         const static uint browserThumbSpacing = 5;
 
@@ -62,7 +68,9 @@ class MainMenu : public Scenes::Scene
         Menu optionsMenu;
         Menu creditsMenu;
         Menu browserMenu;
-
+        Menu profileActionsMenu;
+        Menu profileListMenu;
+        LineEditor *newProfileEditor;
         Menu *currentMenu;
 
         GLuint logoTex;
@@ -78,6 +86,8 @@ class MainMenu : public Scenes::Scene
         bool renderHiscores;
         bool showCredits;
         bool showBrowser;
+        bool showProfiles;
+        bool showNewProfile;
 
         void StartMusic();
         void StopMusic();
@@ -89,6 +99,7 @@ class MainMenu : public Scenes::Scene
 
         GLuint logoGpl;
         vector<LevelDesc>levels;
+        vector<string> profileNames;
 
         bool startup;
         float startupProgress;
@@ -115,6 +126,11 @@ void startMenuOptionsHandler(void *ptr);
 void startMenuExitHandler(void *ptr);
 void startMenuStartHandler(void *ptr);
 void startMenuCreditsHandler(void *ptr);
+void startMenuShowProfilesHandler(void *ptr);
+void profileActionsMenuNewHandler(void *ptr);
+void profileActionsMenuDeleteHandler(void *ptr);
+void profileActionsMenuUseHandler(void *ptr);
+
 void browserMenuLeftHandler(void *ptr);
 void browserMenuRightHandler(void *ptr);
 

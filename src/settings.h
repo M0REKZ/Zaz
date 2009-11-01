@@ -43,7 +43,6 @@ using namespace std;
 
 namespace Scenes
 {
-
     class Settings
     {
         public:

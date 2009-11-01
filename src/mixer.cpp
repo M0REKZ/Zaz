@@ -62,10 +62,12 @@ namespace Scenes
         if (mode == Realtime)
         {
             if (audioHWInitialized)
+            {
                 SDL_CloseAudio();
+            }
         }
 
-        disposeSamples();
+        //disposeSamples();
 
         if (mut_disposeList != NULL)
             SDL_DestroyMutex(mut_disposeList);

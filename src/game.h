@@ -29,8 +29,6 @@
 
 using namespace Scenes;
 
-#define NBALLCOLORS 8
-
 extern Sample *sfx_pull;
 extern Sample *sfx_push;
 extern Sample *sfx_eliminate;

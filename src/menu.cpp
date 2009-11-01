@@ -55,7 +55,16 @@ void Menu::SetDimensions(float x, float y, float width)
     posCalculated = true;
 
     if (items.size() > 0)
-        items[hoverItem]->hover = true;
+    {
+        if (hoverItem < items.size() - 1)
+        {
+            items[hoverItem]->hover = true;
+        }
+        else
+        {
+            items[0]->hover = true;
+        }
+    }
 }
 
 void Menu::Render()
@@ -84,6 +93,18 @@ void Menu::CalculatePositions()
         ++yy;
     }
 };
+
+void Menu::setHoverItem(uint i)
+{
+    hoverItem = i;
+    for (uint f = 0; f < items.size(); ++f)
+    {
+        items[f]->hover = false;
+    }
+
+    if (items.size() > 0)
+        items[hoverItem]->hover = true;
+}
 
 void Menu::Logic(Scenes::FrameEvents events)//double mx, double my, bool click)
 {
@@ -117,7 +138,7 @@ void Menu::Logic(Scenes::FrameEvents events)//double mx, double my, bool click)
             //std::cout << items[f]->x << ":" << items[f]->y << " - " << items[f]->width << ":" << items[f]->height << " --- " << mx << ":" << my << std::endl;
 
             if ((items[f]->x < mx)
-                    && (items[f]->x + width > mx)
+                    && (items[f]->x + items[f]->width > mx)
                     && (items[f]->y > my)
                     && (items[f]->y - items[f]->height < my))
             {
@@ -151,8 +172,9 @@ void Menu::Logic(Scenes::FrameEvents events)//double mx, double my, bool click)
                         hoverItem = 0;
                 }
 
-                if (sendKey)
-                    items[hoverItem]->Key(*i);
+                if (!items.empty())
+                    if (sendKey && hoverItem < items.size() - 1)
+                        items[hoverItem]->Key(*i);
             }
     }
 
@@ -171,7 +193,7 @@ void Menu::Logic(Scenes::FrameEvents events)//double mx, double my, bool click)
             //std::cout << items[f]->x << ":" << items[f]->y << " - " << items[f]->width << ":" << items[f]->height << " --- " << mx << ":" << my << std::endl;
 
             if ((items[f]->x < mx)
-                    && (items[f]->x + width > mx)
+                    && (items[f]->x + items[f]->width > mx)
                     && (items[f]->y > my)
                     && (items[f]->y - items[f]->height < my))
                 items[f]->Click((int)mx - items[f]->x, (int)my - items[f]->y);
@@ -186,6 +208,9 @@ void Menu::Logic(Scenes::FrameEvents events)//double mx, double my, bool click)
 
 void OptionMenuItem::Render()
 {
+    if (!show)
+        return;
+
     GenericMenuItem::Render();
     glPushMatrix();
     FTBBox b = font->BBox(values[v].c_str());
@@ -210,6 +235,9 @@ int OptionMenuItem::GetVNum()
 
 void BooleanMenuItem::Render()
 {
+    if (!show)
+        return;
+
     GenericMenuItem::Render();
 
     // draw tickbox
@@ -238,6 +266,9 @@ void BooleanMenuItem::Render()
 
 void ValueMenuItem::Render()
 {
+    if (!show)
+        return;
+
     GenericMenuItem::Render();
     glLoadIdentity();
     glLineWidth(2.0);
@@ -318,6 +349,9 @@ void ValueMenuItem::Key(SDLKey k)
 
 void GenericMenuItem::Render()
 {
+    if (!show)
+        return;
+
     glLoadIdentity();
     if (hover)
     {

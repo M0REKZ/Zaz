@@ -37,9 +37,10 @@ class MenuItem
         float width;
         float height;
         bool hover;
+        bool show;
 
         MenuItem()
-                :hover(false) {};
+                :hover(false), show(true) {};
         virtual void Render() = 0;
         virtual void Click(float x, float y) = 0;
         virtual void Key(SDLKey k) {};
@@ -58,6 +59,9 @@ class GenericMenuItem : public MenuItem
 
         virtual void Click(float x, float y)
         {
+            if (!show)
+                return;
+
             hover=false;
             if (func != NULL)
                 func(ptr);
@@ -65,6 +69,9 @@ class GenericMenuItem : public MenuItem
 
         virtual void Key(SDLKey k)
         {
+            if (!show)
+                return;
+
             if (k == SDLK_RETURN || k == SDLK_KP_ENTER)
                 if (func != NULL)
                     func(ptr);
@@ -189,6 +196,11 @@ class Menu
             CalculatePositions();
         };
 
+        uint getHoverItem()
+        {
+            return hoverItem;
+        };
+        void setHoverItem(uint i);
         void Add(const std::string txt);
         void Render();
         void Logic(Scenes::FrameEvents events);

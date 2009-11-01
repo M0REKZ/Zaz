@@ -20,6 +20,7 @@
 #include "level.h"
 #include "textureloader.h"
 #include "lineeditor.h"
+#include "profile.h"
 #ifdef WIN32
 #include <shlobj.h>
 #include <shlwapi.h>
@@ -31,7 +32,7 @@ GameLoop::GameLoop(SDL_Surface *surf, GLuint *gameTextures, uint startLevel, uin
         : Scene(surf), score(0), lastscore(0), currentLevelName(startLevel), randomSeed((uint)time(0)), gameTextures(gameTextures),
         showMenu(false), gameOver(false), showPauseMenu(false), continueGame(false), showLifeLostMenu(false), showSureQuitMenu(false),
         pwned(false), hiScore(false), game(0),
-        logoTexture(LoadTexture ("logo.png")),screenShotTexture(0), pwnedr(0), editor(settings.get("lastHighscoreName", ""), 60, 50, 16),
+        logoTexture(LoadTexture ("logo.png")),screenShotTexture(0), pwnedr(0), editor(profile.getName(), 60, 50, 16),
         livesLeft(nLives), livesLeftInReplay(nLives)
 {
     // create level list
@@ -429,7 +430,7 @@ void GameLoop::Logic(ulong frame)
                 stringstream cfgs;
                 cfgs << "level" << (currentLevelName + 1) << "_completed";
 
-                settings.setb(cfgs.str(), true);
+                profile.setb(cfgs.str(), true);
 
                 if (currentLevelName < levelNames.size() - 1)
                 {

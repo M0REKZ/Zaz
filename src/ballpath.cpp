@@ -21,7 +21,7 @@
 
 BallPath::BallPath(Bezier path, GLuint *textures, Scenes::Mixer **mixer, bool drawPath)
         :  path(path), drawPath(drawPath), hasGap(false), tex(textures), rollSound(0), playRoll(false), mixer(mixer),
-        extraBallFading(false), extraBallFadeinTimeout(0)
+        extraBallFading(false), extraBallFadeinTimeout(0), ballSize(BALLSIZE)
 {
 //    std::vector<XY> pts = path.GenerateBalls(ballSize, stepsPerBall);
     std::vector<XY> pts = path.GenerateUniform((double)ballSize / (double)stepsPerBall);
@@ -229,7 +229,7 @@ void BallPath::Logic()
         }
     }
 
-    if (state.bonusReverseBallsLeft > 0)
+    if ((state.bonusReverseBallsLeft > 0) && (!state.speedUp))
     {
         if (balls.size() == 0)
         {
@@ -333,6 +333,7 @@ void BallPath::Logic()
             Drive(state.feedRate * speedUpMultiplier);
             state.bonusPause = false;
             state.bonusSlow = false;
+            state.bonusReverseBallsLeft = 0;
         }
         else
         {
@@ -359,7 +360,7 @@ void BallPath::Drive(double d)
         playRoll = true;
 
     balls[0].pos+=d;
-    balls[0].frame+= ((double)BALLANIMFRAMES/(double)STEPSPERBALL/2.0) * (double)d;
+    balls[0].frame+= ((double)ballAnimFrames/(double)STEPSPERBALL/2.0) * (double)d;
 
     if (!balls[0].elim)
     {
@@ -377,8 +378,8 @@ void BallPath::Drive(double d)
     if (balls[0].size > stepsPerBall)
         balls[0].size = stepsPerBall;
 
-    if (balls[0].frame > BALLANIMFRAMES)
-        balls[0].frame -= (double)BALLANIMFRAMES;
+    if (balls[0].frame > ballAnimFrames - 1)
+        balls[0].frame -= (double)ballAnimFrames;
 
     for (uint b = 1; b < balls.size(); b++)
     {
@@ -392,9 +393,9 @@ void BallPath::Drive(double d)
         if ((balls[b].pos - balls[b - 1].pos) < balls[b - 1].size)
         {
             balls[b].				pos = balls[b - 1].pos + balls[b - 1].size;
-            balls[b].frame += ((double)BALLANIMFRAMES/(double)STEPSPERBALL/2.0) * (double)d;
-            if (balls[b].frame > BALLANIMFRAMES)
-                balls[b].frame -= (double)BALLANIMFRAMES;
+            balls[b].frame += ((double)ballAnimFrames/(double)STEPSPERBALL/2.0) * (double)d;
+            if (balls[b].frame > ballAnimFrames - 1)
+                balls[b].frame -= (double)ballAnimFrames;
         }
     }
 
@@ -708,7 +709,7 @@ void BallPath::Attract()
         balls[b].pos -= pullSpeed;
         balls[b].frame -= pullSpeed / 2;
         if (balls[b].frame < 0)
-            balls[b].frame += 100;
+            balls[b].frame += ballAnimFrames;
     }
 
     if ((balls[gapball].pos - balls[gapball - 1].pos) < (double)stepsPerBall)
@@ -718,8 +719,8 @@ void BallPath::Attract()
         {
             balls[b].pos += push;
             balls[b].frame += push / 2;
-            if (balls[b].frame > 100)
-                balls[b].frame -= 100;
+            if (balls[b].frame > ballAnimFrames - 1)
+                balls[b].frame -= ballAnimFrames;
         }
     }
 }
@@ -736,21 +737,22 @@ void BallPath::Render(bool render_balls, bool render_sprites, bool render_under,
             uint pos = balls[i].upos();
 
             int fr = (int)balls[i].frame;
-            if (fr > 99)
+            if (fr > ballAnimFrames - 1)
                 fr = 0;
 
-            double ts = (ballOneTextureSize * 10.0) / double(ballTextureSize);
-            double tx = (double)((fr % 10) / 10.0f) * ts;
-            double ty = (double)((fr / 10) / 10.0f) * ts;
-            ts *= 0.1;
+//            double ts = (ballOneTextureSize * 8.0) / double(ballTextureSize);
+            double ts = 1.0 / double(ballTextureCount);
+            double tx = (double)((fr % ballTextureCount)) * ts;
+            double ty = (double)((fr / ballTextureCount)) * ts;
+            //ts *= 0.1;
 
             double bs = ((double)balls[i].size / (stepsPerBall)) * ballSize;
 
             if (balls[i].pos < stepsPerBall)
             {
                 bs = ((double)balls[i].pos / (stepsPerBall / 4)) * ballSize;
-                if (bs > 5.0)
-                    bs = 5.0;
+                if (bs > ballSize)
+                    bs = ballSize;
             }
 
             if (balls[i].pos > pthLen - stepsPerBall)
@@ -835,7 +837,7 @@ void BallPath::Render(bool render_balls, bool render_sprites, bool render_under,
                 double bs = ((double)balls[0].size / (stepsPerBall)) * ballSize;
                 double x = ballPath[pos].x;
                 double y = ballPath[pos].y;
-                double ts = ((ballOneTextureSize * 10.0) / double(ballTextureSize)) * 0.1;
+                double ts = 1.0 / double(ballTextureCount);
 
                 glLoadIdentity();
                 glTranslated(x, y, 2);

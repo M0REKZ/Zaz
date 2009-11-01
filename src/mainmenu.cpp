@@ -21,19 +21,27 @@
 #include "game.h"
 #include "sample.h"
 #include "gameloop.h"
+#include "profile.h"
+#include "directorylister.h"
+#include <cstdio>
 
 MainMenu::MainMenu(SDL_Surface *surf, uint fps)
         :Scenes::Scene(surf, fps), currentMenu(&startMenu),
         menuLev(settings.getCFilename("menu"), true), nBallPaths(menuLev.paths.size() - 1), music(NULL),
-        renderHiscores(true), showCredits(false), showBrowser(false), oldFullscreen(settings.getb("fullscreen", false)),
+        renderHiscores(true), showCredits(false), showBrowser(false), showProfiles(false), showNewProfile(false), oldFullscreen(settings.getb("fullscreen", false)),
         oldRes(settings.get("resolution", "")), startup(true), browserSelectedLevel(-1), browserUsedKeyboard(false)
 {
     startMenu.Add(new GenericMenuItem(_("Start game"), startMenuStartHandler, this));
     startMenu.Add(new GenericMenuItem(_("Options"), startMenuOptionsHandler, this));
     startMenu.Add(new GenericMenuItem(_("Credits"), startMenuCreditsHandler, this));
     startMenu.Add(new GenericMenuItem(_("Exit"), startMenuExitHandler, this));
+    startMenu.Add(new GenericMenuItem(_("Profile:") + profile.getName(), startMenuShowProfilesHandler, this));
 
     startMenu.SetDimensions(60, 40, 40);
+
+    startMenu.items[4]->width = 80;
+    startMenu.items[4]->y = 6;
+    startMenu.items[4]->x = 10;
 
     std::vector<std::string>resolutions;
     std::vector<std::string>tempRes;
@@ -72,7 +80,6 @@ MainMenu::MainMenu(SDL_Surface *surf, uint fps)
     browserMenu.Add(new GenericMenuItem(">>", browserMenuLeftHandler, this));
     browserMenu.SetDimensions(30, 10, 40);
 
-
     browserMenu.items[1]->x = 10;
     browserMenu.items[1]->width = 10;
     browserMenu.items[1]->y = 15;
@@ -80,6 +87,17 @@ MainMenu::MainMenu(SDL_Surface *surf, uint fps)
     browserMenu.items[2]->x = 80;
     browserMenu.items[2]->width = 10;
     browserMenu.items[2]->y = 15;
+
+
+    profileActionsMenu.Add(new GenericMenuItem(_("New profile"), profileActionsMenuNewHandler, this));
+    profileActionsMenu.Add(new GenericMenuItem(_("Delete"), profileActionsMenuDeleteHandler, this));
+    profileActionsMenu.Add(new GenericMenuItem(_("Use"), profileActionsMenuUseHandler, this));
+
+    profileActionsMenu.SetDimensions(0, 10, 30);
+
+    profileActionsMenu.items[0]->y = 10;
+    profileActionsMenu.items[0]->x = 30;
+    profileActionsMenu.items[0]->width = 40;
 
     for (int p = 0; p < nBallPaths; p++)
     {
@@ -204,7 +222,7 @@ void MainMenu::LoadTextures()
             setname = setname.substr(setname.find_last_of(SEPARATOR) + 1);
             setname += "_completed";
 
-            if (settings.getb(setname, false))
+            if (profile.getb(setname, false))
             {
                 levels[f+1].locked = false;
             }
@@ -215,7 +233,6 @@ void MainMenu::LoadTextures()
     }
 
     levels[0].locked = false;
-
     RenderStartupProgress();
 }
 
@@ -231,6 +248,41 @@ void MainMenu::StopMusic()
     mixer->DisposeSample(music);
 }
 
+void profileActionsMenuNewHandler(void *ptr)
+{
+    MainMenu *p = (MainMenu *)ptr;
+    p->showNewProfile = true;
+    p->newProfileEditor = new LineEditor("", 60, 16, 30);
+}
+
+void profileActionsMenuDeleteHandler(void *ptr)
+{
+    MainMenu *p = (MainMenu *)ptr;
+    // delete the profile file
+    string ph = p->profileNames[p->profileListMenu.getHoverItem()];
+    ph = settings.getDefaultDirectory() + SEPARATOR + ph + ".profile";
+    remove(ph.c_str());
+
+    startMenuShowProfilesHandler(ptr);
+}
+
+void profileActionsMenuUseHandler(void *ptr)
+{
+    MainMenu *p = (MainMenu *)ptr;
+    profile = Profile(p->profileNames[p->profileListMenu.getHoverItem()]);
+
+    p->startMenu.items[4] = new GenericMenuItem(_("Profile:") + profile.getName(), startMenuShowProfilesHandler, p);
+    p->startMenu.SetDimensions(60, 40, 40);
+    p->startMenu.items[4]->width = 80;
+    p->startMenu.items[4]->y = 6;
+    p->startMenu.items[4]->x = 10;
+
+    settings.set("last_profile", profile.getName());
+
+    profile.Save();
+    p->showProfiles = false;
+    p->currentMenu = &p->startMenu;
+}
 
 void browserMenuLeftHandler(void *ptr)
 {
@@ -288,6 +340,49 @@ void startMenuExitHandler(void *ptr)
 {
     ((MainMenu*)ptr)->quit = true;
 };
+
+void startMenuShowProfilesHandler(void *ptr)
+{
+    MainMenu *p = (MainMenu *)ptr;
+    p->currentMenu = &p->profileActionsMenu;
+
+    // regenerate profile list
+    p->profileListMenu.items.clear();
+
+    p->profileNames = ListFiles(settings.getDefaultDirectory(), ".profile");
+
+    for (int f = 0; f < p->profileNames.size(); f++)
+    {
+        string n = p->profileNames[f];
+        n = n.substr(0, n.find(".profile"));
+
+        p->profileNames[f] = n;
+    }
+
+    for (int f = 0; f < p->profileNames.size() && f < 5; f++)
+        p->profileListMenu.Add(new GenericMenuItem(p->profileNames[f]));
+
+    p->profileListMenu.SetDimensions(20, 45, 60);
+
+    p->profileActionsMenu.items[0]->show = true;
+    if (p->profileNames.size() > 4)
+        p->profileActionsMenu.items[0]->show = false;
+
+    p->profileActionsMenu.items[1]->show = true;
+    p->profileActionsMenu.items[2]->show = true;
+
+    if (p->profileNames.empty())
+    {
+        p->profileActionsMenu.items[1]->show = false;
+        p->profileActionsMenu.items[2]->show = false;
+    }
+
+    p->showProfiles = true;
+    if (p->profileListMenu.getHoverItem() >= p->profileListMenu.items.size())
+    {
+        p->profileListMenu.setHoverItem(p->profileListMenu.items.size() - 1);
+    }
+}
 
 void startMenuStartHandler(void *ptr)
 {
@@ -392,7 +487,7 @@ void MainMenu::Render(ulong frame)
 
     currentMenu->Render();
 
-    if ((renderHiscores) && (!hiScores.scores.empty()))
+    if ((renderHiscores) && (!hiScores.scores.empty()) && !showProfiles)
     {
         glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
 
@@ -423,6 +518,13 @@ void MainMenu::Render(ulong frame)
 
         }
 
+    }
+
+    if (showProfiles)
+    {
+        profileListMenu.Render();
+        if (showNewProfile)
+            newProfileEditor->Render();
     }
 
     if (showCredits)
@@ -559,8 +661,6 @@ void MainMenu::Render(ulong frame)
                 glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
             }
 
-
-
             spc += browserThumbSpacing;
             xx += 1.0;
         }
@@ -579,6 +679,11 @@ void MainMenu::Logic(ulong frame)
     if (music == NULL)
         StartMusic ();
 
+    if (showNewProfile)
+    {
+        newProfileEditor->Logic(events);
+    }
+
     bool click = false;
 
     if (!events.empty)
@@ -586,7 +691,7 @@ void MainMenu::Logic(ulong frame)
         if (events.keyDown.size() > 0)
             for (vector<SDLKey>::iterator i = events.keyDown.begin(); i != events.keyDown.end(); ++i)
             {
-                if (*i == SDLK_ESCAPE)
+                if (*i == SDLK_ESCAPE && !showNewProfile)
                 {
                     if (currentMenu == &startMenu)
                     {
@@ -598,7 +703,40 @@ void MainMenu::Logic(ulong frame)
                         renderHiscores = true;
                         showBrowser = false;
                         showCredits = false;
+                        if (showProfiles)
+                        { // we could have deleted current profile and escaped
+                            profile.Save();
+                            showProfiles = false;
+                        }
                     }
+                }
+
+                if (*i == SDLK_ESCAPE && showNewProfile)
+                {
+                    showNewProfile = false;
+                    delete(newProfileEditor);
+                }
+
+                if (!showNewProfile)
+                    if (showProfiles && (*i == SDLK_RETURN || *i == SDLK_KP_ENTER))
+                    {
+                        profileActionsMenuUseHandler(this);
+                        return;
+                    }
+
+                if (showNewProfile && (*i == SDLK_RETURN || *i == SDLK_KP_ENTER))
+                {
+                    showNewProfile = false;
+                    if (!newProfileEditor->txt.empty())
+                    {
+                        string ph = settings.getDefaultDirectory() + SEPARATOR + newProfileEditor->txt + ".profile";
+                        FILE *phile = fopen(ph.c_str(), "wb");
+                        if (phile)
+                            fclose(phile);
+                        startMenuShowProfilesHandler(this);
+                    }
+
+                    delete(newProfileEditor);
                 }
 
                 if (showBrowser)
@@ -621,6 +759,7 @@ void MainMenu::Logic(ulong frame)
                     {
                         browserScrollOffsetDest=(browserSelectedLevel/browserNLevelsPerPage) * browserNLevelsPerPage;
                     }
+
 
                     if (*i == SDLK_RETURN || *i == SDLK_KP_ENTER)
                     {
@@ -646,8 +785,28 @@ void MainMenu::Logic(ulong frame)
         tempEvents.mouseX = mx;
         tempEvents.mouseY = my;
 
+        if (showProfiles)
+        {
+            if (!showNewProfile)
+                profileListMenu.Logic(tempEvents);
+
+            // move menuactions to hovered item in profilelist
+            int h = profileListMenu.getHoverItem();
+
+            if (profileListMenu.items.size())
+            {
+                profileActionsMenu.items[1]->x = 5;
+                profileActionsMenu.items[1]->y = profileListMenu.items[h]->y;
+                profileActionsMenu.items[1]->width = 15;
+
+                profileActionsMenu.items[2]->x = 80;
+                profileActionsMenu.items[2]->y = profileListMenu.items[h]->y;
+                profileActionsMenu.items[2]->width = 15;
+            }
+        }
+
         // have to strip the key events from browser menu
-        if (!showBrowser)
+        if (!showBrowser && !showProfiles)
         {
             currentMenu->Logic(tempEvents);
         }
@@ -655,7 +814,8 @@ void MainMenu::Logic(ulong frame)
         {
             tempEvents.keyUp.clear();
             tempEvents.keyDown.clear();
-            currentMenu->Logic(tempEvents);
+            if (!showNewProfile)
+                currentMenu->Logic(tempEvents);
         }
 
         if (showBrowser && browserSelectedLevel >= 0 && click)
@@ -676,7 +836,7 @@ void MainMenu::Logic(ulong frame)
 
                 if (f < levels.size() - 1)
                 {
-                    if (settings.getb(setname, false))
+                    if (profile.getb(setname, false))
                     {
                         levels[f+1].locked = false;
                     }

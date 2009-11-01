@@ -102,6 +102,14 @@ void LineEditor::Logic(FrameEvents events)
 
     if (!events.empty)
     {
+        // suppress enters
+        for (vector<SDLKey>::iterator i = events.keyDown.begin(); i != events.keyDown.end(); ++i)
+        {
+            if (*i == SDLK_RETURN || *i == SDLK_KP_ENTER)
+                return;
+        }
+
+
         // read shift state
         for (vector<SDLKey>::iterator i = events.keyDown.begin(); i != events.keyDown.end(); ++i)
         {

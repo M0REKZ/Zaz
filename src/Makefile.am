@@ -62,8 +62,10 @@ zaz_SOURCES = \
 	lineeditor.cpp \
 	gettext.h \
 	tests.h \
-	tests.cpp
-
+	tests.cpp \
+	profile.h \
+	directorylister.cpp \
+	profile.cpp
 
 zaz_LDFLAGS = 
 

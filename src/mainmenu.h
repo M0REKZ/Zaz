@@ -96,6 +96,7 @@ class MainMenu : public Scenes::Scene
         string oldRes;
         void CenterMsg(string msg, double y, FTFont *font, double size = 0.2);
         void LoadTextures();
+        void FixLevelLocks();
 
         GLuint logoGpl;
         vector<LevelDesc>levels;

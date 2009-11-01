@@ -282,6 +282,7 @@ void profileActionsMenuUseHandler(void *ptr)
     profile.Save();
     p->showProfiles = false;
     p->currentMenu = &p->startMenu;
+    p->FixLevelLocks();
 }
 
 void browserMenuLeftHandler(void *ptr)
@@ -343,6 +344,7 @@ void startMenuExitHandler(void *ptr)
 
 void startMenuShowProfilesHandler(void *ptr)
 {
+    profile.Save();
     MainMenu *p = (MainMenu *)ptr;
     p->currentMenu = &p->profileActionsMenu;
 
@@ -667,6 +669,26 @@ void MainMenu::Render(ulong frame)
     }
 }
 
+void MainMenu::FixLevelLocks()
+{
+    for (uint f = 0; f < levels.size(); f++)
+    {
+        string setname = levels[f].lev.savePhilename;
+        setname = setname.substr(0, setname.find_last_of("."));
+        setname = setname.substr(setname.find_last_of(SEPARATOR) + 1);
+        setname += "_completed";
+        levels[f + 1].locked = true;
+
+        if (f < levels.size() - 1)
+        {
+            if (profile.getb(setname, false))
+            {
+                levels[f+1].locked = false;
+            }
+        }
+    }
+}
+
 void MainMenu::Logic(ulong frame)
 {
     if (startup)
@@ -707,6 +729,7 @@ void MainMenu::Logic(ulong frame)
                         { // we could have deleted current profile and escaped
                             profile.Save();
                             showProfiles = false;
+                            FixLevelLocks();
                         }
                     }
                 }
@@ -827,22 +850,7 @@ void MainMenu::Logic(ulong frame)
             StopMusic();
             GameLoop(surface, ballText, browserSelectedLevel).Run();
             resync = true;
-            for (uint f = 0; f < levels.size(); f++)
-            {
-                string setname = levels[f].lev.savePhilename;
-                setname = setname.substr(0, setname.find_last_of("."));
-                setname = setname.substr(setname.find_last_of(SEPARATOR) + 1);
-                setname += "_completed";
-
-                if (f < levels.size() - 1)
-                {
-                    if (profile.getb(setname, false))
-                    {
-                        levels[f+1].locked = false;
-                    }
-                }
-            }
-
+            FixLevelLocks();
 
             StartMusic();
             GLSetup();

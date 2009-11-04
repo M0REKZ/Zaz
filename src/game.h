@@ -84,7 +84,7 @@ class Game : public Scene
 
         bool editor;
         bool ownTextures;
-        static const string getRandomMusic();
+
 
         uint lives;
 
@@ -102,7 +102,8 @@ class Game : public Scene
         Game(SDL_Surface *surf,  Level &level, GLuint *textures, uint randomSeed, uint lives, int score = 0,
              bool fromEditor = false, bool alwaysAccuracy = false);
         ~Game();
-        void Render(ulong frame);
+        static const string getRandomMusic();
+		void Render(ulong frame);
         void Logic(ulong frame);
         void GLSetup();
 

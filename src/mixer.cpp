@@ -23,7 +23,6 @@
 
 namespace Scenes
 {
-
     Mixer::Mixer(MixerMode mmode = Realtime)
             : mode(mmode), isPlaying(false)
     {
@@ -44,7 +43,6 @@ namespace Scenes
             desiredSpec.callback = MixerCallBack;
             desiredSpec.userdata = (void *)this;
 
-
             if ( SDL_OpenAudio(&desiredSpec, &audioSpec) < 0 )
             {
                 audioHWInitialized = false;
@@ -56,18 +54,19 @@ namespace Scenes
 
     Mixer::~Mixer()
     {
-        if (mixBufferSize)
+		if (mixBufferSize)
             free(mixBuffer);
 
         if (mode == Realtime)
         {
             if (audioHWInitialized)
             {
-                SDL_CloseAudio();
+				SDL_PauseAudio(1);
+				//SDL_CloseAudio();
             }
         }
 
-        //disposeSamples();
+        disposeSamples();
 
         if (mut_disposeList != NULL)
             SDL_DestroyMutex(mut_disposeList);
@@ -75,7 +74,7 @@ namespace Scenes
 
     void Mixer::Fill(Uint8 *stream, int len)
     {
-        uint lsamples = len / 2;
+		uint lsamples = len / 2;
 
         Sint16 *buff = (Sint16 *)stream;
 

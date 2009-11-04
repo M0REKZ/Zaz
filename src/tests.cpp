@@ -1,17 +1,26 @@
 #include "tests.h"
+#include "game.h"
 
 Tests::Tests(SDL_Surface *surf)
         : Scene(surf), ed("test", 20, 45, 10)
 {
+	music = NULL;
 }
 
 Tests::~Tests()
 {
+	mixer->DisposeSample(music);
 };
 
 void Tests::Logic(ulong frame)
 {
-    if (!events.empty)
+	if (music == NULL)
+	{
+		music = (Scenes::Sample *)new Scenes::StreamingOggSample(Game::getRandomMusic());
+	    mixer->EnqueueSample(music, 100, 0, true);
+	}
+		
+	if (!events.empty)
     {
         if (events.keyDown.size() > 0)
             for (vector<SDLKey>::iterator i = events.keyDown.begin(); i != events.keyDown.end(); ++i)
@@ -25,6 +34,9 @@ void Tests::Logic(ulong frame)
 
     if (!quit)
         ed.Logic(events);
+
+	if (frame > 100)
+		quit = true;
 }
 
 void Tests::Render(ulong frame)

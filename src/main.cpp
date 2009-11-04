@@ -100,14 +100,15 @@ int main (int argc, char *argv[])
         settings.get("musicVolume", "80");
         settings.get("sfxVolume", "80");
 
+        if (SDL_Init(SDL_INIT_AUDIO | SDL_INIT_VIDEO | SDL_INIT_TIMER) < 0)
+        {
+			sprintf(err, "Could not initialize SDL:%s\n", SDL_GetError());
+                ERR(err);
+		}
+		
         do
         {
             wantReinit = false;
-            if (SDL_Init(SDL_INIT_AUDIO | SDL_INIT_VIDEO | SDL_INIT_TIMER) < 0)
-            {
-                sprintf(err, "Could not initialize SDL:%s\n", SDL_GetError());
-                ERR(err);
-            }
 
             Uint32 fullscreen_flag = 0;
 
@@ -211,10 +212,17 @@ int main (int argc, char *argv[])
                 ed.Run();
             }
 
-            if (tests)
+			static int cnt = 0;
+			if (tests)
             {
-                Tests t(screen);
-                t.Run();
+				wantReinit = true;
+				Tests t(screen);
+				t.Run();
+				cout << cnt << endl;
+				cnt++;
+				if (cnt > 25)
+					wantReinit = false;
+
             }
 
             if (!editor && !testplay && !tests)
@@ -226,7 +234,7 @@ int main (int argc, char *argv[])
             delete font;
             delete font2;
             delete font3;
-            SDL_Quit();
+//            SDL_Quit();
         }
         while (wantReinit);
     }
@@ -244,5 +252,9 @@ int main (int argc, char *argv[])
     settings.Save();
     profile.Save();
 
+	if (Scenes::mixer)
+		delete Scenes::mixer;
+	
+	SDL_Quit();
     return(0);
 }

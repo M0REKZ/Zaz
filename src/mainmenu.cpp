@@ -318,7 +318,10 @@ void optionsMenuBackHandler(void *ptr)
         wantReinit = true;
 
     if (wantReinit)
+	{
         ((MainMenu*)ptr)->quit = true;
+		((MainMenu*)ptr)->StopMusic();
+	}
 };
 
 void startMenuOptionsHandler(void *ptr)
@@ -691,7 +694,7 @@ void MainMenu::FixLevelLocks()
 
 void MainMenu::Logic(ulong frame)
 {
-    if (startup)
+	if (startup)
     {
         GLSetup();
         LoadTextures();

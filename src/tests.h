@@ -12,6 +12,8 @@ class Tests : public Scenes::Scene
         Tests(SDL_Surface *surf);
         ~Tests();
 
+		Scenes::Sample *music;
+		
         double vwidth;
         double vleft;
         double vheight;

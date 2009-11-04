@@ -8,7 +8,9 @@ Zaz 0.3.1
  * speed-up cancels reversing
  * 64x64 textures for balls
  * added player profiles
- 
+ * changed desktop shortcut category to Game (from Game;LogicGame)
+ * fixed reinitialisation (won't lock up on exit because of SDL_CloseAudio)
+
 Zaz 0.3.0 2009-10-06
  * added unicode support in line-editor (for hiscores name)
  * added russian translation

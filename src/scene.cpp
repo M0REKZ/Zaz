@@ -27,7 +27,7 @@
 
 namespace Scenes
 {
-    Mixer *Scene::mixer = NULL;
+    Mixer *mixer = NULL;
 
     Scene::Scene(SDL_Surface *surf, uint fps)
     {
@@ -37,9 +37,8 @@ namespace Scenes
         logicInputFrame = 0;
         renderframedecimator = 1;
         show_fps = settings.getb("showFps", false);
-        owns_mixer = false;
         restartFromFrame = 0;
-        screenshotRequested = false;
+		screenshotRequested = false;
     }
 
     void Scene::RestartTimers()
@@ -97,10 +96,9 @@ namespace Scenes
         if (mixer == NULL)
         {
             mixer = new Mixer(mixerMode);
-            owns_mixer = true;
         }
-
-        void *pixels;
+		
+		void *pixels;
         uint exportedFrame = 0;
         void *pcmbuffer;
 
@@ -264,11 +262,12 @@ namespace Scenes
             free(pcmbuffer);
         }
 
-        if (owns_mixer)
+/*        if (owns_mixer)
         {
             delete mixer;
             mixer = 0;
         }
+		 */
     }
 
     void Scene::Branch(Scene *scn)

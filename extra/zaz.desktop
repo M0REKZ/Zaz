@@ -5,6 +5,6 @@ Name=Zaz
 Comment=Zaz ain't Z***
 TryExec=zaz
 Exec=zaz
-Categories=Game;LogicGame;
+Categories=Game
 Icon=zaz
 MimeType=

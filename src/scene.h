@@ -34,6 +34,8 @@ namespace Scenes
 
     enum SceneMode {RUN, PLAY, RECORD, RENDER};
 
+	extern Mixer *mixer;
+	
     class Scene
     {
         protected:
@@ -69,8 +71,6 @@ namespace Scenes
             SDL_Surface *surface;
             bool quit;
             FrameEvents events;
-            static Mixer *mixer;
-            bool owns_mixer;
             bool show_fps;
             uint desiredFPS;
 

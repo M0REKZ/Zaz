@@ -378,7 +378,7 @@ void BallPath::Drive(double d)
     if (balls[0].size > stepsPerBall)
         balls[0].size = stepsPerBall;
 
-    if (balls[0].frame > ballAnimFrames - 1)
+    if (balls[0].frame > (double)ballAnimFrames)
         balls[0].frame -= (double)ballAnimFrames;
 
     for (uint b = 1; b < balls.size(); b++)
@@ -394,7 +394,7 @@ void BallPath::Drive(double d)
         {
             balls[b].				pos = balls[b - 1].pos + balls[b - 1].size;
             balls[b].frame += ((double)ballAnimFrames/(double)STEPSPERBALL/2.0) * (double)d;
-            if (balls[b].frame > ballAnimFrames - 1)
+            if (balls[b].frame > (double)ballAnimFrames)
                 balls[b].frame -= (double)ballAnimFrames;
         }
     }
@@ -719,7 +719,7 @@ void BallPath::Attract()
         {
             balls[b].pos += push;
             balls[b].frame += push / 2;
-            if (balls[b].frame > ballAnimFrames - 1)
+            if (balls[b].frame > ballAnimFrames)
                 balls[b].frame -= ballAnimFrames;
         }
     }

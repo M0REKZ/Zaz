@@ -160,8 +160,7 @@ const string Game::getRandomMusic()
 
 Game::~Game()
 {
-    if (!owns_mixer) // if this is the instance that owns the mixer, the mixer will be long gone now
-        CleanupSounds();
+    CleanupSounds();
 
     for (int b = 0; b < nPaths; ++b)
     {

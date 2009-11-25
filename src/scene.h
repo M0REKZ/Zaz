@@ -29,69 +29,69 @@
 
 namespace Scenes
 {
-    const int DEFAULT_FPS = 100;
-    const int MOUSE_RESOLUTION = 10000;
+const int DEFAULT_FPS = 100;
+const int MOUSE_RESOLUTION = 10000;
 
-    enum SceneMode {RUN, PLAY, RECORD, RENDER};
+enum SceneMode {RUN, PLAY, RECORD, RENDER};
 
-	extern Mixer *mixer;
-	
-    class Scene
+extern Mixer *mixer;
+
+class Scene
+{
+protected:
+    void RestartTimers();
+    void SaveScreenshot(string philename);
+
+    uint renderFPS;
+    uint logicFPS;
+    uint logicFrame;
+    uint logicInputFrame;
+    uint tickStart;
+    uint restartFromFrame;
+    uint renderframedecimator; // render every n'th frame when exporting
+
+    double logicInterval;
+    bool resync;
+    bool screenshotRequested;
+    string screenshotFilename;
+
+    FrameEvents CreateFrameEvents();
+    FrameEvents LoadFrameEvents();
+    void SaveFrameEvents();
+
+    string nextEventLine;
+
+    void Go();
+    ostream *out_stream;
+    istream *in_stream;
+    MixerMode mixerMode;
+    OgvExport *ogvexp;
+protected:
+    SceneMode mode;
+    SDL_Surface *surface;
+    bool quit;
+    FrameEvents events;
+    bool show_fps;
+    uint desiredFPS;
+
+public:
+    Scene(SDL_Surface *surf, uint fps = DEFAULT_FPS);
+    void Run();
+    void Record(ostream &outstr, uint fromFrame);
+    void Play(istream &instr);
+    void Export(string philename, istream &instr, uint skipframes);
+    void Screenshot(string philename);
+    void Branch(Scene *scn);
+    uint getLastLogicFrame()
     {
-        protected:
-            void RestartTimers();
-            void SaveScreenshot(string philename);
+        return logicFrame;
+    }
 
-            uint renderFPS;
-            uint logicFPS;
-            uint logicFrame;
-            uint logicInputFrame;
-            uint tickStart;
-            uint restartFromFrame;
-            uint renderframedecimator; // render every n'th frame when exporting
-
-            double logicInterval;
-            bool resync;
-            bool screenshotRequested;
-            string screenshotFilename;
-
-            FrameEvents CreateFrameEvents();
-            FrameEvents LoadFrameEvents();
-            void SaveFrameEvents();
-
-            string nextEventLine;
-
-            void Go();
-            ostream *out_stream;
-            istream *in_stream;
-            MixerMode mixerMode;
-            OgvExport *ogvexp;
-        protected:
-            SceneMode mode;
-            SDL_Surface *surface;
-            bool quit;
-            FrameEvents events;
-            bool show_fps;
-            uint desiredFPS;
-
-        public:
-            Scene(SDL_Surface *surf, uint fps = DEFAULT_FPS);
-            void Run();
-            void Record(ostream &outstr, uint fromFrame);
-            void Play(istream &instr);
-            void Export(string philename, istream &instr, uint skipframes);
-            void Screenshot(string philename);
-            void Branch(Scene *scn);
-            uint getLastLogicFrame()
-            {
-                return logicFrame;
-            }
-
-            virtual void GLSetup() = 0;
-            virtual void Render(ulong frame) = 0;
-            virtual void Logic(ulong frame) = 0;
-            virtual ~Scene() {};
-    };
+    virtual void GLSetup() = 0;
+    virtual void Render(ulong frame) = 0;
+    virtual void Logic(ulong frame) = 0;
+    virtual ~Scene() {};
+};
 
 }
 

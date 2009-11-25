@@ -22,96 +22,96 @@
 
 namespace Scenes
 {
-    OggSample::OggSample(const string filename)
+OggSample::OggSample(const string filename)
+{
+    char pcmout[4096];
+
+    FILE *inphile;
+    OggVorbis_File vf;
+    int eof=0;
+    int current_section;
+
+    inphile = fopen(settings.getCFilename(filename), "rb");
+    if (inphile == NULL)
     {
-        char pcmout[4096];
+        ERR("Could not open " + filename);
+    }
 
-        FILE *inphile;
-        OggVorbis_File vf;
-        int eof=0;
-        int current_section;
-
-        inphile = fopen(settings.getCFilename(filename), "rb");
-        if (inphile == NULL)
-        {
-            ERR("Could not open " + filename);
-        }
-
-        if (ov_open_callbacks(inphile, &vf, NULL, 0, OV_CALLBACKS_NOCLOSE) < 0)
-        {
-            fclose(inphile);
-            ERR("Not an ogg file: " + filename);
-        }
-
-        vorbis_info *vi=ov_info(&vf,-1);
-
-        channels = vi->channels;
-        length = (Uint32)ov_pcm_total(&vf, -1) * channels;
-        offs = 0;
-
-        buff = (Sint16*)malloc((size_t)length * 2);
-
-        while (!eof)
-        {
-            long ret=ov_read(&vf,pcmout,sizeof(pcmout),0,2,1,&current_section);
-            if (ret == 0)
-            {
-                /* EOF */
-                eof=1;
-            }
-            else if (ret < 0)
-            {
-                // some error happened .... who cares :)
-            }
-            else
-            {
-                /* we don't bother dealing with sample rate changes, etc, but
-                you'll have to */
-
-                memcpy(((char *)buff) + offs, pcmout, ret);
-                offs+=ret;
-            }
-        }
-
-        ov_clear(&vf);
-
-        offs = 0;
-        loaded = true;
-
+    if (ov_open_callbacks(inphile, &vf, NULL, 0, OV_CALLBACKS_NOCLOSE) < 0)
+    {
         fclose(inphile);
+        ERR("Not an ogg file: " + filename);
     }
 
-    OggSample::~OggSample()
+    vorbis_info *vi=ov_info(&vf,-1);
+
+    channels = vi->channels;
+    length = (Uint32)ov_pcm_total(&vf, -1) * channels;
+    offs = 0;
+
+    buff = (Sint16*)malloc((size_t)length * 2);
+
+    while (!eof)
     {
-        if (loaded)
+        long ret=ov_read(&vf,pcmout,sizeof(pcmout),0,2,1,&current_section);
+        if (ret == 0)
         {
-            free(buff);
+            /* EOF */
+            eof=1;
+        }
+        else if (ret < 0)
+        {
+            // some error happened .... who cares :)
+        }
+        else
+        {
+            /* we don't bother dealing with sample rate changes, etc, but
+            you'll have to */
+
+            memcpy(((char *)buff) + offs, pcmout, ret);
+            offs+=ret;
         }
     }
 
-    uint OggSample::getLength()
+    ov_clear(&vf);
+
+    offs = 0;
+    loaded = true;
+
+    fclose(inphile);
+}
+
+OggSample::~OggSample()
+{
+    if (loaded)
     {
-        return length;
+        free(buff);
     }
+}
 
-    Sint16 * OggSample::getSampleData(uint requested_length, uint &returned_length)
-    {
-        returned_length =  length;
-        return buff;
-    }
+uint OggSample::getLength()
+{
+    return length;
+}
 
-    bool OggSample::getStreaming()
-    {
-        return false;
-    };
+Sint16 * OggSample::getSampleData(uint requested_length, uint &returned_length)
+{
+    returned_length =  length;
+    return buff;
+}
 
-    uint OggSample::getNumChannels()
-    {
-        return channels;
-    };
+bool OggSample::getStreaming()
+{
+    return false;
+};
 
-    void OggSample::Restart()
-    {
-        offs = 0;
-    };
+uint OggSample::getNumChannels()
+{
+    return channels;
+};
+
+void OggSample::Restart()
+{
+    offs = 0;
+};
 }

@@ -22,100 +22,100 @@
 
 namespace Scenes
 {
-    StreamingOggSample::StreamingOggSample(const string filename)
+StreamingOggSample::StreamingOggSample(const string filename)
+{
+    bufflen = 0;
+    buff = 0;
+
+    inphile = fopen(settings.getCFilename (filename), "rb");
+    if (inphile == NULL)
     {
-        bufflen = 0;
-        buff = 0;
-
-        inphile = fopen(settings.getCFilename (filename), "rb");
-        if (inphile == NULL)
-        {
-            ERR("Could not open " + filename);
-        }
-
-        if (ov_open_callbacks(inphile, &vf, NULL, 0, OV_CALLBACKS_NOCLOSE) < 0)
-        {
-            fclose(inphile);
-            ERR("Not an ogg file: " + filename);
-        }
-
-        vi=ov_info(&vf,-1);
-
-        channels = vi->channels;
-        length = ov_pcm_total(&vf, -1) * channels;
-
-        loaded = true;
+        ERR("Could not open " + filename);
     }
 
-    StreamingOggSample::~StreamingOggSample()
+    if (ov_open_callbacks(inphile, &vf, NULL, 0, OV_CALLBACKS_NOCLOSE) < 0)
     {
-        if (loaded)
-        {
-            ov_clear(&vf);
+        fclose(inphile);
+        ERR("Not an ogg file: " + filename);
+    }
 
-            fclose(inphile);
+    vi=ov_info(&vf,-1);
 
+    channels = vi->channels;
+    length = ov_pcm_total(&vf, -1) * channels;
+
+    loaded = true;
+}
+
+StreamingOggSample::~StreamingOggSample()
+{
+    if (loaded)
+    {
+        ov_clear(&vf);
+
+        fclose(inphile);
+
+        free(buff);
+    }
+}
+
+uint StreamingOggSample::getLength()
+{
+    return 0;
+}
+
+Sint16 * StreamingOggSample::getSampleData(uint requested_length, uint &returned_length)
+{
+    if (bufflen != requested_length)
+    {
+        if (buff)
             free(buff);
-        }
+
+        buff = (Sint16*)malloc(requested_length * 2);
+        bufflen = requested_length;
     }
 
-    uint StreamingOggSample::getLength()
-    {
-        return 0;
-    }
+    int eof=0;
+    int current_section;
 
-    Sint16 * StreamingOggSample::getSampleData(uint requested_length, uint &returned_length)
+    uint offset = 0;
+    uint rem = requested_length * 2;
+
+    while (!eof && rem)
     {
-        if (bufflen != requested_length)
+        long ret=ov_read(&vf,((char *)buff) + offset,rem,0,2,1,&current_section);
+        if (ret == 0)
         {
-            if (buff)
-                free(buff);
-
-            buff = (Sint16*)malloc(requested_length * 2);
-            bufflen = requested_length;
+            /* EOF */
+            eof=1;
         }
-
-        int eof=0;
-        int current_section;
-
-        uint offset = 0;
-        uint rem = requested_length * 2;
-
-        while (!eof && rem)
+        else if (ret < 0)
         {
-            long ret=ov_read(&vf,((char *)buff) + offset,rem,0,2,1,&current_section);
-            if (ret == 0)
-            {
-                /* EOF */
-                eof=1;
-            }
-            else if (ret < 0)
-            {
-                // some error happened .... who cares :)
-            }
-            else
-            {
-                rem-=ret;
-                offset+=ret;
-            }
+            // some error happened .... who cares :)
         }
-
-        returned_length = requested_length - (rem / 2);
-        return buff;
+        else
+        {
+            rem-=ret;
+            offset+=ret;
+        }
     }
 
-    bool StreamingOggSample::getStreaming()
-    {
-        return true;
-    };
+    returned_length = requested_length - (rem / 2);
+    return buff;
+}
 
-    uint StreamingOggSample::getNumChannels()
-    {
-        return channels;
-    };
+bool StreamingOggSample::getStreaming()
+{
+    return true;
+};
 
-    void StreamingOggSample::Restart()
-    {
-        ov_raw_seek(&vf,0);
-    };
+uint StreamingOggSample::getNumChannels()
+{
+    return channels;
+};
+
+void StreamingOggSample::Restart()
+{
+    ov_raw_seek(&vf,0);
+};
 }

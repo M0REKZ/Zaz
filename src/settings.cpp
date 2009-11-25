@@ -37,10 +37,10 @@ void Strip(string &str)
     int start = 0;
     int end = str.length() -1;
 
-    while ((!isalnum(str[start])) && (start < end))
+    while ((isspace(str[start])) && (start <= end))
         start++;
 
-    while ((!isalnum(str[end])) && (start < end))
+    while ((isspace(str[end])) && (start <= end))
         end--;
 
     str = str.substr(start, (end - start) + 1);
@@ -48,181 +48,196 @@ void Strip(string &str)
 
 namespace Scenes
 {
-    string Settings::getDefaultDirectory(void)
-    {
-        string dir = getenv(ENVVAR);
+string Settings::getDefaultDirectory(void)
+{
+    string dir = getenv(ENVVAR);
 
-        return dir + SEPARATOR + DEFAULT_DIRECTORY;
-    }
+    return dir + SEPARATOR + DEFAULT_DIRECTORY;
+}
 
-    string Settings::getDefaultFileName(void)
-    {
-        string retstr = DEFAULT_FILENAME;
-        string envvar = ENVVAR;
-        string separator = SEPARATOR;
+string Settings::getDefaultFileName(void)
+{
+    string retstr = DEFAULT_FILENAME;
+    string envvar = ENVVAR;
+    string separator = SEPARATOR;
 
-        string dir = getenv(ENVVAR);
+    string dir = getenv(ENVVAR);
 
-        return getDefaultDirectory () + SEPARATOR + retstr;
-    }
+    return getDefaultDirectory () + SEPARATOR + retstr;
+}
 
-    string Settings::getHighscoreFileName(void)
-    {
-        return getDefaultDirectory() + SEPARATOR + HIGHSCORE_FILENAME;
-    }
+string Settings::getHighscoreFileName(void)
+{
+    return getDefaultDirectory() + SEPARATOR + HIGHSCORE_FILENAME;
+}
 
-    Settings::Settings(string fileName)
-            : fileNameInUse(fileName)
-    {
-        if (!fileName.empty())
-            fileNameInUse = fileName;
+Settings::Settings(string fileName)
+        : fileNameInUse(fileName)
+{
+    if (!fileName.empty())
+        fileNameInUse = fileName;
 
-        Load();
+    Load();
 
-        installed = true;
+    installed = true;
 #ifndef WIN32
-        DIR *d = opendir((string(PACKAGE_DATA_DIR) + SEPARATOR + PACKAGE_NAME).c_str());
-        if (d == NULL)
-        {
-            installed = false;
-        }
-        else
-        {
-            closedir(d);
-        }
+    DIR *d = opendir((string(PACKAGE_DATA_DIR) + SEPARATOR + PACKAGE_NAME).c_str());
+    if (d == NULL)
+    {
+        installed = false;
+    }
+    else
+    {
+        closedir(d);
+    }
 #endif
+}
+
+void Settings::Save(string fileName)
+{
+    ofstream phile;
+
+    phile.open(fileName.c_str());
+    if (!phile)
+    {
+        cerr << "Could not save config in " << fileName << endl;
+        return;
     }
 
-    void Settings::Save(string fileName)
+    map<string, string>::iterator iter;
+
+    for (iter = cfg.begin(); iter != cfg.end(); ++iter)
     {
-        ofstream phile;
+        string cfgline = iter->first;
+        cfgline.append(":");
+        cfgline.append(iter->second);
+        cfgline.append("\n");
 
-        phile.open(fileName.c_str());
-        if (!phile)
-        {
-            cerr << "Could not save config in " << fileName << endl;
-            return;
-        }
-
-        map<string, string>::iterator iter;
-
-        for (iter = cfg.begin(); iter != cfg.end(); ++iter)
-        {
-            string cfgline = iter->first;
-            cfgline.append(":");
-            cfgline.append(iter->second);
-            cfgline.append("\n");
-
-            phile << cfgline;
-        }
-
-        phile.close();
+        phile << cfgline;
     }
 
-    void Settings::Load()
+    phile.close();
+}
+
+void Settings::Load()
+{
+    ifstream phile;
+    phile.open(fileNameInUse.c_str());
+
+    if (!phile)
     {
-        ifstream phile;
-        phile.open(fileNameInUse.c_str());
-
-        if (!phile)
-        {
-            return;
-        }
-
-        string cfgline;
-
-        while (getline(phile, cfgline))
-        {
-            int col = cfgline.find_last_of(":");
-
-            if (col == -1)
-                continue; // format error
-
-            string name = cfgline.substr(0, col);
-            string value = cfgline.substr(col + 1);
-
-            Strip(name);
-            Strip(value);
-
-            cfg[name] = value;
-        }
-
-        phile.close();
+        return;
     }
 
-    const string Settings::get(const string name, const string defval)
-    {
-        if (!cfg.count(name))
-            cfg[name] = defval;
+    string cfgline;
 
-        return cfg[name];
-    }
-
-    void Settings::set(const string name, const string value)
+    while (getline(phile, cfgline))
     {
+        int col = cfgline.find_last_of(":");
+
+        if (col == -1)
+            continue; // format error
+
+        string name = cfgline.substr(0, col);
+        string value = cfgline.substr(col + 1);
+
+        Strip(name);
+        Strip(value);
+
         cfg[name] = value;
     }
 
-    bool Settings::getb(const string name, bool defval)
+    phile.close();
+}
+
+const string Settings::get(const string name, const string defval)
+{
+    if (!cfg.count(name))
+        cfg[name] = defval;
+
+    return cfg[name];
+}
+
+void Settings::set(const string name, const string value)
+{
+    cfg[name] = value;
+}
+
+bool Settings::getb(const string name, bool defval)
+{
+    if (!cfg.count(name))
     {
-        if (!cfg.count(name))
-        {
-            string val = defval?"TRUE":"FALSE";
-            cfg[name] = val;
-        }
-
-        bool ret = false;
-
-        char buff[1024];
-        //char buff[strlen(cfg[name].c_str()) + 1];
-        strcpy(buff, cfg[name].c_str());
-        int s = strlen(buff);
-
-        for (int f = 0; f < s; f++)
-        {
-            buff[f] = toupper(buff[f]);
-        }
-
-        if (!strcmp(buff, "TRUE"))
-        {
-            return true;
-        }
-
-        return ret;
-    }
-
-    void Settings::setb(const string name, bool value)
-    {
-        string val = value?"TRUE":"FALSE";
+        string val = defval?"TRUE":"FALSE";
         cfg[name] = val;
     }
 
-    const string Settings::getDataDir()
+    bool ret = false;
+
+    char buff[1024];
+    //char buff[strlen(cfg[name].c_str()) + 1];
+    strcpy(buff, cfg[name].c_str());
+    int s = strlen(buff);
+
+    for (int f = 0; f < s; f++)
     {
+        buff[f] = toupper(buff[f]);
+    }
+
+    if (!strcmp(buff, "TRUE"))
+    {
+        return true;
+    }
+
+    return ret;
+}
+
+void Settings::setb(const string name, bool value)
+{
+    string val = value?"TRUE":"FALSE";
+    cfg[name] = val;
+}
+
+const string Settings::getLocalDataDir()
+{
+    return getDefaultDirectory() + SEPARATOR + LOCAL_DATADIR_NAME;
+}
+
+const string Settings::getDataDir()
+{
 #ifndef WIN32
-        if (installed)
-        {
-            return string(PACKAGE_DATA_DIR) + SEPARATOR + PACKAGE_NAME;
-        }
-        else
-        {
-            return "data";
-        }
-#else
+    if (installed)
+    {
+        return string(PACKAGE_DATA_DIR) + SEPARATOR + PACKAGE_NAME;
+    }
+    else
+    {
         return "data";
+    }
+#else
+    return "data";
 #endif
+}
+
+string Settings::getFilename(const string phname)
+{
+    string dphn = getDataDir() + SEPARATOR + phname;
+    string lphn = getLocalDataDir() + SEPARATOR + phname;
+
+    FILE *inph = fopen(lphn.c_str(), "rb");
+    if (inph != NULL)
+    {
+        fclose(inph);
+        return lphn;
     }
 
-    string Settings::getFilename(const string phname)
-    {
-        return getDataDir() + SEPARATOR + phname;
-    }
+    return dphn;
+}
 
-    const char *Settings::getCFilename(const string phname)
-    {
-        static char buff[1024];
-        strcpy(buff, getFilename(phname).c_str());
-        return buff;
-    }
+const char *Settings::getCFilename(const string phname)
+{
+    static char buff[1024];
+    strcpy(buff, getFilename(phname).c_str());
+    return buff;
+}
 }
 

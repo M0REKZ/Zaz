@@ -19,11 +19,12 @@
 #include "ballpath.h"
 #include "game.h"
 
-BallPath::BallPath(Bezier path, GLuint *textures, Scenes::Mixer **mixer, bool drawPath)
+BallPath::BallPath(Bezier path, GLuint *textures, Scenes::Mixer **mixer, bool drawPath, double ballSizeFactor)
         :  path(path), drawPath(drawPath), hasGap(false), tex(textures), rollSound(0), playRoll(false), mixer(mixer),
         extraBallFading(false), extraBallFadeinTimeout(0), ballSize(BALLSIZE)
 {
 //    std::vector<XY> pts = path.GenerateBalls(ballSize, stepsPerBall);
+    ballSize *= ballSizeFactor;
     std::vector<XY> pts = path.GenerateUniform((double)ballSize / (double)stepsPerBall);
     std::vector<XY>::iterator i;
     for (i = pts.begin(); i != pts.end(); ++i)

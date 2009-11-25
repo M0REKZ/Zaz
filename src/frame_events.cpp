@@ -20,32 +20,32 @@
 
 namespace Scenes
 {
-    FrameEvents::FrameEvents(vector<SDLKey>kup, vector<SDLKey>kdn, double mx, double my, int relmx, int relmy, bool bup[], bool bdn[])
+FrameEvents::FrameEvents(vector<SDLKey>kup, vector<SDLKey>kdn, double mx, double my, int relmx, int relmy, bool bup[], bool bdn[])
+{
+    unicode.clear();
+    keyUp = kup;
+    keyDown = kdn;
+    mouseX = mx;
+    mouseY = my;
+    relmouseX = relmx;
+    relmouseY = relmy;
+
+    for (int i = 0; i < 3; i++)
     {
-        unicode.clear();
-        keyUp = kup;
-        keyDown = kdn;
-        mouseX = mx;
-        mouseY = my;
-        relmouseX = relmx;
-        relmouseY = relmy;
-
-        for (int i = 0; i < 3; i++)
-        {
-            buttUp[i] = bup[i];
-            buttDown[i] = bdn[i];
-        }
-
-        empty = false;
+        buttUp[i] = bup[i];
+        buttDown[i] = bdn[i];
     }
 
-    FrameEvents::FrameEvents()
+    empty = false;
+}
+
+FrameEvents::FrameEvents()
+{
+    empty = true;
+    for (int i = 0; i < 3; i++)
     {
-        empty = true;
-        for (int i = 0; i < 3; i++)
-        {
-            buttUp[i] = buttDown[i] = false;
-        }
+        buttUp[i] = buttDown[i] = false;
     }
+}
 
 }

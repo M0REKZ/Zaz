@@ -46,70 +46,70 @@ extern int musicVol;
 
 class Game : public Scene
 {
-        friend class GameLoop;
-        friend class MainMenu;
+    friend class GameLoop;
+    friend class MainMenu;
 
-        static const uint levelNameDisplayTimeout=500;
-        static const uint waitAfterFinished=300;
-        static const uint pointsForNewLife = 20000;
-        static const uint extraLifeDisplayTimeout=250;
-        static const uint timeBonusScorePerSecond = 50;
+    static const uint levelNameDisplayTimeout=500;
+    static const uint waitAfterFinished=300;
+    static const uint pointsForNewLife = 20000;
+    static const uint extraLifeDisplayTimeout=250;
+    static const uint timeBonusScorePerSecond = 50;
 
-        SDL_Surface *surface;
-        void CleanupSounds();
+    SDL_Surface *surface;
+    void CleanupSounds();
 
-        Player *pl;
-        BallPath **ballPaths;
-        int nPaths;
+    Player *pl;
+    BallPath **ballPaths;
+    int nPaths;
 
-        GLuint ballText[NBALLCOLORS + BONUS_BOMB + 2];
+    GLuint ballText[NBALLCOLORS + BONUS_BOMB + 2];
 
-        bool dying;
+    bool dying;
 
-        uint randomSeed;
-        bool randomSeedSet;
+    uint randomSeed;
+    bool randomSeedSet;
 
-        uint levelNameDisplayTime;
-        bool displayLevelName;
+    uint levelNameDisplayTime;
+    bool displayLevelName;
 
-        int finishedTimer;
-        bool finishCountdown;
-        Sample *music;
-        AudioBuffer *mbuff;
+    int finishedTimer;
+    bool finishCountdown;
+    Sample *music;
+    AudioBuffer *mbuff;
 
-        double vwidth;
-        double vleft;
-        double vheight;
-        Level &level;
+    double vwidth;
+    double vleft;
+    double vheight;
+    Level &level;
 
-        bool editor;
-        bool ownTextures;
+    bool editor;
+    bool ownTextures;
 
 
-        uint lives;
+    uint lives;
 
-        bool displayExtraLife;
-        uint extraLifeDisplayTime;
-        int extraLifeLastScore;
+    bool displayExtraLife;
+    uint extraLifeDisplayTime;
+    int extraLifeLastScore;
 
-        uint levelSeconds;
-        bool stopTimer;
-        bool timeBonus;
-        int timeBonusSecondsAdded;
-        bool renderingForThumb;
+    uint levelSeconds;
+    bool stopTimer;
+    bool timeBonus;
+    int timeBonusSecondsAdded;
+    bool renderingForThumb;
 
-    public:
-        Game(SDL_Surface *surf,  Level &level, GLuint *textures, uint randomSeed, uint lives, int score = 0,
-             bool fromEditor = false, bool alwaysAccuracy = false);
-        ~Game();
-        static const string getRandomMusic();
-		void Render(ulong frame);
-        void Logic(ulong frame);
-        void GLSetup();
+public:
+    Game(SDL_Surface *surf,  Level &level, GLuint *textures, uint randomSeed, uint lives, int score = 0,
+         bool fromEditor = false, bool alwaysAccuracy = false);
+    ~Game();
+    static const string getRandomMusic();
+    void Render(ulong frame);
+    void Logic(ulong frame);
+    void GLSetup();
 
-        int score;
-        bool gameOver;
-        bool escaped;
+    int score;
+    bool gameOver;
+    bool escaped;
 };
 
 

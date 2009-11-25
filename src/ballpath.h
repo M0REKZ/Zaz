@@ -137,71 +137,71 @@ struct Ball;
 
 class BallPath
 {
-        friend class Player;
-        friend class Game;
-        friend struct Ball;
-        const static int stepsPerBall = STEPSPERBALL;
-        const static int attractDelay = 0;
-        const static int maxPullSpeed = 30;
-        int ballSize;
-        const static int ballGrowSpeed = 10;
-        const static int scoreElimination = 10;
-        const static int maxBallDistanceToAttract = 200;
-        const static int bombDistance = 7;
-        const static int bonusPauseTimeout = 1000;
-        const static int bonusSlowTimeout = 2000;
-        const static int bonusReverseBalls = 20;
-        const static int bonusFrequency = 5;
-        const static int pointSpriteFadeoutTime = POINTSPRITEFADEOUTTIME;
-        const static int extraBallFadeinTime = 150;
-        const static int ballTextureSize = 512;
-        const static int ballTextureCount = 8;
-        const static int ballAnimFrames = ballTextureCount * ballTextureCount;
-        const static int ballOneTextureSize = ballTextureSize / ballTextureCount;
-        const static int speedUpMultiplier = 10;
+    friend class Player;
+    friend class Game;
+    friend struct Ball;
+    const static int stepsPerBall = STEPSPERBALL;
+    const static int attractDelay = 0;
+    const static int maxPullSpeed = 30;
+    int ballSize;
+    const static int ballGrowSpeed = 10;
+    const static int scoreElimination = 10;
+    const static int maxBallDistanceToAttract = 200;
+    const static int bombDistance = 7;
+    const static int bonusPauseTimeout = 1000;
+    const static int bonusSlowTimeout = 2000;
+    const static int bonusReverseBalls = 20;
+    const static int bonusFrequency = 5;
+    const static int pointSpriteFadeoutTime = POINTSPRITEFADEOUTTIME;
+    const static int extraBallFadeinTime = 150;
+    const static int ballTextureSize = 512;
+    const static int ballTextureCount = 8;
+    const static int ballAnimFrames = ballTextureCount * ballTextureCount;
+    const static int ballOneTextureSize = ballTextureSize / ballTextureCount;
+    const static int speedUpMultiplier = 10;
 
-        Bezier path;
-        bool drawPath;
-        bool pathLooped;
+    Bezier path;
+    bool drawPath;
+    bool pathLooped;
 
-        uint pthLen;
-        int currPt;
-        double pullSpeed;
-        int waitAttract;
-        bool hasGap;
-        Ball DrawBall();
-        Bonus DrawBonus();
-        void GenRotation();
-        void Attract();
-        void Eliminate();
-        void Anim();
+    uint pthLen;
+    int currPt;
+    double pullSpeed;
+    int waitAttract;
+    bool hasGap;
+    Ball DrawBall();
+    Bonus DrawBonus();
+    void GenRotation();
+    void Attract();
+    void Eliminate();
+    void Anim();
 
-        GLuint *tex;
-        std::vector<PathStep> ballPath;
-        std::deque<Ball> balls;
+    GLuint *tex;
+    std::vector<PathStep> ballPath;
+    std::deque<Ball> balls;
 
-        Scenes::AudioBuffer *rollSound;
-        bool playRoll;
-        stack<Ball>reversedBalls;
+    Scenes::AudioBuffer *rollSound;
+    bool playRoll;
+    stack<Ball>reversedBalls;
 
-        std::vector<PointSprite> pointSprites;
-        std::vector<Explosion> explosions;
+    std::vector<PointSprite> pointSprites;
+    std::vector<Explosion> explosions;
 
-        Scenes::Mixer **mixer;
-        bool extraBallFading;
-        int extraBallFadeinTimeout;
+    Scenes::Mixer **mixer;
+    bool extraBallFading;
+    int extraBallFadeinTimeout;
 
-    public:
-        PathState state;
-        BallPath(Bezier path, GLuint *tex, Scenes::Mixer **mixer, bool drawPath = false);
-        int Pick(double x, double y, double vx, double vy);
-        ShotAddr PickShot(double x, double y);
-        void InsertBall(ShotAddr addr, int col, Bonus bonus = BONUS_NONE);
-        ~BallPath();
-        void Drive(double d);
-        void NewBall();
-        void Render(bool render_balls = true, bool render_sprites = true, bool render_under = true, bool render_over = true);
-        void Logic();
+public:
+    PathState state;
+    BallPath(Bezier path, GLuint *tex, Scenes::Mixer **mixer, bool drawPath = false, double ballSizeFactor = 1.0);
+    int Pick(double x, double y, double vx, double vy);
+    ShotAddr PickShot(double x, double y);
+    void InsertBall(ShotAddr addr, int col, Bonus bonus = BONUS_NONE);
+    ~BallPath();
+    void Drive(double d);
+    void NewBall();
+    void Render(bool render_balls = true, bool render_sprites = true, bool render_under = true, bool render_over = true);
+    void Logic();
 };
 
 struct Ball

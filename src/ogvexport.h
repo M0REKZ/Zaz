@@ -33,45 +33,45 @@ using namespace std;
 
 namespace Scenes
 {
-    class OgvExport
+class OgvExport
+{
+    uint fps;
+    uint width;
+    uint height;
+
+    FILE *ogg_fp;
+    ogg_stream_state ogg_os_t;
+    ogg_stream_state ogg_os_v;
+
+    th_enc_ctx *theora_td;
+    th_info theora_ti;
+    vorbis_info      vi;
+    vorbis_comment   vc;
+    vorbis_block     vb;
+    vorbis_dsp_state vd;
+
+    uint audiosamples;
+    unsigned char *yuvbuffer;
+    bool firstFrame;
+
+    void OggClose();
+    void OggOpen(const string pathname);
+    void Rgb2Yuv(unsigned char* rgb);
+    void OggWriteVideoFrame(int last);
+    void OggWriteAudioFrame(char *buff);
+
+    unsigned char clampd(double d)
     {
-            uint fps;
-            uint width;
-            uint height;
+        if (d < 0)  return 0;
+        if (d > 255)  return (unsigned char)255;
+        return (unsigned char)d;
+    }
 
-            FILE *ogg_fp;
-            ogg_stream_state ogg_os_t;
-            ogg_stream_state ogg_os_v;
-
-            th_enc_ctx *theora_td;
-            th_info theora_ti;
-            vorbis_info      vi;
-            vorbis_comment   vc;
-            vorbis_block     vb;
-            vorbis_dsp_state vd;
-
-            uint audiosamples;
-            unsigned char *yuvbuffer;
-            bool firstFrame;
-
-            void OggClose();
-            void OggOpen(const string pathname);
-            void Rgb2Yuv(unsigned char* rgb);
-            void OggWriteVideoFrame(int last);
-            void OggWriteAudioFrame(char *buff);
-
-            unsigned char clampd(double d)
-            {
-                if (d < 0)  return 0;
-                if (d > 255)  return (unsigned char)255;
-                return (unsigned char)d;
-            }
-
-        public:
-            OgvExport(string philename, int width, int height, int fps, int quality = 63, int videorate = 2000000, int audiorate = 192000);
-            void FeedFrame(void *gfx, void *snd);
-            ~OgvExport();
-    };
+public:
+    OgvExport(string philename, int width, int height, int fps, int quality = 63, int videorate = 2000000, int audiorate = 192000);
+    void FeedFrame(void *gfx, void *snd);
+    ~OgvExport();
+};
 }
 
 #endif //__OGVEXPORT_H__

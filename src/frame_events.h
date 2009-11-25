@@ -25,21 +25,21 @@
 namespace Scenes
 {
 
-    class FrameEvents
-    {
-        public:
-            FrameEvents(vector<SDLKey>kup, vector<SDLKey>kdn, double mx, double my, int relmx, int relmy, bool bup[], bool bdn[]);
-            FrameEvents();
+class FrameEvents
+{
+public:
+    FrameEvents(vector<SDLKey>kup, vector<SDLKey>kdn, double mx, double my, int relmx, int relmy, bool bup[], bool bdn[]);
+    FrameEvents();
 
-            vector<Uint16>unicode;
-            vector<SDLKey>keyUp;
-            vector<SDLKey>keyDown;
-            double mouseX, mouseY;
-            int relmouseX, relmouseY;
-            bool buttUp[3];
-            bool buttDown[3];
-            bool empty;
-    };
+    vector<Uint16>unicode;
+    vector<SDLKey>keyUp;
+    vector<SDLKey>keyDown;
+    double mouseX, mouseY;
+    int relmouseX, relmouseY;
+    bool buttUp[3];
+    bool buttDown[3];
+    bool empty;
+};
 
 }
 #endif // FRAME_EVENTS_H_INCLUDED

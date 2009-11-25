@@ -109,7 +109,7 @@ Game::Game(SDL_Surface *surf, Level &level, GLuint *textures, uint randomSeed, u
     ballPaths = new BallPath*[nPaths + 1];
     for (int b = 0; b < nPaths; ++b)
     {
-        ballPaths[b] = new BallPath(level.paths[b + 1], ballText, &mix, false);
+        ballPaths[b] = new BallPath(level.paths[b + 1], ballText, &mix, false, level.ballSizes[b]);
         ballPaths[b]->state.ballsToDraw = level.ballsToDraw[b];
         ballPaths[b]->state.colors = level.colors;
         ballPaths[b]->state.feedRate = level.startFeedRates[b];
@@ -207,20 +207,20 @@ void Game::Logic(ulong frame)
                     escaped = true;
                 }
 
-                /*                				if (*i == SDLK_F1)
-                {
-                	ballPaths[0]->state.ballOut = true;
+                /*                          				if (*i == SDLK_F1)
+                          {
+                          	ballPaths[0]->state.ballOut = true;
 
-                                                	return;
-                                				}
+                                                          	return;
+                                          				}
 
-                                				if (*i == SDLK_F2)
-                                				{
-                                                	gameOver = true;
-                                                	quit = true;
-                                                	return;
-                                				}
-                */
+                                          				if (*i == SDLK_F2)
+                                          				{
+                                                          	gameOver = true;
+                                                          	quit = true;
+                                                          	return;
+                                          				}
+                  */
                 if (*i == SDLK_F12)
                 {
                     time_t theTime;

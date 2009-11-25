@@ -27,36 +27,36 @@
 
 namespace Scenes
 {
-    enum MixerMode {Realtime, Nonrealtime};
-    const int MAXMIXERBUFFERS = 24;
+enum MixerMode {Realtime, Nonrealtime};
+const int MAXMIXERBUFFERS = 24;
 
-    void MixerCallBack(void *userdata, Uint8 *stream, int len);
+void MixerCallBack(void *userdata, Uint8 *stream, int len);
 
-    class Mixer
-    {
-        private:
-            MixerMode mode;
-            SDL_AudioSpec audioSpec;
-            Sint32 *mixBuffer;
-            uint mixBufferSize;
-            AudioBuffer audioBuffers[MAXMIXERBUFFERS];
-            vector<Sample *>disposeList;
-            SDL_mutex *mut_disposeList;
-            void disposeSamples();
-            bool audioHWInitialized;
+class Mixer
+{
+private:
+    MixerMode mode;
+    SDL_AudioSpec audioSpec;
+    Sint32 *mixBuffer;
+    uint mixBufferSize;
+    AudioBuffer audioBuffers[MAXMIXERBUFFERS];
+    vector<Sample *>disposeList;
+    SDL_mutex *mut_disposeList;
+    void disposeSamples();
+    bool audioHWInitialized;
 
-        public:
-            Mixer(MixerMode mmode);
-            ~Mixer();
-            void Play();
-            void Pause();
-            void DisposeSample(Sample *smp);
+public:
+    Mixer(MixerMode mmode);
+    ~Mixer();
+    void Play();
+    void Pause();
+    void DisposeSample(Sample *smp);
 
-            bool isPlaying;
+    bool isPlaying;
 
-            void Fill(Uint8 *stream, int len);
-            AudioBuffer *EnqueueSample(Sample *smp, int vol = 100, int pan = 0, bool loop = false);
-    };
+    void Fill(Uint8 *stream, int len);
+    AudioBuffer *EnqueueSample(Sample *smp, int vol = 100, int pan = 0, bool loop = false);
+};
 }
 
 #endif // __MIXER_H__

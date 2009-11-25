@@ -28,63 +28,63 @@
 
 class Player
 {
-        friend class Game;
-        static const int pickSpeed = 10;
-        static const int holdingDist = 3;
-        static const int shootingSpeed = 3;
-        static const int accuracyShotTimeout = 2300;
+    friend class Game;
+    static const int pickSpeed = 10;
+    static const int holdingDist = 3;
+    static const int shootingSpeed = 3;
+    static const int accuracyShotTimeout = 2300;
 
-        GLuint tex;
-        Bezier path;
-        bool drawPath;
-        bool pathLooped;
-        bool invert;
-        std::vector<XY> pts;
-        int ptsLen;
-        int currPt;
-        double currPos;
-        double rot;
-        double mouseDiv;
-        void UpdateRotation();
-        BallPath **ballPaths;
+    GLuint tex;
+    Bezier path;
+    bool drawPath;
+    bool pathLooped;
+    bool invert;
+    std::vector<XY> pts;
+    int ptsLen;
+    int currPt;
+    double currPos;
+    double rot;
+    double mouseDiv;
+    void UpdateRotation();
+    BallPath **ballPaths;
 
-        int pickedBall;
-        int pickedCol;
-        Bonus pickedBonus;
-        int pickedPath;
-        int pickedTex;
-        int pickedBonusTex;
-        double pickT;
-        double pickV;
-        XY pickPoint;
-        bool picking;
+    int pickedBall;
+    int pickedCol;
+    Bonus pickedBonus;
+    int pickedPath;
+    int pickedTex;
+    int pickedBonusTex;
+    double pickT;
+    double pickV;
+    XY pickPoint;
+    bool picking;
 
-        bool reshooting;
-        bool shooting;
-        int shootCol;
-        Bonus shootBonus;
-        int shootTex;
-        int shootBonusTex;
-        XY shootPoint;
-        XY shootVel;
-        int score;
+    bool reshooting;
+    bool shooting;
+    int shootCol;
+    Bonus shootBonus;
+    int shootTex;
+    int shootBonusTex;
+    XY shootPoint;
+    XY shootVel;
+    int score;
 
-        bool accuracyShot;
-        int accuracyShotTime;
+    bool accuracyShot;
+    int accuracyShotTime;
 
-        double keyVelocity;
-        double keySensivity;
-        bool buttPressed;
-        bool leftPressed;
-        bool rightPressed;
-        bool alwaysAccuracy;
+    double keyVelocity;
+    double keySensivity;
+    bool buttPressed;
+    bool leftPressed;
+    bool rightPressed;
+    bool alwaysAccuracy;
 
-    public:
-        Player(Bezier path, BallPath **ballPaths, bool pathLooped = false, bool invert = false, bool drawPath = false, bool alwaysAccuracy = false);
-        ~Player();
-        void Move(double t);
-        void Render();
-        void Logic(Scenes::FrameEvents events);
+public:
+    Player(Bezier path, BallPath **ballPaths, bool pathLooped = false, bool invert = false, bool drawPath = false, bool alwaysAccuracy = false);
+    ~Player();
+    void Move(double t);
+    void Render();
+    void Logic(Scenes::FrameEvents events);
 };
 
 #endif //__PLAYER_H__

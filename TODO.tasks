@@ -52,11 +52,6 @@
       <comment/>
     </item>
     <item>
-      <attribute id="1256588119" priority="4" done="0" start_date="733706" enddate="99999999" notify="0" endtime="-60" last_edited="1256588119"/>
-      <summary>variable ball sizes for levels</summary>
-      <comment/>
-    </item>
-    <item>
       <attribute id="1255025956" priority="2" done="0" start_date="733688" enddate="99999999" notify="0" endtime="-60" last_edited="1256588160"/>
       <summary>synchronise translations</summary>
       <comment/>
@@ -109,6 +104,21 @@
     <item>
       <attribute id="1257185848" priority="2" done="0" start_date="733713" enddate="99999999" notify="0" endtime="-60" last_edited="1257185848"/>
       <summary>test audio shutdown</summary>
+      <comment/>
+    </item>
+    <item>
+      <attribute id="1256588119" priority="4" done="1" start_date="733706" completed_date="733717" notify="0" last_edited="1257550621"/>
+      <summary>variable ball sizes for levels</summary>
+      <comment/>
+    </item>
+    <item>
+      <attribute id="1258492000" priority="1" done="0" start_date="733728" enddate="99999999" notify="0" endtime="-60" last_edited="1258492000"/>
+      <summary>if no default profile found - come up with something</summary>
+      <comment/>
+    </item>
+    <item>
+      <attribute id="1259185747" priority="1" done="0" start_date="733736" enddate="99999999" notify="0" endtime="-60" last_edited="1259185747"/>
+      <summary>proper bonus percentage</summary>
       <comment></comment>
     </item>
   </category>

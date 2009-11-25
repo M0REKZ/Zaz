@@ -268,7 +268,15 @@ shared_DATA = \
 	level12.lvl\
 	level12.jpg\
 	level12_thumb.jpg\
-	level12_overlay.png
+	level12_overlay.png\
+	level13.lvl\
+	level13.jpg\
+	level13_thumb.jpg\
+	level14.lvl\
+	level14.jpg\
+	level14_thumb.jpg\
+	pro.set\
+	easy.set
 
 shareddir = \
 	$(pkgdatadir)

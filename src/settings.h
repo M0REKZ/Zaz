@@ -31,9 +31,10 @@
 #define SEPARATOR "/"
 #endif
 
-#define DEFAULT_FILENAME "settings";
-#define HIGHSCORE_FILENAME "hiscores";
+#define DEFAULT_FILENAME "settings"
+#define HIGHSCORE_FILENAME "hiscores"
 #define DEFAULT_DIRECTORY ".zaz"
+#define LOCAL_DATADIR_NAME "data"
 
 #ifdef HAVE_CONFIG_H
 #include "config.h"
@@ -43,30 +44,31 @@ using namespace std;
 
 namespace Scenes
 {
-    class Settings
-    {
-        public:
-            string fileNameInUse;
-            Settings(string fileName = getDefaultFileName());
+class Settings
+{
+public:
+    string fileNameInUse;
+    Settings(string fileName = getDefaultFileName());
 
-            const string get(const string name, const string defval);
-            bool getb(const string name, bool defval);
-            void set(const string name, const string value);
-            void setb(const string name, bool value);
-            void Save(string fileName = getDefaultFileName());
-            const string getDataDir();
-            string getFilename(string phname);
-            const char *getCFilename(string phname);
-            static string getDefaultDirectory(void);
-            static string getDefaultFileName(void);
-            static string getHighscoreFileName(void);
-            bool installed;
+    const string get(const string name, const string defval);
+    bool getb(const string name, bool defval);
+    void set(const string name, const string value);
+    void setb(const string name, bool value);
+    void Save(string fileName = getDefaultFileName());
+    const string getDataDir();
+    const string getLocalDataDir();
+    string getFilename(string phname);
+    const char *getCFilename(string phname);
+    static string getDefaultDirectory(void);
+    static string getDefaultFileName(void);
+    static string getHighscoreFileName(void);
+    bool installed;
 
-        private:
-            void Load();
+private:
+    void Load();
 
-            map<string, string> cfg;
-    };
+    map<string, string> cfg;
+};
 
 }
 #endif //__SETTINGS_H__

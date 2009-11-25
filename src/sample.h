@@ -25,84 +25,84 @@
 
 namespace Scenes
 {
-    class Sample
-    {
-            // the sample data is always 16bit signed interlaced left / right channel
-        public:
-            virtual Sint16 * getSampleData(uint requested_length, uint &returned_length) = 0; // if returned_length < requested length - end of sample
-            virtual bool getStreaming() = 0; // if not seekable, the sample will be used only once
-            virtual uint getNumChannels() = 0; // 1 or 2
+class Sample
+{
+    // the sample data is always 16bit signed interlaced left / right channel
+public:
+    virtual Sint16 * getSampleData(uint requested_length, uint &returned_length) = 0; // if returned_length < requested length - end of sample
+    virtual bool getStreaming() = 0; // if not seekable, the sample will be used only once
+    virtual uint getNumChannels() = 0; // 1 or 2
 
-            virtual uint getLength() = 0; // * length in samples
-            virtual void Restart() = 0; // may be called for streaming sample
-            virtual ~Sample() {};
-            // * - will not be called if getSeekable() == false
-    };
+    virtual uint getLength() = 0; // * length in samples
+    virtual void Restart() = 0; // may be called for streaming sample
+    virtual ~Sample() {};
+    // * - will not be called if getSeekable() == false
+};
 
 
-    class WaveSample : Sample
-    {
-        private:
-            SDL_AudioSpec spec;
-            Uint32 length;
-            Uint32 offs;
-            Sint16 *buff;
-            bool loaded;
+class WaveSample : Sample
+{
+private:
+    SDL_AudioSpec spec;
+    Uint32 length;
+    Uint32 offs;
+    Sint16 *buff;
+    bool loaded;
 
-        public:
-            WaveSample(const string filename);
-            ~WaveSample();
+public:
+    WaveSample(const string filename);
+    ~WaveSample();
 
-            uint getLength();
-            Sint16 * getSampleData(uint requested_length, uint &returned_length); // if returned_length < requested length - end of sample
-            bool getStreaming(); // if not seekable, the sample will be used only once
-            uint getNumChannels(); // 1 or 2
-            void Restart(); // may be called for unseekable sample
+    uint getLength();
+    Sint16 * getSampleData(uint requested_length, uint &returned_length); // if returned_length < requested length - end of sample
+    bool getStreaming(); // if not seekable, the sample will be used only once
+    uint getNumChannels(); // 1 or 2
+    void Restart(); // may be called for unseekable sample
 
-    };
+};
 
-    class OggSample : Sample
-    {
-        private:
-            Uint32 length;
-            Uint32 offs;
-            Sint16 *buff;
-            int channels;
-            bool loaded;
+class OggSample : Sample
+{
+private:
+    Uint32 length;
+    Uint32 offs;
+    Sint16 *buff;
+    int channels;
+    bool loaded;
 
-        public:
-            OggSample(const string filename);
-            ~OggSample();
+public:
+    OggSample(const string filename);
+    ~OggSample();
 
-            uint getLength();
-            Sint16 * getSampleData(uint requested_length, uint &returned_length); // if returned_length < requested length - end of sample
-            bool getStreaming(); // if not seekable, the sample will be used only once
-            uint getNumChannels(); // 1 or 2
-            void Restart(); // may be called for unseekable sample
-    };
+    uint getLength();
+    Sint16 * getSampleData(uint requested_length, uint &returned_length); // if returned_length < requested length - end of sample
+    bool getStreaming(); // if not seekable, the sample will be used only once
+    uint getNumChannels(); // 1 or 2
+    void Restart(); // may be called for unseekable sample
+};
 
-    class StreamingOggSample : Sample
-    {
-        private:
-            Uint64 length;
-            Sint16 *buff;
-            uint bufflen;
-            int channels;
-            bool loaded;
-            vorbis_info *vi;
-            OggVorbis_File vf;
-            FILE *inphile;
+class StreamingOggSample : Sample
+{
+private:
+    Uint64 length;
+    Sint16 *buff;
+    uint bufflen;
+    int channels;
+    bool loaded;
+    vorbis_info *vi;
+    OggVorbis_File vf;
+    FILE *inphile;
 
-        public:
-            StreamingOggSample(const string filename);
-            ~StreamingOggSample();
+public:
+    StreamingOggSample(const string filename);
+    ~StreamingOggSample();
 
-            uint getLength();
-            Sint16 * getSampleData(uint requested_length, uint &returned_length); // if returned_length < requested length - end of sample
-            bool getStreaming(); // if not seekable, the sample will be used only once
-            uint getNumChannels(); // 1 or 2
-            void Restart(); // may be called for unseekable sample*/
-    };
+    uint getLength();
+    Sint16 * getSampleData(uint requested_length, uint &returned_length); // if returned_length < requested length - end of sample
+    bool getStreaming(); // if not seekable, the sample will be used only once
+    uint getNumChannels(); // 1 or 2
+    void Restart(); // may be called for unseekable sample*/
+};
 }
 
 

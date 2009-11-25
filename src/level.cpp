@@ -24,8 +24,8 @@
 #include "textureloader.h"
 
 Level::Level(Bezier paths[], int npaths, bool loop, bool invert, string name)
-        :loop(loop), name(name), invert(invert), ballsToDraw(10), ballsFromStart(0), colors(3),
-        bonusFrequency(-1), kidsMode(false), backgroundTex(0), overlayTex(0)
+        :loop(loop), mirrorX(false), mirrorY(false), name(name), invert(invert), ballsToDraw(10), ballsFromStart(0), colors(3),
+        bonusFrequency(-1), kidsMode(false), backgroundTex(0), overlayTex(0), thumbTex(0)
 {
 
 }
@@ -41,6 +41,19 @@ Level::~Level()
     {
         glDeleteTextures(1, &overlayTex);
     }
+
+    if (thumbTex)
+    {
+        glDeleteTextures(1, &thumbTex);
+    }
+}
+
+void Level::LoadTex()
+{
+    backgroundTex = LoadTextureFile (backgroundTexFilename.c_str());
+
+    if (!overlayTexFilename.empty())
+        overlayTex = LoadTextureFile (overlayTexFilename.c_str());
 }
 
 void Level::NewLevel()
@@ -48,12 +61,15 @@ void Level::NewLevel()
     loop = false;
     invert = false;
     kidsMode = false;
+    mirrorX = false;
+    mirrorY = false;
     bonusFrequency = -1;
     name = "New Level";
     startFeedRates.push_back(1.0);
     endFeedRates.push_back(1.0);
     ballsToDraw.push_back(50);
     ballsFromStart.push_back(20);
+    ballSizes.push_back(1.0);
     colors = 5;
     backgroundTex = 0;
     overlayTex = 0;
@@ -69,8 +85,6 @@ void Level::Save(const char *philename)
 {
     std::ofstream out(philename);
 
-    // level name
-    out << name << endl;
     // number of paths
     out << paths.size() << endl;
     // paths
@@ -96,6 +110,9 @@ void Level::Save(const char *philename)
 
     out << loop << endl;
     out << invert << endl;
+
+    return;
+
     for (uint p = 0; p < startFeedRates.size(); p++)
     {
         out << startFeedRates[p];
@@ -132,13 +149,21 @@ void Level::Save(const char *philename)
     out << time << endl;
     out << bonusFrequency << endl;
     out << kidsMode << endl;
+
+    for (uint p = 0; p < ballSizes.size(); p++)
+    {
+        out << ballSizes[p];
+        if (p < ballSizes.size() - 1)
+            out << ":";
+    }
+    out << endl;
 }
 
-void Level::LoadData(string philename)
+void Level::LoadData(const char *philename)
 {
     savePhilename = philename;
 
-    std::ifstream in(philename.c_str());
+    std::ifstream in(philename);
 
     if (!in)
     {
@@ -150,11 +175,6 @@ void Level::LoadData(string philename)
 
     istringstream sl;
     string l;
-
-    // name
-    getline(in, l);
-    Strip(l);
-    name = l;
 
     // number of paths
     getline(in, l);
@@ -214,6 +234,8 @@ void Level::LoadData(string philename)
     sl.clear();
     sl.str(l);
     sl >> invert;
+
+    return;
 
     // startFeedRate
     double startFeedRate;
@@ -349,6 +371,36 @@ void Level::LoadData(string philename)
         sl >> kidsMode;
     }
 
+    // ballsizes
+    double ballSize;
+    ballSizes.clear();
+    if (getline(in, l))
+    {
+        sl.clear();
+        sl.str(l);
+        sl >> ballSize;
+        ballSizes.push_back(ballSize);
+
+        while ((found = l.find_first_of(":")) != string::npos)
+        {
+            l = l.substr(found + 1);
+            Strip(l);
+            if (l.size() > 0)
+            {
+                sl.clear();
+                sl.str(l);
+                sl >> ballSize;
+                ballSizes.push_back(ballSize);
+            }
+        }
+    }
+    else
+    {
+        ballSize = 1.0;
+    }
+
+    while (ballSizes.size() < npaths - 1)
+        ballSizes.push_back(ballSize);
     // boundary checks
     clamp(startFeedRate, 0.0, 10.0);
     clamp(endFeedRate, 0.0, 10.0);
@@ -359,26 +411,26 @@ void Level::LoadData(string philename)
 Level::Level(const char *philename, bool skipGfx)
 {
     NewLevel();
+    backgroundTex = 0;
+    overlayTex = 0;
+    thumbTex = 0;
 
-    string phn(philename);
-    // strip philename of extensions
-    phn = phn.substr(0, phn.find_last_of("."));
-
-    LoadData(phn + ".lvl");
-
-    if (!skipGfx)
-    {
-        string bckPhname = phn+".png";
-        backgroundTex = LoadTextureFile(bckPhname.c_str());
-
-        string ovlPhname = phn+"_overlay.png";
-        try
+    LoadData(philename);
+    /*
+        if (!skipGfx)
         {
-            overlayTex = LoadTextureFile(ovlPhname.c_str());
+            string bckPhname = phn+".png";
+            backgroundTex = LoadTextureFile(bckPhname.c_str());
+
+            string ovlPhname = phn+"_overlay.png";
+            try
+            {
+                overlayTex = LoadTextureFile(ovlPhname.c_str());
+            }
+            catch (Error e)
+            {
+                overlayTex = 0;
+            };
         }
-        catch (Error e)
-        {
-            overlayTex = 0;
-        };
-    }
+    	 */
 }

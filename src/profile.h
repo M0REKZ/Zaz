@@ -16,37 +16,40 @@
  with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+#ifndef __PROFILE_H__
+#define __PROFILE_H__
+
 #include <string>
 #include <map>
 
-#define ENVUSERNAME "USERNAME"
+#define ENVUSERNAME "USER"
 
-namespace Scenes
+
+using namespace std;
+
+class Profile
 {
-    using namespace std;
+    map<string, string> cfg;
+    string name;
+    string fileName;
 
-    class Profile
+    static string getDefaultProfileName();
+
+public:
+    const string getName()
     {
-            map<string, string> cfg;
-            string name;
-            string fileName;
+        return name;
+    }
 
-            static string getDefaultProfileName();
+    Profile(string name = "");
+    void Save();
+    const string get(const string name, const string defval);
+    bool getb(const string name, bool defval);
+    void set(const string name, const string value);
+    void setb(const string name, bool value);
+};
 
-        public:
-            const string getName()
-            {
-                return name;
-            }
+extern Profile profile;
 
-            Profile(string name = "");
-            void Save();
-            const string get(const string name, const string defval);
-            bool getb(const string name, bool defval);
-            void set(const string name, const string value);
-            void setb(const string name, bool value);
-    };
 
-    extern Scenes::Profile profile;
-}
-
+#endif// __PROFILE_H__

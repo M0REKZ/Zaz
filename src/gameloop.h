@@ -28,81 +28,80 @@
 #include "game.h"
 #include "menu.h"
 #include "lineeditor.h"
+#include "levelset.h"
 
 class GameLoop : public Scenes::Scene
 {
-        friend void pauseMenuContinueHandler(void *ptr);
-        friend void pauseMenuEndGameHandler(void *ptr);
-        friend void nextLevelMenuNextLevelHandler(void *ptr);
-        friend void nextLevelMenuViewReplayHandler(void *ptr);
-        friend void nextLevelMenuExportVideoHandler(void *ptr);
-        friend void gameOverMenuRestartHandler(void *ptr);
-        friend void gameOverMenuEndGameHandler(void *ptr);
-        friend void lifeLostMenuRetryLevelHandler(void *ptr);
-        friend void sureQuitMenuNoHandler(void *ptr);
-        friend void sureQuitMenuYesHandler(void *ptr);
+    friend void pauseMenuContinueHandler(void *ptr);
+    friend void pauseMenuEndGameHandler(void *ptr);
+    friend void nextLevelMenuNextLevelHandler(void *ptr);
+    friend void nextLevelMenuViewReplayHandler(void *ptr);
+    friend void nextLevelMenuExportVideoHandler(void *ptr);
+    friend void gameOverMenuRestartHandler(void *ptr);
+    friend void gameOverMenuEndGameHandler(void *ptr);
+    friend void lifeLostMenuRetryLevelHandler(void *ptr);
+    friend void sureQuitMenuNoHandler(void *ptr);
+    friend void sureQuitMenuYesHandler(void *ptr);
 
-        static const uint nLives = 3;
-        static const uint screenShotTextureSize = 512;
+    static const uint nLives = 3;
+    static const uint screenShotTextureSize = 512;
 
-        uint score;
-        uint lastscore;
-        uint currentLevelName;
-        uint randomSeed;
+    uint score;
+    uint lastscore;
+    uint currentLevelName;
+    uint randomSeed;
 
-        GLuint *gameTextures;
+    GLuint *gameTextures;
 
-        vector<string>levelNames;
+    double vwidth;
+    double vleft;
+    double vheight;
 
-        double vwidth;
-        double vleft;
-        double vheight;
+    bool showMenu;
+    bool gameOver;
+    bool showPauseMenu;
+    bool continueGame;
+    bool showLifeLostMenu;
+    bool showSureQuitMenu;
+    bool pwned;
+    bool hiScore;
+    Game *game;
+    Level level;
 
-        bool showMenu;
-        bool gameOver;
-        bool showPauseMenu;
-        bool continueGame;
-        bool showLifeLostMenu;
-        bool showSureQuitMenu;
-        bool pwned;
-        bool hiScore;
-        Game *game;
-        Level *level;
+    GLuint logoTexture;
+    GLuint screenShotTexture;
 
-        GLuint logoTexture;
-        GLuint screenShotTexture;
+    double pwnedr;
 
-        double pwnedr;
+    Menu pauseMenu;
+    Menu nextLevelMenu;
+    Menu gameOverMenu;
+    Menu lifeLostMenu;
+    Menu sureQuitMenu;
+    LineEditor editor;
 
-        Menu pauseMenu;
-        Menu nextLevelMenu;
-        Menu gameOverMenu;
-        Menu lifeLostMenu;
-        Menu sureQuitMenu;
-        LineEditor editor;
+    stringstream tempRecording;
+    string recording;
 
-        stringstream tempRecording;
-        string recording;
+    uint pausedFrame;
 
-        uint pausedFrame;
+    int livesLeft;
+    int livesLeftInReplay;
 
-        int livesLeft;
-        int livesLeftInReplay;
+    void CenterMsg(string msg, double y, FTFont *font);
 
-        void CenterMsg(string msg, double y, FTFont *font);
-
-    public:
-        GameLoop(SDL_Surface *surf, GLuint *gameTextures, uint startLevel, uint fps = Scenes::DEFAULT_FPS);
-        ~GameLoop();
-        void GenScreenShotTexture();
-        void GLSetup();
-        void Render(ulong frame);
-        void Logic(ulong frame);
-        void ViewReplay();
-        void ExportReplay();
-        void NextLevel();
-        void ClearGame();
-        void CenterMsg();
+public:
+    GameLoop(SDL_Surface *surf, GLuint *gameTextures, uint startLevel, uint fps = Scenes::DEFAULT_FPS);
+    ~GameLoop();
+    void GenScreenShotTexture();
+    void GLSetup();
+    void Render(ulong frame);
+    void Logic(ulong frame);
+    void ViewReplay();
+    void ExportReplay();
+    void NextLevel();
+    void ClearGame();
+    void CenterMsg();
 };
 
 void sureQuitMenuNoHandler(void *ptr);

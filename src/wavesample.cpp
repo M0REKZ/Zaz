@@ -20,50 +20,50 @@
 
 namespace Scenes
 {
-    WaveSample::WaveSample(const string filename)
+WaveSample::WaveSample(const string filename)
+{
+    if (NULL == SDL_LoadWAV(settings.getCFilename (filename), &spec, (Uint8**)&buff, &length))
     {
-        if (NULL == SDL_LoadWAV(settings.getCFilename (filename), &spec, (Uint8**)&buff, &length))
-        {
-            ERR(SDL_GetError());
-        }
-
-        offs = 0;
-        length = length / 2; // 16bit samples only
-
-        loaded = true;
+        ERR(SDL_GetError());
     }
 
-    WaveSample::~WaveSample()
+    offs = 0;
+    length = length / 2; // 16bit samples only
+
+    loaded = true;
+}
+
+WaveSample::~WaveSample()
+{
+    if (loaded)
     {
-        if (loaded)
-        {
-            SDL_FreeWAV((Uint8 *)buff);
-        }
+        SDL_FreeWAV((Uint8 *)buff);
     }
+}
 
-    uint WaveSample::getLength()
-    {
-        return length;
-    }
+uint WaveSample::getLength()
+{
+    return length;
+}
 
-    Sint16 * WaveSample::getSampleData(uint requested_length, uint &returned_length)
-    {
-        returned_length = length;
-        return buff;
-    }
+Sint16 * WaveSample::getSampleData(uint requested_length, uint &returned_length)
+{
+    returned_length = length;
+    return buff;
+}
 
-    bool WaveSample::getStreaming()
-    {
-        return false;
-    };
+bool WaveSample::getStreaming()
+{
+    return false;
+};
 
-    uint WaveSample::getNumChannels()
-    {
-        return spec.channels;
-    };
+uint WaveSample::getNumChannels()
+{
+    return spec.channels;
+};
 
-    void WaveSample::Restart()
-    {
-        offs = 0;
-    };
+void WaveSample::Restart()
+{
+    offs = 0;
+};
 }

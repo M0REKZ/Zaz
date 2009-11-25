@@ -35,27 +35,6 @@ GameLoop::GameLoop(SDL_Surface *surf, GLuint *gameTextures, uint startLevel, uin
         logoTexture(LoadTexture ("logo.png")),screenShotTexture(0), pwnedr(0), editor(profile.getName(), 60, 50, 16),
         livesLeft(nLives), livesLeftInReplay(nLives)
 {
-    // create level list
-    bool found = true;
-    int f = 1;
-
-    while (found)
-    {
-        std::stringstream ss;
-        ss << "level" << f << ".lvl";
-
-        std::ifstream inph(settings.getCFilename(ss.str()));
-        if (inph)
-        {
-            levelNames.push_back(settings.getCFilename(ss.str()));
-            ++f;
-        }
-        else
-        {
-            found = false;
-        }
-    };
-
     pauseMenu.Add(new GenericMenuItem(_("End game"), pauseMenuEndGameHandler, this));
     pauseMenu.Add(new GenericMenuItem(_("Continue"), pauseMenuContinueHandler, this));
 
@@ -99,7 +78,6 @@ void GameLoop::ClearGame()
     if (game)
     {
         delete game;
-        delete level;
 
         game = 0;
     }
@@ -140,8 +118,9 @@ void GameLoop::ViewReplay()
     rec << recording;
 
     ClearGame();
-    level = new Level(levelNames[currentLevelName].c_str());
-    game = new Game(surface, *level, gameTextures, randomSeed, livesLeftInReplay, lastscore);
+    level = currentLevelSet.levels[currentLevelName];
+    level.LoadTex();
+    game = new Game(surface, level, gameTextures, randomSeed, livesLeftInReplay, lastscore);
     game->Play(rec);
     ClearGame();
 }
@@ -174,10 +153,11 @@ void GameLoop::ExportReplay()
 {
     ClearGame();
 
-    level = new Level(levelNames[currentLevelName].c_str());
+    level = currentLevelSet.levels[currentLevelName];
+    level.LoadTex();
     stringstream rec;
     rec << recording;
-    game = new Game(surface, *level, gameTextures, randomSeed, livesLeftInReplay, lastscore);
+    game = new Game(surface, level, gameTextures, randomSeed, livesLeftInReplay, lastscore);
 
     time_t theTime;
     time( &theTime );
@@ -336,7 +316,7 @@ void GameLoop::Logic(ulong frame)
                 if (hiScore)
                     if (*i == SDLK_RETURN || *i == SDLK_KP_ENTER)
                     {
-                        hiScores.SubmitHiScore(HiScoreEntry(score, editor.txt, level->name));
+                        hiScores.SubmitHiScore(HiScoreEntry(score, editor.txt, level.name));
                         settings.set("lastHighscoreName", editor.txt);
                         hiScore = false;
                         SDL_EnableUNICODE(SDL_DISABLE);
@@ -390,11 +370,12 @@ void GameLoop::Logic(ulong frame)
         if (!continueGame)
         {
             ClearGame();
-            level = new Level(levelNames[currentLevelName].c_str());
+            level = currentLevelSet.levels[currentLevelName];
+            level.LoadTex();
             randomSeed = (uint)time(0);
             tempRecording.clear();
             tempRecording.seekp(0);
-            game = new Game(surface, *level, gameTextures, randomSeed, livesLeft, score);
+            game = new Game(surface, level, gameTextures, randomSeed, livesLeft, score);
         }
 
         if (continueGame)
@@ -428,11 +409,13 @@ void GameLoop::Logic(ulong frame)
                 livesLeft = game->lives;
 
                 stringstream cfgs;
-                cfgs << "level" << (currentLevelName + 1) << "_completed";
+                int f = currentLevelName + 1;
+
+                cfgs << currentLevelSet.filename << ":" << f << ":completed";
 
                 profile.setb(cfgs.str(), true);
 
-                if (currentLevelName < levelNames.size() - 1)
+                if (currentLevelName < currentLevelSet.levels.size() - 1)
                 {
                     showMenu = true;
                 }

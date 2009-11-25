@@ -20,191 +20,191 @@
 
 namespace Scenes
 {
-    AudioBuffer::AudioBuffer()
+AudioBuffer::AudioBuffer()
+{
+    Reset();
+}
+
+void AudioBuffer::Reset()
+{
+    bufflen = 0;
+    buff = 0;
+    playing = false;
+    sample = 0;
+}
+
+void AudioBuffer::Play(Sample *smpl, int vol, int pan, bool loop)
+{
+    if (vol > 100)
+        vol = 100;
+
+    if (vol < 0)
+        vol = 0;
+
+    if (pan > 100)
+        pan = 100;
+
+    if (pan < -100)
+        pan = -100;
+
+    sample = smpl;
+    this->vol = vol;
+    this->pan = pan;
+    this->loop = loop;
+    streaming = sample->getStreaming();
+
+    if (streaming)
+        sample->Restart();
+
+    // if not streaming sample - preload & premix the whole thing
+    if (!streaming)
     {
-        Reset();
-    }
-
-    void AudioBuffer::Reset()
-    {
-        bufflen = 0;
-        buff = 0;
-        playing = false;
-        sample = 0;
-    }
-
-    void AudioBuffer::Play(Sample *smpl, int vol, int pan, bool loop)
-    {
-        if (vol > 100)
-            vol = 100;
-
-        if (vol < 0)
-            vol = 0;
-
-        if (pan > 100)
-            pan = 100;
-
-        if (pan < -100)
-            pan = -100;
-
-        sample = smpl;
-        this->vol = vol;
-        this->pan = pan;
-        this->loop = loop;
-        streaming = sample->getStreaming();
-
-        if (streaming)
-            sample->Restart();
-
-        // if not streaming sample - preload & premix the whole thing
-        if (!streaming)
-        {
-            offset = 0;
-            length = sample->getLength();
-
-            if (sample->getNumChannels() == 1)
-                length *= 2;
-
-            if (buff)
-                free(buff);
-
-            buff = (Sint16*)malloc(length * 4);
-            bufflen = length;
-
-            PanAndMix();
-        }
-
-        playing = true;
-    };
-
-    uint AudioBuffer::PanAndMix(uint req_lenth)
-    {
-        uint rl;
-        Sint16 *tb = sample->getSampleData(req_lenth, rl);
-
-        double v1 = (double)vol / 100;
-        double v2 = (double)vol / 100;
-
-        if (pan != 0)
-        {
-            if (pan > 0)
-                v1 = ((double)(vol - pan)) / 100;
-
-            if (v1 < 0)
-                v1 = 0;
-
-            if (pan < 0)
-                v2 = ((double)(vol + pan)) / 100;
-
-            if (v2 < 0)
-                v2 = 0;
-
-        }
-
-        bool mixasis = false;
-
-        if ((vol == 100) && (pan == 0))
-            mixasis = true;
-
-        Sint16 *lc = tb;
-        Sint16 *rc = tb + 1;
-        uint inc = 2;
+        offset = 0;
+        length = sample->getLength();
 
         if (sample->getNumChannels() == 1)
-        {
-            rc = lc;
-            inc = 1;
-            rl*=2;
-        }
+            length *= 2;
 
-        for (uint f = 0; f < rl; f+=2)
-        {
-            if (!mixasis)
-            {
-                buff[f] = (Sint16)(((double)*lc) * v1);
-                buff[f + 1] = (Sint16)(((double)*rc) * v2);
-            }
-            else
-            {
-                buff[f] = *lc;
-                buff[f + 1] = *rc;
-            }
-
-            lc += inc;
-            rc += inc;
-        }
-
-        return rl;
-    }
-
-    AudioBuffer::~AudioBuffer()
-    {
         if (buff)
             free(buff);
+
+        buff = (Sint16*)malloc(length * 4);
+        bufflen = length;
+
+        PanAndMix();
     }
 
-    Sint16 *AudioBuffer::getMix(uint requested_length, uint &returned_length)
+    playing = true;
+};
+
+uint AudioBuffer::PanAndMix(uint req_lenth)
+{
+    uint rl;
+    Sint16 *tb = sample->getSampleData(req_lenth, rl);
+
+    double v1 = (double)vol / 100;
+    double v2 = (double)vol / 100;
+
+    if (pan != 0)
     {
-        if (!streaming)
+        if (pan > 0)
+            v1 = ((double)(vol - pan)) / 100;
+
+        if (v1 < 0)
+            v1 = 0;
+
+        if (pan < 0)
+            v2 = ((double)(vol + pan)) / 100;
+
+        if (v2 < 0)
+            v2 = 0;
+
+    }
+
+    bool mixasis = false;
+
+    if ((vol == 100) && (pan == 0))
+        mixasis = true;
+
+    Sint16 *lc = tb;
+    Sint16 *rc = tb + 1;
+    uint inc = 2;
+
+    if (sample->getNumChannels() == 1)
+    {
+        rc = lc;
+        inc = 1;
+        rl*=2;
+    }
+
+    for (uint f = 0; f < rl; f+=2)
+    {
+        if (!mixasis)
         {
-            uint oldoffs = offset;
-
-            if ((offset + requested_length) < length)
-            {
-                returned_length = requested_length;
-            }
-            else
-            {
-                returned_length = length - offset;
-                if (loop)
-                {
-                    offset = 0;
-                }
-                else
-                {
-                    playing = false;
-                }
-
-            }
-
-            offset += returned_length;
-            return buff + oldoffs;
+            buff[f] = (Sint16)(((double)*lc) * v1);
+            buff[f + 1] = (Sint16)(((double)*rc) * v2);
+        }
+        else
+        {
+            buff[f] = *lc;
+            buff[f + 1] = *rc;
         }
 
-        // streaming
-        if (requested_length != bufflen)
-        {
-            if (buff)
-                free(buff);
+        lc += inc;
+        rc += inc;
+    }
 
-            buff = (Sint16*)malloc(requested_length * 4);
-            bufflen = requested_length;
+    return rl;
+}
+
+AudioBuffer::~AudioBuffer()
+{
+    if (buff)
+        free(buff);
+}
+
+Sint16 *AudioBuffer::getMix(uint requested_length, uint &returned_length)
+{
+    if (!streaming)
+    {
+        uint oldoffs = offset;
+
+        if ((offset + requested_length) < length)
+        {
+            returned_length = requested_length;
         }
-
-        returned_length = PanAndMix(requested_length);
-        if (returned_length < requested_length)
+        else
         {
+            returned_length = length - offset;
             if (loop)
             {
-                sample->Restart();
+                offset = 0;
             }
             else
             {
                 playing = false;
             }
+
         }
 
-        return buff;
+        offset += returned_length;
+        return buff + oldoffs;
     }
 
-    void AudioBuffer::Stop()
+    // streaming
+    if (requested_length != bufflen)
     {
-        playing = false;
         if (buff)
-        {
             free(buff);
-            buff = 0;
+
+        buff = (Sint16*)malloc(requested_length * 4);
+        bufflen = requested_length;
+    }
+
+    returned_length = PanAndMix(requested_length);
+    if (returned_length < requested_length)
+    {
+        if (loop)
+        {
+            sample->Restart();
+        }
+        else
+        {
+            playing = false;
         }
     }
+
+    return buff;
+}
+
+void AudioBuffer::Stop()
+{
+    playing = false;
+    if (buff)
+    {
+        free(buff);
+        buff = 0;
+    }
+}
 
 }

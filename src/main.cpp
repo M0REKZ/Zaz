@@ -23,6 +23,7 @@
 #include "hiscores.h"
 #include "tests.h"
 #include "profile.h"
+#include "levelset.h"
 #include <fstream>
 #include <vector>
 #include <sys/stat.h>
@@ -81,9 +82,6 @@ int main (int argc, char *argv[])
             tests = true;
     }
 
-    /*vector<string> files = ListFiles(settings.getDataDir(), ".lvl");
-    return 0;
-    */
     try
     {
         char err[256];
@@ -102,10 +100,10 @@ int main (int argc, char *argv[])
 
         if (SDL_Init(SDL_INIT_AUDIO | SDL_INIT_VIDEO | SDL_INIT_TIMER) < 0)
         {
-			sprintf(err, "Could not initialize SDL:%s\n", SDL_GetError());
-                ERR(err);
-		}
-		
+            sprintf(err, "Could not initialize SDL:%s\n", SDL_GetError());
+            ERR(err);
+        }
+
         do
         {
             wantReinit = false;
@@ -212,17 +210,10 @@ int main (int argc, char *argv[])
                 ed.Run();
             }
 
-			static int cnt = 0;
-			if (tests)
+            if (tests)
             {
-				wantReinit = true;
-				Tests t(screen);
-				t.Run();
-				cout << cnt << endl;
-				cnt++;
-				if (cnt > 25)
-					wantReinit = false;
-
+                Tests t(screen);
+                t.Run();
             }
 
             if (!editor && !testplay && !tests)
@@ -252,9 +243,9 @@ int main (int argc, char *argv[])
     settings.Save();
     profile.Save();
 
-	if (Scenes::mixer)
-		delete Scenes::mixer;
-	
-	SDL_Quit();
+    if (Scenes::mixer)
+        delete Scenes::mixer;
+
+    SDL_Quit();
     return(0);
 }

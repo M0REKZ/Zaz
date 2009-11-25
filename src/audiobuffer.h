@@ -23,43 +23,43 @@
 
 namespace Scenes
 {
-    class AudioBuffer
+class AudioBuffer
+{
+    friend class Mixer;
+private:
+    Sample *sample;
+    uint offset;
+    uint length;
+    bool playing;
+    bool loop;
+    int pan, vol;
+    bool streaming;
+    uint bufflen;
+    Sint16 *buff;
+    uint PanAndMix(uint req_length = 0);
+
+public:
+    Sample *getSample()
     {
-            friend class Mixer;
-        private:
-            Sample *sample;
-            uint offset;
-            uint length;
-            bool playing;
-            bool loop;
-            int pan, vol;
-            bool streaming;
-            uint bufflen;
-            Sint16 *buff;
-            uint PanAndMix(uint req_length = 0);
-
-        public:
-            Sample *getSample()
-            {
-                return sample;
-            };
-            Sint16 *getMix(uint requested_length, uint &returned_length);
-            void Play(Sample *smpl, int vol, int pan, bool loop);
-            void Stop();
-
-            bool operator==(const Sample *s)
-            {
-                if (sample == s)
-                    return true;
-
-                return false;
-            };
-
-            void Reset(); // useful if we don't want that sample requeued (because it's deleted)
-
-            AudioBuffer();
-            ~AudioBuffer();
+        return sample;
     };
+    Sint16 *getMix(uint requested_length, uint &returned_length);
+    void Play(Sample *smpl, int vol, int pan, bool loop);
+    void Stop();
+
+    bool operator==(const Sample *s)
+    {
+        if (sample == s)
+            return true;
+
+        return false;
+    };
+
+    void Reset(); // useful if we don't want that sample requeued (because it's deleted)
+
+    AudioBuffer();
+    ~AudioBuffer();
+};
 }
 
 #endif // __AUDIOBUFFER_H__

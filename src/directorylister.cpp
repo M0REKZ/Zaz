@@ -24,7 +24,7 @@ vector<string> ListFiles(string dir, const string extension)
     DIR *d = opendir(dir.c_str());
 
     if (!d)
-        ERR("Could not open " + dir);
+        return ret;
 
     struct dirent *file = readdir(d);
     while (file)

@@ -55,7 +55,7 @@ am_zaz_OBJECTS = main.$(OBJEXT) audiobuffer.$(OBJEXT) mixer.$(OBJEXT) \
 	ballpath.$(OBJEXT) game.$(OBJEXT) editor.$(OBJEXT) \
 	mainmenu.$(OBJEXT) menu.$(OBJEXT) gameloop.$(OBJEXT) \
 	hiscores.$(OBJEXT) lineeditor.$(OBJEXT) tests.$(OBJEXT) \
-	directorylister.$(OBJEXT) profile.$(OBJEXT)
+	directorylister.$(OBJEXT) profile.$(OBJEXT) levelset.$(OBJEXT)
 zaz_OBJECTS = $(am_zaz_OBJECTS)
 am__DEPENDENCIES_1 =
 zaz_DEPENDENCIES = $(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1)
@@ -263,7 +263,9 @@ zaz_SOURCES = \
 	tests.cpp \
 	profile.h \
 	directorylister.cpp \
-	profile.cpp
+	profile.cpp \
+	levelset.h \
+	levelset.cpp
 
 zaz_LDFLAGS = 
 zaz_LDADD = $(ZAZ_LIBS) $(FTGL_LIBS) $(GL_LIBS) @LIBINTL@
@@ -358,6 +360,7 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/gameloop.Po@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/hiscores.Po@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/level.Po@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/levelset.Po@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/lineeditor.Po@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/main.Po@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/mainmenu.Po@am__quote@

@@ -28,103 +28,103 @@ using namespace std;
 namespace Scenes
 {
 
-    HiScores::HiScores(string filename)
-            : filename(filename)
+HiScores::HiScores(string filename)
+        : filename(filename)
+{
+    ifstream inph(filename.c_str());
+    if (!inph) // may be empty or not exist
+        return;
+
+    string l;
+    while (!getline(inph, l).fail())
     {
-        ifstream inph(filename.c_str());
-        if (!inph) // may be empty or not exist
-            return;
+        int score;
+        string name;
+        string level;
+        istringstream sl;
 
-        string l;
-        while (!getline(inph, l).fail())
-        {
-            int score;
-            string name;
-            string level;
-            istringstream sl;
+        Strip(l);
+        sl.clear();
+        sl.str(l);
+        sl >> score;
 
-            Strip(l);
-            sl.clear();
-            sl.str(l);
-            sl >> score;
+        bool ok = (!getline(inph, l).fail());
+        Strip(l);
+        name = l;
 
-            bool ok = (!getline(inph, l).fail());
-            Strip(l);
-            name = l;
+        ok = ok && (!getline(inph, l).fail());
+        Strip(l);
+        level = l;
 
-            ok = ok && (!getline(inph, l).fail());
-            Strip(l);
-            level = l;
+        if (ok)
+            scores.push_back(HiScoreEntry(score, name, level));
+    }
+    inph.close();
+}
 
-            if (ok)
-                scores.push_back(HiScoreEntry(score, name, level));
-        }
-        inph.close();
+HiScores::~HiScores()
+{
+    ofstream oph(filename.c_str());
+    if (!oph) // very bad
+    {
+        ERR(filename + ": could not save hi scores");
     }
 
-    HiScores::~HiScores()
+    vector<HiScoreEntry>::iterator i;
+
+    int f = 0;
+    for (i = scores.begin(); i != scores.end(); ++i)
     {
-        ofstream oph(filename.c_str());
-        if (!oph) // very bad
+        if ((f < 10) && (i->score > 0))
         {
-            ERR(filename + ": could not save hi scores");
+            oph << i->score << std::endl;
+            oph << i->name << std::endl;
+            oph << i->level << std::endl;
         }
-
-        vector<HiScoreEntry>::iterator i;
-
-        int f = 0;
-        for (i = scores.begin(); i != scores.end(); ++i)
-        {
-            if ((f < 10) && (i->score > 0))
-            {
-                oph << i->score << std::endl;
-                oph << i->name << std::endl;
-                oph << i->level << std::endl;
-            }
-            ++f;
-        }
-
-        oph.close();
+        ++f;
     }
 
-    void HiScores::SubmitHiScore(HiScoreEntry ent)
+    oph.close();
+}
+
+void HiScores::SubmitHiScore(HiScoreEntry ent)
+{
+    vector<HiScoreEntry>::iterator i;
+    vector<HiScoreEntry>::iterator ii;
+
+    ii = scores.begin();
+    for (i = scores.begin(); i != scores.end(); ++i)
     {
-        vector<HiScoreEntry>::iterator i;
-        vector<HiScoreEntry>::iterator ii;
-
-        ii = scores.begin();
-        for (i = scores.begin(); i != scores.end(); ++i)
+        if (i->score > ent.score)
         {
-            if (i->score > ent.score)
-            {
-                ii = i + 1;
-            }
+            ii = i + 1;
         }
-
-        scores.insert(ii, ent);
     }
 
-    bool HiScores::GoodEnough(int s)
-    {
-        vector<HiScoreEntry>::iterator i;
+    scores.insert(ii, ent);
+}
 
-        if (s == 0)
-            return false;
+bool HiScores::GoodEnough(int s)
+{
+    vector<HiScoreEntry>::iterator i;
 
-        if (scores.size() < 10)
-            return true;
-
-        int f = 0;
-        for (i = scores.begin(); i != scores.end(); ++i)
-        {
-            if (f < 10)
-            {
-                if (i->score < s)
-                    return true;
-            }
-            ++f;
-        }
-
+    if (s == 0)
         return false;
+
+    if (scores.size() < 10)
+        return true;
+
+    int f = 0;
+    for (i = scores.begin(); i != scores.end(); ++i)
+    {
+        if (f < 10)
+        {
+            if (i->score < s)
+                return true;
+        }
+        ++f;
     }
+
+    return false;
+}
 }

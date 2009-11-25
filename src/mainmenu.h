@@ -28,6 +28,7 @@
 #include "ballpath.h"
 #include "game.h"
 #include "lineeditor.h"
+#include "levelset.h"
 
 struct LevelDesc
 {
@@ -37,89 +38,109 @@ struct LevelDesc
 
     LevelDesc(const char *philename)
             : lev(philename, true), tex(0), locked(true) {};
+
+    LevelDesc()
+            : tex(0), locked(true) {};
+
+    ~LevelDesc()
+    {
+        if (tex)
+        {
+            glDeleteTextures(1, &tex);
+        }
+    }
 };
 
 class MainMenu : public Scenes::Scene
 {
-        friend void optionsMenuBackHandler(void *ptr);
-        friend void startMenuOptionsHandler(void *ptr);
-        friend void startMenuExitHandler(void *ptr);
-        friend void startMenuStartHandler(void *ptr);
-        friend void startMenuCreditsHandler(void *ptr);
-        friend void browserMenuLeftHandler(void *ptr);
-        friend void browserMenuRightHandler(void *ptr);
-        friend void startMenuShowProfilesHandler(void *ptr);
-        friend void profileActionsMenuNewHandler(void *ptr);
-        friend void profileActionsMenuDeleteHandler(void *ptr);
-        friend void profileActionsMenuUseHandler(void *ptr);
+    friend void optionsMenuBackHandler(void *ptr);
+    friend void startMenuOptionsHandler(void *ptr);
+    friend void startMenuExitHandler(void *ptr);
+    friend void startMenuStartHandler(void *ptr);
+    friend void startMenuCreditsHandler(void *ptr);
+    friend void browserMenuLeftHandler(void *ptr);
+    friend void browserMenuRightHandler(void *ptr);
+    friend void startMenuShowProfilesHandler(void *ptr);
+    friend void profileActionsMenuNewHandler(void *ptr);
+    friend void profileActionsMenuDeleteHandler(void *ptr);
+    friend void profileActionsMenuUseHandler(void *ptr);
 
-        const static int browserNLevelsPerPage = 3;
-        const static uint browserThumbSpacing = 5;
+    const static int browserNLevelsPerPage = 3;
+    const static uint browserThumbSpacing = 5;
 
-        double vwidth;
-        double vleft;
-        double vheight;
-        double mx;
-        double my;
-        double lmx;
-        double lmy;
+    double vwidth;
+    double vleft;
+    double vheight;
+    double mx;
+    double my;
+    double lmx;
+    double lmy;
 
-        Menu startMenu;
-        Menu optionsMenu;
-        Menu creditsMenu;
-        Menu browserMenu;
-        Menu profileActionsMenu;
-        Menu profileListMenu;
-        LineEditor *newProfileEditor;
-        Menu *currentMenu;
+    Menu startMenu;
+    Menu optionsMenu;
+    Menu creditsMenu;
+    Menu browserMenu;
+    Menu profileActionsMenu;
+    Menu profileListMenu;
+    LineEditor *newProfileEditor;
+    Menu *currentMenu;
 
-        GLuint logoTex;
+    GLuint logoTex;
 
-        Level menuLev;
+    Level menuLev;
 
-        GLuint ballText[NBALLCOLORS + BONUS_BOMB + 2];
-        std::vector<BallPath> bp;
+    GLuint ballText[NBALLCOLORS + BONUS_BOMB + 2];
+    std::vector<BallPath> bp;
+    vector<LevelSet> sets;
+    vector<string> setNames;
+    vector<GLuint> setTex;
 
-        int nBallPaths;
+    int nBallPaths;
 
-        Scenes::Sample *music;
-        bool renderHiscores;
-        bool showCredits;
-        bool showBrowser;
-        bool showProfiles;
-        bool showNewProfile;
+    Scenes::Sample *music;
+    bool renderHiscores;
+    bool showCredits;
+    bool showBrowser;
+    bool showProfiles;
+    bool showNewProfile;
+    bool showSets;
 
-        void StartMusic();
-        void StopMusic();
+    void StartMusic();
+    void StopMusic();
 
-        bool oldFullscreen;
-        string oldRes;
-        void CenterMsg(string msg, double y, FTFont *font, double size = 0.2);
-        void LoadTextures();
-        void FixLevelLocks();
+    bool oldFullscreen;
+    string oldRes;
+    void CenterMsg(string msg, double y, FTFont *font, double size = 0.2);
+    void LoadTextures();
+    void LoadLevelSets();
+    void FixLevelLocks();
 
-        GLuint logoGpl;
-        vector<LevelDesc>levels;
-        vector<string> profileNames;
+    GLuint logoGpl;
+    LevelDesc *levels;
+    uint nleveldesc;
+    vector<string> profileNames;
 
-        bool startup;
-        float startupProgress;
-        float startupProgressSteps;
-        void RenderStartupProgress();
+    bool startup;
+    float startupProgress;
+    float startupProgressSteps;
+    void RenderStartupProgress();
 
-        double browserScrollOffset;
-        int browserScrollOffsetDest;
-        int browserSelectedLevel;
-        bool browserUsedKeyboard;
+    double browserScrollOffset;
+    int browserScrollOffsetDest;
+    int browserSelectedLevel;
+    bool browserUsedKeyboard;
 
-    public:
-        MainMenu(SDL_Surface *surf, uint fps = Scenes::DEFAULT_FPS);
-        ~MainMenu();
-        void GLSetup();
-        void Render(ulong frame);
+    uint selectedSet;
+    void FillLevelDesc();
+
+public:
+    MainMenu(SDL_Surface *surf, uint fps = Scenes::DEFAULT_FPS);
+    ~MainMenu();
+    void GLSetup();
+    void Render(ulong frame);
 
 
-        void Logic(ulong frame);
+    void Logic(ulong frame);
 };
 
 void optionsMenuBackHandler(void *ptr);

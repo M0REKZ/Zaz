@@ -21,16 +21,16 @@
 
 class Error
 {
-    public:
-        std::string msg;
-        int line;
-        std::string file;
+public:
+    std::string msg;
+    int line;
+    std::string file;
 
-        Error(std::string s, int l, std::string f)
-                : msg(s), line(l), file(f)
-        {
-            file = file.substr(file.find_last_of("\\/") + 1);
-        };
+    Error(std::string s, int l, std::string f)
+            : msg(s), line(l), file(f)
+    {
+        file = file.substr(file.find_last_of("\\/") + 1);
+    };
 };
 
 

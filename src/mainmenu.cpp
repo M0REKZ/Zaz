@@ -27,8 +27,9 @@
 
 MainMenu::MainMenu(SDL_Surface *surf, uint fps)
         :Scenes::Scene(surf, fps), currentMenu(&startMenu),
-        menuLev(settings.getCFilename("menu"), true), nBallPaths(menuLev.paths.size() - 1), music(NULL),
-        renderHiscores(true), showCredits(false), showBrowser(false), showProfiles(false), showNewProfile(false), oldFullscreen(settings.getb("fullscreen", false)),
+        menuLev(settings.getCFilename("menu.lvl"), true), nBallPaths(menuLev.paths.size() - 1), music(NULL),
+        renderHiscores(true), showCredits(false), showBrowser(false), showProfiles(false), showNewProfile(false), showSets(false),
+        oldFullscreen(settings.getb("fullscreen", false)),
         oldRes(settings.get("resolution", "")), startup(true), browserSelectedLevel(-1), browserUsedKeyboard(false)
 {
     startMenu.Add(new GenericMenuItem(_("Start game"), startMenuStartHandler, this));
@@ -109,6 +110,9 @@ MainMenu::MainMenu(SDL_Surface *surf, uint fps)
     }
 
     lmx = lmy = 0;
+
+    setNames = LevelSet::getSetNames();
+    nleveldesc = 0;
 }
 
 void MainMenu::RenderStartupProgress()
@@ -144,29 +148,43 @@ void MainMenu::RenderStartupProgress()
     SDL_GL_SwapBuffers();
 }
 
-void MainMenu::LoadTextures()
+void MainMenu::LoadLevelSets()
 {
-    bool found = true;
-    int f = 1;
-
-    while (found)
+    vector<string>::iterator i;
+    for (i = setNames.begin(); i!= setNames.end(); ++i)
     {
-        std::stringstream ss;
-        ss << "level" << f << ".lvl";
-
-        std::ifstream inph(settings.getCFilename(ss.str()));
-        if (inph)
-        {
-            levels.push_back(settings.getCFilename(ss.str()));
-            ++f;
-        }
-        else
-        {
-            found = false;
-        }
+        LevelSet s = LevelSet(*i);
+        sets.push_back(s);
+        setTex.push_back(LoadTextureFile (settings.getCFilename(s.thumbTexFilename)));
+        RenderStartupProgress();
     }
 
-    startupProgressSteps = (float)levels.size() + 16;
+    RenderStartupProgress();
+}
+
+void MainMenu::LoadTextures()
+{
+    /*    bool found = true;
+        int f = 1;
+
+        while (found)
+        {
+            std::stringstream ss;
+            ss << "level" << f << ".lvl";
+
+            std::ifstream inph(settings.getCFilename(ss.str()));
+            if (inph)
+            {
+                levels.push_back(settings.getCFilename(ss.str()));
+                ++f;
+            }
+            else
+            {
+                found = false;
+            }
+        }
+    */
+
     startupProgress = 0;
 
     // load the textures
@@ -205,35 +223,36 @@ void MainMenu::LoadTextures()
     logoGpl = LoadTexture ("gpl3.png");
     RenderStartupProgress();
 
+
     // level thumbs
-
-    for (uint f = 0; f < levels.size(); f++)
-    {
-        string texname = levels[f].lev.savePhilename;
-        texname = texname.substr(0, texname.find_last_of("."));
-
-//		if (settings->getb();
-        string setname = texname;
-        texname = texname + "_thumb.png";
-        levels[f].tex = LoadTextureFile (texname.c_str());
-
-        if (f < levels.size() - 1)
+    /*
+        for (uint f = 0; f < levels.size(); f++)
         {
-            setname = setname.substr(setname.find_last_of(SEPARATOR) + 1);
-            setname += "_completed";
+            string texname = levels[f].lev.savePhilename;
+            texname = texname.substr(0, texname.find_last_of("."));
 
-            if (profile.getb(setname, false))
+    //		if (settings->getb();
+            string setname = texname;
+            texname = texname + "_thumb.png";
+            levels[f].tex = LoadTextureFile (texname.c_str());
+
+            if (f < levels.size() - 1)
             {
-                levels[f+1].locked = false;
+                setname = setname.substr(setname.find_last_of(SEPARATOR) + 1);
+                setname += "_completed";
+
+                if (profile.getb(setname, false))
+                {
+                    levels[f+1].locked = false;
+                }
             }
+
+
+            RenderStartupProgress();
         }
 
-
-        RenderStartupProgress();
-    }
-
-    levels[0].locked = false;
-    RenderStartupProgress();
+        levels[0].locked = false;
+    */
 }
 
 
@@ -282,15 +301,25 @@ void profileActionsMenuUseHandler(void *ptr)
     profile.Save();
     p->showProfiles = false;
     p->currentMenu = &p->startMenu;
-    p->FixLevelLocks();
 }
 
 void browserMenuLeftHandler(void *ptr)
 {
     MainMenu *p = (MainMenu *)ptr;
     p->browserScrollOffsetDest+=p->browserNLevelsPerPage;
-    if (p->browserScrollOffsetDest > (int)(p->levels.size() - p->browserNLevelsPerPage))
-        p->browserScrollOffsetDest = p->levels.size() - p->browserNLevelsPerPage;
+    int sz;
+
+    if (p->showBrowser)
+    {
+        sz = p->nleveldesc; //p->levels.size();
+    }
+    else
+    {
+        sz = p->sets.size();
+    }
+
+    if (p->browserScrollOffsetDest > (int)(sz - p->browserNLevelsPerPage))
+        p->browserScrollOffsetDest = sz - p->browserNLevelsPerPage;
 }
 
 void browserMenuRightHandler(void *ptr)
@@ -304,10 +333,22 @@ void browserMenuRightHandler(void *ptr)
 
 void optionsMenuBackHandler(void *ptr)
 {
+    MainMenu *p = (MainMenu *)ptr;
+    if (p->showBrowser)
+    {
+        p->showBrowser = false;
+        p->showSets = true;
+        p->browserScrollOffset = -5.0;
+        p->browserScrollOffsetDest = 0;
+        p->browserSelectedLevel = -1;
+        return;
+    }
+
     ((MainMenu*)ptr)->currentMenu = &((MainMenu*)ptr)->startMenu;
     ((MainMenu*)ptr)->renderHiscores = true;
     ((MainMenu*)ptr)->showCredits = false;
     ((MainMenu*)ptr)->showBrowser = false;
+    ((MainMenu*)ptr)->showSets = false;
 
     wantReinit = false;
 
@@ -318,10 +359,10 @@ void optionsMenuBackHandler(void *ptr)
         wantReinit = true;
 
     if (wantReinit)
-	{
+    {
         ((MainMenu*)ptr)->quit = true;
-		((MainMenu*)ptr)->StopMusic();
-	}
+        ((MainMenu*)ptr)->StopMusic();
+    }
 };
 
 void startMenuOptionsHandler(void *ptr)
@@ -395,20 +436,11 @@ void startMenuStartHandler(void *ptr)
     p->browserScrollOffset = -5.0;
     p->browserScrollOffsetDest = 0;
     p->browserSelectedLevel = -1;
-    p->showBrowser = true;
+    p->showSets = true;
+    p->showBrowser = false;
     p->renderHiscores = false;
     p->currentMenu = &((MainMenu*)ptr)->browserMenu;
     p->browserUsedKeyboard = false;
-
-    /*MainMenu *p = (MainMenu *)ptr;
-    p->StopMusic();
-    GameLoop(p->settings, p->surface, p->ballText).Run();
-    p->resync = true;
-    p->StartMusic();
-    p->GLSetup();
-    SDL_ShowCursor(SDL_ENABLE);
-    SDL_WM_GrabInput(SDL_GRAB_OFF);
-     */
 };
 
 MainMenu::~MainMenu()
@@ -417,8 +449,11 @@ MainMenu::~MainMenu()
     glDeleteTextures(1, &logoGpl);
     glDeleteTextures(14, ballText);
 
-    for (uint f = 0; f < levels.size(); f++)
-        glDeleteTextures(1, &levels[f].tex);
+    for (uint f = 0; f < setTex.size(); f++)
+        glDeleteTextures(1, &setTex[f]);
+
+    if (nleveldesc)
+        delete [] levels;
 }
 
 void MainMenu::GLSetup()
@@ -564,15 +599,111 @@ void MainMenu::Render(ulong frame)
         glDisable(GL_TEXTURE_2D);
     }
 
-    if (showBrowser)
+    if (showSets)
     {
+        glColor4f(1.0, 1.0, 1.0, 1.0);
+        CenterMsg(_("choose a level set"), 46, font, 0.08);
         int lstart = (int)iround(browserScrollOffset) - 1;
         if (lstart < 0)
             lstart = 0;
 
         int lend = lstart + browserNLevelsPerPage + browserNLevelsPerPage;
-        if (lend > (int)levels.size())
-            lend = levels.size();
+        if (lend > (int)sets.size())
+            lend = sets.size();
+
+        double tw = (100.0 - double((browserThumbSpacing * (browserNLevelsPerPage - 1)))) / browserNLevelsPerPage;
+        double th = tw / (640.0/480.0);
+
+        double xmv = -(browserScrollOffset - lstart) * (tw + browserThumbSpacing);
+
+        double xx = 0;
+        double spc = 0;
+
+        if (!browserUsedKeyboard)
+            browserSelectedLevel = -1;
+
+        for (int f = lstart; f < lend; f++)
+        {
+            glLoadIdentity();
+            glTranslated(xx * tw + spc + xmv, 30 - (th / 2), 5);
+
+            if (!browserUsedKeyboard)
+                if ((mx > xx * tw + spc + xmv) &&
+                        (mx < xx * tw + spc + xmv + tw) &&
+                        (my > 30 - (th / 2)) &&
+                        (my < 30 + (th / 2)))
+                {
+                    browserSelectedLevel = f;
+                }
+
+            glColor4d(.7, .7, .7, 1.0);
+            if (browserSelectedLevel == f)
+            {
+                glColor4d(1.0, 1.0, 1.0, 1.0);
+            }
+
+            glEnable(GL_TEXTURE_2D);
+            glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
+            glBindTexture(GL_TEXTURE_2D, setTex[f]);
+            glBegin(GL_QUADS);
+            glTexCoord2d(0, 0);
+            glVertex3d(0, th, 0);
+            glTexCoord2d(0, 1);
+            glVertex3d(0, 0, 0);
+            glTexCoord2d(1, 1);
+            glVertex3d(tw, 0, 0);
+            glTexCoord2d(1, 0);
+            glVertex3d(tw, th, 0);
+            glEnd();
+
+            glDisable(GL_TEXTURE_2D);
+            glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
+
+            glLoadIdentity();
+            glTranslated(xx * tw + spc + xmv, 30 - (th / 2), 7);
+            glColor4d(0, 0, 0, 1);
+            glLineWidth(2.0);
+            glBegin(GL_LINE_STRIP);
+            glVertex3d(0, 0, 0);
+            glVertex3d(0, th, 0);
+            glVertex3d(tw, th, 0);
+            glVertex3d(tw, 0, 0);
+            glVertex3d(0, 0, 0);
+            glEnd();
+
+            double size = 0.08;
+            glLoadIdentity( );
+            glColor4d(1.0, 1.0, 1.0, 1);
+            char levelName[256];
+            sprintf(levelName, "%s", sets[f].getDesc().c_str());
+
+            FTBBox b = font->BBox(gettext(levelName));
+            double txtw = b.Upper().X() / (1.0 / size);
+            glTranslated((xx * tw + spc) + (tw / 2) - (txtw / 2) + xmv, 16, 5);
+            glScaled(size, size, size);
+
+            glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
+            font->Render(gettext(levelName));
+
+            glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
+
+            spc += browserThumbSpacing;
+            xx += 1.0;
+        }
+    }
+
+    if (showBrowser)
+    {
+        glColor4f(1.0, 1.0, 1.0, 1.0);
+        CenterMsg(_(sets[selectedSet].description.c_str()), 44, font, 0.2);
+
+        int lstart = (int)iround(browserScrollOffset) - 1;
+        if (lstart < 0)
+            lstart = 0;
+
+        int lend = lstart + browserNLevelsPerPage + browserNLevelsPerPage;
+        if (lend > nleveldesc)
+            lend = nleveldesc;
 
         double tw = (100.0 - double((browserThumbSpacing * (browserNLevelsPerPage - 1)))) / browserNLevelsPerPage;
         double th = tw / (640.0/480.0);
@@ -605,6 +736,7 @@ void MainMenu::Render(ulong frame)
             {
                 glColor4d(1.0, 1.0, 1.0, 1.0);
             }
+
             glEnable(GL_TEXTURE_2D);
             glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
             glBindTexture(GL_TEXTURE_2D, levels[f].tex);
@@ -618,6 +750,7 @@ void MainMenu::Render(ulong frame)
             glTexCoord2d(1, 0);
             glVertex3d(tw, th, 0);
             glEnd();
+
             glDisable(GL_TEXTURE_2D);
             glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
 
@@ -674,30 +807,20 @@ void MainMenu::Render(ulong frame)
 
 void MainMenu::FixLevelLocks()
 {
-    for (uint f = 0; f < levels.size(); f++)
-    {
-        string setname = levels[f].lev.savePhilename;
-        setname = setname.substr(0, setname.find_last_of("."));
-        setname = setname.substr(setname.find_last_of(SEPARATOR) + 1);
-        setname += "_completed";
-        levels[f + 1].locked = true;
+    if (currentLevelSet.getEmpty())
+        return;
 
-        if (f < levels.size() - 1)
-        {
-            if (profile.getb(setname, false))
-            {
-                levels[f+1].locked = false;
-            }
-        }
-    }
+
 }
 
 void MainMenu::Logic(ulong frame)
 {
-	if (startup)
+    if (startup)
     {
+        startupProgressSteps = 16 + setNames.size();
         GLSetup();
         LoadTextures();
+        LoadLevelSets();
         startup = false;
     }
 
@@ -728,11 +851,11 @@ void MainMenu::Logic(ulong frame)
                         renderHiscores = true;
                         showBrowser = false;
                         showCredits = false;
+                        showSets = false;
                         if (showProfiles)
                         { // we could have deleted current profile and escaped
                             profile.Save();
                             showProfiles = false;
-                            FixLevelLocks();
                         }
                     }
                 }
@@ -779,13 +902,19 @@ void MainMenu::Logic(ulong frame)
                         browserUsedKeyboard = true;
                     }
 
-                    clamp(browserSelectedLevel, 0, (int)(levels.size() - 1))
+                    if (showSets)
+                    {
+                        clamp(browserSelectedLevel, 0, (int)(sets.size() - 1))
+                    }
+                    else
+                    {
+                        clamp(browserSelectedLevel, 0, (int)(currentLevelSet.levels.size() - 1))
+                    }
 
                     if (browserUsedKeyboard)
                     {
                         browserScrollOffsetDest=(browserSelectedLevel/browserNLevelsPerPage) * browserNLevelsPerPage;
                     }
-
 
                     if (*i == SDLK_RETURN || *i == SDLK_KP_ENTER)
                     {
@@ -832,7 +961,7 @@ void MainMenu::Logic(ulong frame)
         }
 
         // have to strip the key events from browser menu
-        if (!showBrowser && !showProfiles)
+        if (!showBrowser && !showProfiles && !showSets)
         {
             currentMenu->Logic(tempEvents);
         }
@@ -851,14 +980,26 @@ void MainMenu::Logic(ulong frame)
             showBrowser = false;
 
             StopMusic();
+            currentLevelSet = sets[selectedSet];
             GameLoop(surface, ballText, browserSelectedLevel).Run();
             resync = true;
-            FixLevelLocks();
 
             StartMusic();
             GLSetup();
             SDL_ShowCursor(SDL_ENABLE);
             SDL_WM_GrabInput(SDL_GRAB_OFF);
+        }
+
+        if (showSets && browserSelectedLevel >= 0 && click)
+        {
+            showSets = false;
+            showBrowser = true;
+            browserScrollOffset = -5.0;
+            browserScrollOffsetDest = 0;
+            selectedSet = browserSelectedLevel;
+            browserSelectedLevel = -1;
+            currentLevelSet = sets[selectedSet];
+            FillLevelDesc();
         }
     }
 
@@ -868,9 +1009,39 @@ void MainMenu::Logic(ulong frame)
         bp[p].Logic();
     }
 
-    if (showBrowser)
+    if (showBrowser || showSets)
     {
         browserScrollOffset = browserScrollOffset + (browserScrollOffsetDest - browserScrollOffset) / 20.0;
+    }
+}
+
+void MainMenu::FillLevelDesc()
+{
+    if (nleveldesc > 0)
+        delete [] levels;
+
+    nleveldesc = sets[selectedSet].levels.size();
+    levels = new LevelDesc[nleveldesc];
+    if (nleveldesc > 0)
+        levels[0].locked = false;
+
+    for (int f = 0; f < nleveldesc; f++)
+    {
+        levels[f].lev = sets[selectedSet].levels[f];
+        levels[f].tex = LoadTextureFile(sets[selectedSet].levels[f].thumbTexFilename.c_str());
+
+        stringstream setname;
+        setname << sets[selectedSet].filename << ":" << (f + 1) << ":completed";
+
+        if (f < nleveldesc - 1)
+        {
+            levels[f + 1].locked = true;
+
+            if (profile.getb(setname.str(), false))
+            {
+                levels[f+1].locked = false;
+            }
+        }
     }
 }
 

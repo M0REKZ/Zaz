@@ -29,182 +29,182 @@
 
 class MenuItem
 {
-        friend class Menu;
+    friend class Menu;
 
-    public:
-        float x;
-        float y;
-        float width;
-        float height;
-        bool hover;
-        bool show;
+public:
+    float x;
+    float y;
+    float width;
+    float height;
+    bool hover;
+    bool show;
 
-        MenuItem()
-                :hover(false), show(true) {};
-        virtual void Render() = 0;
-        virtual void Click(float x, float y) = 0;
-        virtual void Key(SDLKey k) {};
+    MenuItem()
+            :hover(false), show(true) {};
+    virtual void Render() = 0;
+    virtual void Click(float x, float y) = 0;
+    virtual void Key(SDLKey k) {};
 };
 
 class GenericMenuItem : public MenuItem
 {
-        void (*func)(void *);
-        void *ptr;
-    protected:
-        std::string text;
+    void (*func)(void *);
+    void *ptr;
+protected:
+    std::string text;
 
-    public:
-        GenericMenuItem(const std::string txt, void (*func)(void *) = NULL, void *ptr = NULL)
-                : func(func), ptr(ptr), text(txt) {};
+public:
+    GenericMenuItem(const std::string txt, void (*func)(void *) = NULL, void *ptr = NULL)
+            : func(func), ptr(ptr), text(txt) {};
 
-        virtual void Click(float x, float y)
-        {
-            if (!show)
-                return;
+    virtual void Click(float x, float y)
+    {
+        if (!show)
+            return;
 
-            hover=false;
+        hover=false;
+        if (func != NULL)
+            func(ptr);
+    };
+
+    virtual void Key(SDLKey k)
+    {
+        if (!show)
+            return;
+
+        if (k == SDLK_RETURN || k == SDLK_KP_ENTER)
             if (func != NULL)
                 func(ptr);
-        };
+    }
 
-        virtual void Key(SDLKey k)
-        {
-            if (!show)
-                return;
-
-            if (k == SDLK_RETURN || k == SDLK_KP_ENTER)
-                if (func != NULL)
-                    func(ptr);
-        }
-
-        virtual void Render();
+    virtual void Render();
 };
 
 class BooleanMenuItem : public GenericMenuItem
 {
-        Scenes::Settings *settings;
-        std::string option;
-        bool value;
+    Scenes::Settings *settings;
+    std::string option;
+    bool value;
 
-    public:
-        BooleanMenuItem(const std::string txt, Scenes::Settings *settings, const std::string option)
-                : GenericMenuItem(txt),
-                settings(settings), option(option), value(settings->getb(option, false)) {};
+public:
+    BooleanMenuItem(const std::string txt, Scenes::Settings *settings, const std::string option)
+            : GenericMenuItem(txt),
+            settings(settings), option(option), value(settings->getb(option, false)) {};
 
-        void Click(float x, float y)
-        {
-            value = !value;
-            settings->setb(option, value);
-        };
+    void Click(float x, float y)
+    {
+        value = !value;
+        settings->setb(option, value);
+    };
 
-        void Key(SDLKey k)
-        {
-            if (k == SDLK_RETURN || k == SDLK_KP_ENTER || k == SDLK_SPACE)
-                Click(0, 0);
-        }
+    void Key(SDLKey k)
+    {
+        if (k == SDLK_RETURN || k == SDLK_KP_ENTER || k == SDLK_SPACE)
+            Click(0, 0);
+    }
 
-        void Render();
+    void Render();
 };
 
 class OptionMenuItem : public GenericMenuItem
 {
-        Scenes::Settings *settings;
-        std::string option;
-        std::vector<std::string>values;
-        uint v;
-        int GetVNum();
+    Scenes::Settings *settings;
+    std::string option;
+    std::vector<std::string>values;
+    uint v;
+    int GetVNum();
 
-    public:
-        OptionMenuItem(const std::string txt, 	std::vector<std::string>values, Scenes::Settings *settings, const std::string option)
-                : GenericMenuItem(txt),
-                settings(settings), option(option),
-                values(values), v(GetVNum()) {};
+public:
+    OptionMenuItem(const std::string txt, 	std::vector<std::string>values, Scenes::Settings *settings, const std::string option)
+            : GenericMenuItem(txt),
+            settings(settings), option(option),
+            values(values), v(GetVNum()) {};
 
 
 
-        void Click(float x, float y)
+    void Click(float x, float y)
+    {
+        v++;
+        if (v >= values.size())
+            v = 0;
+
+        settings->set(option, values[v]);
+    };
+
+    void Key(SDLKey k)
+    {
+        if (k == SDLK_RETURN || k == SDLK_KP_ENTER || k == SDLK_RIGHT)
+            Click(0,0);
+
+        if (k == SDLK_LEFT)
         {
-            v++;
-            if (v >= values.size())
-                v = 0;
+            if (v > 0)
+            {
+                v--;
+            }
+            else v = values.size() - 1;
 
             settings->set(option, values[v]);
-        };
-
-        void Key(SDLKey k)
-        {
-            if (k == SDLK_RETURN || k == SDLK_KP_ENTER || k == SDLK_RIGHT)
-                Click(0,0);
-
-            if (k == SDLK_LEFT)
-            {
-                if (v > 0)
-                {
-                    v--;
-                }
-                else v = values.size() - 1;
-
-                settings->set(option, values[v]);
-            }
-
-
         }
 
-        void Render();
+
+    }
+
+    void Render();
 };
 
 class ValueMenuItem : public GenericMenuItem
 {
-        Scenes::Settings *settings;
-        std::string option;
-        int value;
-        int minimum;
-        int maximum;
+    Scenes::Settings *settings;
+    std::string option;
+    int value;
+    int minimum;
+    int maximum;
 
-    public:
-        ValueMenuItem(const std::string txt, int minimum, int maximum, Scenes::Settings *settings, const std::string option)
-                : GenericMenuItem(txt),
-                settings(settings), option(option), value(atoi(settings->get(option, "").c_str())),
-                minimum(minimum), maximum(maximum) {};
+public:
+    ValueMenuItem(const std::string txt, int minimum, int maximum, Scenes::Settings *settings, const std::string option)
+            : GenericMenuItem(txt),
+            settings(settings), option(option), value(atoi(settings->get(option, "").c_str())),
+            minimum(minimum), maximum(maximum) {};
 
-        void Click(float x, float y);
-        void Key(SDLKey k);
+    void Click(float x, float y);
+    void Key(SDLKey k);
 
-        void Render();
+    void Render();
 };
 
 class Menu
 {
-        float x;
-        float y;
-        double lmx, lmy;
-        float width;
-        const static int itemHeight = 5;
-        uint hoverItem;
-        bool posCalculated;
+    float x;
+    float y;
+    double lmx, lmy;
+    float width;
+    const static int itemHeight = 5;
+    uint hoverItem;
+    bool posCalculated;
 
-    public:
-        std::vector<MenuItem *>items;
-        int lastClickedItem;
-        Menu();
-        ~Menu();
-        Menu(float x, float y, float width);
-        void SetDimensions(float x, float y, float width);
-        void Add(MenuItem *item)
-        {
-            items.push_back(item);
-            CalculatePositions();
-        };
+public:
+    std::vector<MenuItem *>items;
+    int lastClickedItem;
+    Menu();
+    ~Menu();
+    Menu(float x, float y, float width);
+    void SetDimensions(float x, float y, float width);
+    void Add(MenuItem *item)
+    {
+        items.push_back(item);
+        CalculatePositions();
+    };
 
-        uint getHoverItem()
-        {
-            return hoverItem;
-        };
-        void setHoverItem(uint i);
-        void Add(const std::string txt);
-        void Render();
-        void Logic(Scenes::FrameEvents events);
-        void CalculatePositions();
+    uint getHoverItem()
+    {
+        return hoverItem;
+    };
+    void setHoverItem(uint i);
+    void Add(const std::string txt);
+    void Render();
+    void Logic(Scenes::FrameEvents events);
+    void CalculatePositions();
 };
 
 #endif //__MENU_H__

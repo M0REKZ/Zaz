@@ -65,7 +65,9 @@ zaz_SOURCES = \
 	tests.cpp \
 	profile.h \
 	directorylister.cpp \
-	profile.cpp
+	profile.cpp \
+	levelset.h \
+	levelset.cpp
 
 zaz_LDFLAGS = 
 

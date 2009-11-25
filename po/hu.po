@@ -1,0 +1,288 @@
+# translation of Zaz to Hungarian
+# Copyright (C) 2009
+# This file is distributed under the same license as the PACKAGE package.
+#
+# kilo aka Gabor Kmetyko <kg.kilo@gmail.com>, 2009.
+msgid ""
+msgstr ""
+"Project-Id-Version: hu\n"
+"Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
+"POT-Creation-Date: 2009-11-01 04:51+0000\n"
+"PO-Revision-Date: 2009-11-23 13:17+0100\n"
+"Last-Translator: kilo aka Gabor Kmetyko <kg.kilo@gmail.com>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Vim\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Language-Team: Hungarian <kg.kilo@gmail.com>\n"
+"X-Poedit-Language: Hungarian\n"
+"X-Poedit-Country: HUNGARY\n"
+
+#: src/game.cpp:640
+msgid "Extra Life !"
+msgstr "Extra élet!"
+
+#: src/game.cpp:713
+#, c-format
+msgid "Time Bonus ! (%d sec * %d = %d)"
+msgstr "Időjóváírás! (%d mp * %d = %d)"
+
+#: src/mainmenu.cpp:34
+msgid "Start game"
+msgstr "Játék indítása"
+
+#: src/mainmenu.cpp:35
+msgid "Options"
+msgstr "Beállítások"
+
+#: src/mainmenu.cpp:36
+msgid "Credits"
+msgstr "Köszönet"
+
+#: src/mainmenu.cpp:37
+msgid "Exit"
+msgstr "Kilépés"
+
+#: src/mainmenu.cpp:38
+#: src/mainmenu.cpp:274
+msgid "Profile:"
+msgstr "Profil:"
+
+#: src/mainmenu.cpp:63
+msgid "Resolution"
+msgstr "Felbontás"
+
+#: src/mainmenu.cpp:64
+msgid "Fullscreen"
+msgstr "Teljes képernyő"
+
+#: src/mainmenu.cpp:65
+msgid "Show FPS"
+msgstr "FPS megjelenítése"
+
+#: src/mainmenu.cpp:66
+msgid "Mouse sensivity"
+msgstr "Egér érzékneység"
+
+#: src/mainmenu.cpp:67
+msgid "Keyb. sensivity"
+msgstr "Bill. érzékenység"
+
+#: src/mainmenu.cpp:68
+msgid "SFX volume"
+msgstr "Effekt hangerő"
+
+#: src/mainmenu.cpp:69
+msgid "Music volume"
+msgstr "Zene hangerő"
+
+#: src/mainmenu.cpp:70
+#: src/gameloop.cpp:71
+msgid "Back to main menu"
+msgstr "Vissza a főmenühöz"
+
+#: src/mainmenu.cpp:74
+#: src/mainmenu.cpp:78
+msgid "Back"
+msgstr "Vissza"
+
+#: src/mainmenu.cpp:92
+msgid "New profile"
+msgstr "Új profil"
+
+#: src/mainmenu.cpp:93
+msgid "Delete"
+msgstr "Töröl"
+
+#: src/mainmenu.cpp:94
+msgid "Use"
+msgstr "Használ"
+
+#: src/mainmenu.cpp:500
+msgid "Hall of Fame"
+msgstr "Dicsőségfal"
+
+#: src/mainmenu.cpp:533
+msgid "code, gfx, snd & design:"
+msgstr "kód, grafika, hang & design:"
+
+#: src/mainmenu.cpp:534
+msgid "Remigiusz Dybka"
+msgstr "Remigiusz Dybka"
+
+#: src/mainmenu.cpp:535
+msgid "[remigiusz.dybka@gmail.com]"
+msgstr "[remigiusz.dybka@gmail.com]"
+
+#: src/mainmenu.cpp:537
+msgid "music:"
+msgstr "zene:"
+
+#: src/mainmenu.cpp:538
+msgid "paniq"
+msgstr "paniq"
+
+#: src/mainmenu.cpp:539
+msgid "[http://www.paniq.org] Released under CC BY-SA License"
+msgstr "[http://www.paniq.org] Kiadva CC BY-SA Licensz alatt"
+
+#: src/mainmenu.cpp:541
+msgid "quality assurance:"
+msgstr "minőségbiztosítás:"
+
+#: src/mainmenu.cpp:542
+msgid "Kinga Dybka"
+msgstr "Kinga Dybka"
+
+#: src/mainmenu.cpp:650
+msgid "locked"
+msgstr "lezárva"
+
+#: src/gameloop.cpp:59
+#: src/gameloop.cpp:65
+#: src/gameloop.cpp:79
+msgid "End game"
+msgstr "Játék befejezése"
+
+#: src/gameloop.cpp:60
+msgid "Continue"
+msgstr "Folytatás"
+
+#: src/gameloop.cpp:64
+msgid "Next level"
+msgstr "Következő szint"
+
+#: src/gameloop.cpp:66
+#: src/gameloop.cpp:73
+#: src/gameloop.cpp:80
+msgid "View replay"
+msgstr "Visszajátszás"
+
+#: src/gameloop.cpp:67
+#: src/gameloop.cpp:74
+#: src/gameloop.cpp:81
+msgid "Export video"
+msgstr "Videó export"
+
+#: src/gameloop.cpp:72
+msgid "Restart game"
+msgstr "Játék újraindítása"
+
+#: src/gameloop.cpp:78
+msgid "Retry level"
+msgstr "Szint újrajátszása"
+
+#: src/gameloop.cpp:85
+msgid "Yes"
+msgstr "Igen"
+
+#: src/gameloop.cpp:86
+msgid "No"
+msgstr "Nem"
+
+#: src/gameloop.cpp:533
+#, c-format
+msgid "Lives left: %d"
+msgstr "Maradék élet: %d"
+
+#: src/gameloop.cpp:536
+#: src/gameloop.cpp:569
+#, c-format
+msgid "Current score: %05d"
+msgstr "Jelenlegi pont: %05d"
+
+#: src/gameloop.cpp:544
+msgid "Sure you want to end game?"
+msgstr "Biztosan befejezed a játékot?"
+
+#: src/gameloop.cpp:553
+msgid "Game paused"
+msgstr "Játék felfüggesztve"
+
+#: src/gameloop.cpp:566
+msgid "Level cleared"
+msgstr "Szint teljesítve"
+
+#: src/gameloop.cpp:580
+msgid "Game Over"
+msgstr "Játék vége"
+
+#: src/gameloop.cpp:586
+#, c-format
+msgid "Score: %05d"
+msgstr "Eredmény: %05d"
+
+#: src/gameloop.cpp:594
+msgid "Congratulations !!! You just pwned"
+msgstr "Gratulálunk!!! Nyertél!"
+
+#: src/gameloop.cpp:619
+msgid "You have a new hi score"
+msgstr "Új rekordot értél el"
+
+#: src/gameloop.cpp:620
+msgid "please enter your name"
+msgstr "add meg a neved"
+
+#: src/scene.cpp:236
+msgid "Exporting video [press ESC to cancel]"
+msgstr "Videó export [félbeszakításhoz ESC]"
+
+#: data/levels.list:1
+msgid "Zatlantiz"
+msgstr "Zatlantiz"
+
+#: data/levels.list:2
+msgid "Zuza"
+msgstr "Zuza"
+
+#: data/levels.list:3
+msgid "Bendlantiz"
+msgstr "Bendlantiz"
+
+#: data/levels.list:4
+msgid "You have been warned"
+msgstr "Figyelmeztettelek"
+
+#: data/levels.list:5
+msgid "Double D"
+msgstr "Dupla D"
+
+#: data/levels.list:6
+msgid "SuperZaz"
+msgstr "SuperZaz"
+
+#: data/levels.list:7
+msgid "Bacteria"
+msgstr "Baktérium"
+
+#: data/levels.list:8
+msgid "Midnight Queen"
+msgstr "Éjkirálynő"
+
+#: data/levels.list:9
+msgid "Joker"
+msgstr "Joker"
+
+#: data/levels.list:10
+msgid "The Three Dragonz"
+msgstr "A három sárkány"
+
+#: data/levels.list:11
+msgid "The Eye"
+msgstr "A Szem"
+
+#: data/levels.list:12
+msgid "Messy Bedroom"
+msgstr "Rendetlen hálószoba"
+
+#~ msgid "Irena Klon & Kamil Krzyspiak"
+#~ msgstr "Irena Klon & Kamil Krzyspiak"
+#~ msgid ""
+#~ "[http://nin.com] Released under Creative Commons Attribution Non-"
+#~ "Commercial Share Alike License"
+#~ msgstr ""
+#~ "[http://nin.com] Publicado bajo la licencia Creative Commons "
+#~ "Reconocimiento-No comercial-Compartir bajo la misma licencia"
+

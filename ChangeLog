@@ -11,6 +11,8 @@ Zaz 0.3.1
  * changed desktop shortcut category to Game (from Game;LogicGame)
  * fixed reinitialisation (won't lock up on exit because of SDL_CloseAudio)
  * added variable ball sizes in lvl
+ * added level sets
+ * added mirroring
 
 Zaz 0.3.0 2009-10-06
  * added unicode support in line-editor (for hiscores name)

@@ -92,7 +92,7 @@ MainMenu::MainMenu(SDL_Surface *surf, uint fps)
 
     profileActionsMenu.Add(new GenericMenuItem(_("New profile"), profileActionsMenuNewHandler, this));
     profileActionsMenu.Add(new GenericMenuItem(_("Delete"), profileActionsMenuDeleteHandler, this));
-    profileActionsMenu.Add(new GenericMenuItem(_("Use"), profileActionsMenuUseHandler, this));
+//    profileActionsMenu.Add(new GenericMenuItem(_("Use"), profileActionsMenuUseHandler, this));
 
     profileActionsMenu.SetDimensions(0, 10, 30);
 
@@ -406,21 +406,19 @@ void startMenuShowProfilesHandler(void *ptr)
     }
 
     for (int f = 0; f < p->profileNames.size() && f < 5; f++)
-        p->profileListMenu.Add(new GenericMenuItem(p->profileNames[f]));
+        p->profileListMenu.Add(new GenericMenuItem(p->profileNames[f], profileActionsMenuUseHandler, ptr));
 
-    p->profileListMenu.SetDimensions(20, 45, 60);
+    p->profileListMenu.SetDimensions(25, 45, 50);
 
     p->profileActionsMenu.items[0]->show = true;
     if (p->profileNames.size() > 4)
         p->profileActionsMenu.items[0]->show = false;
 
     p->profileActionsMenu.items[1]->show = true;
-    p->profileActionsMenu.items[2]->show = true;
 
     if (p->profileNames.empty())
     {
         p->profileActionsMenu.items[1]->show = false;
-        p->profileActionsMenu.items[2]->show = false;
     }
 
     p->showProfiles = true;
@@ -740,14 +738,42 @@ void MainMenu::Render(ulong frame)
             glEnable(GL_TEXTURE_2D);
             glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
             glBindTexture(GL_TEXTURE_2D, levels[f].tex);
+
+            XY tl(0,0);
+            XY tr(1,0);
+            XY bl(0,1);
+            XY br(1,1);
+
+            if (levels[f].lev.mirrorX)
+            {
+                XY t = tl;
+                tl = tr;
+                tr = t;
+
+                t = bl;
+                bl = br;
+                br = t;
+            }
+
+            if (levels[f].lev.mirrorY)
+            {
+                XY t = tl;
+                tl = bl;
+                bl = t;
+
+                t = br;
+                br = tr;
+                tr = t;
+            }
+
             glBegin(GL_QUADS);
-            glTexCoord2d(0, 0);
+            glTexCoord2d(tl.x, tl.y);
             glVertex3d(0, th, 0);
-            glTexCoord2d(0, 1);
+            glTexCoord2d(bl.x, bl.y);
             glVertex3d(0, 0, 0);
-            glTexCoord2d(1, 1);
+            glTexCoord2d(br.x, br.y);
             glVertex3d(tw, 0, 0);
-            glTexCoord2d(1, 0);
+            glTexCoord2d(tr.x, tr.y);
             glVertex3d(tw, th, 0);
             glEnd();
 
@@ -886,6 +912,7 @@ void MainMenu::Logic(ulong frame)
                     }
 
                     delete(newProfileEditor);
+                    return;
                 }
 
                 if (showBrowser)
@@ -950,13 +977,21 @@ void MainMenu::Logic(ulong frame)
 
             if (profileListMenu.items.size())
             {
-                profileActionsMenu.items[1]->x = 5;
+                profileActionsMenu.items[1]->x = 0;
                 profileActionsMenu.items[1]->y = profileListMenu.items[h]->y;
-                profileActionsMenu.items[1]->width = 15;
+                profileActionsMenu.items[1]->width = 25;
 
-                profileActionsMenu.items[2]->x = 80;
+                profileActionsMenu.items[1]->show = true;
+                string ph = profileNames[profileListMenu.getHoverItem()];
+                if (ph == profile.getName())
+                {
+                    profileActionsMenu.items[1]->show = false;
+                }
+
+
+                /*profileActionsMenu.items[2]->x = 70;
                 profileActionsMenu.items[2]->y = profileListMenu.items[h]->y;
-                profileActionsMenu.items[2]->width = 15;
+                profileActionsMenu.items[2]->width = 30;*/
             }
         }
 

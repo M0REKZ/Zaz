@@ -782,12 +782,13 @@ void BallPath::Render(bool render_balls, bool render_sprites, bool render_under,
                 glLoadIdentity();
                 glTranslated(ballPath[pos].x, ballPath[pos].y, 2);
                 glBindTexture(GL_TEXTURE_2D, tex[balls[i].col]);
-                glScaled(bs, bs, bs);
-
                 if (ballPath[pos].under || ballPath[pos].hidden)
                     glTranslated(0.0, 0.0, -1);
 
+                glScaled(bs, bs, bs);
+
                 glRotated(ballPath[pos].r, 0, 0, 1.0);
+
                 glBegin(GL_QUADS);
                 glTexCoord2d(tx, ty);
                 glVertex3d(-0.5, 0.5, 0);

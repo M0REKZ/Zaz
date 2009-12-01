@@ -109,7 +109,27 @@ Game::Game(SDL_Surface *surf, Level &level, GLuint *textures, uint randomSeed, u
     ballPaths = new BallPath*[nPaths + 1];
     for (int b = 0; b < nPaths; ++b)
     {
-        ballPaths[b] = new BallPath(level.paths[b + 1], ballText, &mix, false, level.ballSizes[b]);
+        Bezier nb = level.paths[b + 1];
+
+        if (level.mirrorX)
+        {
+            for (uint p = 0; p < nb.points.size(); p++)
+            {
+                nb.points[p].x = 50.0 + (50.0 - nb.points[p].x);
+                nb.points[p].cx = 50.0 + (50.0 - nb.points[p].cx);
+            }
+        }
+
+        if (level.mirrorY)
+        {
+            for (uint p = 0; p < nb.points.size(); p++)
+            {
+                nb.points[p].y = 50.0 + (50.0 - nb.points[p].y);
+                nb.points[p].cy = 50.0 + (50.0 - nb.points[p].cy);
+            }
+        }
+
+        ballPaths[b] = new BallPath(nb, ballText, &mix, false, level.ballSizes[b]);
         ballPaths[b]->state.ballsToDraw = level.ballsToDraw[b];
         ballPaths[b]->state.colors = level.colors;
         ballPaths[b]->state.feedRate = level.startFeedRates[b];
@@ -121,7 +141,39 @@ Game::Game(SDL_Surface *surf, Level &level, GLuint *textures, uint randomSeed, u
     ballPaths[nPaths] = 0;
 
     // create the player
-    pl = new Player(level.paths[0], ballPaths, level.loop, level.invert, fromEditor, level.kidsMode || alwaysAccuracy);
+    Bezier nb = level.paths[0];
+
+    if (level.mirrorX)
+    {
+        for (uint p = 0; p < nb.points.size(); p++)
+        {
+            nb.points[p].x = 50.0 + (50.0 - nb.points[p].x);
+            nb.points[p].cx = 50.0 + (50.0 - nb.points[p].cx);
+        }
+    }
+
+    if (level.mirrorY)
+    {
+        for (uint p = 0; p < nb.points.size(); p++)
+        {
+            nb.points[p].y = 50.0 + (50.0 - nb.points[p].y);
+            nb.points[p].cy = 50.0 + (50.0 - nb.points[p].cy);
+        }
+    }
+
+    bool inv = level.invert;
+
+    if (level.mirrorX && !level.mirrorY)
+    {
+        inv = !inv;
+    }
+
+    if (level.mirrorY && !level.mirrorX)
+    {
+        inv = !inv;
+    }
+
+    pl = new Player(nb, ballPaths, level.loop, inv, fromEditor, level.kidsMode || alwaysAccuracy);
     dying = false;
 
     sfxVol = atoi(settings.get("sfxVolume", "50").c_str());
@@ -512,18 +564,45 @@ void Game::Render(ulong frame)
     glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
 
     // render level background
+    XY tl(0,0);
+    XY tr(1,0);
+    XY bl(0,1);
+    XY br(1,1);
+
+    if (level.mirrorX)
+    {
+        XY t = tl;
+        tl = tr;
+        tr = t;
+
+        t = bl;
+        bl = br;
+        br = t;
+    }
+
+    if (level.mirrorY)
+    {
+        XY t = tl;
+        tl = bl;
+        bl = t;
+
+        t = br;
+        br = tr;
+        tr = t;
+    }
+
     glPushMatrix();
     glTranslatef(0.0, 0.0, -5);
     glEnable(GL_TEXTURE_2D);
     glBindTexture(GL_TEXTURE_2D, level.backgroundTex);
     glBegin(GL_QUADS);
-    glTexCoord2d(0, 0);
+    glTexCoord2d(tl.x, tl.y);
     glVertex3d(vleft, 100, 0);
-    glTexCoord2d(0, 1);
+    glTexCoord2d(bl.x, bl.y);
     glVertex3d(vleft, 0, 0);
-    glTexCoord2d(1, 1);
+    glTexCoord2d(br.x, br.y);
     glVertex3d(vleft + vwidth, 0, 0);
-    glTexCoord2d(1, 0);
+    glTexCoord2d(tr.x, tr.y);
     glVertex3d(vleft + vwidth, 100, 0);
 
     glEnd();
@@ -546,15 +625,15 @@ void Game::Render(ulong frame)
         glBindTexture(GL_TEXTURE_2D, level.overlayTex);
         glColor4f(1.0, 1.0, 1.0, 1.0);
         glBegin(GL_QUADS);
-        glTexCoord2d(0, 0);
-        glVertex3d(vleft, 100, 0);
-        glTexCoord2d(0, 1);
-        glVertex3d(vleft, 0, 0);
-        glTexCoord2d(1, 1);
-        glVertex3d(vleft + vwidth, 0, 0);
-        glTexCoord2d(1, 0);
-        glVertex3d(vleft + vwidth, 100, 0);
 
+        glTexCoord2d(tl.x, tl.y);
+        glVertex3d(vleft, 100, 0);
+        glTexCoord2d(bl.x, bl.y);
+        glVertex3d(vleft, 0, 0);
+        glTexCoord2d(br.x, br.y);
+        glVertex3d(vleft + vwidth, 0, 0);
+        glTexCoord2d(tr.x, tr.y);
+        glVertex3d(vleft + vwidth, 100, 0);
         glEnd();
         glDisable(GL_TEXTURE_2D);
         glPopMatrix();

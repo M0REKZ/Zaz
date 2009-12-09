@@ -9,10 +9,15 @@ Zaz 0.3.1
  * 64x64 textures for balls
  * added player profiles
  * changed desktop shortcut category to Game (from Game;LogicGame)
- * fixed reinitialisation (won't lock up on exit because of SDL_CloseAudio)
+ * fixed reinitialisation
+ * added user levels (.zaz/data) - files here will override installed files
  * added variable ball sizes in lvl
  * added level sets
  * added mirroring
+ * fixed default keyboard sensivity
+ * fixed unneeded scrolling in level/set browser
+ * added music selection from level sets (5th file, if present)
+ * added -d option to override data dir completely (will ignore user files too)
 
 Zaz 0.3.0 2009-10-06
  * added unicode support in line-editor (for hiscores name)

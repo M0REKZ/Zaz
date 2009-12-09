@@ -63,6 +63,7 @@ public:
     static string getDefaultFileName(void);
     static string getHighscoreFileName(void);
     bool installed;
+    char *forcedDir; // holds directory specified by -d option
 
 private:
     void Load();

@@ -24,7 +24,6 @@
 
 #define ENVUSERNAME "USER"
 
-
 using namespace std;
 
 class Profile

@@ -94,8 +94,11 @@ LevelSet::LevelSet(string philename)
         Strip(l);
         vector<string> filelist = Split(l, ",");
 
-        if (filelist.size() != 4)
-            ERR("Format error in " + phname + " : filelist must have 4 entries");
+        if (filelist.size() < 4)
+            ERR("Format error in " + phname + " : filelist must have at least 4 entries");
+
+        if (filelist.size() > 5)
+            ERR("Format error in " + phname + " : filelist must have no more than 5 entries");
 
         // attributes
         getline(in, l);
@@ -114,6 +117,14 @@ LevelSet::LevelSet(string philename)
             lev.overlayTexFilename = settings.getFilename(filelist[2]);
 
         lev.thumbTexFilename = settings.getFilename(filelist[3]);
+
+        // is music defined ?
+        if (filelist.size() == 5)
+        {
+            Strip(filelist[4]);
+            if (!filelist[4].empty())
+                lev.musicFilename = filelist[4];
+        }
 
         double value;
         int npaths = lev.paths.size() - 1;

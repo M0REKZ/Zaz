@@ -82,7 +82,14 @@ Game::Game(SDL_Surface *surf, Level &level, GLuint *textures, uint randomSeed, u
     {
         try
         {
-            music = (Sample *)new Scenes::StreamingOggSample(getRandomMusic());
+            try
+            {
+                music = (Sample *)new Scenes::StreamingOggSample(level.musicFilename);
+            }
+            catch (Error e)
+            {
+                music = (Sample *)new Scenes::StreamingOggSample(getRandomMusic());
+            }
         }
         catch (Error e)
         {
@@ -801,7 +808,7 @@ void Game::Render(ulong frame)
         glColor4d(1.0, 0.0, 0.0, 1.0);
 
         glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
-        font3->Render(buff);
+        font->Render(buff);
         glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
 
         glPopMatrix();

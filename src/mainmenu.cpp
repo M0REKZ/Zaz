@@ -306,7 +306,6 @@ void profileActionsMenuUseHandler(void *ptr)
 void browserMenuLeftHandler(void *ptr)
 {
     MainMenu *p = (MainMenu *)ptr;
-    p->browserScrollOffsetDest+=p->browserNLevelsPerPage;
     int sz;
 
     if (p->showBrowser)
@@ -317,6 +316,11 @@ void browserMenuLeftHandler(void *ptr)
     {
         sz = p->sets.size();
     }
+
+    if (p->browserScrollOffsetDest >= sz - p->browserNLevelsPerPage)
+        return;
+
+    p->browserScrollOffsetDest+=p->browserNLevelsPerPage;
 
     if (p->browserScrollOffsetDest > (int)(sz - p->browserNLevelsPerPage))
         p->browserScrollOffsetDest = sz - p->browserNLevelsPerPage;
@@ -873,15 +877,27 @@ void MainMenu::Logic(ulong frame)
                     }
                     else
                     {
-                        currentMenu = &startMenu;
-                        renderHiscores = true;
-                        showBrowser = false;
-                        showCredits = false;
-                        showSets = false;
-                        if (showProfiles)
-                        { // we could have deleted current profile and escaped
-                            profile.Save();
-                            showProfiles = false;
+                        if (showBrowser)
+                        {
+                            showBrowser = false;
+                            showSets = true;
+                            browserScrollOffset = -5.0;
+                            browserScrollOffsetDest = 0;
+                            browserSelectedLevel = -1;
+                            return;
+                        }
+                        else
+                        {
+                            currentMenu = &startMenu;
+                            renderHiscores = true;
+                            showBrowser = false;
+                            showCredits = false;
+                            showSets = false;
+                            if (showProfiles)
+                            { // we could have deleted current profile and escaped
+                                profile.Save();
+                                showProfiles = false;
+                            }
                         }
                     }
                 }
@@ -915,7 +931,7 @@ void MainMenu::Logic(ulong frame)
                     return;
                 }
 
-                if (showBrowser)
+                if (showBrowser || showSets)
                 {
                     if (*i == SDLK_LEFT)
                     {

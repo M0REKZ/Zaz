@@ -2,11 +2,6 @@
 <gtodo>
   <category title="Personal" place="0">
     <item>
-      <attribute id="1252136786" priority="2" done="0" start_date="733655" enddate="99999999" notify="0" endtime="-60" last_edited="1252136786"/>
-      <summary>local path for levels</summary>
-      <comment/>
-    </item>
-    <item>
       <attribute id="1252137054" priority="1" done="0" start_date="733655" enddate="99999999" notify="0" endtime="-60" last_edited="1253226130"/>
       <summary>tutorial on level creation</summary>
       <comment/>
@@ -37,16 +32,6 @@
       <comment/>
     </item>
     <item>
-      <attribute id="1256071106" priority="4" done="0" start_date="733700" enddate="99999999" notify="0" endtime="-60" last_edited="1256071106"/>
-      <summary>profiles</summary>
-      <comment/>
-    </item>
-    <item>
-      <attribute id="1256269901" priority="4" done="0" start_date="733703" enddate="99999999" notify="0" endtime="-60" last_edited="1256269901"/>
-      <summary>level sets</summary>
-      <comment/>
-    </item>
-    <item>
       <attribute id="1256429592" priority="2" done="0" start_date="733705" enddate="99999999" notify="0" endtime="-60" last_edited="1256429592"/>
       <summary>detect and work around lost focus</summary>
       <comment/>
@@ -67,16 +52,6 @@
       <comment/>
     </item>
     <item>
-      <attribute id="1256588395" priority="2" done="0" start_date="733706" enddate="99999999" notify="0" endtime="-60" last_edited="1256588395"/>
-      <summary>-d option to override data dir completely</summary>
-      <comment>nice for christmas editions and shit</comment>
-    </item>
-    <item>
-      <attribute id="1256588416" priority="2" done="0" start_date="733706" enddate="99999999" notify="0" endtime="-60" last_edited="1256588416"/>
-      <summary>choose music in level files</summary>
-      <comment/>
-    </item>
-    <item>
       <attribute id="1256588465" priority="2" done="0" start_date="733706" enddate="99999999" notify="0" endtime="-60" last_edited="1256588465"/>
       <summary>customizable menu colours / background</summary>
       <comment/>
@@ -85,11 +60,6 @@
       <attribute id="1255026017" priority="4" done="0" start_date="733688" enddate="99999999" notify="0" endtime="-60" last_edited="1256991407"/>
       <summary>enter after highscore bug (menu run-through)</summary>
       <comment>won't happen with profiles</comment>
-    </item>
-    <item>
-      <attribute id="1257023387" priority="4" done="0" start_date="733711" enddate="99999999" notify="0" endtime="-60" last_edited="1257023387"/>
-      <summary>mirroring</summary>
-      <comment/>
     </item>
     <item>
       <attribute id="1256156776" priority="4" done="1" start_date="733701" completed_date="733711" notify="0" last_edited="1257031466"/>
@@ -102,23 +72,58 @@
       <comment/>
     </item>
     <item>
-      <attribute id="1257185848" priority="2" done="0" start_date="733713" enddate="99999999" notify="0" endtime="-60" last_edited="1257185848"/>
-      <summary>test audio shutdown</summary>
-      <comment/>
-    </item>
-    <item>
       <attribute id="1256588119" priority="4" done="1" start_date="733706" completed_date="733717" notify="0" last_edited="1257550621"/>
       <summary>variable ball sizes for levels</summary>
       <comment/>
     </item>
     <item>
-      <attribute id="1258492000" priority="1" done="0" start_date="733728" enddate="99999999" notify="0" endtime="-60" last_edited="1258492000"/>
+      <attribute id="1252136786" priority="2" done="1" start_date="733655" completed_date="733750" notify="0" last_edited="1260395970"/>
+      <summary>local path for levels</summary>
+      <comment/>
+    </item>
+    <item>
+      <attribute id="1256071106" priority="4" done="1" start_date="733700" completed_date="733750" notify="0" last_edited="1260395979"/>
+      <summary>profiles</summary>
+      <comment/>
+    </item>
+    <item>
+      <attribute id="1256269901" priority="4" done="1" start_date="733703" completed_date="733750" notify="0" last_edited="1260395981"/>
+      <summary>level sets</summary>
+      <comment/>
+    </item>
+    <item>
+      <attribute id="1257023387" priority="4" done="1" start_date="733711" completed_date="733750" notify="0" last_edited="1260395985"/>
+      <summary>mirroring</summary>
+      <comment/>
+    </item>
+    <item>
+      <attribute id="1258492000" priority="1" done="1" start_date="733728" completed_date="733750" notify="0" last_edited="1260396478"/>
       <summary>if no default profile found - come up with something</summary>
       <comment/>
     </item>
     <item>
-      <attribute id="1259185747" priority="1" done="0" start_date="733736" enddate="99999999" notify="0" endtime="-60" last_edited="1259185747"/>
-      <summary>proper bonus percentage</summary>
+      <attribute id="1256588416" priority="2" done="1" start_date="733706" completed_date="733750" notify="0" last_edited="1260398166"/>
+      <summary>choose music in level files</summary>
+      <comment/>
+    </item>
+    <item>
+      <attribute id="1260398313" priority="1" done="0" start_date="733750" enddate="99999999" notify="0" endtime="-60" last_edited="1260398313"/>
+      <summary>save highscores using profiles</summary>
+      <comment/>
+    </item>
+    <item>
+      <attribute id="1256588395" priority="2" done="1" start_date="733706" completed_date="733750" notify="0" last_edited="1260399296"/>
+      <summary>-d option to override data dir completely</summary>
+      <comment>nice for christmas editions and shit</comment>
+    </item>
+    <item>
+      <attribute id="1260399705" priority="1" done="0" start_date="733750" enddate="99999999" notify="0" endtime="-60" last_edited="1260399705"/>
+      <summary>credits scroller</summary>
+      <comment/>
+    </item>
+    <item>
+      <attribute id="1260399725" priority="1" done="0" start_date="733750" enddate="99999999" notify="0" endtime="-60" last_edited="1260399725"/>
+      <summary>highscores for both modes + best times</summary>
       <comment></comment>
     </item>
   </category>

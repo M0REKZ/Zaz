@@ -23,7 +23,6 @@
 #include <iostream>
 #include <fstream>
 
-
 Profile profile;
 
 Profile::Profile(string _name)
@@ -141,6 +140,16 @@ void Profile::setb(const string name, bool value)
 
 string Profile::getDefaultProfileName()
 {
-    string n = getenv(ENVUSERNAME);
+    char *r = getenv(ENVUSERNAME);
+    string n;
+    if (r)
+    {
+        n = r;
+    }
+    else
+    {
+        n = _("Anonymous");
+    }
+
     return n;
 }

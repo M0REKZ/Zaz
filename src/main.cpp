@@ -80,6 +80,11 @@ int main (int argc, char *argv[])
 
         if (strcmp(argv[1], "-t") == 0)
             tests = true;
+
+        if ((strcmp(argv[1], "-d") == 0) && (argc == 3))
+        {
+            settings.forcedDir = argv[2];
+        }
     }
 
     try
@@ -95,6 +100,7 @@ int main (int argc, char *argv[])
 
         // load default settings for things we might not ask too quickly about
         settings.get("mouseSensivity", "5");
+        settings.get("keyboardSensivity", "5");
         settings.get("musicVolume", "80");
         settings.get("sfxVolume", "80");
 

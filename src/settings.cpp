@@ -74,6 +74,8 @@ string Settings::getHighscoreFileName(void)
 Settings::Settings(string fileName)
         : fileNameInUse(fileName)
 {
+    forcedDir = NULL;
+
     if (!fileName.empty())
         fileNameInUse = fileName;
 
@@ -204,6 +206,9 @@ const string Settings::getLocalDataDir()
 
 const string Settings::getDataDir()
 {
+    if (forcedDir)
+        return forcedDir;
+
 #ifndef WIN32
     if (installed)
     {
@@ -221,6 +226,11 @@ const string Settings::getDataDir()
 string Settings::getFilename(const string phname)
 {
     string dphn = getDataDir() + SEPARATOR + phname;
+    if (forcedDir)
+    {
+        return dphn;
+    }
+
     string lphn = getLocalDataDir() + SEPARATOR + phname;
 
     FILE *inph = fopen(lphn.c_str(), "rb");

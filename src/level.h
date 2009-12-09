@@ -36,6 +36,7 @@ struct Level
     string backgroundTexFilename;
     string overlayTexFilename;
     string thumbTexFilename;
+    string musicFilename;
     bool invert;
     vector<double>startFeedRates;
     vector<double>endFeedRates;

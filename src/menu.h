@@ -111,8 +111,8 @@ class OptionMenuItem : public GenericMenuItem
     Scenes::Settings *settings;
     std::string option;
     std::vector<std::string>values;
-    uint v;
     int GetVNum();
+    uint v;
 
 public:
     OptionMenuItem(const std::string txt, 	std::vector<std::string>values, Scenes::Settings *settings, const std::string option)
@@ -120,7 +120,10 @@ public:
             settings(settings), option(option),
             values(values), v(GetVNum()) {};
 
-
+    int getV()
+    {
+        return v;
+    }
 
     void Click(float x, float y)
     {
@@ -128,7 +131,8 @@ public:
         if (v >= values.size())
             v = 0;
 
-        settings->set(option, values[v]);
+        if (settings)
+            settings->set(option, values[v]);
     };
 
     void Key(SDLKey k)
@@ -144,7 +148,8 @@ public:
             }
             else v = values.size() - 1;
 
-            settings->set(option, values[v]);
+            if (settings)
+                settings->set(option, values[v]);
         }
 
 

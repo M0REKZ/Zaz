@@ -65,6 +65,7 @@ class GameLoop : public Scenes::Scene
     bool showSureQuitMenu;
     bool pwned;
     bool hiScore;
+    bool survival;
     Game *game;
     Level level;
 
@@ -87,11 +88,12 @@ class GameLoop : public Scenes::Scene
 
     int livesLeft;
     int livesLeftInReplay;
+    int startLevel;
 
     void CenterMsg(string msg, double y, FTFont *font);
 
 public:
-    GameLoop(SDL_Surface *surf, GLuint *gameTextures, uint startLevel, uint fps = Scenes::DEFAULT_FPS);
+    GameLoop(SDL_Surface *surf, GLuint *gameTextures, uint startLevel, uint fps = Scenes::DEFAULT_FPS, bool survivalMode = false);
     ~GameLoop();
     void GenScreenShotTexture();
     void GLSetup();

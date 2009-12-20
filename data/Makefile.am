@@ -34,6 +34,8 @@ shared_DATA = \
 	extraball.ogg\
 	extralife.ogg\
 	timebonus.wav\
+	newcolor.ogg\
+	failedlevel.ogg\
 	menu.lvl\
 	levels.list\
 	level1.lvl\

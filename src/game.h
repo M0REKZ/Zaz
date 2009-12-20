@@ -54,6 +54,8 @@ class Game : public Scene
     static const uint pointsForNewLife = 20000;
     static const uint extraLifeDisplayTimeout=250;
     static const uint timeBonusScorePerSecond = 50;
+    static const uint survivalColorsStart = 4;
+    static const uint survivalNewColorTimeout = 180;
 
     SDL_Surface *surface;
     void CleanupSounds();
@@ -97,10 +99,12 @@ class Game : public Scene
     bool timeBonus;
     int timeBonusSecondsAdded;
     bool renderingForThumb;
+    bool survival;
+    bool dyingSound;
 
 public:
     Game(SDL_Surface *surf,  Level &level, GLuint *textures, uint randomSeed, uint lives, int score = 0,
-         bool fromEditor = false, bool alwaysAccuracy = false);
+         bool fromEditor = false, bool alwaysAccuracy = false, bool survivalMode = false);
     ~Game();
     static const string getRandomMusic();
     void Render(ulong frame);

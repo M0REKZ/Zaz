@@ -108,10 +108,12 @@ struct PathState
     bool ballOut;
     int score;
     double feedRate;
+    double startFeedRate;
     int ballsToDraw;
     int ballsFromStart;
     int extraBall;
     int colors;
+    int lastColors;
     int comboCnt;
     bool accuracyShotTriggered;
     bool bonusPause;
@@ -126,11 +128,12 @@ struct PathState
     bool kidsMode;
     int bonusFrequency;
     bool speedUp;
+    bool survival;
 
     PathState() : ballOut(false), score(0), feedRate(1), ballsToDraw(-1), extraBall(-1),
-            colors(NBALLCOLORS), comboCnt(0), accuracyShotTriggered(false), bonusPause(false), bonusSlow(false),
+            colors(NBALLCOLORS), lastColors(NBALLCOLORS), comboCnt(0), accuracyShotTriggered(false), bonusPause(false), bonusSlow(false),
             bonusReverseBallsLeft(0), hadBonusBomb(false), hadBonusReverse(false), kidsMode(false), bonusFrequency(-1),
-            speedUp(false) {};
+            speedUp(false), survival(false) {};
 };
 
 struct Ball;

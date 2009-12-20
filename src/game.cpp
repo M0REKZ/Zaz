@@ -35,16 +35,18 @@ Sample *sfx_bonus;
 Sample *sfx_extraball;
 Sample *sfx_extralife;
 Sample *sfx_timebonus;
+Sample *sfx_newcolor;
+Sample *sfx_failedlevel;
 
 Mixer *mix;
 int sfxVol;
 int musicVol;
 
-Game::Game(SDL_Surface *surf, Level &level, GLuint *textures, uint randomSeed, uint lives, int score, bool fromEditor, bool alwaysAccuracy)
+Game::Game(SDL_Surface *surf, Level &level, GLuint *textures, uint randomSeed, uint lives, int score, bool fromEditor, bool alwaysAccuracy, bool survivalMode)
         : Scene(surf), surface(surf),
         dying(false), randomSeed(randomSeed), randomSeedSet(false), finishCountdown(false), level(level),
         editor(fromEditor), ownTextures(false), lives(lives), displayExtraLife(false), extraLifeLastScore(0),
-        stopTimer(false), timeBonus(false), timeBonusSecondsAdded(0), renderingForThumb(false), score(score), gameOver(false), escaped(false)
+        stopTimer(false), timeBonus(false), timeBonusSecondsAdded(0), renderingForThumb(false), survival(survivalMode), dyingSound(false), score(score), gameOver(false), escaped(false)
 {
     if (textures == NULL)
     {
@@ -109,6 +111,8 @@ Game::Game(SDL_Surface *surf, Level &level, GLuint *textures, uint randomSeed, u
     sfx_extraball = (Sample *)new Scenes::OggSample("extraball.ogg");
     sfx_extralife = (Sample *)new Scenes::OggSample("extralife.ogg");
     sfx_timebonus = (Sample *)new Scenes::WaveSample("timebonus.wav");
+    sfx_newcolor = (Sample *)new Scenes::OggSample("newcolor.ogg");
+    sfx_failedlevel = (Sample *)new Scenes::OggSample("failedlevel.ogg");
 
     // create paths
     nPaths = level.paths.size() - 1;
@@ -139,10 +143,19 @@ Game::Game(SDL_Surface *surf, Level &level, GLuint *textures, uint randomSeed, u
         ballPaths[b] = new BallPath(nb, ballText, &mix, false, level.ballSizes[b]);
         ballPaths[b]->state.ballsToDraw = level.ballsToDraw[b];
         ballPaths[b]->state.colors = level.colors;
+        ballPaths[b]->state.lastColors = level.colors;
         ballPaths[b]->state.feedRate = level.startFeedRates[b];
+        ballPaths[b]->state.startFeedRate = level.startFeedRates[b];
         ballPaths[b]->state.ballsFromStart = level.ballsFromStart[b];
         ballPaths[b]->state.kidsMode = level.kidsMode;
         ballPaths[b]->state.bonusFrequency = level.bonusFrequency;
+
+        if (survival)
+        {
+            ballPaths[b]->state.colors = survivalColorsStart;
+            ballPaths[b]->state.lastColors = survivalColorsStart;
+            ballPaths[b]->state.survival = survival;
+        }
     }
 
     ballPaths[nPaths] = 0;
@@ -368,23 +381,47 @@ void Game::Logic(ulong frame)
     }
 
     // adjust the feedrate
-    for (int p = 0; p < nPaths; ++p)
+    if (!survival)
     {
-        if (ballPaths[p]->state.ballsToDraw != -1)
+        for (int p = 0; p < nPaths; ++p)
         {
-            double fs = level.startFeedRates[p];
-            double fe = level.endFeedRates[p];
+            if (ballPaths[p]->state.ballsToDraw != -1)
+            {
+                double fs = level.startFeedRates[p];
+                double fe = level.endFeedRates[p];
 
-            double bd = ballPaths[p]->state.ballsToDraw - ballPaths[p]->state.ballsFromStart;
-            double b2d = level.ballsToDraw[p] - level.ballsFromStart[p];
+                double bd = ballPaths[p]->state.ballsToDraw - ballPaths[p]->state.ballsFromStart;
+                double b2d = level.ballsToDraw[p] - level.ballsFromStart[p];
 
-            if (bd < 0)
-                bd = 0.0;
+                if (bd < 0)
+                    bd = 0.0;
 
-            bd = b2d - bd;
+                bd = b2d - bd;
 
-            ballPaths[p]->state.feedRate = fs + (bd / b2d) * (fe - fs);
+                ballPaths[p]->state.feedRate = fs + (bd / b2d) * (fe - fs);
+            }
         }
+    }
+    else
+    {
+        for (int b = 0; b < nPaths; ++b)
+        {
+            ballPaths[b]->state.ballsToDraw = 1;
+            ballPaths[b]->state.colors = survivalColorsStart + (levelSeconds / survivalNewColorTimeout);
+            if (ballPaths[b]->state.colors >= NBALLCOLORS)
+                ballPaths[b]->state.colors = NBALLCOLORS;
+
+            ballPaths[b]->state.feedRate = ballPaths[b]->state.startFeedRate + (ballPaths[b]->state.colors - survivalColorsStart);
+
+            ballPaths[b]->state.feedRate = ballPaths[b]->state.feedRate + ((double(levelSeconds) - ((ballPaths[b]->state.colors - survivalColorsStart) * survivalNewColorTimeout * 1.4)) / double(survivalNewColorTimeout) * 1.5);
+        }
+    }
+
+    // fix new color sfx
+    if (ballPaths[0]->state.lastColors != ballPaths[0]->state.colors)
+    {
+        mixer->EnqueueSample (sfx_newcolor, sfxVol, 0, false);
+        ballPaths[0]->state.lastColors = ballPaths[0]->state.colors;
     }
 
     // load the score
@@ -401,16 +438,17 @@ void Game::Logic(ulong frame)
         score = 0;
 
     // fix extra life
-    if ((score > extraLifeLastScore) && ((score - extraLifeLastScore) > (int)pointsForNewLife))
-    {
-        extraLifeLastScore = (score/pointsForNewLife) * pointsForNewLife;
-        lives++;
+    if (!survival)
+        if ((score > extraLifeLastScore) && ((score - extraLifeLastScore) > (int)pointsForNewLife))
+        {
+            extraLifeLastScore = (score/pointsForNewLife) * pointsForNewLife;
+            lives++;
 
-        extraLifeDisplayTime = extraLifeDisplayTimeout;
-        displayExtraLife = true;
+            extraLifeDisplayTime = extraLifeDisplayTimeout;
+            displayExtraLife = true;
 
-        mixer->EnqueueSample (sfx_extralife, sfxVol, 0, false);
-    }
+            mixer->EnqueueSample (sfx_extralife, sfxVol, 0, false);
+        }
 
     if (displayExtraLife)
     {
@@ -488,6 +526,12 @@ void Game::Logic(ulong frame)
             ballPaths[p]->state.feedRate = 50;
             ballPaths[p]->state.bonusPause = false;
             ballPaths[p]->state.bonusSlow = false;
+        }
+
+        if (!dyingSound)
+        {
+            mixer->EnqueueSample (sfx_failedlevel, sfxVol, 0, false);
+            dyingSound = true;
         }
     }
 
@@ -695,7 +739,7 @@ void Game::Render(ulong frame)
     }
 
     // render lives
-    if (!editor && !renderingForThumb)
+    if (!survival && !editor && !renderingForThumb)
         for (uint l = 0; l < lives; l++)
         {
             glPushMatrix();
@@ -778,7 +822,15 @@ void Game::Render(ulong frame)
 
     // time
     char tbuff[256];
-    sprintf(tbuff, "%02d:%02d / %02d:%02d ", levelSeconds/60, levelSeconds%60, level.time/60, level.time%60);
+    if (!survival)
+    {
+        sprintf(tbuff, "%02d:%02d / %02d:%02d ", levelSeconds/60, levelSeconds%60, level.time/60, level.time%60);
+    }
+    else
+    {
+        sprintf(tbuff, "%02d:%02d", levelSeconds/60, levelSeconds%60);
+    }
+
     glLoadIdentity( );
     glPushMatrix();
 
@@ -799,7 +851,7 @@ void Game::Render(ulong frame)
                 timeBonusScorePerSecond * timeBonusSecondsAdded);
 
         glLoadIdentity( );
-        FTBBox b = font3->BBox(buff);
+        FTBBox b = font->BBox(buff);
         double tw = b.Upper().X() / 5;
 
         glTranslated((100 - tw) / 2, 50, 50);
@@ -876,6 +928,9 @@ void Game::CleanupSounds()
     mixer->DisposeSample(sfx_extraball);
     mixer->DisposeSample(sfx_extralife);
     mixer->DisposeSample(sfx_timebonus);
+    mixer->DisposeSample(sfx_newcolor);
+    mixer->DisposeSample(sfx_failedlevel);
+
 
     if (!editor)
         if (music)

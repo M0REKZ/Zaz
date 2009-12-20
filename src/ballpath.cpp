@@ -66,6 +66,9 @@ Bonus BallPath::DrawBonus()
     {
         if (b == BONUS_BOMB)
         {
+            if (state.survival)
+                return BONUS_NONE;
+
             if (!state.hadBonusBomb || state.kidsMode)
             {
                 state.hadBonusBomb = true;
@@ -77,6 +80,9 @@ Bonus BallPath::DrawBonus()
 
         if (b == BONUS_REVERSE)
         {
+            if (state.survival)
+                return BONUS_NONE;
+
             if (!state.hadBonusReverse || state.kidsMode)
             {
                 state.hadBonusReverse = true;

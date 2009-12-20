@@ -75,20 +75,29 @@ MainMenu::MainMenu(SDL_Surface *surf, uint fps)
     creditsMenu.Add(new GenericMenuItem(_("Back"), optionsMenuBackHandler, this));
     creditsMenu.SetDimensions(30, 10, 40);
 
+    std::vector<std::string>game_types;
+
+    game_types.push_back(_("Adventure"));
+    game_types.push_back(_("Survival"));
 
     browserMenu.Add(new GenericMenuItem(_("Back"), optionsMenuBackHandler, this));
     browserMenu.Add(new GenericMenuItem("<<", browserMenuRightHandler, this));
     browserMenu.Add(new GenericMenuItem(">>", browserMenuLeftHandler, this));
-    browserMenu.SetDimensions(30, 10, 40);
+    browserMenu.Add(new OptionMenuItem(_("Game type:"), game_types, NULL, "game_type"));
+
+    browserMenu.SetDimensions(30, 6, 40);
 
     browserMenu.items[1]->x = 10;
     browserMenu.items[1]->width = 10;
-    browserMenu.items[1]->y = 15;
+    browserMenu.items[1]->y = 11;
 
     browserMenu.items[2]->x = 80;
     browserMenu.items[2]->width = 10;
-    browserMenu.items[2]->y = 15;
+    browserMenu.items[2]->y = 11;
 
+    browserMenu.items[3]->x = 25;
+    browserMenu.items[3]->width = 50;
+    browserMenu.items[3]->y = 45;
 
     profileActionsMenu.Add(new GenericMenuItem(_("New profile"), profileActionsMenuNewHandler, this));
     profileActionsMenu.Add(new GenericMenuItem(_("Delete"), profileActionsMenuDeleteHandler, this));
@@ -604,7 +613,7 @@ void MainMenu::Render(ulong frame)
     if (showSets)
     {
         glColor4f(1.0, 1.0, 1.0, 1.0);
-        CenterMsg(_("choose a level set"), 46, font, 0.08);
+        CenterMsg(_("choose a level set"), 37, font, 0.1);
         int lstart = (int)iround(browserScrollOffset) - 1;
         if (lstart < 0)
             lstart = 0;
@@ -624,19 +633,23 @@ void MainMenu::Render(ulong frame)
         if (!browserUsedKeyboard)
             browserSelectedLevel = -1;
 
+        browserMouseOverLevel = -1;
+
         for (int f = lstart; f < lend; f++)
         {
             glLoadIdentity();
-            glTranslated(xx * tw + spc + xmv, 30 - (th / 2), 5);
+            glTranslated(xx * tw + spc + xmv, 25 - (th / 2), 5);
 
-            if (!browserUsedKeyboard)
-                if ((mx > xx * tw + spc + xmv) &&
-                        (mx < xx * tw + spc + xmv + tw) &&
-                        (my > 30 - (th / 2)) &&
-                        (my < 30 + (th / 2)))
-                {
+            if ((mx > xx * tw + spc + xmv) &&
+                    (mx < xx * tw + spc + xmv + tw) &&
+                    (my > 25 - (th / 2)) &&
+                    (my < 25 + (th / 2)))
+            {
+                if (!browserUsedKeyboard)
                     browserSelectedLevel = f;
-                }
+                browserMouseOverLevel = f;
+
+            }
 
             glColor4d(.7, .7, .7, 1.0);
             if (browserSelectedLevel == f)
@@ -662,7 +675,7 @@ void MainMenu::Render(ulong frame)
             glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
 
             glLoadIdentity();
-            glTranslated(xx * tw + spc + xmv, 30 - (th / 2), 7);
+            glTranslated(xx * tw + spc + xmv, 25 - (th / 2), 7);
             glColor4d(0, 0, 0, 1);
             glLineWidth(2.0);
             glBegin(GL_LINE_STRIP);
@@ -681,7 +694,7 @@ void MainMenu::Render(ulong frame)
 
             FTBBox b = font->BBox(gettext(levelName));
             double txtw = b.Upper().X() / (1.0 / size);
-            glTranslated((xx * tw + spc) + (tw / 2) - (txtw / 2) + xmv, 16, 5);
+            glTranslated((xx * tw + spc) + (tw / 2) - (txtw / 2) + xmv, 11.5, 5);
             glScaled(size, size, size);
 
             glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
@@ -697,7 +710,7 @@ void MainMenu::Render(ulong frame)
     if (showBrowser)
     {
         glColor4f(1.0, 1.0, 1.0, 1.0);
-        CenterMsg(_(sets[selectedSet].description.c_str()), 44, font, 0.2);
+        CenterMsg(_(sets[selectedSet].description.c_str()), 37, font, 0.1);
 
         int lstart = (int)iround(browserScrollOffset) - 1;
         if (lstart < 0)
@@ -718,20 +731,27 @@ void MainMenu::Render(ulong frame)
         if (!browserUsedKeyboard)
             browserSelectedLevel = -1;
 
+        browserMouseOverLevel = -1;
+
         for (int f = lstart; f < lend; f++)
         {
             glLoadIdentity();
-            glTranslated(xx * tw + spc + xmv, 30 - (th / 2), 5);
+            glTranslated(xx * tw + spc + xmv, 25 - (th / 2), 5);
 
-            if (!browserUsedKeyboard)
-                if ((mx > xx * tw + spc + xmv) &&
-                        (mx < xx * tw + spc + xmv + tw) &&
-                        (my > 30 - (th / 2)) &&
-                        (my < 30 + (th / 2)))
+
+            if ((mx > xx * tw + spc + xmv) &&
+                    (mx < xx * tw + spc + xmv + tw) &&
+                    (my > 25 - (th / 2)) &&
+                    (my < 25 + (th / 2)))
+            {
+                if (!levels[f].locked && iround(browserScrollOffset) >= 0)
                 {
-                    if (!levels[f].locked && iround(browserScrollOffset) >= 0)
+                    if (!browserUsedKeyboard)
                         browserSelectedLevel = f;
+
+                    browserMouseOverLevel = f;
                 }
+            }
 
             glColor4d(.7, .7, .7, 1.0);
             if (browserSelectedLevel == f)
@@ -785,7 +805,7 @@ void MainMenu::Render(ulong frame)
             glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
 
             glLoadIdentity();
-            glTranslated(xx * tw + spc + xmv, 30 - (th / 2), 7);
+            glTranslated(xx * tw + spc + xmv, 25 - (th / 2), 7);
             glColor4d(0, 0, 0, 1);
             glLineWidth(2.0);
             glBegin(GL_LINE_STRIP);
@@ -804,7 +824,7 @@ void MainMenu::Render(ulong frame)
 
             FTBBox b = font->BBox(gettext(levelName));
             double txtw = b.Upper().X() / (1.0 / size);
-            glTranslated((xx * tw + spc) + (tw / 2) - (txtw / 2) + xmv, 16, 5);
+            glTranslated((xx * tw + spc) + (tw / 2) - (txtw / 2) + xmv, 11.5, 5);
             glScaled(size, size, size);
 
             glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
@@ -945,6 +965,11 @@ void MainMenu::Logic(ulong frame)
                         browserUsedKeyboard = true;
                     }
 
+                    if (*i == SDLK_TAB)
+                    {
+                        browserMenu.items[3]->Key(SDLK_RIGHT);
+                    }
+
                     if (showSets)
                     {
                         clamp(browserSelectedLevel, 0, (int)(sets.size() - 1))
@@ -976,7 +1001,10 @@ void MainMenu::Logic(ulong frame)
         lmy = my;
 
         if (events.buttDown[0])
-            click = true;
+        {
+            if (browserMouseOverLevel != -1)
+                click = true;
+        }
 
         // we have to translate mouse events to local coords for the menu
         FrameEvents tempEvents = events;
@@ -1024,6 +1052,7 @@ void MainMenu::Logic(ulong frame)
                 currentMenu->Logic(tempEvents);
         }
 
+
         if (showBrowser && browserSelectedLevel >= 0 && click)
         {
             currentMenu = &startMenu;
@@ -1032,7 +1061,12 @@ void MainMenu::Logic(ulong frame)
 
             StopMusic();
             currentLevelSet = sets[selectedSet];
-            GameLoop(surface, ballText, browserSelectedLevel).Run();
+
+            bool survival = false;
+            if (((OptionMenuItem*)browserMenu.items[3])->getV() == 1)
+                survival = true;
+
+            GameLoop(surface, ballText, browserSelectedLevel, Scenes::DEFAULT_FPS, survival).Run();
             resync = true;
 
             StartMusic();

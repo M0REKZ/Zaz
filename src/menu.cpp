@@ -222,6 +222,9 @@ void OptionMenuItem::Render()
 
 int OptionMenuItem::GetVNum()
 {
+    if (!settings)
+        return 0;
+
     std::string opt = settings->get(option, "");
 
     for (uint f = 0; f < values.size(); ++f)

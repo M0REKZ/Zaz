@@ -28,12 +28,12 @@
 #include <sstream>
 #include <ctime>
 
-GameLoop::GameLoop(SDL_Surface *surf, GLuint *gameTextures, uint startLevel, uint randomSeed)
+GameLoop::GameLoop(SDL_Surface *surf, GLuint *gameTextures, uint startLevel, uint randomSeed, bool survivalMode)
         : Scene(surf), score(0), lastscore(0), currentLevelName(startLevel), randomSeed((uint)time(0)), gameTextures(gameTextures),
         showMenu(false), gameOver(false), showPauseMenu(false), continueGame(false), showLifeLostMenu(false), showSureQuitMenu(false),
-        pwned(false), hiScore(false), game(0),
+        pwned(false), hiScore(false), survival(survivalMode), game(0),
         logoTexture(LoadTexture ("logo.png")),screenShotTexture(0), pwnedr(0), editor(profile.getName(), 60, 50, 16),
-        livesLeft(nLives), livesLeftInReplay(nLives)
+        livesLeft(nLives), livesLeftInReplay(nLives), startLevel(startLevel)
 {
     pauseMenu.Add(new GenericMenuItem(_("End game"), pauseMenuEndGameHandler, this));
     pauseMenu.Add(new GenericMenuItem(_("Continue"), pauseMenuContinueHandler, this));
@@ -107,7 +107,9 @@ void gameOverMenuRestartHandler(void *ptr)
 {
     GameLoop *p = (GameLoop*)ptr;
     p->score = 0;
-    p->currentLevelName = 0;
+
+    p->currentLevelName = p->startLevel;
+
     p->gameOver = false;
     p->pwned = false;
 };
@@ -120,7 +122,7 @@ void GameLoop::ViewReplay()
     ClearGame();
     level = currentLevelSet.levels[currentLevelName];
     level.LoadTex();
-    game = new Game(surface, level, gameTextures, randomSeed, livesLeftInReplay, lastscore);
+    game = new Game(surface, level, gameTextures, randomSeed, livesLeftInReplay, lastscore, false, false, survival);
     game->Play(rec);
     ClearGame();
 }
@@ -157,7 +159,7 @@ void GameLoop::ExportReplay()
     level.LoadTex();
     stringstream rec;
     rec << recording;
-    game = new Game(surface, level, gameTextures, randomSeed, livesLeftInReplay, lastscore);
+    game = new Game(surface, level, gameTextures, randomSeed, livesLeftInReplay, lastscore, false, false, survival);
 
     time_t theTime;
     time( &theTime );
@@ -375,7 +377,7 @@ void GameLoop::Logic(ulong frame)
             randomSeed = (uint)time(0);
             tempRecording.clear();
             tempRecording.seekp(0);
-            game = new Game(surface, level, gameTextures, randomSeed, livesLeft, score);
+            game = new Game(surface, level, gameTextures, randomSeed, livesLeft, score, false, false, survival);
         }
 
         if (continueGame)
@@ -425,7 +427,7 @@ void GameLoop::Logic(ulong frame)
                     pwned = true;
                     if (hiScores.GoodEnough (score))
                     {
-                        hiScore = true;
+                        //hiScore = true;
                         SDL_EnableUNICODE(SDL_ENABLE);
                     }
                 }
@@ -440,18 +442,19 @@ void GameLoop::Logic(ulong frame)
                 livesLeft = (int)game->lives;
                 livesLeft--;
 
-                if (livesLeft >= 0)
-                {
-                    showLifeLostMenu = true;
-                    recording = tempRecording.str();
-                    return;
-                };
+                if (!survival)
+                    if (livesLeft >= 0)
+                    {
+                        showLifeLostMenu = true;
+                        recording = tempRecording.str();
+                        return;
+                    };
 
                 gameOver = true;
                 if (hiScores.GoodEnough (score))
                 {
                     SDL_EnableUNICODE(SDL_ENABLE);
-                    hiScore = true;
+                    //hiScore = true;
                 }
 
                 livesLeft = nLives;

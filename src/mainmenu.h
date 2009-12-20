@@ -128,6 +128,7 @@ class MainMenu : public Scenes::Scene
     double browserScrollOffset;
     int browserScrollOffsetDest;
     int browserSelectedLevel;
+    int browserMouseOverLevel;
     bool browserUsedKeyboard;
 
     uint selectedSet;

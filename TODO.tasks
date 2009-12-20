@@ -17,18 +17,8 @@
       <comment/>
     </item>
     <item>
-      <attribute id="1254605497" priority="4" done="0" start_date="733683" enddate="99999999" notify="0" endtime="-60" last_edited="1254605503"/>
-      <summary>end of level sound</summary>
-      <comment/>
-    </item>
-    <item>
       <attribute id="1255561654" priority="4" done="0" start_date="733695" enddate="99999999" notify="0" endtime="-60" last_edited="1255561654"/>
       <summary>end game lets enter high score</summary>
-      <comment/>
-    </item>
-    <item>
-      <attribute id="1255567848" priority="2" done="0" start_date="733695" enddate="99999999" notify="0" endtime="-60" last_edited="1255567848"/>
-      <summary>survival mode</summary>
       <comment/>
     </item>
     <item>
@@ -49,11 +39,6 @@
     <item>
       <attribute id="1256588190" priority="4" done="0" start_date="733706" enddate="99999999" notify="0" endtime="-60" last_edited="1256588190"/>
       <summary>speed-run levels</summary>
-      <comment/>
-    </item>
-    <item>
-      <attribute id="1256588465" priority="2" done="0" start_date="733706" enddate="99999999" notify="0" endtime="-60" last_edited="1256588465"/>
-      <summary>customizable menu colours / background</summary>
       <comment/>
     </item>
     <item>
@@ -124,6 +109,21 @@
     <item>
       <attribute id="1260399725" priority="1" done="0" start_date="733750" enddate="99999999" notify="0" endtime="-60" last_edited="1260399725"/>
       <summary>highscores for both modes + best times</summary>
+      <comment/>
+    </item>
+    <item>
+      <attribute id="1255567848" priority="2" done="1" start_date="733695" completed_date="733761" notify="0" last_edited="1261276271"/>
+      <summary>survival mode</summary>
+      <comment/>
+    </item>
+    <item>
+      <attribute id="1254605497" priority="4" done="1" start_date="733683" completed_date="733761" notify="0" last_edited="1261277688"/>
+      <summary>end of level sound</summary>
+      <comment/>
+    </item>
+    <item>
+      <attribute id="1256588465" priority="2" done="1" start_date="733706" completed_date="733761" notify="0" last_edited="1261277763"/>
+      <summary>customizable menu colours / background</summary>
       <comment></comment>
     </item>
   </category>

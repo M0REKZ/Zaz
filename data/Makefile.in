@@ -201,12 +201,6 @@ top_srcdir = @top_srcdir@
 shared_DATA = \
 	balls1.png\
 	balls2.png\
-	balls3.png\
-	balls4.png\
-	balls5.png\
-	balls6.png\
-	balls7.png\
-	balls8.png\
 	bonus1.png\
 	bonus2.png\
 	bonus3.png\
@@ -275,12 +269,6 @@ shared_DATA = \
 	level12.jpg\
 	level12_thumb.jpg\
 	level12_overlay.png\
-	level13.lvl\
-	level13.jpg\
-	level13_thumb.jpg\
-	level14.lvl\
-	level14.jpg\
-	level14_thumb.jpg\
 	pro.set\
 	easy.set
 

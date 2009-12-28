@@ -22,6 +22,8 @@ Zaz 0.3.1
  * added new color sfx
  * added failed level sfx
  * added easy level set
+ * added color filtering of balls instead different images
+ * added 8 new colors
 
 Zaz 0.3.0 2009-10-06
  * added unicode support in line-editor (for hiscores name)

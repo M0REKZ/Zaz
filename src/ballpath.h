@@ -31,7 +31,7 @@
 #include "audiobuffer.h"
 #include "mixer.h"
 
-#define NBALLCOLORS 8
+#define NBALLCOLORS 16
 #define STEPSPERBALL 200
 #define POINTSPRITEFADEOUTTIME 100
 #define BALLSIZE 5

@@ -21,18 +21,19 @@
 #include <SDL/SDL.h>
 #include <SDL/SDL_image.h>
 
+// ugly hack for windows
+#ifdef WIN32
+#define GL_BGR GL_RGB
+#define GL_BGRA GL_RGBA
+#endif
+
+
 int LoadTextureFile( const char *filename )
 {
     GLuint texture;			// This is a handle to our texture object
     SDL_Surface *surface;	// This surface will tell us the details of the image
     GLenum texture_format;
     GLint  nOfColors;
-
-// ugly hack for windows
-#ifdef WIN32
-#define GL_BGR GL_RGB
-#define GL_BGRA GL_RGBA
-#endif
 
     surface = IMG_Load(filename);
 
@@ -105,7 +106,101 @@ int LoadTextureFile( const char *filename )
     return texture;
 }
 
+int LoadBallsTextureFile(const char *filename, unsigned char r, unsigned char g, unsigned char b)
+{
+    GLuint texture;			// This is a handle to our texture object
+    SDL_Surface *surface;	// This surface will tell us the details of the image
+    GLenum texture_format;
+    GLint  nOfColors;
+
+    surface = IMG_Load(filename);
+
+    if (surface)
+    {
+
+        // get the number of channels in the SDL surface
+        nOfColors = surface->format->BytesPerPixel;
+
+        if (surface->format->Rmask == 0x000000ff)
+            texture_format = GL_RGBA;
+        else
+            texture_format = GL_BGRA;
+
+        Uint32 rmask, gmask, bmask, amask;
+
+#if SDL_BYTEORDER == SDL_BIG_ENDIAN
+        rmask = 0xff000000;
+        gmask = 0x00ff0000;
+        bmask = 0x0000ff00;
+        amask = 0x000000ff;
+#else
+        rmask = 0x000000ff;
+        gmask = 0x0000ff00;
+        bmask = 0x00ff0000;
+        amask = 0xff000000;
+#endif
+
+        SDL_Surface *temp = SDL_CreateRGBSurface(SDL_SWSURFACE, surface->w, surface->h, 32, rmask, gmask, bmask, amask);
+
+        // copy the pixels
+        for (int y = 0; y < surface->h; y++)
+            for (int x = 0; x < surface->w; x++)
+            {
+                unsigned char *pixsrc = ((unsigned char *)surface->pixels) + (surface->pitch * y) + (x * nOfColors);
+                unsigned char *pixdest = ((unsigned char *)temp->pixels) + (temp->pitch * y) + (x * 4);
+                unsigned char rr = pixsrc[0];
+                unsigned char gg = pixsrc[1];
+                unsigned char bb = pixsrc[2];
+
+                rr = ((double)rr) * ((double)r / 255.0);
+                gg = ((double)gg) * ((double)g / 255.0);
+                bb = ((double)bb) * ((double)b / 255.0);
+
+                pixdest[0] = rr;
+                pixdest[1] = gg;
+                pixdest[2] = bb;
+                pixdest[3] = pixsrc[3];
+            }
+
+        // Have OpenGL generate a texture object handle for us
+        glGenTextures( 1, &texture );
+
+        // Bind the texture object
+        glBindTexture( GL_TEXTURE_2D, texture );
+
+        // Set the texture's stretching properties
+        glTexParameteri( GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR );
+        glTexParameteri( GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR );
+
+        glTexParameteri( GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP );
+        glTexParameteri( GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP );
+
+        // Edit the texture object's image data using the information SDL_Surface gives us
+        glTexImage2D( GL_TEXTURE_2D, 0, 4, temp->w, temp->h, 0,
+                      texture_format, GL_UNSIGNED_BYTE, temp->pixels );
+
+        SDL_FreeSurface(temp);
+    }
+    else
+    {
+        ERR(string("Could not load image ") + filename);
+    }
+
+    if ( surface )
+    {
+        SDL_FreeSurface( surface );
+    }
+
+    return texture;
+}
+
 int LoadTexture(const char *filename)
 {
     return LoadTextureFile(settings.getCFilename(filename));
 };
+
+int LoadBallsTexture(const char *filename, unsigned char r, unsigned char g, unsigned char b)
+{
+    return LoadBallsTextureFile(settings.getCFilename(filename), r, g, b);
+};
+

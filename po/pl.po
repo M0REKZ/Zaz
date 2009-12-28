@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zaz 0.3.1\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2009-12-20 03:54+0000\n"
+"POT-Creation-Date: 2009-12-28 22:50+0000\n"
 "PO-Revision-Date: 2009-08-25 21:05+0100\n"
 "Last-Translator: mal1ce <remigiusz.dybka@gmail.com>\n"
 "Language-Team: Polish\n"
@@ -17,11 +17,11 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
 "|| n%100>=20) ? 1 : 2);\n"
 
-#: src/game.cpp:769
+#: src/game.cpp:777
 msgid "Extra Life !"
 msgstr "Dodatkowe życie!"
 
-#: src/game.cpp:850
+#: src/game.cpp:858
 #, c-format
 msgid "Time Bonus ! (%d sec * %d = %d)"
 msgstr "Bonus czasowy ! (%d sek * %d = %d)"
@@ -42,7 +42,7 @@ msgstr "Zasługi"
 msgid "Exit"
 msgstr "Wyjście"
 
-#: src/mainmenu.cpp:39 src/mainmenu.cpp:302
+#: src/mainmenu.cpp:39 src/mainmenu.cpp:319
 msgid "Profile:"
 msgstr "Profil:"
 
@@ -102,47 +102,47 @@ msgstr "Nowy profil"
 msgid "Delete"
 msgstr "Usuń"
 
-#: src/mainmenu.cpp:551
+#: src/mainmenu.cpp:568
 msgid "Hall of Fame"
 msgstr "Najlepsze wyniki"
 
-#: src/mainmenu.cpp:584
+#: src/mainmenu.cpp:601
 msgid "code, gfx, snd & design:"
 msgstr "programowanie, grafika, dźwięk i plansze:"
 
-#: src/mainmenu.cpp:585
+#: src/mainmenu.cpp:602
 msgid "Remigiusz Dybka"
 msgstr ""
 
-#: src/mainmenu.cpp:586
+#: src/mainmenu.cpp:603
 msgid "[remigiusz.dybka@gmail.com]"
 msgstr ""
 
-#: src/mainmenu.cpp:588
+#: src/mainmenu.cpp:605
 msgid "music:"
 msgstr "muzyka:"
 
-#: src/mainmenu.cpp:589
+#: src/mainmenu.cpp:606
 msgid "paniq"
 msgstr ""
 
-#: src/mainmenu.cpp:590
+#: src/mainmenu.cpp:607
 msgid "[http://www.paniq.org] Released under CC BY-SA License"
 msgstr ""
 
-#: src/mainmenu.cpp:592
+#: src/mainmenu.cpp:609
 msgid "quality assurance:"
 msgstr "kontrola jakości:"
 
-#: src/mainmenu.cpp:593
+#: src/mainmenu.cpp:610
 msgid "Kinga Dybka"
 msgstr ""
 
-#: src/mainmenu.cpp:616
+#: src/mainmenu.cpp:633
 msgid "choose a level set"
 msgstr "wybierz zestaw plansz"
 
-#: src/mainmenu.cpp:838
+#: src/mainmenu.cpp:855
 msgid "locked"
 msgstr "blokada"
 

@@ -51,27 +51,35 @@ Game::Game(SDL_Surface *surf, Level &level, GLuint *textures, uint randomSeed, u
     if (textures == NULL)
     {
         // load the textures
-        ballText[0] = LoadTexture("balls1.png");
-        ballText[1] = LoadTexture("balls2.png");
-        ballText[2] = LoadTexture("balls3.png");
-        ballText[3] = LoadTexture("balls4.png");
-        ballText[4] = LoadTexture("balls5.png");
-        ballText[5] = LoadTexture("balls6.png");
-        ballText[6] = LoadTexture("balls7.png");
-        ballText[7] = LoadTexture("balls8.png");
+        ballText[0] = LoadBallsTexture("balls1.jpg", 255, 0, 0);
+        ballText[1] = LoadBallsTexture("balls1.jpg", 255, 255, 255);
+        ballText[2] = LoadBallsTexture("balls1.jpg", 0, 255, 0);
+        ballText[3] = LoadBallsTexture("balls1.jpg", 0, 0, 255);
+        ballText[4] = LoadBallsTexture("balls1.jpg", 255, 0, 255);
+        ballText[5] = LoadBallsTexture("balls1.jpg", 140, 255, 0);
+        ballText[6] = LoadBallsTexture("balls1.jpg", 30, 30, 30);
+        ballText[7] = LoadBallsTexture("balls1.jpg", 0, 255, 255);
 
-        ballText[8] = LoadTexture("bonus1.png");
-        ballText[9] = LoadTexture("bonus2.png");
-        ballText[10] = LoadTexture("bonus3.png");
-        ballText[11] = LoadTexture("bonus4.png");
-        ballText[12] = LoadTexture("bonus5.png");
-        ballText[13] = LoadTexture("explosion.png");
+        ballText[8] = LoadBallsTexture("balls2.png", 255, 0, 0);
+        ballText[9] = LoadBallsTexture("balls2.png", 255, 255, 255);
+        ballText[10] = LoadBallsTexture("balls2.png", 0, 255, 0);
+        ballText[11] = LoadBallsTexture("balls2.png", 0, 0, 255);
+        ballText[12] = LoadBallsTexture("balls2.png", 255, 0, 255);
+        ballText[13] = LoadBallsTexture("balls2.png", 140, 255, 0);
+        ballText[14] = LoadBallsTexture("balls2.png", 30, 30, 30);
+        ballText[15] = LoadBallsTexture("balls2.png", 0, 255, 255);
 
+        ballText[16] = LoadTexture("bonus1.png");
+        ballText[17] = LoadTexture("bonus2.png");
+        ballText[18] = LoadTexture("bonus3.png");
+        ballText[19] = LoadTexture("bonus4.png");
+        ballText[20] = LoadTexture("bonus5.png");
+        ballText[21] = LoadTexture("explosion.png");
         ownTextures = true;
     }
     else
     {
-        for (int f = 0; f < 14; f++)
+        for (int f = 0; f < 22; f++)
             ballText[f] = textures[f];
     }
 

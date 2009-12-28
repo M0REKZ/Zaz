@@ -20,6 +20,8 @@
 #define __TEXTURELOADER_H__
 
 int LoadTexture(const char *philename);
+int LoadBallsTexture(const char *filename, unsigned char r, unsigned char g, unsigned char b);
+int LoadBallsTextureFile(const char *filename, unsigned char r, unsigned char g, unsigned char b);
 int LoadTextureFile(const char *philename);
 
 #endif // __TEXTURELOADER_H__

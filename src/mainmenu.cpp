@@ -113,7 +113,7 @@ MainMenu::MainMenu(SDL_Surface *surf, uint fps)
     {
         bp.push_back(BallPath(menuLev.paths[p + 1], ballText, 0));
         bp[p].state.feedRate = 2;
-        bp[p].state.colors = 8;
+        bp[p].state.colors = 16;
         bp[p].state.ballsToDraw = -1;
         bp[p].state.ballsFromStart = 0;
     }
@@ -197,34 +197,51 @@ void MainMenu::LoadTextures()
     startupProgress = 0;
 
     // load the textures
-    ballText[0] = LoadTexture("balls1.png");
+    ballText[0] = LoadBallsTexture("balls1.png", 255, 0, 0);
     RenderStartupProgress();
-    ballText[1] = LoadTexture("balls2.png");
+    ballText[1] = LoadBallsTexture("balls1.png", 255, 255, 255);
     RenderStartupProgress();
-    ballText[2] = LoadTexture("balls3.png");
+    ballText[2] = LoadBallsTexture("balls1.png", 0, 255, 0);
     RenderStartupProgress();
-    ballText[3] = LoadTexture("balls4.png");
+    ballText[3] = LoadBallsTexture("balls1.png", 0, 0, 255);
     RenderStartupProgress();
-    ballText[4] = LoadTexture("balls5.png");
+    ballText[4] = LoadBallsTexture("balls1.png", 255, 0, 255);
     RenderStartupProgress();
-    ballText[5] = LoadTexture("balls6.png");
+    ballText[5] = LoadBallsTexture("balls1.png", 140, 255, 0);
     RenderStartupProgress();
-    ballText[6] = LoadTexture("balls7.png");
+    ballText[6] = LoadBallsTexture("balls1.png", 30, 30, 30);
     RenderStartupProgress();
-    ballText[7] = LoadTexture("balls8.png");
+    ballText[7] = LoadBallsTexture("balls1.png", 0, 255, 255);
     RenderStartupProgress();
 
-    ballText[8] = LoadTexture("bonus1.png");
+    ballText[8] = LoadBallsTexture("balls2.png", 255, 0, 0);
     RenderStartupProgress();
-    ballText[9] = LoadTexture("bonus2.png");
+    ballText[9] = LoadBallsTexture("balls2.png", 255, 255, 255);
     RenderStartupProgress();
-    ballText[10] = LoadTexture("bonus3.png");
+    ballText[10] = LoadBallsTexture("balls2.png", 0, 255, 0);
     RenderStartupProgress();
-    ballText[11] = LoadTexture("bonus4.png");
+    ballText[11] = LoadBallsTexture("balls2.png", 0, 0, 255);
     RenderStartupProgress();
-    ballText[12] = LoadTexture("bonus5.png");
+    ballText[12] = LoadBallsTexture("balls2.png", 255, 0, 255);
     RenderStartupProgress();
-    ballText[13] = LoadTexture("explosion.png");
+    ballText[13] = LoadBallsTexture("balls2.png", 140, 255, 0);
+    RenderStartupProgress();
+    ballText[14] = LoadBallsTexture("balls2.png", 30, 30, 30);
+    RenderStartupProgress();
+    ballText[15] = LoadBallsTexture("balls2.png", 0, 255, 255);
+    RenderStartupProgress();
+
+    ballText[16] = LoadTexture("bonus1.png");
+    RenderStartupProgress();
+    ballText[17] = LoadTexture("bonus2.png");
+    RenderStartupProgress();
+    ballText[18] = LoadTexture("bonus3.png");
+    RenderStartupProgress();
+    ballText[19] = LoadTexture("bonus4.png");
+    RenderStartupProgress();
+    ballText[20] = LoadTexture("bonus5.png");
+    RenderStartupProgress();
+    ballText[21] = LoadTexture("explosion.png");
     RenderStartupProgress();
 
     logoTex = LoadTexture("logo.png");
@@ -867,7 +884,7 @@ void MainMenu::Logic(ulong frame)
 {
     if (startup)
     {
-        startupProgressSteps = 16 + setNames.size();
+        startupProgressSteps = 24 + setNames.size();
         GLSetup();
         LoadTextures();
         LoadLevelSets();

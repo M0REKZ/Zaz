@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: es\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2009-12-20 03:54+0000\n"
+"POT-Creation-Date: 2009-12-28 22:50+0000\n"
 "PO-Revision-Date: 2009-08-30 16:35+0200\n"
 "Last-Translator: Miriam Ruiz <miriam@debian.org>\n"
 "Language-Team: español <es@li.org>\n"
@@ -17,11 +17,11 @@ msgstr ""
 "X-Generator: KBabel 1.11.4\n"
 "Plural-Forms:  nplurals=2; plural=(n != 1);\n"
 
-#: src/game.cpp:769
+#: src/game.cpp:777
 msgid "Extra Life !"
 msgstr "¡ Vida extra !"
 
-#: src/game.cpp:850
+#: src/game.cpp:858
 #, c-format
 msgid "Time Bonus ! (%d sec * %d = %d)"
 msgstr "¡ Tiempo extra ! (%d seg * %d = %d)"
@@ -42,7 +42,7 @@ msgstr "Créditos"
 msgid "Exit"
 msgstr "Salir"
 
-#: src/mainmenu.cpp:39 src/mainmenu.cpp:302
+#: src/mainmenu.cpp:39 src/mainmenu.cpp:319
 msgid "Profile:"
 msgstr ""
 
@@ -104,47 +104,47 @@ msgstr ""
 msgid "Delete"
 msgstr ""
 
-#: src/mainmenu.cpp:551
+#: src/mainmenu.cpp:568
 msgid "Hall of Fame"
 msgstr "Mejores"
 
-#: src/mainmenu.cpp:584
+#: src/mainmenu.cpp:601
 msgid "code, gfx, snd & design:"
 msgstr "código, gráficos, sonido y diseño"
 
-#: src/mainmenu.cpp:585
+#: src/mainmenu.cpp:602
 msgid "Remigiusz Dybka"
 msgstr ""
 
-#: src/mainmenu.cpp:586
+#: src/mainmenu.cpp:603
 msgid "[remigiusz.dybka@gmail.com]"
 msgstr ""
 
-#: src/mainmenu.cpp:588
+#: src/mainmenu.cpp:605
 msgid "music:"
 msgstr "música:"
 
-#: src/mainmenu.cpp:589
+#: src/mainmenu.cpp:606
 msgid "paniq"
 msgstr ""
 
-#: src/mainmenu.cpp:590
+#: src/mainmenu.cpp:607
 msgid "[http://www.paniq.org] Released under CC BY-SA License"
 msgstr ""
 
-#: src/mainmenu.cpp:592
+#: src/mainmenu.cpp:609
 msgid "quality assurance:"
 msgstr ""
 
-#: src/mainmenu.cpp:593
+#: src/mainmenu.cpp:610
 msgid "Kinga Dybka"
 msgstr ""
 
-#: src/mainmenu.cpp:616
+#: src/mainmenu.cpp:633
 msgid "choose a level set"
 msgstr ""
 
-#: src/mainmenu.cpp:838
+#: src/mainmenu.cpp:855
 msgid "locked"
 msgstr "cerrado"
 

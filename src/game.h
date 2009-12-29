@@ -55,7 +55,7 @@ class Game : public Scene
     static const uint extraLifeDisplayTimeout=250;
     static const uint timeBonusScorePerSecond = 50;
     static const uint survivalColorsStart = 4;
-    static const uint survivalNewColorTimeout = 180;
+    static const uint survivalNewColorTimeout = 120;
 
     SDL_Surface *surface;
     void CleanupSounds();

@@ -56,7 +56,7 @@ Game::Game(SDL_Surface *surf, Level &level, GLuint *textures, uint randomSeed, u
         ballText[2] = LoadBallsTexture("balls1.jpg", 0, 255, 0);
         ballText[3] = LoadBallsTexture("balls1.jpg", 0, 0, 255);
         ballText[4] = LoadBallsTexture("balls1.jpg", 255, 0, 255);
-        ballText[5] = LoadBallsTexture("balls1.jpg", 140, 255, 0);
+        ballText[5] = LoadBallsTexture("balls1.jpg", 255, 255, 0);
         ballText[6] = LoadBallsTexture("balls1.jpg", 30, 30, 30);
         ballText[7] = LoadBallsTexture("balls1.jpg", 0, 255, 255);
 
@@ -65,7 +65,7 @@ Game::Game(SDL_Surface *surf, Level &level, GLuint *textures, uint randomSeed, u
         ballText[10] = LoadBallsTexture("balls2.png", 0, 255, 0);
         ballText[11] = LoadBallsTexture("balls2.png", 0, 0, 255);
         ballText[12] = LoadBallsTexture("balls2.png", 255, 0, 255);
-        ballText[13] = LoadBallsTexture("balls2.png", 140, 255, 0);
+        ballText[13] = LoadBallsTexture("balls2.png", 255, 255, 0);
         ballText[14] = LoadBallsTexture("balls2.png", 30, 30, 30);
         ballText[15] = LoadBallsTexture("balls2.png", 0, 255, 255);
 

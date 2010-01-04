@@ -21,6 +21,7 @@
 #include "textureloader.h"
 #include "lineeditor.h"
 #include "profile.h"
+#include "hiscores.h"
 #ifdef WIN32
 #include <shlobj.h>
 #include <shlwapi.h>
@@ -318,7 +319,11 @@ void GameLoop::Logic(ulong frame)
                 if (hiScore)
                     if (*i == SDLK_RETURN || *i == SDLK_KP_ENTER)
                     {
-                        hiScores.SubmitHiScore(HiScoreEntry(score, editor.txt, level.name));
+                        hiScores.SubmitHiScore(HiScoreEntry(score,
+						    	currentLevelSet.filename,
+						    	Adventure,
+						    	profile.getName(),
+						    	level.name));
                         settings.set("lastHighscoreName", editor.txt);
                         hiScore = false;
                         SDL_EnableUNICODE(SDL_DISABLE);
@@ -425,7 +430,7 @@ void GameLoop::Logic(ulong frame)
                 {
                     gameOver = true;
                     pwned = true;
-                    if (hiScores.GoodEnough (score))
+                    if (hiScores.GoodEnough (score, Adventure, currentLevelSet.filename))
                     {
                         //hiScore = true;
                         SDL_EnableUNICODE(SDL_ENABLE);
@@ -451,7 +456,7 @@ void GameLoop::Logic(ulong frame)
                     };
 
                 gameOver = true;
-                if (hiScores.GoodEnough (score))
+                if (hiScores.GoodEnough (score, Adventure, currentLevelSet.filename))
                 {
                     SDL_EnableUNICODE(SDL_ENABLE);
                     //hiScore = true;

@@ -19,6 +19,7 @@
 #ifndef __SETTINGS_H__
 #define __SETTINGS_H__
 
+#include <vector>
 #include <string>
 #include <map>
 
@@ -70,6 +71,6 @@ private:
 
     map<string, string> cfg;
 };
-
 }
+
 #endif //__SETTINGS_H__

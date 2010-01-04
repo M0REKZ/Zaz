@@ -37,6 +37,7 @@ typedef unsigned long ulong;
 #include <cstdlib>
 #include <iostream>
 #include <string>
+#include <vector>
 #include <SDL/SDL.h>
 #include <FTGL/ftgl.h>
 #include <GL/gl.h>
@@ -44,7 +45,6 @@ typedef unsigned long ulong;
 #include "gettext.h"
 #include "error.h"
 #include "settings.h"
-#include "hiscores.h"
 
 extern SDL_Surface *screen;
 extern FTFont *font;
@@ -53,11 +53,14 @@ extern FTFont *font3;
 extern FTFont *font4;
 
 extern Scenes::Settings settings;
-extern Scenes::HiScores hiScores;
 extern bool wantReinit;
 
 extern SDL_Rect **screenModes;
+
+// some useful tools for text processing - defined in settings.cpp
+vector<string> Split(string str, string sep);
 void Strip(string &str);
+
 
 #define PI 3.1415926535
 

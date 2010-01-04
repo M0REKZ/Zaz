@@ -26,32 +26,6 @@
 
 LevelSet currentLevelSet;
 
-vector<string> Split(string str, string sep)
-{
-    vector<string> ret;
-
-    while (!str.empty())
-    {
-        string::size_type found = str.find_first_of(sep);
-
-        if (found != string::npos)
-        {
-            string ns = str.substr(0, found);
-            Strip(ns);
-            ret.push_back(ns);
-            str = str.substr(found + 1);
-        }
-        else
-        {
-            Strip(str);
-            ret.push_back(str);
-            str = "";
-        }
-    }
-
-    return ret;
-}
-
 LevelSet::LevelSet()
         : empty(true)
 {

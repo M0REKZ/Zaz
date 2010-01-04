@@ -253,5 +253,6 @@ int main (int argc, char *argv[])
         delete Scenes::mixer;
 
     SDL_Quit();
+
     return(0);
 }

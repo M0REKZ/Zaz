@@ -554,12 +554,12 @@ void MainMenu::Render(ulong frame)
     glPopMatrix();
 
     currentMenu->Render();
-
-    if ((renderHiscores) && (!hiScores.scores.empty()) && !showProfiles)
+/*
+    if ((renderHiscores) && (!hiScores.scores["dupa"][0].empty()) && !showProfiles)
     {
         glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
 
-        uint nHigh = hiScores.scores.size();
+        uint nHigh = hiScores.scores["dupa"][0].size();
         glPushMatrix();
         glTranslatef(18, 42, 5);
         glScalef(0.15f, 0.15f, 0.15f);
@@ -578,7 +578,7 @@ void MainMenu::Render(ulong frame)
             glScalef(0.1f, 0.1f, 0.1f);
             glColor4d(1.0, 1.0, 1.0, 0.7);
 
-            sprintf(buff, "%2d. %05d %s", f + 1, hiScores.scores[f].score, hiScores.scores[f].name.c_str());
+            sprintf(buff, "%2d. %05d %s", f + 1, hiScores.scores["dupa"][0][f].score, hiScores.scores["dupa"][0][f].name.c_str());
             font->Render(buff, -1);
             glPopMatrix();
 
@@ -587,7 +587,7 @@ void MainMenu::Render(ulong frame)
         }
 
     }
-
+*/
     if (showProfiles)
     {
         profileListMenu.Render();

@@ -39,25 +39,52 @@ HiScores::HiScores(string filename)
     while (!getline(inph, l).fail())
     {
         int score;
+		HiScoreType type;
+		string set;
         string name;
         string level;
         istringstream sl;
 
         Strip(l);
-        sl.clear();
-        sl.str(l);
-        sl >> score;
+		vector<string> sc = Split(l, ":");
+
+		if (sc.size() == 2)
+		{
+			sl.clear();
+	        sl.str(sc[1]);
+	        sl >> score;
+
+			sl.clear();
+	        sl.str(sc[0]);
+			int t;
+			sl >> t;
+			type = HiScoreType(t);
+		} else {
+			sl.clear();
+	        sl.str(sc[0]);
+	        sl >> score;
+
+			type = HiScoreType(0);
+		}
 
         bool ok = (!getline(inph, l).fail());
         Strip(l);
         name = l;
 
         ok = ok && (!getline(inph, l).fail());
-        Strip(l);
-        level = l;
+		Strip(l);
+		vector<string> lev = Split(l, ":");
+		if (lev.size() == 2)
+		{
+			level = lev[1];
+			set = lev[0];
+		} else {
+			level = lev[0];
+			set = "pro.set";
+		}
 
         if (ok)
-            scores.push_back(HiScoreEntry(score, name, level));
+			SubmitHiScore(HiScoreEntry(score, set, type, name, level));
     }
     inph.close();
 }
@@ -72,17 +99,24 @@ HiScores::~HiScores()
 
     vector<HiScoreEntry>::iterator i;
 
-    int f = 0;
-    for (i = scores.begin(); i != scores.end(); ++i)
-    {
-        if ((f < 10) && (i->score > 0))
-        {
-            oph << i->score << std::endl;
-            oph << i->name << std::endl;
-            oph << i->level << std::endl;
-        }
-        ++f;
-    }
+	map<string, HiScoreSet>::iterator iter;
+
+    for (iter = scoreSets.begin(); iter != scoreSets.end(); ++iter)
+	for (int g = 0; g < 3; g++)
+	{
+	    int f = 0;
+
+	    for (i = iter->second.scores[g].begin(); i != iter->second.scores[g].end(); ++i)
+	    {
+	        if ((f < 10) && (i->score > 0))
+	        {
+	            oph << i->type << ":" << i->score << std::endl;
+	            oph << i->name << std::endl;
+	            oph << i->set << ":" << i->level << std::endl;
+	        }
+	        ++f;
+	    }
+	}
 
     oph.close();
 }
@@ -92,8 +126,10 @@ void HiScores::SubmitHiScore(HiScoreEntry ent)
     vector<HiScoreEntry>::iterator i;
     vector<HiScoreEntry>::iterator ii;
 
-    ii = scores.begin();
-    for (i = scores.begin(); i != scores.end(); ++i)
+	HiScoreSet s = scoreSets[ent.set];
+	s.name = ent.set;
+    ii = s.scores[ent.type].begin();
+    for (i = s.scores[ent.type].begin(); i != s.scores[ent.type].end(); ++i)
     {
         if (i->score > ent.score)
         {
@@ -101,25 +137,28 @@ void HiScores::SubmitHiScore(HiScoreEntry ent)
         }
     }
 
-    scores.insert(ii, ent);
+    s.scores[ent.type].insert(ii, ent);
+	scoreSets[ent.set] = s;
 }
 
-bool HiScores::GoodEnough(int s)
+bool HiScores::GoodEnough(int sc, HiScoreType t, string set)
 {
     vector<HiScoreEntry>::iterator i;
 
-    if (s == 0)
+    if (sc == 0)
         return false;
 
-    if (scores.size() < 10)
+	vector<HiScoreEntry> s = scoreSets[set].scores[t];
+	
+    if (s.size() < 10)
         return true;
 
     int f = 0;
-    for (i = scores.begin(); i != scores.end(); ++i)
+    for (i = s.begin(); i != s.end(); ++i)
     {
         if (f < 10)
         {
-            if (i->score < s)
+            if (i->score < sc)
                 return true;
         }
         ++f;

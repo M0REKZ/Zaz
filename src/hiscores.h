@@ -27,34 +27,35 @@
 namespace Scenes
 {
 
-enum HiScoreType	{
-	Adventure = 0,
-	Time = 1,
-	Survival = 2
-	};
+enum HiScoreType
+{
+    HS_ADVENTURE = 0,
+    HS_TIME = 1,
+    HS_SURVIVAL = 2
+};
 
 struct HiScoreEntry
 {
     int score;
     std::string name;
-	std::string set;
+    std::string set;
     std::string level;
-	HiScoreType type;
-	
+    HiScoreType type;
+
     HiScoreEntry(int score, std::string set, HiScoreType type, std::string name, std::string level)
             : score(score), name(name), set(set), level(level), type(type) {};
 };
 
 struct HiScoreSet
 {
-	string name;
-	std::vector<HiScoreEntry> scores[3];
+    string name;
+    std::vector<HiScoreEntry> scores[3];
 
-	HiScoreSet(string name)
-		: name(name){};
+    HiScoreSet(string name)
+            : name(name) {};
 
-	HiScoreSet()
-		: name(""){};
+    HiScoreSet()
+            : name("") {};
 };
 
 struct HiScores
@@ -63,7 +64,7 @@ struct HiScores
     std::map<string, HiScoreSet> scoreSets;
     HiScores(std::string filename = Settings::getHighscoreFileName ());
     ~HiScores();
-    bool GoodEnough(int s, HiScoreType t, string set);
+    bool GoodEnough(HiScoreEntry ent);
     void SubmitHiScore(HiScoreEntry hs);
 };
 }

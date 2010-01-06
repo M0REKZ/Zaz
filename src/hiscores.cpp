@@ -39,52 +39,56 @@ HiScores::HiScores(string filename)
     while (!getline(inph, l).fail())
     {
         int score;
-		HiScoreType type;
-		string set;
+        HiScoreType type;
+        string set;
         string name;
         string level;
         istringstream sl;
 
         Strip(l);
-		vector<string> sc = Split(l, ":");
+        vector<string> sc = Split(l, ":");
 
-		if (sc.size() == 2)
-		{
-			sl.clear();
-	        sl.str(sc[1]);
-	        sl >> score;
+        if (sc.size() == 2)
+        {
+            sl.clear();
+            sl.str(sc[1]);
+            sl >> score;
 
-			sl.clear();
-	        sl.str(sc[0]);
-			int t;
-			sl >> t;
-			type = HiScoreType(t);
-		} else {
-			sl.clear();
-	        sl.str(sc[0]);
-	        sl >> score;
+            sl.clear();
+            sl.str(sc[0]);
+            int t;
+            sl >> t;
+            type = HiScoreType(t);
+        }
+        else
+        {
+            sl.clear();
+            sl.str(sc[0]);
+            sl >> score;
 
-			type = HiScoreType(0);
-		}
+            type = HiScoreType(0);
+        }
 
         bool ok = (!getline(inph, l).fail());
         Strip(l);
         name = l;
 
         ok = ok && (!getline(inph, l).fail());
-		Strip(l);
-		vector<string> lev = Split(l, ":");
-		if (lev.size() == 2)
-		{
-			level = lev[1];
-			set = lev[0];
-		} else {
-			level = lev[0];
-			set = "pro.set";
-		}
+        Strip(l);
+        vector<string> lev = Split(l, ":");
+        if (lev.size() == 2)
+        {
+            level = lev[1];
+            set = lev[0];
+        }
+        else
+        {
+            level = lev[0];
+            set = "pro.set";
+        }
 
         if (ok)
-			SubmitHiScore(HiScoreEntry(score, set, type, name, level));
+            SubmitHiScore(HiScoreEntry(score, set, type, name, level));
     }
     inph.close();
 }
@@ -99,24 +103,24 @@ HiScores::~HiScores()
 
     vector<HiScoreEntry>::iterator i;
 
-	map<string, HiScoreSet>::iterator iter;
+    map<string, HiScoreSet>::iterator iter;
 
     for (iter = scoreSets.begin(); iter != scoreSets.end(); ++iter)
-	for (int g = 0; g < 3; g++)
-	{
-	    int f = 0;
+        for (int g = 0; g < 3; g++)
+        {
+            int f = 0;
 
-	    for (i = iter->second.scores[g].begin(); i != iter->second.scores[g].end(); ++i)
-	    {
-	        if ((f < 10) && (i->score > 0))
-	        {
-	            oph << i->type << ":" << i->score << std::endl;
-	            oph << i->name << std::endl;
-	            oph << i->set << ":" << i->level << std::endl;
-	        }
-	        ++f;
-	    }
-	}
+            for (i = iter->second.scores[g].begin(); i != iter->second.scores[g].end(); ++i)
+            {
+                if (((f < 10) || (g != 0)) && (i->score > 0))
+                {
+                    oph << i->type << ":" << i->score << std::endl;
+                    oph << i->name << std::endl;
+                    oph << i->set << ":" << i->level << std::endl;
+                }
+                ++f;
+            }
+        }
 
     oph.close();
 }
@@ -126,43 +130,123 @@ void HiScores::SubmitHiScore(HiScoreEntry ent)
     vector<HiScoreEntry>::iterator i;
     vector<HiScoreEntry>::iterator ii;
 
-	HiScoreSet s = scoreSets[ent.set];
-	s.name = ent.set;
-    ii = s.scores[ent.type].begin();
-    for (i = s.scores[ent.type].begin(); i != s.scores[ent.type].end(); ++i)
+    HiScoreSet s = scoreSets[ent.set];
+    s.name = ent.set;
+
+    if (ent.type == 0)
     {
-        if (i->score > ent.score)
+        ii = s.scores[ent.type].begin();
+        for (i = s.scores[ent.type].begin(); i != s.scores[ent.type].end(); ++i)
         {
-            ii = i + 1;
+            if (i->score > ent.score)
+            {
+                ii = i + 1;
+            }
         }
+
+        s.scores[ent.type].insert(ii, ent);
     }
 
-    s.scores[ent.type].insert(ii, ent);
-	scoreSets[ent.set] = s;
+    if (ent.type == HS_TIME) // best times
+    {
+        bool found = false;
+        // update a previous hiscore for a level or create a new one ?
+        ii = s.scores[ent.type].begin();
+        for (i = s.scores[ent.type].begin(); i != s.scores[ent.type].end(); ++i)
+        {
+            if (i->level == ent.level)
+            {
+                found = true;
+                if  (i->score > ent.score)
+                {
+                    ii = i;
+                    s.scores[ent.type].erase(i);
+                    s.scores[ent.type].insert(i, ent);
+                }
+            }
+        }
+
+        if (!found)
+            s.scores[ent.type].insert(ii, ent);
+    }
+
+    if (ent.type == HS_SURVIVAL) // best scores in survival
+    {
+        bool found = false;
+        // update a previous hiscore for a level or create a new one ?
+        ii = s.scores[ent.type].begin();
+        for (i = s.scores[ent.type].begin(); i != s.scores[ent.type].end(); ++i)
+        {
+            if (i->level == ent.level)
+            {
+                found = true;
+                if  (i->score < ent.score)
+                {
+                    ii = i;
+                    s.scores[ent.type].erase(i);
+                    s.scores[ent.type].insert(i, ent);
+                }
+            }
+        }
+
+        if (!found)
+            s.scores[ent.type].insert(ii, ent);
+    }
+
+    scoreSets[ent.set] = s;
 }
 
-bool HiScores::GoodEnough(int sc, HiScoreType t, string set)
+bool HiScores::GoodEnough(HiScoreEntry ent)
 {
     vector<HiScoreEntry>::iterator i;
 
-    if (sc == 0)
+    if (ent.score == 0)
         return false;
 
-	vector<HiScoreEntry> s = scoreSets[set].scores[t];
-	
-    if (s.size() < 10)
-        return true;
-
-    int f = 0;
-    for (i = s.begin(); i != s.end(); ++i)
+    if (ent.type == HS_ADVENTURE)
     {
-        if (f < 10)
+        vector<HiScoreEntry> s = scoreSets[ent.set].scores[ent.type];
+
+        if (s.size() < 10)
+            return true;
+
+        int f = 0;
+        for (i = s.begin(); i != s.end(); ++i)
         {
-            if (i->score < sc)
-                return true;
+            if (f < 10)
+            {
+                if (i->score < ent.score)
+                    return true;
+            }
+            ++f;
         }
-        ++f;
+
     }
+
+    if (ent.type == HS_TIME)
+    {
+        vector<HiScoreEntry> s = scoreSets[ent.set].scores[ent.type];
+        for (i = s.begin(); i != s.end(); ++i)
+        {
+            if ((i->level == ent.level) && (i->score <= ent.score))
+                return false;
+        }
+
+        return true;
+    }
+
+    if (ent.type == HS_SURVIVAL)
+    {
+        vector<HiScoreEntry> s = scoreSets[ent.set].scores[ent.type];
+        for (i = s.begin(); i != s.end(); ++i)
+        {
+            if ((i->level == ent.level) && (i->score >= ent.score))
+                return false;
+        }
+
+        return true;
+    }
+
 
     return false;
 }

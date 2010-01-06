@@ -64,8 +64,11 @@ class GameLoop : public Scenes::Scene
     bool showLifeLostMenu;
     bool showSureQuitMenu;
     bool pwned;
-    bool hiScore;
     bool survival;
+    bool survivalHiScore;
+    bool timeHiScore;
+    bool adventureHiScore;
+
     Game *game;
     Level level;
 
@@ -104,6 +107,7 @@ public:
     void NextLevel();
     void ClearGame();
     void CenterMsg();
+    void SaveAdventureHiScore();
 };
 
 void sureQuitMenuNoHandler(void *ptr);

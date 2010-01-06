@@ -554,40 +554,40 @@ void MainMenu::Render(ulong frame)
     glPopMatrix();
 
     currentMenu->Render();
-/*
-    if ((renderHiscores) && (!hiScores.scores["dupa"][0].empty()) && !showProfiles)
-    {
-        glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
-
-        uint nHigh = hiScores.scores["dupa"][0].size();
-        glPushMatrix();
-        glTranslatef(18, 42, 5);
-        glScalef(0.15f, 0.15f, 0.15f);
-        glColor4d(1.0, 1.0, 1.0, 1.0);
-
-        font->Render(_("Hall of Fame"), -1);
-        glPopMatrix();
-
-        float y = 35;
-        for (uint f = 0; f < 10 && f < nHigh; f++)
+    /*
+        if ((renderHiscores) && (!hiScores.scores["dupa"][0].empty()) && !showProfiles)
         {
-            char buff[256];
+            glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
 
+            uint nHigh = hiScores.scores["dupa"][0].size();
             glPushMatrix();
-            glTranslatef(0, y, 5);
-            glScalef(0.1f, 0.1f, 0.1f);
-            glColor4d(1.0, 1.0, 1.0, 0.7);
+            glTranslatef(18, 42, 5);
+            glScalef(0.15f, 0.15f, 0.15f);
+            glColor4d(1.0, 1.0, 1.0, 1.0);
 
-            sprintf(buff, "%2d. %05d %s", f + 1, hiScores.scores["dupa"][0][f].score, hiScores.scores["dupa"][0][f].name.c_str());
-            font->Render(buff, -1);
+            font->Render(_("Hall of Fame"), -1);
             glPopMatrix();
 
-            y-=3;
+            float y = 35;
+            for (uint f = 0; f < 10 && f < nHigh; f++)
+            {
+                char buff[256];
+
+                glPushMatrix();
+                glTranslatef(0, y, 5);
+                glScalef(0.1f, 0.1f, 0.1f);
+                glColor4d(1.0, 1.0, 1.0, 0.7);
+
+                sprintf(buff, "%2d. %05d %s", f + 1, hiScores.scores["dupa"][0][f].score, hiScores.scores["dupa"][0][f].name.c_str());
+                font->Render(buff, -1);
+                glPopMatrix();
+
+                y-=3;
+
+            }
 
         }
-
-    }
-*/
+    */
     if (showProfiles)
     {
         profileListMenu.Render();

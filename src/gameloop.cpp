@@ -32,7 +32,7 @@
 GameLoop::GameLoop(SDL_Surface *surf, GLuint *gameTextures, uint startLevel, uint randomSeed, bool survivalMode)
         : Scene(surf), score(0), lastscore(0), currentLevelName(startLevel), randomSeed((uint)time(0)), gameTextures(gameTextures),
         showMenu(false), gameOver(false), showPauseMenu(false), continueGame(false), showLifeLostMenu(false), showSureQuitMenu(false),
-        pwned(false), hiScore(false), survival(survivalMode), game(0),
+        pwned(false), survival(survivalMode), survivalHiScore(false), timeHiScore(false), adventureHiScore(false), game(0),
         logoTexture(LoadTexture ("logo.png")),screenShotTexture(0), pwnedr(0), editor(profile.getName(), 60, 50, 16),
         livesLeft(nLives), livesLeftInReplay(nLives), startLevel(startLevel)
 {
@@ -101,6 +101,7 @@ void gameOverMenuEndGameHandler(void *ptr)
 {
     GameLoop *p = (GameLoop*)ptr;
     p->quit = true;
+    p->SaveAdventureHiScore();
     p->ClearGame();
 }
 
@@ -114,6 +115,15 @@ void gameOverMenuRestartHandler(void *ptr)
     p->gameOver = false;
     p->pwned = false;
 };
+
+void GameLoop::SaveAdventureHiScore()
+{
+    hiScores.SubmitHiScore(HiScoreEntry(score,
+                                        currentLevelSet.filename,
+                                        HS_ADVENTURE,
+                                        profile.getName(),
+                                        level.name));
+}
 
 void GameLoop::ViewReplay()
 {
@@ -310,24 +320,7 @@ void GameLoop::Logic(ulong frame)
                     if (showSureQuitMenu)
                         showSureQuitMenu = false;
 
-                    if (hiScore)
-                    {
-                        hiScore = false;
-                    }
                 }
-
-                if (hiScore)
-                    if (*i == SDLK_RETURN || *i == SDLK_KP_ENTER)
-                    {
-                        hiScores.SubmitHiScore(HiScoreEntry(score,
-						    	currentLevelSet.filename,
-						    	Adventure,
-						    	profile.getName(),
-						    	level.name));
-                        settings.set("lastHighscoreName", editor.txt);
-                        hiScore = false;
-                        SDL_EnableUNICODE(SDL_DISABLE);
-                    }
             }
 
         double mx = (vwidth * events.mouseX) + vleft;
@@ -363,20 +356,16 @@ void GameLoop::Logic(ulong frame)
 
     if (quit)
     {
-        ClearGame();
         return;
     }
 
-    if (hiScore)
-    {
-        editor.Logic(events);
-    }
-
-    if (!showLifeLostMenu && !showMenu && !gameOver && !showPauseMenu && !hiScore)
+    if (!showLifeLostMenu && !showMenu && !gameOver && !showPauseMenu)
     {
         if (!continueGame)
         {
             ClearGame();
+            adventureHiScore = timeHiScore = survivalHiScore = false;
+
             level = currentLevelSet.levels[currentLevelName];
             level.LoadTex();
             randomSeed = (uint)time(0);
@@ -422,6 +411,17 @@ void GameLoop::Logic(ulong frame)
 
                 profile.setb(cfgs.str(), true);
 
+                // save time score
+                if (hiScores.GoodEnough (HiScoreEntry(game->levelSeconds, currentLevelSet.filename, HS_TIME, profile.getName(), level.name)))
+                {
+                    timeHiScore = true;
+                    hiScores.SubmitHiScore(HiScoreEntry(game->levelSeconds,
+                                                        currentLevelSet.filename,
+                                                        HS_TIME,
+                                                        profile.getName(),
+                                                        level.name));
+                }
+
                 if (currentLevelName < currentLevelSet.levels.size() - 1)
                 {
                     showMenu = true;
@@ -430,10 +430,11 @@ void GameLoop::Logic(ulong frame)
                 {
                     gameOver = true;
                     pwned = true;
-                    if (hiScores.GoodEnough (score, Adventure, currentLevelSet.filename))
+
+                    if (hiScores.GoodEnough (HiScoreEntry(score, currentLevelSet.filename, HS_ADVENTURE, profile.getName(), level.name)))
                     {
-                        //hiScore = true;
-                        SDL_EnableUNICODE(SDL_ENABLE);
+                        adventureHiScore = true;
+                        SaveAdventureHiScore ();
                     }
                 }
                 GenScreenShotTexture();
@@ -448,19 +449,37 @@ void GameLoop::Logic(ulong frame)
                 livesLeft--;
 
                 if (!survival)
+                {
                     if (livesLeft >= 0)
                     {
                         showLifeLostMenu = true;
                         recording = tempRecording.str();
                         return;
-                    };
+                    }
+                }
+                else
+                {
+                    // save survival hiscore
+                    if (hiScores.GoodEnough (HiScoreEntry(score, currentLevelSet.filename, HS_SURVIVAL, profile.getName(), level.name)))
+                    {
+                        adventureHiScore = true;
+                        hiScores.SubmitHiScore(HiScoreEntry(score,
+                                                            currentLevelSet.filename,
+                                                            HS_SURVIVAL,
+                                                            profile.getName(),
+                                                            level.name));
+                    }
+
+                }
 
                 gameOver = true;
-                if (hiScores.GoodEnough (score, Adventure, currentLevelSet.filename))
-                {
-                    SDL_EnableUNICODE(SDL_ENABLE);
-                    //hiScore = true;
-                }
+
+                if (!survival)
+                    if (hiScores.GoodEnough (HiScoreEntry(score, currentLevelSet.filename, HS_ADVENTURE, profile.getName(), level.name)))
+                    {
+                        adventureHiScore = true;
+                        SaveAdventureHiScore ();
+                    }
 
                 livesLeft = nLives;
                 recording = tempRecording.str();
@@ -563,7 +582,7 @@ void GameLoop::Render(ulong frame)
     }
 
 
-    if (gameOver && !hiScore)
+    if (gameOver)
     {
         gameOverMenu.Render();
 
@@ -579,7 +598,7 @@ void GameLoop::Render(ulong frame)
         CenterMsg(msgscore, 45, font);
     }
 
-    if (pwned && !hiScore)
+    if (pwned)
     {
         glColor3d(1.0, 1.0, 1.0);
         CenterMsg(_("Congratulations !!! You just pwned"), 90, font);
@@ -604,12 +623,22 @@ void GameLoop::Render(ulong frame)
         glDisable(GL_TEXTURE_2D);
     }
 
-    if (hiScore)
+    if (timeHiScore && !adventureHiScore)
     {
         glColor3d(1.0, 1.0, 1.0);
-        CenterMsg(_("You have a new hi score"), 65, font);
-        CenterMsg(_("please enter your name"), 60, font);
-        editor.Render();
+        CenterMsg(_("Shortest time for this level!"), 10, font);
+    }
+
+    if (adventureHiScore && timeHiScore)
+    {
+        glColor3d(1.0, 1.0, 1.0);
+        CenterMsg(_("Shortest time for this level and a hi score!"), 10, font);
+    }
+
+    if ((adventureHiScore && !timeHiScore) || (survivalHiScore))
+    {
+        glColor3d(1.0, 1.0, 1.0);
+        CenterMsg(_("You have a hi score!"), 10, font);
     }
 }
 

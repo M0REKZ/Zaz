@@ -64,8 +64,9 @@ zaz_SOURCES = \
 	tests.h \
 	tests.cpp \
 	profile.h \
-	directorylister.cpp \
 	profile.cpp \
+	directorylister.cpp \
+	directorylister.h \
 	levelset.h \
 	levelset.cpp
 

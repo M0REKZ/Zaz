@@ -159,7 +159,7 @@ void LineEditor::Logic(FrameEvents events)
         if (addchar)
             for (vector<Uint16>::iterator i = events.unicode.begin(); i != events.unicode.end(); ++i)
             {
-                char uc[MB_CUR_MAX];
+                char uc[8];
                 char illegal[] = "/\\:*?\"<>|"; // illegal windows characters for file names
                 int rc = wctomb(uc, wchar_t(*i));
 

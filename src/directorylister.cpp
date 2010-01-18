@@ -29,7 +29,9 @@ vector<string> ListFiles(string dir, const string extension)
     struct dirent *file = readdir(d);
     while (file)
     {
+#ifndef WIN32
         if (file->d_type == DT_REG)
+#endif
         {
 
             string ext = file->d_name;
@@ -51,4 +53,3 @@ vector<string> ListFiles(string dir, const string extension)
     closedir(d);
     return ret;
 };
-

@@ -19,6 +19,7 @@
 #include "settings.h"
 #include "profile.h"
 #include "common.h"
+#include "error.h"
 #include <cstring>
 #include <cstdlib>
 #include <iostream>

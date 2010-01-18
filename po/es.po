@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: es\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2010-01-18 02:59+0000\n"
+"POT-Creation-Date: 2010-01-18 04:03+0000\n"
 "PO-Revision-Date: 2009-08-30 16:35+0200\n"
 "Last-Translator: Miriam Ruiz <miriam@debian.org>\n"
 "Language-Team: español <es@li.org>\n"
@@ -83,11 +83,11 @@ msgstr "Volver al menú principal"
 msgid "Back"
 msgstr "Volver"
 
-#: src/mainmenu.cpp:80 src/hiscores.cpp:304
+#: src/mainmenu.cpp:80 src/hiscores.cpp:303
 msgid "Sequential"
 msgstr ""
 
-#: src/mainmenu.cpp:81 src/hiscores.cpp:310
+#: src/mainmenu.cpp:81 src/hiscores.cpp:309
 msgid "Survival"
 msgstr ""
 
@@ -240,7 +240,7 @@ msgstr "Tienes un nuevo record"
 msgid "Exporting video [press ESC to cancel]"
 msgstr ""
 
-#: src/hiscores.cpp:307
+#: src/hiscores.cpp:306
 msgid "Best times"
 msgstr ""
 

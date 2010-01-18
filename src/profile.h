@@ -22,7 +22,14 @@
 #include <string>
 #include <map>
 
+#ifndef WIN32
 #define ENVUSERNAME "USER"
+#endif
+
+#ifdef WIN32
+#define ENVUSERNAME "USERNAME"
+#endif
+
 #define MIGRATE_SET "pro.set" // the name of the set to use when migrating from pre 0.3.1 version
 
 using namespace std;

@@ -22,7 +22,6 @@
 #include <iomanip>
 #include <algorithm>
 #include "hiscores.h"
-#include "error.h"
 #include "common.h"
 
 using namespace std;

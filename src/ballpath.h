@@ -35,6 +35,7 @@
 #define STEPSPERBALL 200
 #define POINTSPRITEFADEOUTTIME 100
 #define BALLSIZE 5
+#define BALLTEXTURECOUNT 8
 
 enum Bonus {BONUS_NONE = 0, BONUS_ACCURACY, BONUS_PAUSE, BONUS_SLOW, BONUS_REVERSE, BONUS_BOMB};
 
@@ -136,7 +137,28 @@ struct PathState
             speedUp(false), survival(false) {};
 };
 
-struct Ball;
+struct Ball
+{
+    int col;
+    Bonus bonus;
+    double frame;
+    double pos;
+    int size;
+    bool elim;
+    bool elbomb;
+    bool explode;
+
+    Ball(int col, Bonus bonus, uint pos)
+            : col(col), bonus(bonus), frame(rand()%(BALLTEXTURECOUNT*BALLTEXTURECOUNT)), pos(pos), size(STEPSPERBALL), elim(false), elbomb(false), explode(false) {};
+
+    uint upos()
+    {
+        if (pos > 0)
+            return (uint)iround(pos);
+
+        return 0;
+    }
+};
 
 class BallPath
 {
@@ -158,7 +180,7 @@ class BallPath
     const static int pointSpriteFadeoutTime = POINTSPRITEFADEOUTTIME;
     const static int extraBallFadeinTime = 150;
     const static int ballTextureSize = 512;
-    const static int ballTextureCount = 8;
+    const static int ballTextureCount = BALLTEXTURECOUNT;
     const static int ballAnimFrames = ballTextureCount * ballTextureCount;
     const static int ballOneTextureSize = ballTextureSize / ballTextureCount;
     const static int speedUpMultiplier = 10;
@@ -205,31 +227,6 @@ public:
     void NewBall();
     void Render(bool render_balls = true, bool render_sprites = true, bool render_under = true, bool render_over = true);
     void Logic();
-};
-
-
-
-struct Ball
-{
-    int col;
-    Bonus bonus;
-    double frame;
-    double pos;
-    int size;
-    bool elim;
-    bool elbomb;
-    bool explode;
-
-    Ball(int col, Bonus bonus, uint pos)
-            : col(col), bonus(bonus), frame(rand()%BallPath::ballAnimFrames), pos(pos), size(STEPSPERBALL), elim(false), elbomb(false), explode(false) {};
-
-    uint upos()
-    {
-        if (pos > 0)
-            return iround(pos);
-
-        return 0;
-    }
 };
 
 #endif //__BALLPATH_H__

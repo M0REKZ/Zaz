@@ -881,7 +881,7 @@ void MainMenu::Logic(ulong frame)
 {
     if (startup)
     {
-        startupProgressSteps = 24 + setNames.size();
+        startupProgressSteps = (float)(24 + setNames.size());
         GLSetup();
         LoadTextures();
         LoadLevelSets();

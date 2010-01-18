@@ -152,9 +152,9 @@ int LoadBallsTextureFile(const char *filename, unsigned char r, unsigned char g,
                 unsigned char gg = pixsrc[1];
                 unsigned char bb = pixsrc[2];
 
-                rr = ((double)rr) * ((double)r / 255.0);
-                gg = ((double)gg) * ((double)g / 255.0);
-                bb = ((double)bb) * ((double)b / 255.0);
+                rr = (unsigned char)((double)rr) * ((double)r / 255.0);
+                gg = (unsigned char)((double)gg) * ((double)g / 255.0);
+                bb = (unsigned char)((double)bb) * ((double)b / 255.0);
 
                 pixdest[0] = rr;
                 pixdest[1] = gg;

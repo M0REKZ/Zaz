@@ -102,8 +102,8 @@ LevelSet::LevelSet(string philename)
 
         double value;
         uint npaths = 0;
-        if ((lev.paths.size() - 1) >= 0);
-        npaths = lev.paths.size() - 1;
+        if ((lev.paths.size() - 1) >= 0)
+            npaths = lev.paths.size() - 1;
 
         vector<string>::iterator i;
 

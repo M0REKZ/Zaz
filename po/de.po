@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: de\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2010-01-18 02:59+0000\n"
+"POT-Creation-Date: 2010-01-18 04:03+0000\n"
 "PO-Revision-Date: 2009-09-03 16:26+0200\n"
 "Last-Translator: Frederik Schwarzer <schwarzerf@gmail.com>\n"
 "Language-Team: Frederik Schwarzer <schwarzerf@gmail.com>\n"
@@ -83,11 +83,11 @@ msgstr "Zurück zum Hauptmenü"
 msgid "Back"
 msgstr "Zurück"
 
-#: src/mainmenu.cpp:80 src/hiscores.cpp:304
+#: src/mainmenu.cpp:80 src/hiscores.cpp:303
 msgid "Sequential"
 msgstr ""
 
-#: src/mainmenu.cpp:81 src/hiscores.cpp:310
+#: src/mainmenu.cpp:81 src/hiscores.cpp:309
 msgid "Survival"
 msgstr ""
 
@@ -241,7 +241,7 @@ msgstr "Sie haben es in die Bestenliste geschafft"
 msgid "Exporting video [press ESC to cancel]"
 msgstr "Das Video wird exportiert [ESC zum Abbrechen]"
 
-#: src/hiscores.cpp:307
+#: src/hiscores.cpp:306
 msgid "Best times"
 msgstr ""
 

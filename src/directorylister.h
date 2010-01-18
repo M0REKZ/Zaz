@@ -19,8 +19,14 @@
 #include <iostream>
 #include <vector>
 #include <string>
+
+#ifndef WIN32
 #include <dirent.h>
-#include <error.h>
+#else
+#include "win32_dirent.h"
+#endif
+
+#include "error.h"
 
 using namespace std;
 

@@ -24,7 +24,7 @@ BallPath::BallPath(Bezier path, GLuint *textures, Scenes::Mixer **mixer, bool dr
         extraBallFading(false), extraBallFadeinTimeout(0)
 {
 //    std::vector<XY> pts = path.GenerateBalls(ballSize, stepsPerBall);
-    ballSize *= ballSizeFactor;
+    ballSize = (int)(ballSize * ballSizeFactor);
     std::vector<XY> pts = path.GenerateUniform((double)ballSize / (double)stepsPerBall);
     std::vector<XY>::iterator i;
     for (i = pts.begin(); i != pts.end(); ++i)

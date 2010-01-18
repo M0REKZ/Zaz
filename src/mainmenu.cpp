@@ -27,7 +27,7 @@
 
 MainMenu::MainMenu(SDL_Surface *surf, uint fps)
         :Scenes::Scene(surf, fps), currentMenu(&startMenu),
-        menuLev(settings.getCFilename("menu.lvl"), true), nBallPaths(menuLev.paths.size() - 1), music(NULL),
+        menuLev(settings.getCFilename("menu.lvl")), nBallPaths(menuLev.paths.size() - 1), music(NULL),
         renderHiscores(true), showCredits(false), showBrowser(false), showProfiles(false), showNewProfile(false), showSets(false),
         oldFullscreen(settings.getb("fullscreen", false)),
         oldRes(settings.get("resolution", "")), startup(true), browserSelectedLevel(-1), browserUsedKeyboard(false)
@@ -77,7 +77,7 @@ MainMenu::MainMenu(SDL_Surface *surf, uint fps)
 
     std::vector<std::string>game_types;
 
-    game_types.push_back(_("Adventure"));
+    game_types.push_back(_("Sequential"));
     game_types.push_back(_("Survival"));
 
     browserMenu.Add(new GenericMenuItem(_("Back"), optionsMenuBackHandler, this));
@@ -122,6 +122,10 @@ MainMenu::MainMenu(SDL_Surface *surf, uint fps)
 
     setNames = LevelSet::getSetNames();
     nleveldesc = 0;
+
+    hiScoreRep = hiScores.GenerateReport(linesPerHiScorePage);
+    hiScorePage = 0;
+    hiScoreTimeout = hiScoreWaitPageSec * desiredFPS;
 }
 
 void MainMenu::RenderStartupProgress()
@@ -248,37 +252,6 @@ void MainMenu::LoadTextures()
     RenderStartupProgress();
     logoGpl = LoadTexture ("gpl3.png");
     RenderStartupProgress();
-
-
-    // level thumbs
-    /*
-        for (uint f = 0; f < levels.size(); f++)
-        {
-            string texname = levels[f].lev.savePhilename;
-            texname = texname.substr(0, texname.find_last_of("."));
-
-    //		if (settings->getb();
-            string setname = texname;
-            texname = texname + "_thumb.png";
-            levels[f].tex = LoadTextureFile (texname.c_str());
-
-            if (f < levels.size() - 1)
-            {
-                setname = setname.substr(setname.find_last_of(SEPARATOR) + 1);
-                setname += "_completed";
-
-                if (profile.getb(setname, false))
-                {
-                    levels[f+1].locked = false;
-                }
-            }
-
-
-            RenderStartupProgress();
-        }
-
-        levels[0].locked = false;
-    */
 }
 
 
@@ -326,6 +299,7 @@ void profileActionsMenuUseHandler(void *ptr)
 
     profile.Save();
     p->showProfiles = false;
+    p->renderHiscores = true;
     p->currentMenu = &p->startMenu;
 }
 
@@ -427,7 +401,7 @@ void startMenuShowProfilesHandler(void *ptr)
 
     p->profileNames = ListFiles(settings.getDefaultDirectory(), ".profile");
 
-    for (int f = 0; f < p->profileNames.size(); f++)
+    for (uint f = 0; f < p->profileNames.size(); f++)
     {
         string n = p->profileNames[f];
         n = n.substr(0, n.find(".profile"));
@@ -435,7 +409,7 @@ void startMenuShowProfilesHandler(void *ptr)
         p->profileNames[f] = n;
     }
 
-    for (int f = 0; f < p->profileNames.size() && f < 5; f++)
+    for (uint f = 0; f < p->profileNames.size() && f < 5; f++)
         p->profileListMenu.Add(new GenericMenuItem(p->profileNames[f], profileActionsMenuUseHandler, ptr));
 
     p->profileListMenu.SetDimensions(25, 45, 50);
@@ -452,6 +426,7 @@ void startMenuShowProfilesHandler(void *ptr)
     }
 
     p->showProfiles = true;
+    p->renderHiscores = false;
     if (p->profileListMenu.getHoverItem() >= p->profileListMenu.items.size())
     {
         p->profileListMenu.setHoverItem(p->profileListMenu.items.size() - 1);
@@ -554,40 +529,62 @@ void MainMenu::Render(ulong frame)
     glPopMatrix();
 
     currentMenu->Render();
-    /*
-        if ((renderHiscores) && (!hiScores.scores["dupa"][0].empty()) && !showProfiles)
+
+    if (renderHiscores && !hiScoreRep.empty())
+    {
+        glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
+
+        glPushMatrix();
+        glTranslatef(18, 42, 5);
+        glScalef(0.15f, 0.15f, 0.15f);
+        glColor4d(1.0, 1.0, 1.0, 1.0);
+
+        font->Render(_("Hall of Fame"), -1);
+        glPopMatrix();
+
+
+        double alpha = 1.0;
+        int a = (hiScoreWaitPageSec * desiredFPS) - hiScoreTimeout;
+        int b = (hiScoreWaitPageSec * desiredFPS) / 5;
+        int c = (hiScoreWaitPageSec * desiredFPS);
+
+        if (a < b)
+        { // fadein
+            alpha = (double)a / (double)b;
+        }
+
+        if (a > (c - b))
+        { // fadeout
+            alpha = 1.0 - ((double)(a - (c - b)) / (double)b);
+        }
+
+
+        float y = 37;
+        glPushMatrix();
+        glTranslatef(-5, y, 5);
+        glScalef(0.1f, 0.1f, 0.1f);
+        glColor4d(1.0, 0.0, 1.0, alpha);
+
+        font->Render(hiScoreRep[hiScorePage].header.c_str(), -1);
+        glPopMatrix();
+
+        y-= 3;
+
+        uint nHigh = hiScoreRep[hiScorePage].lines.size();
+        for (uint f = 0; f < nHigh; f++)
         {
-            glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
-
-            uint nHigh = hiScores.scores["dupa"][0].size();
             glPushMatrix();
-            glTranslatef(18, 42, 5);
-            glScalef(0.15f, 0.15f, 0.15f);
-            glColor4d(1.0, 1.0, 1.0, 1.0);
+            glTranslatef(-3, y, 5);
+            glScalef(0.1f, 0.1f, 0.1f);
+            glColor4d(1.0, 1.0, 1.0, alpha);
 
-            font->Render(_("Hall of Fame"), -1);
+            font4->Render(hiScoreRep[hiScorePage].lines[f].c_str(), -1);
             glPopMatrix();
 
-            float y = 35;
-            for (uint f = 0; f < 10 && f < nHigh; f++)
-            {
-                char buff[256];
-
-                glPushMatrix();
-                glTranslatef(0, y, 5);
-                glScalef(0.1f, 0.1f, 0.1f);
-                glColor4d(1.0, 1.0, 1.0, 0.7);
-
-                sprintf(buff, "%2d. %05d %s", f + 1, hiScores.scores["dupa"][0][f].score, hiScores.scores["dupa"][0][f].name.c_str());
-                font->Render(buff, -1);
-                glPopMatrix();
-
-                y-=3;
-
-            }
-
+            y-=2.5;
         }
-    */
+    }
+
     if (showProfiles)
     {
         profileListMenu.Render();
@@ -888,7 +885,9 @@ void MainMenu::Logic(ulong frame)
         GLSetup();
         LoadTextures();
         LoadLevelSets();
+        resync = true;
         startup = false;
+        return;
     }
 
     if (music == NULL)
@@ -934,6 +933,7 @@ void MainMenu::Logic(ulong frame)
                             { // we could have deleted current profile and escaped
                                 profile.Save();
                                 showProfiles = false;
+                                renderHiscores = true;
                             }
                         }
                     }
@@ -1090,6 +1090,9 @@ void MainMenu::Logic(ulong frame)
             GLSetup();
             SDL_ShowCursor(SDL_ENABLE);
             SDL_WM_GrabInput(SDL_GRAB_OFF);
+            hiScoreRep = hiScores.GenerateReport(linesPerHiScorePage);
+            hiScorePage = 0;
+            hiScoreTimeout = hiScoreWaitPageSec * desiredFPS;
         }
 
         if (showSets && browserSelectedLevel >= 0 && click)
@@ -1114,6 +1117,22 @@ void MainMenu::Logic(ulong frame)
     if (showBrowser || showSets)
     {
         browserScrollOffset = browserScrollOffset + (browserScrollOffsetDest - browserScrollOffset) / 20.0;
+    }
+
+    if (renderHiscores)
+    {
+        if (hiScoreTimeout)
+            hiScoreTimeout--;
+
+        if (hiScoreTimeout == 0)
+        {
+            hiScorePage++;
+            hiScoreTimeout = hiScoreWaitPageSec * desiredFPS;
+            if (hiScorePage >= hiScoreRep.size())
+            {
+                hiScorePage = 0;
+            }
+        }
     }
 }
 

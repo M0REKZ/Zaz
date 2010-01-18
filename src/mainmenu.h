@@ -29,6 +29,7 @@
 #include "game.h"
 #include "lineeditor.h"
 #include "levelset.h"
+#include "hiscores.h"
 
 struct LevelDesc
 {
@@ -67,6 +68,8 @@ class MainMenu : public Scenes::Scene
 
     const static int browserNLevelsPerPage = 3;
     const static uint browserThumbSpacing = 5;
+    const static uint hiScoreWaitPageSec = 10;
+    const static int linesPerHiScorePage = 10;
 
     double vwidth;
     double vleft;
@@ -117,7 +120,7 @@ class MainMenu : public Scenes::Scene
 
     GLuint logoGpl;
     LevelDesc *levels;
-    uint nleveldesc;
+    int nleveldesc;
     vector<string> profileNames;
 
     bool startup;
@@ -133,6 +136,10 @@ class MainMenu : public Scenes::Scene
 
     uint selectedSet;
     void FillLevelDesc();
+
+    std::vector<ReportPage> hiScoreRep;
+    uint hiScorePage;
+    uint hiScoreTimeout;
 
 public:
     MainMenu(SDL_Surface *surf, uint fps = Scenes::DEFAULT_FPS);

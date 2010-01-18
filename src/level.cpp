@@ -408,29 +408,36 @@ void Level::LoadData(const char *philename)
     clamp(time, 10, 9999);
 }
 
-Level::Level(const char *philename, bool skipGfx)
+Level::Level(const char *philename, bool editor)
 {
     NewLevel();
     backgroundTex = 0;
     overlayTex = 0;
     thumbTex = 0;
 
-    LoadData(philename);
-    /*
-        if (!skipGfx)
-        {
-            string bckPhname = phn+".png";
-            backgroundTex = LoadTextureFile(bckPhname.c_str());
+    if (editor)
+    {
+        string phn = philename;
+        string lvlPhilename = phn + ".lvl";
+        LoadData(lvlPhilename.c_str());
 
-            string ovlPhname = phn+"_overlay.png";
-            try
-            {
-                overlayTex = LoadTextureFile(ovlPhname.c_str());
-            }
-            catch (Error e)
-            {
-                overlayTex = 0;
-            };
+        string bckPhname = phn + ".png";
+        backgroundTex = LoadTextureFile(bckPhname.c_str());
+
+        string ovlPhname = phn + "_overlay.png";
+        try
+        {
+            overlayTex = LoadTextureFile(ovlPhname.c_str());
         }
-    	 */
+        catch (Error e)
+        {
+            overlayTex = 0;
+        };
+
+        return;
+    }
+
+
+
+    LoadData(philename);
 }

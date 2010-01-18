@@ -20,8 +20,8 @@
 #include "game.h"
 
 BallPath::BallPath(Bezier path, GLuint *textures, Scenes::Mixer **mixer, bool drawPath, double ballSizeFactor)
-        :  path(path), drawPath(drawPath), hasGap(false), tex(textures), rollSound(0), playRoll(false), mixer(mixer),
-        extraBallFading(false), extraBallFadeinTimeout(0), ballSize(BALLSIZE)
+        :  ballSize(BALLSIZE), path(path), drawPath(drawPath), hasGap(false), tex(textures), rollSound(0), playRoll(false), mixer(mixer),
+        extraBallFading(false), extraBallFadeinTimeout(0)
 {
 //    std::vector<XY> pts = path.GenerateBalls(ballSize, stepsPerBall);
     ballSize *= ballSizeFactor;

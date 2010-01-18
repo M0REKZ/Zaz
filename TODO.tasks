@@ -12,121 +12,101 @@
       <comment/>
     </item>
     <item>
-      <attribute id="1253823261" priority="2" done="0" start_date="733674" enddate="99999999" notify="0" endtime="-60" last_edited="1253823261"/>
-      <summary>best times for levels</summary>
-      <comment/>
-    </item>
-    <item>
-      <attribute id="1255561654" priority="4" done="0" start_date="733695" enddate="99999999" notify="0" endtime="-60" last_edited="1255561654"/>
-      <summary>end game lets enter high score</summary>
-      <comment/>
-    </item>
-    <item>
-      <attribute id="1256429592" priority="2" done="0" start_date="733705" enddate="99999999" notify="0" endtime="-60" last_edited="1256429592"/>
-      <summary>detect and work around lost focus</summary>
-      <comment/>
-    </item>
-    <item>
-      <attribute id="1255025956" priority="2" done="0" start_date="733688" enddate="99999999" notify="0" endtime="-60" last_edited="1256588160"/>
-      <summary>synchronise translations</summary>
-      <comment/>
-    </item>
-    <item>
-      <attribute id="1253823254" priority="2" done="0" start_date="733674" enddate="99999999" notify="0" endtime="-60" last_edited="1256588176"/>
-      <summary>hiscores for single levels (survival mode)</summary>
-      <comment/>
-    </item>
-    <item>
-      <attribute id="1256588190" priority="4" done="0" start_date="733706" enddate="99999999" notify="0" endtime="-60" last_edited="1256588190"/>
-      <summary>speed-run levels</summary>
-      <comment/>
-    </item>
-    <item>
-      <attribute id="1255026017" priority="4" done="0" start_date="733688" enddate="99999999" notify="0" endtime="-60" last_edited="1256991407"/>
-      <summary>enter after highscore bug (menu run-through)</summary>
-      <comment>won't happen with profiles</comment>
-    </item>
-    <item>
       <attribute id="1256156776" priority="4" done="1" start_date="733701" completed_date="733711" notify="0" last_edited="1257031466"/>
       <summary>speedup cancels reversing</summary>
       <comment/>
     </item>
     <item>
-      <attribute id="1256071130" priority="4" done="1" start_date="733700" completed_date="733712" notify="0" last_edited="1257035095"/>
-      <summary>8x8 ball textures</summary>
+      <attribute id="1257185848" priority="2" done="1" start_date="733713" completed_date="733784" notify="0" last_edited="1263332637"/>
+      <summary>test audio shutdown</summary>
       <comment/>
     </item>
     <item>
-      <attribute id="1256588119" priority="4" done="1" start_date="733706" completed_date="733717" notify="0" last_edited="1257550621"/>
-      <summary>variable ball sizes for levels</summary>
-      <comment/>
-    </item>
-    <item>
-      <attribute id="1252136786" priority="2" done="1" start_date="733655" completed_date="733750" notify="0" last_edited="1260395970"/>
-      <summary>local path for levels</summary>
-      <comment/>
-    </item>
-    <item>
-      <attribute id="1256071106" priority="4" done="1" start_date="733700" completed_date="733750" notify="0" last_edited="1260395979"/>
-      <summary>profiles</summary>
-      <comment/>
-    </item>
-    <item>
-      <attribute id="1256269901" priority="4" done="1" start_date="733703" completed_date="733750" notify="0" last_edited="1260395981"/>
-      <summary>level sets</summary>
-      <comment/>
-    </item>
-    <item>
-      <attribute id="1257023387" priority="4" done="1" start_date="733711" completed_date="733750" notify="0" last_edited="1260395985"/>
-      <summary>mirroring</summary>
-      <comment/>
-    </item>
-    <item>
-      <attribute id="1258492000" priority="1" done="1" start_date="733728" completed_date="733750" notify="0" last_edited="1260396478"/>
-      <summary>if no default profile found - come up with something</summary>
-      <comment/>
-    </item>
-    <item>
-      <attribute id="1256588416" priority="2" done="1" start_date="733706" completed_date="733750" notify="0" last_edited="1260398166"/>
+      <attribute id="1256588416" priority="2" done="1" start_date="733706" completed_date="733784" notify="0" last_edited="1263332639"/>
       <summary>choose music in level files</summary>
       <comment/>
     </item>
     <item>
-      <attribute id="1260398313" priority="1" done="0" start_date="733750" enddate="99999999" notify="0" endtime="-60" last_edited="1260398313"/>
-      <summary>save highscores using profiles</summary>
-      <comment/>
-    </item>
-    <item>
-      <attribute id="1256588395" priority="2" done="1" start_date="733706" completed_date="733750" notify="0" last_edited="1260399296"/>
+      <attribute id="1256588395" priority="2" done="1" start_date="733706" completed_date="733784" notify="0" last_edited="1263332642"/>
       <summary>-d option to override data dir completely</summary>
       <comment>nice for christmas editions and shit</comment>
     </item>
     <item>
-      <attribute id="1260399705" priority="1" done="0" start_date="733750" enddate="99999999" notify="0" endtime="-60" last_edited="1260399705"/>
-      <summary>credits scroller</summary>
-      <comment/>
-    </item>
-    <item>
-      <attribute id="1260399725" priority="1" done="0" start_date="733750" enddate="99999999" notify="0" endtime="-60" last_edited="1260399725"/>
-      <summary>highscores for both modes + best times</summary>
-      <comment/>
-    </item>
-    <item>
-      <attribute id="1255567848" priority="2" done="1" start_date="733695" completed_date="733761" notify="0" last_edited="1261276271"/>
-      <summary>survival mode</summary>
-      <comment/>
-    </item>
-    <item>
-      <attribute id="1254605497" priority="4" done="1" start_date="733683" completed_date="733761" notify="0" last_edited="1261277688"/>
+      <attribute id="1254605497" priority="4" done="1" start_date="733683" completed_date="733784" notify="0" last_edited="1263332644"/>
       <summary>end of level sound</summary>
       <comment/>
     </item>
     <item>
-      <attribute id="1256588465" priority="2" done="1" start_date="733706" completed_date="733761" notify="0" last_edited="1261277763"/>
+      <attribute id="1255561654" priority="4" done="1" start_date="733695" completed_date="733784" notify="0" last_edited="1263332645"/>
+      <summary>end game lets enter high score</summary>
+      <comment/>
+    </item>
+    <item>
+      <attribute id="1256071106" priority="4" done="1" start_date="733700" completed_date="733784" notify="0" last_edited="1263332646"/>
+      <summary>profiles</summary>
+      <comment/>
+    </item>
+    <item>
+      <attribute id="1256269901" priority="4" done="1" start_date="733703" completed_date="733784" notify="0" last_edited="1263332646"/>
+      <summary>level sets</summary>
+      <comment/>
+    </item>
+    <item>
+      <attribute id="1256588119" priority="4" done="1" start_date="733706" completed_date="733784" notify="0" last_edited="1263332647"/>
+      <summary>variable ball sizes for levels</summary>
+      <comment/>
+    </item>
+    <item>
+      <attribute id="1256588190" priority="4" done="1" start_date="733706" completed_date="733784" notify="0" last_edited="1263332648"/>
+      <summary>speed-run levels</summary>
+      <comment/>
+    </item>
+    <item>
+      <attribute id="1255026017" priority="4" done="1" start_date="733688" completed_date="733784" notify="0" last_edited="1263332649"/>
+      <summary>enter after highscore bug (menu run-through)</summary>
+      <comment>won't happen with profiles</comment>
+    </item>
+    <item>
+      <attribute id="1257023387" priority="4" done="1" start_date="733711" completed_date="733784" notify="0" last_edited="1263332649"/>
+      <summary>mirroring</summary>
+      <comment/>
+    </item>
+    <item>
+      <attribute id="1252136786" priority="2" done="1" start_date="733655" completed_date="733784" notify="0" last_edited="1263332649"/>
+      <summary>local path for levels</summary>
+      <comment/>
+    </item>
+    <item>
+      <attribute id="1253823261" priority="2" done="1" start_date="733674" completed_date="733784" notify="0" last_edited="1263332650"/>
+      <summary>best times for levels</summary>
+      <comment/>
+    </item>
+    <item>
+      <attribute id="1255567848" priority="2" done="1" start_date="733695" completed_date="733784" notify="0" last_edited="1263332650"/>
+      <summary>survival mode</summary>
+      <comment/>
+    </item>
+    <item>
+      <attribute id="1253823254" priority="2" done="1" start_date="733674" completed_date="733784" notify="0" last_edited="1263332653"/>
+      <summary>hiscores for single levels (survival mode)</summary>
+      <comment/>
+    </item>
+    
+    
+    
+    
+    <item>
+      <attribute id="1255025956" priority="2" done="1" start_date="733688" completed_date="733790" notify="0" last_edited="1263773936"/>
+      <summary>synchronise translations</summary>
+      <comment/>
+    </item>
+    <item>
+      <attribute id="1256588465" priority="2" done="1" start_date="733706" completed_date="733790" notify="0" last_edited="1263773937"/>
       <summary>customizable menu colours / background</summary>
       <comment/>
     </item>
-  </category>
+    
+  <item><attribute id="1263332721" priority="2" done="1" start_date="733784" completed_date="733790" notify="0" last_edited="1263783450"/><summary>hiscore display</summary><comment></comment></item><item><attribute id="1263332739" priority="2" done="1" start_date="733784" completed_date="733790" notify="0" last_edited="1263783450"/><summary>remove dangerous letters from profile name</summary><comment></comment></item><item><attribute id="1263332777" priority="2" done="1" start_date="733784" completed_date="733790" notify="0" last_edited="1263783451"/><summary>extra points after completing a whole set from the beginning</summary><comment></comment></item><item><attribute id="1263333392" priority="2" done="1" start_date="733784" completed_date="733790" notify="0" last_edited="1263783452"/><summary>make sure level editor works after all changes in 3.1</summary><comment></comment></item><item><attribute id="1263773966" priority="2" done="1" start_date="733790" completed_date="733790" notify="0" last_edited="1263783453"/><summary>migration from old version progress</summary><comment></comment></item></category>
   <category title="Business" place="1"/>
   <category title="Unfiled" place="2"/>
 </gtodo>

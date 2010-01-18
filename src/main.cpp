@@ -39,6 +39,7 @@ SDL_Surface *screen;
 FTFont *font; // the default font for the game/engine/universe
 FTFont *font2;
 FTFont *font3;
+FTFont *font4;
 
 bool wantReinit;
 bool audioHardwareInitialized;
@@ -177,9 +178,14 @@ int main (int argc, char *argv[])
             if (font->Error())
                 ERR("Could not open:" + settings.getFilename ("font1.ttf"));
 
+            font4 = new FTTextureFont(settings.getCFilename ("FreeMonoBold.ttf"));
+            if (font->Error())
+                ERR("Could not open:" + settings.getFilename ("FreeMonoBold.ttf"));
+
             font->FaceSize(24);
             font2->FaceSize(12);
             font3->FaceSize(24);
+            font4->FaceSize(24);
 
             // load profile
             profile = Profile(settings.get("last_profile", ""));
@@ -190,8 +196,8 @@ int main (int argc, char *argv[])
             {
                 if (testplayPhilename != 0)
                 {
-                    cout << "Testing:" << settings.getCFilename(testplayPhilename) << endl;
-                    Level level(settings.getCFilename(testplayPhilename));
+                    cout << "Testing:" << testplayPhilename << endl;
+                    Level level(testplayPhilename, true);
                     Game game(screen, level, 0, 3, 5);
                     game.Run();
                 }
@@ -199,7 +205,6 @@ int main (int argc, char *argv[])
                 {
                     ERR("Must give a level to play");
                 }
-
             };
 
             if (editor)
@@ -211,7 +216,8 @@ int main (int argc, char *argv[])
                     editorPhilename = defPhn;
                 }
 
-                Level level(editorPhilename);
+                Level level(editorPhilename, true);
+
                 Editor ed(screen, level);
                 ed.Run();
             }
@@ -231,6 +237,7 @@ int main (int argc, char *argv[])
             delete font;
             delete font2;
             delete font3;
+            delete font4;
 //            SDL_Quit();
         }
         while (wantReinit);

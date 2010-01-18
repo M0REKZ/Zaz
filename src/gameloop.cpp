@@ -68,6 +68,7 @@ GameLoop::GameLoop(SDL_Surface *surf, GLuint *gameTextures, uint startLevel, uin
     sureQuitMenu.SetDimensions(30, 45, 40);
 
     pwned = false;
+    playedFromStart = !startLevel;
 
 #ifdef WIN32
     tempRecording << " "; // braindead !!!
@@ -430,6 +431,10 @@ void GameLoop::Logic(ulong frame)
                 {
                     gameOver = true;
                     pwned = true;
+                    if (playedFromStart && livesLeft)
+                    {
+                        score += Game::pointsForRemainingLife * livesLeft;
+                    }
 
                     if (hiScores.GoodEnough (HiScoreEntry(score, currentLevelSet.filename, HS_ADVENTURE, profile.getName(), level.name)))
                     {
@@ -603,6 +608,13 @@ void GameLoop::Render(ulong frame)
         glColor3d(1.0, 1.0, 1.0);
         CenterMsg(_("Congratulations !!! You just pwned"), 90, font);
 
+        if (playedFromStart && livesLeft)
+        {
+            stringstream s;
+            s << _("Extra points for remaining lives : ") << Game::pointsForRemainingLife << "*" << livesLeft << "=" << (Game::pointsForRemainingLife * livesLeft);
+            CenterMsg(s.str(), 85, font);
+        }
+
         // logo
         glLoadIdentity();
         glPopMatrix();
@@ -621,11 +633,13 @@ void GameLoop::Render(ulong frame)
         glVertex3d(1, 0, 0);
         glEnd();
         glDisable(GL_TEXTURE_2D);
+
     }
 
     if (timeHiScore && !adventureHiScore)
     {
         glColor3d(1.0, 1.0, 1.0);
+        /// Those 3 are shown in the bottom after each level
         CenterMsg(_("Shortest time for this level!"), 10, font);
     }
 

@@ -19,6 +19,8 @@
 #include <sstream>
 #include <fstream>
 #include <iostream>
+#include <iomanip>
+#include <algorithm>
 #include "hiscores.h"
 #include "error.h"
 #include "common.h"
@@ -47,6 +49,9 @@ HiScores::HiScores(string filename)
 
         Strip(l);
         vector<string> sc = Split(l, ":");
+
+        if (sc.empty())
+            continue;
 
         if (sc.size() == 2)
         {
@@ -249,5 +254,137 @@ bool HiScores::GoodEnough(HiScoreEntry ent)
 
 
     return false;
+}
+
+bool operator<(const HiScoreEntry &e1, const HiScoreEntry &e2)
+{
+    return (e1.score < e2.score);
+}
+
+bool sortLev(const HiScoreEntry &e1, const HiScoreEntry &e2)
+{
+    return (e1.level < e2.level);
+}
+
+template <class T> bool invSort(const T &t1, const T &t2)
+{
+    return !(t1 < t2);
+}
+
+
+vector<ReportPage> HiScores::GenerateReport(int entriesPerPage)
+{
+    vector<ReportPage> rep;
+
+    map<string, HiScoreSet>::iterator iter;
+
+    for (iter = scoreSets.begin(); iter != scoreSets.end(); ++iter)
+    {
+        // figure out set name
+        string setname = iter->first;
+        std::ifstream in(settings.getFilename(setname).c_str());
+
+        if (in)
+        {
+            string l;
+            getline(in, l);
+            Strip(l);
+            setname = _(l.c_str());
+        }
+
+        for (int i = 0; i < 3; i++)
+        {
+            ReportPage pag;
+            int lines = 0;
+            string header;
+            switch (i)
+            {
+            case 0:
+                /// Next 3 are shown in highscores on main menu
+                header = _("Sequential");
+                break;
+            case 1:
+                header = _("Best times");
+                break;
+            case 2:
+                header = _("Survival");
+                break;
+            }
+
+            pag.header = header + " - " + setname;
+
+            if (i == 0)
+            { // Adventure mode
+                vector<HiScoreEntry>::iterator s;
+                sort(iter->second.scores[i].begin(), iter->second.scores[i].end(), invSort<HiScoreEntry>);
+                for (s = iter->second.scores[i].begin(); s != iter->second.scores[i].end(); s++)
+                {
+                    stringstream ln;
+                    ln.clear();
+                    ln << setw(7) << s->score;
+                    ln << " " << setw(12) << left << s->name.substr(0,12) << " " << _(s->level.c_str());
+                    pag.lines.push_back(ln.str());
+                    lines++;
+
+                    if (lines > entriesPerPage)
+                    {
+                        lines = 0;
+                        rep.push_back(pag);
+                        pag.lines.clear();
+                    }
+                }
+            }
+
+            if (i == 1)
+            { // Best times
+                vector<HiScoreEntry>::iterator s;
+                sort(iter->second.scores[i].begin(), iter->second.scores[i].end());
+                for (s = iter->second.scores[i].begin(); s != iter->second.scores[i].end(); s++)
+                {
+                    char tm[256];
+                    stringstream ln;
+                    ln.clear();
+                    sprintf(tm, "%02d:%02d", s->score / 60, s->score%60);
+                    ln << setw(7) << tm;
+                    ln << " " << setw(12) << left << s->name.substr(0,12) << " " << _(s->level.c_str());
+                    pag.lines.push_back(ln.str());
+                    lines++;
+
+                    if (lines > entriesPerPage)
+                    {
+                        lines = 0;
+                        rep.push_back(pag);
+                        pag.lines.clear();
+                    }
+                }
+            }
+
+            if (i == 2)
+            { // Survival
+                vector<HiScoreEntry>::iterator s;
+                sort(iter->second.scores[i].begin(), iter->second.scores[i].end(), sortLev);
+                for (s = iter->second.scores[i].begin(); s != iter->second.scores[i].end(); s++)
+                {
+                    stringstream ln;
+                    ln.clear();
+                    ln << setw(7) << s->score;
+                    ln << " " << setw(12) << left << s->name.substr(0,12) << " " << _(s->level.c_str());
+                    pag.lines.push_back(ln.str());
+                    lines++;
+
+                    if (lines > entriesPerPage)
+                    {
+                        lines = 0;
+                        rep.push_back(pag);
+                        pag.lines.clear();
+                    }
+                }
+            }
+
+            if (!pag.lines.empty())
+                rep.push_back(pag);
+        }
+    }
+    return rep;
 }
 }

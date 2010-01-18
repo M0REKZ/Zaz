@@ -43,12 +43,8 @@ Scene::Scene(SDL_Surface *surf, uint fps)
 
 void Scene::RestartTimers()
 {
-    logicFrame = restartFromFrame;
-    /*
-    		uint currTick = SDL_GetTicks() - tickStart;
-            uint currFrame = (currTick / 1000) * desiredFPS;
-    		 */
     tickStart = SDL_GetTicks() - ((restartFromFrame * 1000) / desiredFPS);
+    logicFrame = restartFromFrame;
 
     logicInterval = 1000.0 / desiredFPS;
 }
@@ -120,7 +116,13 @@ void Scene::Go()
 
     while (!quit)
     {
-        uint currTick = SDL_GetTicks() - tickStart;
+        int currTick = SDL_GetTicks() - tickStart;
+        if (currTick < 0)
+        {
+
+            currTick = 0;
+        }
+
         uint currFrame = (currTick / 1000) * desiredFPS;
         uint now_sec = currTick / 1000;
 
@@ -163,14 +165,6 @@ void Scene::Go()
             lfpsc++;
         }
 
-        if (resync)
-        {
-            resync = false;
-            GLSetup();
-            RestartTimers();
-            continue;
-        }
-
         if (mode != RENDER)
         {
             Render(logicFrame);
@@ -192,6 +186,13 @@ void Scene::Go()
             rfpsc++;
         }
 
+        if (resync)
+        {
+            resync = false;
+            GLSetup();
+            RestartTimers();
+            continue;
+        }
 
         if (mode == PLAY)
         {

@@ -1,5 +1,7 @@
+/// set names
 _("Professional");
 _("Easy");
+/// level names
 _("Zatlantiz");
 _("Zuza");
 _("Bendlantiz");

@@ -53,7 +53,7 @@ struct Level
     GLuint thumbTex;
 
     Level(Bezier paths[] = NULL, int npaths = 3, bool loop = false, bool invert = false, string name = "New level");
-    Level(const char *philename, bool skipGfx = true);
+    Level(const char *philename, bool editor = false);
 
     ~Level();
     void Save(const char *philename);

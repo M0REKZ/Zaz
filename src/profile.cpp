@@ -16,12 +16,14 @@
  with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+#include "settings.h"
 #include "profile.h"
 #include "common.h"
 #include <cstring>
 #include <cstdlib>
 #include <iostream>
 #include <fstream>
+#include <sstream>
 
 Profile profile;
 
@@ -29,10 +31,12 @@ Profile::Profile(string _name)
         : name(_name)
 {
     Strip(name);
+    bool migrate = false;
 
     if (name.empty())
     {
         name = getDefaultProfileName();
+        migrate = true;
     }
 
     fileName = Scenes::Settings::getDefaultDirectory() + SEPARATOR + name + ".profile";
@@ -42,6 +46,24 @@ Profile::Profile(string _name)
 
     if (!phile)
     {
+        // if we create a new default profile, let's read in level progress
+        // from the settings file
+        if (migrate)
+        {
+            Scenes::Settings sets;
+            for (int f = 1; f < 100; f++)
+            {
+                stringstream n;
+                n << "level" << f << "_completed";
+                if (sets.getb(n.str() ,false))
+                {
+                    n.str("");
+                    n << MIGRATE_SET << ":" << f << ":completed";
+                    setb(n.str(), true);
+                }
+            }
+        }
+
         return;
     }
 

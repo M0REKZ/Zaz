@@ -51,14 +51,15 @@ Game::Game(SDL_Surface *surf, Level &level, GLuint *textures, uint randomSeed, u
     if (textures == NULL)
     {
         // load the textures
-        ballText[0] = LoadBallsTexture("balls1.jpg", 255, 0, 0);
-        ballText[1] = LoadBallsTexture("balls1.jpg", 255, 255, 255);
-        ballText[2] = LoadBallsTexture("balls1.jpg", 0, 255, 0);
-        ballText[3] = LoadBallsTexture("balls1.jpg", 0, 0, 255);
-        ballText[4] = LoadBallsTexture("balls1.jpg", 255, 0, 255);
-        ballText[5] = LoadBallsTexture("balls1.jpg", 255, 255, 0);
-        ballText[6] = LoadBallsTexture("balls1.jpg", 30, 30, 30);
-        ballText[7] = LoadBallsTexture("balls1.jpg", 0, 255, 255);
+// load the textures
+        ballText[0] = LoadBallsTexture("balls1.png", 255, 0, 0);
+        ballText[1] = LoadBallsTexture("balls1.png", 255, 255, 255);
+        ballText[2] = LoadBallsTexture("balls1.png", 0, 255, 0);
+        ballText[3] = LoadBallsTexture("balls1.png", 0, 0, 255);
+        ballText[4] = LoadBallsTexture("balls1.png", 255, 0, 255);
+        ballText[5] = LoadBallsTexture("balls1.png", 255, 255, 0);
+        ballText[6] = LoadBallsTexture("balls1.png", 30, 30, 30);
+        ballText[7] = LoadBallsTexture("balls1.png", 0, 255, 255);
 
         ballText[8] = LoadBallsTexture("balls2.png", 255, 0, 0);
         ballText[9] = LoadBallsTexture("balls2.png", 255, 255, 255);
@@ -68,6 +69,7 @@ Game::Game(SDL_Surface *surf, Level &level, GLuint *textures, uint randomSeed, u
         ballText[13] = LoadBallsTexture("balls2.png", 255, 255, 0);
         ballText[14] = LoadBallsTexture("balls2.png", 30, 30, 30);
         ballText[15] = LoadBallsTexture("balls2.png", 0, 255, 255);
+
 
         ballText[16] = LoadTexture("bonus1.png");
         ballText[17] = LoadTexture("bonus2.png");
@@ -286,21 +288,21 @@ void Game::Logic(ulong frame)
                     quit = true;
                     escaped = true;
                 }
-                /*
-                                if (*i == SDLK_F1)
-                                {
-                                    ballPaths[0]->state.ballOut = true;
 
-                                    return;
-                                }
+                if (*i == SDLK_F1)
+                {
+                    ballPaths[0]->state.ballOut = true;
 
-                                if (*i == SDLK_F2)
-                                {
-                                    gameOver = false;
-                                    quit = true;
-                                    return;
-                                }
-                */
+                    return;
+                }
+
+                if (*i == SDLK_F2)
+                {
+                    gameOver = false;
+                    quit = true;
+                    return;
+                }
+
                 if (*i == SDLK_F12)
                 {
                     time_t theTime;

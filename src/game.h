@@ -52,6 +52,7 @@ class Game : public Scene
     static const uint levelNameDisplayTimeout=500;
     static const uint waitAfterFinished=300;
     static const uint pointsForNewLife = 20000;
+    static const uint pointsForRemainingLife = 5000;
     static const uint extraLifeDisplayTimeout=250;
     static const uint timeBonusScorePerSecond = 50;
     static const uint survivalColorsStart = 4;

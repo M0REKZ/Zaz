@@ -207,6 +207,8 @@ public:
     void Logic();
 };
 
+
+
 struct Ball
 {
     int col;
@@ -229,6 +231,5 @@ struct Ball
         return 0;
     }
 };
-
 
 #endif //__BALLPATH_H__

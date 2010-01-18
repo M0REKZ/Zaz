@@ -160,6 +160,7 @@ void LineEditor::Logic(FrameEvents events)
             for (vector<Uint16>::iterator i = events.unicode.begin(); i != events.unicode.end(); ++i)
             {
                 char uc[MB_CUR_MAX];
+                char illegal[] = "/\\:*?\"<>|"; // illegal windows characters for file names
                 int rc = wctomb(uc, wchar_t(*i));
 
                 if (rc > 0)
@@ -167,8 +168,17 @@ void LineEditor::Logic(FrameEvents events)
 
                 if (rc != -1)
                 {
-                    txt.append(uc);
-                    unicode_added = true;
+                    bool legal = true;
+                    int l = strlen(illegal);
+                    for (int lc = 0; lc < l; lc++)
+                        if (uc[0] == illegal[lc])
+                            legal = false;
+
+                    if (legal)
+                    {
+                        txt.append(uc);
+                        unicode_added = true;
+                    }
                 }
             }
 

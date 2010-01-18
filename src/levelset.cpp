@@ -101,7 +101,10 @@ LevelSet::LevelSet(string philename)
         }
 
         double value;
-        int npaths = lev.paths.size() - 1;
+        uint npaths = 0;
+        if ((lev.paths.size() - 1) >= 0);
+        npaths = lev.paths.size() - 1;
+
         vector<string>::iterator i;
 
         // startfeedrates

@@ -23,6 +23,7 @@
 #include <map>
 
 #define ENVUSERNAME "USER"
+#define MIGRATE_SET "pro.set" // the name of the set to use when migrating from pre 0.3.1 version
 
 using namespace std;
 

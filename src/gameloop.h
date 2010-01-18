@@ -68,6 +68,7 @@ class GameLoop : public Scenes::Scene
     bool survivalHiScore;
     bool timeHiScore;
     bool adventureHiScore;
+    bool playedFromStart;
 
     Game *game;
     Level level;

@@ -34,6 +34,12 @@ enum HiScoreType
     HS_SURVIVAL = 2
 };
 
+struct ReportPage
+{
+    string header;
+    std::vector<string> lines;
+};
+
 struct HiScoreEntry
 {
     int score;
@@ -66,6 +72,7 @@ struct HiScores
     ~HiScores();
     bool GoodEnough(HiScoreEntry ent);
     void SubmitHiScore(HiScoreEntry hs);
+    std::vector<ReportPage> GenerateReport(int entriesPerPage = 1000);
 };
 }
 

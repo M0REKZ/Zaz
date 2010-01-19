@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: hu\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
 "POT-Creation-Date: 2010-01-18 04:03+0000\n"
-"PO-Revision-Date: 2009-11-23 13:17+0100\n"
+"PO-Revision-Date: 2010-01-18 09:55+0100\n"
 "Last-Translator: kilo aka Gabor Kmetyko <kg.kilo@gmail.com>\n"
 "Language-Team: Hungarian <kg.kilo@gmail.com>\n"
 "MIME-Version: 1.0\n"
@@ -44,7 +44,8 @@ msgstr "Köszönet"
 msgid "Exit"
 msgstr "Kilépés"
 
-#: src/mainmenu.cpp:39 src/mainmenu.cpp:292
+#: src/mainmenu.cpp:39
+#: src/mainmenu.cpp:292
 msgid "Profile:"
 msgstr "Profil:"
 
@@ -62,7 +63,7 @@ msgstr "FPS megjelenítése"
 
 #: src/mainmenu.cpp:67
 msgid "Mouse sensivity"
-msgstr "Egér érzékneység"
+msgstr "Egér érzékenység"
 
 #: src/mainmenu.cpp:68
 msgid "Keyb. sensivity"
@@ -76,26 +77,29 @@ msgstr "Effekt hangerő"
 msgid "Music volume"
 msgstr "Zene hangerő"
 
-#: src/mainmenu.cpp:71 src/gameloop.cpp:51
+#: src/mainmenu.cpp:71
+#: src/gameloop.cpp:51
 msgid "Back to main menu"
 msgstr "Vissza a főmenühöz"
 
-#: src/mainmenu.cpp:75 src/mainmenu.cpp:83
+#: src/mainmenu.cpp:75
+#: src/mainmenu.cpp:83
 msgid "Back"
 msgstr "Vissza"
 
-#: src/mainmenu.cpp:80 src/hiscores.cpp:303
+#: src/mainmenu.cpp:80
+#: src/hiscores.cpp:303
 msgid "Sequential"
-msgstr ""
+msgstr "Sorozat"
 
-#: src/mainmenu.cpp:81 src/hiscores.cpp:309
+#: src/mainmenu.cpp:81
+#: src/hiscores.cpp:309
 msgid "Survival"
-msgstr ""
+msgstr "Túlélő"
 
 #: src/mainmenu.cpp:86
-#, fuzzy
 msgid "Game type:"
-msgstr "Játék felfüggesztve"
+msgstr "Játéktípus:"
 
 #: src/mainmenu.cpp:102
 msgid "New profile"
@@ -143,13 +147,15 @@ msgstr "Kinga Dybka"
 
 #: src/mainmenu.cpp:630
 msgid "choose a level set"
-msgstr ""
+msgstr "Válassz készletet!"
 
 #: src/mainmenu.cpp:852
 msgid "locked"
 msgstr "lezárva"
 
-#: src/gameloop.cpp:39 src/gameloop.cpp:45 src/gameloop.cpp:59
+#: src/gameloop.cpp:39
+#: src/gameloop.cpp:45
+#: src/gameloop.cpp:59
 msgid "End game"
 msgstr "Játék befejezése"
 
@@ -161,11 +167,15 @@ msgstr "Folytatás"
 msgid "Next level"
 msgstr "Következő szint"
 
-#: src/gameloop.cpp:46 src/gameloop.cpp:53 src/gameloop.cpp:60
+#: src/gameloop.cpp:46
+#: src/gameloop.cpp:53
+#: src/gameloop.cpp:60
 msgid "View replay"
 msgstr "Visszajátszás"
 
-#: src/gameloop.cpp:47 src/gameloop.cpp:54 src/gameloop.cpp:61
+#: src/gameloop.cpp:47
+#: src/gameloop.cpp:54
+#: src/gameloop.cpp:61
 msgid "Export video"
 msgstr "Videó export"
 
@@ -190,7 +200,8 @@ msgstr "Nem"
 msgid "Lives left: %d"
 msgstr "Maradék élet: %d"
 
-#: src/gameloop.cpp:551 src/gameloop.cpp:584
+#: src/gameloop.cpp:551
+#: src/gameloop.cpp:584
 #, c-format
 msgid "Current score: %05d"
 msgstr "Jelenlegi pont: %05d"
@@ -222,20 +233,19 @@ msgstr "Gratulálunk!!! Nyertél!"
 
 #: src/gameloop.cpp:614
 msgid "Extra points for remaining lives : "
-msgstr ""
+msgstr "Megmaradt életek extra pontjai: "
 
 #: src/gameloop.cpp:643
 msgid "Shortest time for this level!"
-msgstr ""
+msgstr "Legjobb idő ezen a szinten!"
 
 #: src/gameloop.cpp:649
 msgid "Shortest time for this level and a hi score!"
-msgstr ""
+msgstr "Legjobb idő ezen a szinten és pontrekord!"
 
 #: src/gameloop.cpp:655
-#, fuzzy
 msgid "You have a hi score!"
-msgstr "Új rekordot értél el"
+msgstr "Új rekordot értél el!"
 
 #: src/scene.cpp:235
 msgid "Exporting video [press ESC to cancel]"
@@ -243,16 +253,15 @@ msgstr "Videó export [félbeszakításhoz ESC]"
 
 #: src/hiscores.cpp:306
 msgid "Best times"
-msgstr ""
+msgstr "Legjobb idők"
 
 #: data/levels.list:2
-#, fuzzy
 msgid "Professional"
-msgstr "Profil:"
+msgstr "Profi:"
 
 #: data/levels.list:3
 msgid "Easy"
-msgstr ""
+msgstr "Könnyű"
 
 #: data/levels.list:5
 msgid "Zatlantiz"
@@ -304,16 +313,14 @@ msgstr "Rendetlen hálószoba"
 
 #~ msgid "please enter your name"
 #~ msgstr "add meg a neved"
-
 #~ msgid "Use"
 #~ msgstr "Használ"
-
 #~ msgid "Irena Klon & Kamil Krzyspiak"
 #~ msgstr "Irena Klon & Kamil Krzyspiak"
-
 #~ msgid ""
 #~ "[http://nin.com] Released under Creative Commons Attribution Non-"
 #~ "Commercial Share Alike License"
 #~ msgstr ""
 #~ "[http://nin.com] Publicado bajo la licencia Creative Commons "
 #~ "Reconocimiento-No comercial-Compartir bajo la misma licencia"
+

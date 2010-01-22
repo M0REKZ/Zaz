@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: zaz 0.3.1\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
 "POT-Creation-Date: 2010-01-18 04:03+0000\n"
-"PO-Revision-Date: 2010-01-19 12:56-0000\n"
+"PO-Revision-Date: 2010-01-19 21:38-0000\n"
 "Last-Translator: Nikolay Roschupkin <nik@puppyrus.org>\n"
 "Language-Team: PuppyRus <ru@li.org>\n"
 "MIME-Version: 1.0\n"
@@ -24,7 +24,7 @@ msgstr "Дополнительная жизнь!"
 #: src/game.cpp:860
 #, c-format
 msgid "Time Bonus ! (%d sec * %d = %d)"
-msgstr "Бонус сремени! (%d sec * %d = %d)"
+msgstr "Бонус времени! (%d sec * %d = %d)"
 
 #: src/mainmenu.cpp:35
 msgid "Start game"
@@ -36,14 +36,13 @@ msgstr "Опции"
 
 #: src/mainmenu.cpp:37
 msgid "Credits"
-msgstr "Кредит"
+msgstr "О проекте"
 
 #: src/mainmenu.cpp:38
 msgid "Exit"
 msgstr "Выход"
 
-#: src/mainmenu.cpp:39
-#: src/mainmenu.cpp:292
+#: src/mainmenu.cpp:39 src/mainmenu.cpp:292
 msgid "Profile:"
 msgstr "Профиль:"
 
@@ -57,7 +56,7 @@ msgstr "Полноэкранный"
 
 #: src/mainmenu.cpp:66
 msgid "Show FPS"
-msgstr "Позать FPS"
+msgstr "Показать FPS"
 
 #: src/mainmenu.cpp:67
 msgid "Mouse sensivity"
@@ -69,31 +68,27 @@ msgstr "Реакция клав."
 
 #: src/mainmenu.cpp:69
 msgid "SFX volume"
-msgstr "Громкость эффектов"
+msgstr "Громкость SFX"
 
 #: src/mainmenu.cpp:70
 msgid "Music volume"
 msgstr "Громкость музыки"
 
-#: src/mainmenu.cpp:71
-#: src/gameloop.cpp:51
+#: src/mainmenu.cpp:71 src/gameloop.cpp:51
 msgid "Back to main menu"
 msgstr "Назад в главное меню"
 
-#: src/mainmenu.cpp:75
-#: src/mainmenu.cpp:83
+#: src/mainmenu.cpp:75 src/mainmenu.cpp:83
 msgid "Back"
 msgstr "Назад"
 
-#: src/mainmenu.cpp:80
-#: src/hiscores.cpp:303
+#: src/mainmenu.cpp:80 src/hiscores.cpp:303
 msgid "Sequential"
-msgstr ""
+msgstr "Последовательный"
 
-#: src/mainmenu.cpp:81
-#: src/hiscores.cpp:309
+#: src/mainmenu.cpp:81 src/hiscores.cpp:309
 msgid "Survival"
-msgstr ""
+msgstr "Выживание"
 
 #: src/mainmenu.cpp:86
 msgid "Game type:"
@@ -151,9 +146,7 @@ msgstr "Выберите уровень"
 msgid "locked"
 msgstr "Закрыто"
 
-#: src/gameloop.cpp:39
-#: src/gameloop.cpp:45
-#: src/gameloop.cpp:59
+#: src/gameloop.cpp:39 src/gameloop.cpp:45 src/gameloop.cpp:59
 msgid "End game"
 msgstr "Конец игры"
 
@@ -165,15 +158,11 @@ msgstr "Продолжить"
 msgid "Next level"
 msgstr "Новый уровень"
 
-#: src/gameloop.cpp:46
-#: src/gameloop.cpp:53
-#: src/gameloop.cpp:60
+#: src/gameloop.cpp:46 src/gameloop.cpp:53 src/gameloop.cpp:60
 msgid "View replay"
 msgstr "Просмотреть повтор"
 
-#: src/gameloop.cpp:47
-#: src/gameloop.cpp:54
-#: src/gameloop.cpp:61
+#: src/gameloop.cpp:47 src/gameloop.cpp:54 src/gameloop.cpp:61
 msgid "Export video"
 msgstr "Экспорт видео"
 
@@ -198,8 +187,7 @@ msgstr "Нет"
 msgid "Lives left: %d"
 msgstr "Осталось жизней: %d"
 
-#: src/gameloop.cpp:551
-#: src/gameloop.cpp:584
+#: src/gameloop.cpp:551 src/gameloop.cpp:584
 #, c-format
 msgid "Current score: %05d"
 msgstr "Текущий счёт: %05d"
@@ -308,4 +296,3 @@ msgstr "Глаз"
 #: data/levels.list:16
 msgid "Messy Bedroom"
 msgstr "Неубранная постель"
-

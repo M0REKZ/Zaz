@@ -44,6 +44,7 @@ public:
     virtual void Render() = 0;
     virtual void Click(float x, float y) = 0;
     virtual void Key(SDLKey k) {};
+    virtual void Revert() {};
 };
 
 class GenericMenuItem : public MenuItem
@@ -73,8 +74,10 @@ public:
             return;
 
         if (k == SDLK_RETURN || k == SDLK_KP_ENTER)
+        {
             if (func != NULL)
                 func(ptr);
+        }
     }
 
     virtual void Render();
@@ -85,11 +88,12 @@ class BooleanMenuItem : public GenericMenuItem
     Scenes::Settings *settings;
     std::string option;
     bool value;
+    bool original;
 
 public:
     BooleanMenuItem(const std::string txt, Scenes::Settings *settings, const std::string option)
             : GenericMenuItem(txt),
-            settings(settings), option(option), value(settings->getb(option, false)) {};
+            settings(settings), option(option), value(settings->getb(option, false)), original(value) {};
 
     void Click(float x, float y)
     {
@@ -104,6 +108,11 @@ public:
     }
 
     void Render();
+    void Revert()
+    {
+        settings->setb(option, original);
+        value = original;
+    }
 };
 
 class OptionMenuItem : public GenericMenuItem
@@ -113,12 +122,14 @@ class OptionMenuItem : public GenericMenuItem
     std::vector<std::string>values;
     int GetVNum();
     uint v;
+    uint originalv;
+    std::string original;
 
 public:
     OptionMenuItem(const std::string txt, 	std::vector<std::string>values, Scenes::Settings *settings, const std::string option)
             : GenericMenuItem(txt),
             settings(settings), option(option),
-            values(values), v(GetVNum()) {};
+            values(values), v(GetVNum()), originalv(v), original(values[v]) {};
 
     int getV()
     {
@@ -156,6 +167,11 @@ public:
     }
 
     void Render();
+    void Revert()
+    {
+        settings->set(option, original);
+        v = GetVNum();
+    }
 };
 
 class ValueMenuItem : public GenericMenuItem
@@ -163,6 +179,7 @@ class ValueMenuItem : public GenericMenuItem
     Scenes::Settings *settings;
     std::string option;
     int value;
+    int original;
     int minimum;
     int maximum;
 
@@ -170,12 +187,20 @@ public:
     ValueMenuItem(const std::string txt, int minimum, int maximum, Scenes::Settings *settings, const std::string option)
             : GenericMenuItem(txt),
             settings(settings), option(option), value(atoi(settings->get(option, "").c_str())),
-            minimum(minimum), maximum(maximum) {};
+            original(value), minimum(minimum), maximum(maximum) {};
 
     void Click(float x, float y);
     void Key(SDLKey k);
 
     void Render();
+    void Revert()
+    {
+        stringstream v;
+        v << original;
+
+        settings->set(option, v.str());
+        value = original;
+    }
 };
 
 class Menu
@@ -200,6 +225,14 @@ public:
         items.push_back(item);
         CalculatePositions();
     };
+
+    void Clear()
+    {
+        std::vector<MenuItem *>::iterator i;
+
+        for (i = items.begin(); i != items.end(); ++i)
+            delete (*i);
+    }
 
     uint getHoverItem()
     {

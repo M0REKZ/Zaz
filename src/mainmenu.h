@@ -117,6 +117,7 @@ class MainMenu : public Scenes::Scene
     void LoadTextures();
     void LoadLevelSets();
     void FixLevelLocks();
+    void CreateOptionsMenu();
 
     GLuint logoGpl;
     LevelDesc *levels;

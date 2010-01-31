@@ -55,7 +55,7 @@ public:
         return false;
     };
 
-    void Reset(); // useful if we don't want that sample requeued (because it's deleted)
+    //void Reset(); // useful if we don't want that sample requeued (because it's deleted)
 
     AudioBuffer();
     ~AudioBuffer();

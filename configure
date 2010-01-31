@@ -7649,14 +7649,6 @@ else
 fi
 
 
-ac_fn_c_check_header_mongrel "$LINENO" "SDL/SDL_image.h" "ac_cv_header_SDL_SDL_image_h" "$ac_includes_default"
-if test "x$ac_cv_header_SDL_SDL_image_h" = x""yes; then :
-
-else
-  as_fn_error "no SDL/SDL_image.h found" "$LINENO" 5
-fi
-
-
 
 
 # Check whether --with-icondir was given.

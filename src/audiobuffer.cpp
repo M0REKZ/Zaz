@@ -22,16 +22,12 @@ namespace Scenes
 {
 AudioBuffer::AudioBuffer()
 {
-    Reset();
-}
-
-void AudioBuffer::Reset()
-{
     bufflen = 0;
     buff = 0;
     playing = false;
     sample = 0;
 }
+
 
 void AudioBuffer::Play(Sample *smpl, int vol, int pan, bool loop)
 {
@@ -200,11 +196,6 @@ Sint16 *AudioBuffer::getMix(uint requested_length, uint &returned_length)
 void AudioBuffer::Stop()
 {
     playing = false;
-    if (buff)
-    {
-        free(buff);
-        buff = 0;
-    }
 }
 
 }

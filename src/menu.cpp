@@ -35,10 +35,7 @@ Menu::Menu()
 
 Menu::~Menu()
 {
-    std::vector<MenuItem *>::iterator i;
-
-    for (i = items.begin(); i != items.end(); ++i)
-        delete (*i);
+    Clear();
 };
 
 void Menu::Add(const std::string txt)
@@ -173,7 +170,7 @@ void Menu::Logic(Scenes::FrameEvents events)//double mx, double my, bool click)
                 }
 
                 if (!items.empty())
-                    if (sendKey && hoverItem < items.size() - 1)
+                    if (sendKey && hoverItem < items.size())
                         items[hoverItem]->Key(*i);
             }
     }
@@ -361,13 +358,24 @@ void GenericMenuItem::Render()
         glPushMatrix();
         glTranslatef(x, y, RENDERZHEIGHT);
         glBegin(GL_QUADS);
-        glColor3f( 0, 0, 1.0);
+        glColor3f( .3, .3, 1.0);
         glVertex3d(0, 0, 0);
         glVertex3d(0, -height, 0);
         glColor3d( .1, .1, .7);
         glVertex3d(width, -height, 0);
         glVertex3d(width, 0, 0);
         glEnd();
+
+        glTranslatef(0.5, -0.5, -1);
+        glBegin(GL_QUADS);
+        glColor3f( 0, 0, .2);
+        glVertex3d(0, 0, 0);
+        glVertex3d(0, -height, 0);
+        glVertex3d(width, -height, 0);
+        glVertex3d(width, 0, 0);
+        glEnd();
+
+
         glPopMatrix();
     }
     else
@@ -382,6 +390,17 @@ void GenericMenuItem::Render()
         glVertex3d(width, -height, 0);
         glVertex3d(width, 0, 0);
         glEnd();
+
+        glTranslatef(0.5, -0.5, -1);
+        glBegin(GL_QUADS);
+        glColor3f( 0, 0, .2);
+        glVertex3d(0, 0, 0);
+        glVertex3d(0, -height, 0);
+        glVertex3d(width, -height, 0);
+        glVertex3d(width, 0, 0);
+        glEnd();
+
+
         glPopMatrix();
     }
 

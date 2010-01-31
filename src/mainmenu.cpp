@@ -44,34 +44,6 @@ MainMenu::MainMenu(SDL_Surface *surf, uint fps)
     startMenu.items[4]->y = 6;
     startMenu.items[4]->x = 10;
 
-    std::vector<std::string>resolutions;
-    std::vector<std::string>tempRes;
-
-    for (uint m = 0; screenModes[m]; ++m)
-    {
-        stringstream sm;
-        sm << screenModes[m]->w << "x" << screenModes[m]->h;
-
-        tempRes.push_back(sm.str());
-    }
-
-    // reverse the resolutions
-    for (int m = (unsigned int)tempRes.size() - 1; m >= 0; m--)
-    {
-        resolutions.push_back(tempRes[m]);
-    }
-
-    optionsMenu.Add(new OptionMenuItem(_("Resolution"), resolutions, &settings, "resolution"));
-    optionsMenu.Add(new BooleanMenuItem(_("Fullscreen"), &settings, "fullscreen"));
-    optionsMenu.Add(new BooleanMenuItem(_("Show FPS"), &settings, "showFps"));
-    optionsMenu.Add(new ValueMenuItem(_("Mouse sensivity"), 1, 10, &settings, "mouseSensivity"));
-    optionsMenu.Add(new ValueMenuItem(_("Keyb. sensivity"), 1, 10, &settings, "keyboardSensivity"));
-    optionsMenu.Add(new ValueMenuItem(_("SFX volume"), 0, 100, &settings, "sfxVolume"));
-    optionsMenu.Add(new ValueMenuItem(_("Music volume"), 0, 100, &settings, "musicVolume"));
-    optionsMenu.Add(new GenericMenuItem(_("Back to main menu"), optionsMenuBackHandler, this));
-
-    optionsMenu.SetDimensions(55, 50, 60);
-
     creditsMenu.Add(new GenericMenuItem(_("Back"), optionsMenuBackHandler, this));
     creditsMenu.SetDimensions(30, 10, 40);
 
@@ -126,6 +98,40 @@ MainMenu::MainMenu(SDL_Surface *surf, uint fps)
     hiScoreRep = hiScores.GenerateReport(linesPerHiScorePage);
     hiScorePage = 0;
     hiScoreTimeout = hiScoreWaitPageSec * desiredFPS;
+
+    CreateOptionsMenu();
+}
+
+void MainMenu::CreateOptionsMenu()
+{
+    optionsMenu.Clear();
+
+    std::vector<std::string>resolutions;
+    std::vector<std::string>tempRes;
+
+    for (uint m = 0; screenModes[m]; ++m)
+    {
+        stringstream sm;
+        sm << screenModes[m]->w << "x" << screenModes[m]->h;
+
+        tempRes.push_back(sm.str());
+    }
+
+    // reverse the resolutions
+    for (int m = (unsigned int)tempRes.size() - 1; m >= 0; m--)
+    {
+        resolutions.push_back(tempRes[m]);
+    }
+
+    optionsMenu.Add(new OptionMenuItem(_("Resolution"), resolutions, &settings, "resolution"));
+    optionsMenu.Add(new BooleanMenuItem(_("Fullscreen"), &settings, "fullscreen"));
+    optionsMenu.Add(new BooleanMenuItem(_("Show FPS"), &settings, "showFps"));
+    optionsMenu.Add(new ValueMenuItem(_("Mouse sensivity"), 1, 10, &settings, "mouseSensivity"));
+    optionsMenu.Add(new ValueMenuItem(_("Keyb. sensivity"), 1, 10, &settings, "keyboardSensivity"));
+    optionsMenu.Add(new ValueMenuItem(_("SFX volume"), 0, 100, &settings, "sfxVolume"));
+    optionsMenu.Add(new ValueMenuItem(_("Music volume"), 0, 100, &settings, "musicVolume"));
+    optionsMenu.Add(new GenericMenuItem(_("Back to main menu"), optionsMenuBackHandler, this));
+    optionsMenu.SetDimensions(55, 50, 60);
 }
 
 void MainMenu::RenderStartupProgress()
@@ -388,6 +394,7 @@ void startMenuCreditsHandler(void *ptr)
 void startMenuExitHandler(void *ptr)
 {
     ((MainMenu*)ptr)->quit = true;
+    ((MainMenu*)ptr)->StopMusic();
 };
 
 void startMenuShowProfilesHandler(void *ptr)
@@ -913,6 +920,20 @@ void MainMenu::Logic(ulong frame)
                     }
                     else
                     {
+                        if (currentMenu == &optionsMenu)
+                        {
+                            for (int f = 0; f < 7; f++)
+                                optionsMenu.items[f]->Revert();
+
+                            currentMenu = &startMenu;
+                            renderHiscores = true;
+                            showBrowser = false;
+                            showCredits = false;
+                            showSets = false;
+
+                            return;
+                        }
+
                         if (showBrowser)
                         {
                             showBrowser = false;

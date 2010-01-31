@@ -89,9 +89,12 @@ void Scene::Export(string philename, istream &instr, uint skipframes)
 
 void Scene::Go()
 {
+    bool ownMixer = false;
+
     if (mixer == NULL)
     {
         mixer = new Mixer(mixerMode);
+        ownMixer = true;
     }
 
     void *pixels;
@@ -263,12 +266,11 @@ void Scene::Go()
         free(pcmbuffer);
     }
 
-    /*        if (owns_mixer)
-            {
-                delete mixer;
-                mixer = 0;
-            }
-    		 */
+    if (ownMixer)
+    {
+        delete mixer;
+        mixer = 0;
+    }
 }
 
 void Scene::Branch(Scene *scn)

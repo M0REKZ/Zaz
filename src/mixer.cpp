@@ -54,17 +54,17 @@ Mixer::Mixer(MixerMode mmode = Realtime)
 
 Mixer::~Mixer()
 {
-    if (mixBufferSize)
-        free(mixBuffer);
-
     if (mode == Realtime)
     {
         if (audioHWInitialized)
         {
             SDL_PauseAudio(1);
-            //SDL_CloseAudio();
+            SDL_CloseAudio();
         }
     }
+
+    if (mixBufferSize)
+        free(mixBuffer);
 
     disposeSamples();
 
@@ -137,7 +137,9 @@ void Mixer::disposeSamples()
         for (int b = 0; b < MAXMIXERBUFFERS; ++b)
         {
             if (audioBuffers[b].getSample() == *i)
-                audioBuffers[b].Reset();
+            {
+                audioBuffers[b].Stop();
+            }
         }
 
         delete *i;

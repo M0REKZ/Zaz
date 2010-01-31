@@ -548,7 +548,7 @@ void GameLoop::Render(ulong frame)
         sprintf(msgscore, _("Lives left: %d"), livesLeft);
         CenterMsg(msgscore, 50, font);
 
-        sprintf(msgscore, _("Current score: %05d"), score);
+        sprintf(msgscore, _("Current score: %06d"), score);
 
         CenterMsg(msgscore, 45, font);
     }
@@ -581,7 +581,7 @@ void GameLoop::Render(ulong frame)
         CenterMsg(_("Level cleared"), 50, font);
 
         char msgscore[256];
-        sprintf(msgscore, _("Current score: %05d"), score);
+        sprintf(msgscore, _("Current score: %06d"), score);
 
         CenterMsg(msgscore, 45, font);
     }
@@ -598,7 +598,7 @@ void GameLoop::Render(ulong frame)
 
         CenterMsg(msg, 50, font);
         char msgscore[256];
-        sprintf(msgscore, _("Score: %05d"), score);
+        sprintf(msgscore, _("Score: %06d"), score);
         glColor3d(1.0, 1.0, 1.0);
         CenterMsg(msgscore, 45, font);
     }

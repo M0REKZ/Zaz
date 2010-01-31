@@ -362,7 +362,7 @@ vector<ReportPage> HiScores::GenerateReport(int entriesPerPage)
             { // Survival
                 vector<HiScoreEntry>::iterator s;
                 sort(iter->second.scores[i].begin(), iter->second.scores[i].end(), invSort<HiScoreEntry>);
-				for (s = iter->second.scores[i].begin(); s != iter->second.scores[i].end(); s++)
+                for (s = iter->second.scores[i].begin(); s != iter->second.scores[i].end(); s++)
                 {
                     stringstream ln;
                     ln.clear();

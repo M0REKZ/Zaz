@@ -289,20 +289,20 @@ void Game::Logic(ulong frame)
                     escaped = true;
                 }
 
-/*                if (*i == SDLK_F1)
-                {
-                    ballPaths[0]->state.ballOut = true;
+                /*                if (*i == SDLK_F1)
+                                {
+                                    ballPaths[0]->state.ballOut = true;
 
-                    return;
-                }
+                                    return;
+                                }
 
-                if (*i == SDLK_F2)
-                {
-                    gameOver = false;
-                    quit = true;
-                    return;
-                }
-*/
+                                if (*i == SDLK_F2)
+                                {
+                                    gameOver = false;
+                                    quit = true;
+                                    return;
+                                }
+                */
                 if (*i == SDLK_F12)
                 {
                     time_t theTime;
@@ -725,7 +725,7 @@ void Game::Render(ulong frame)
         glScaled(0.2, 0.2, 0.2);
 
         char scoretxt[256];
-        sprintf(scoretxt, "%05d", score);
+        sprintf(scoretxt, "%06d", score);
 
         font3->Render(scoretxt);
         glPopMatrix();

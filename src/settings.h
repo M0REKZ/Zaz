@@ -24,7 +24,6 @@
 #include <map>
 
 #ifdef WIN32
-#pragma warning(disable:4996)
 #define ENVVAR	  "APPDATA"
 #define SEPARATOR "\\"
 #else

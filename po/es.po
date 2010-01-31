@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zaz\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2010-01-18 04:03+0000\n"
+"POT-Creation-Date: 2010-01-31 15:47+0000\n"
 "PO-Revision-Date: 2010-01-18 13:36+0100\n"
 "Last-Translator: Miriam Ruiz <miriam@debian.org>\n"
 "Language-Team: español\n"
@@ -42,109 +42,109 @@ msgstr "Créditos"
 msgid "Exit"
 msgstr "Salir"
 
-#: src/mainmenu.cpp:39 src/mainmenu.cpp:292
+#: src/mainmenu.cpp:39 src/mainmenu.cpp:298
 msgid "Profile:"
 msgstr "Perfil:"
 
-#: src/mainmenu.cpp:64
-msgid "Resolution"
-msgstr "Resolución"
-
-#: src/mainmenu.cpp:65
-msgid "Fullscreen"
-msgstr "Pantalla completa"
-
-#: src/mainmenu.cpp:66
-msgid "Show FPS"
-msgstr "Mostrar FPS"
-
-#: src/mainmenu.cpp:67
-msgid "Mouse sensivity"
-msgstr "Sensib. ratón"
-
-#: src/mainmenu.cpp:68
-#, fuzzy
-msgid "Keyb. sensivity"
-msgstr "Sensib. ratón"
-
-#: src/mainmenu.cpp:69
-msgid "SFX volume"
-msgstr "Vol. de sonidos"
-
-#: src/mainmenu.cpp:70
-msgid "Music volume"
-msgstr "Vol. de música"
-
-#: src/mainmenu.cpp:71 src/gameloop.cpp:51
-msgid "Back to main menu"
-msgstr "Volver al menú principal"
-
-#: src/mainmenu.cpp:75 src/mainmenu.cpp:83
+#: src/mainmenu.cpp:47 src/mainmenu.cpp:55
 msgid "Back"
 msgstr "Volver"
 
-#: src/mainmenu.cpp:80 src/hiscores.cpp:303
+#: src/mainmenu.cpp:52 src/hiscores.cpp:303
 msgid "Sequential"
 msgstr "Secuencial"
 
-#: src/mainmenu.cpp:81 src/hiscores.cpp:309
+#: src/mainmenu.cpp:53 src/hiscores.cpp:309
 msgid "Survival"
 msgstr "Supervivencia"
 
-#: src/mainmenu.cpp:86
+#: src/mainmenu.cpp:58
 #, fuzzy
 msgid "Game type:"
 msgstr "Juego parado"
 
-#: src/mainmenu.cpp:102
+#: src/mainmenu.cpp:74
 msgid "New profile"
 msgstr "Nuevo perfil"
 
-#: src/mainmenu.cpp:103
+#: src/mainmenu.cpp:75
 msgid "Delete"
 msgstr "Borrar"
 
-#: src/mainmenu.cpp:542
+#: src/mainmenu.cpp:126
+msgid "Resolution"
+msgstr "Resolución"
+
+#: src/mainmenu.cpp:127
+msgid "Fullscreen"
+msgstr "Pantalla completa"
+
+#: src/mainmenu.cpp:128
+msgid "Show FPS"
+msgstr "Mostrar FPS"
+
+#: src/mainmenu.cpp:129
+msgid "Mouse sensivity"
+msgstr "Sensib. ratón"
+
+#: src/mainmenu.cpp:130
+#, fuzzy
+msgid "Keyb. sensivity"
+msgstr "Sensib. ratón"
+
+#: src/mainmenu.cpp:131
+msgid "SFX volume"
+msgstr "Vol. de sonidos"
+
+#: src/mainmenu.cpp:132
+msgid "Music volume"
+msgstr "Vol. de música"
+
+#: src/mainmenu.cpp:133 src/gameloop.cpp:51
+msgid "Back to main menu"
+msgstr "Volver al menú principal"
+
+#: src/mainmenu.cpp:549
 msgid "Hall of Fame"
 msgstr "Mejores"
 
-#: src/mainmenu.cpp:598
+#: src/mainmenu.cpp:605
 msgid "code, gfx, snd & design:"
 msgstr "código, gráficos, sonido y diseño"
 
-#: src/mainmenu.cpp:599
+#: src/mainmenu.cpp:606
 msgid "Remigiusz Dybka"
 msgstr ""
 
-#: src/mainmenu.cpp:600
+#: src/mainmenu.cpp:607
 msgid "[remigiusz.dybka@gmail.com]"
 msgstr ""
 
-#: src/mainmenu.cpp:602
+#: src/mainmenu.cpp:609
 msgid "music:"
 msgstr "música"
 
-#: src/mainmenu.cpp:603
+#: src/mainmenu.cpp:610
 msgid "paniq"
 msgstr ""
 
-#: src/mainmenu.cpp:604
+#: src/mainmenu.cpp:611
 msgid "[http://www.paniq.org] Released under CC BY-SA License"
 msgstr "[http://www.paniq.org] Publicado bajo la licencia CC BY-SA"
 
-#: src/mainmenu.cpp:606
+#: src/mainmenu.cpp:613
 msgid "quality assurance:"
 msgstr "aseguramiento de la calidad:"
 
-#: src/mainmenu.cpp:607
+#: src/mainmenu.cpp:614
 msgid "Kinga Dybka"
 msgstr "Rey Dybka"
 
-#: src/mainmenu.cpp:630
+#: src/mainmenu.cpp:637
 msgid "choose a level set"
 msgstr "elige un conjunto de niveles"
 
-#: src/mainmenu.cpp:852
+#: src/mainmenu.cpp:859
 msgid "locked"
 msgstr "bloqueado"
 
@@ -191,8 +191,8 @@ msgid "Lives left: %d"
 msgstr "Vidas restantes: %d"
 
 #: src/gameloop.cpp:551 src/gameloop.cpp:584
-#, c-format
-msgid "Current score: %05d"
+#, fuzzy, c-format
+msgid "Current score: %06d"
 msgstr "Puntuación actual: %05d"
 
 #: src/gameloop.cpp:559
@@ -212,8 +212,8 @@ msgid "Game Over"
 msgstr "Fin del juego"
 
 #: src/gameloop.cpp:601
-#, c-format
-msgid "Score: %05d"
+#, fuzzy, c-format
+msgid "Score: %06d"
 msgstr "Puntuación: %05d"
 
 #: src/gameloop.cpp:609
@@ -237,7 +237,7 @@ msgstr "¡ Menor tiempo para este nivel y record !"
 msgid "You have a hi score!"
 msgstr "¡Cuidado! ¡ojo!"
 
-#: src/scene.cpp:235
+#: src/scene.cpp:238
 msgid "Exporting video [press ESC to cancel]"
 msgstr "Exportando vídeo [pulse ESC para cancelar]"
 

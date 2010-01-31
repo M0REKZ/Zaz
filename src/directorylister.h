@@ -20,11 +20,7 @@
 #include <vector>
 #include <string>
 
-#ifndef WIN32
 #include <dirent.h>
-#else
-#include "win32_dirent.h"
-#endif
 
 #include "error.h"
 

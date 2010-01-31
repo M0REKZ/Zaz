@@ -4,6 +4,7 @@ Zaz 0.3.2
  * fixed last button activation by enter in menu
  * added extra digit in score (now 6)
  * added menu shadows
+ * switched win32 build system to (cblocks/mingw)
 
 Zaz 0.3.1
  * compressed all data

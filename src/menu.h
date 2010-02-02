@@ -45,6 +45,7 @@ public:
     virtual void Click(float x, float y) = 0;
     virtual void Key(SDLKey k) {};
     virtual void Revert() {};
+	virtual ~MenuItem() {};
 };
 
 class GenericMenuItem : public MenuItem

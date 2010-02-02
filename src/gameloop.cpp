@@ -684,9 +684,15 @@ void GameLoop::GenScreenShotTexture()
             uint yy = (uint)iround(double(y) * sy);
             uint xx = (uint)iround(double(x) * sx);
 
+			if (xx >= (uint)surface->w)
+				xx = surface->w - 1;
+
+			if (yy >= (uint)surface->h)
+				yy = surface->h - 1;
+			
             unsigned char *p = pixels + (((surface->h - 1) - yy) * 3 * surface->w) + (xx * 3);
             unsigned char *pt = temp + (y * 3 * screenShotTextureSize) + (x * 3);
-
+		
             unsigned char r = p[0];
             unsigned char g = p[1];
             unsigned char b = p[2];

@@ -66,6 +66,9 @@ OgvExport::OgvExport(string philename, int width, int height, int fps, int quali
 
     OggOpen(philename);
     yuvbuffer = (unsigned char *)malloc(width * height * 3);
+    rgb2yuvtable = (unsigned char *)malloc(256*256*256*3);
+    if (rgb2yuvtable)
+        CreateRgb2YuvTable();
 }
 
 OgvExport::~OgvExport()
@@ -73,6 +76,8 @@ OgvExport::~OgvExport()
     OggWriteVideoFrame(1);
     OggClose();
     free(yuvbuffer);
+    if (rgb2yuvtable)
+        free(rgb2yuvtable);
     th_info_clear(&theora_ti);
 }
 
@@ -88,36 +93,80 @@ void OgvExport::FeedFrame(void *gfx, void *snd)
     OggWriteAudioFrame((char *)snd);
 }
 
+void OgvExport::CreateRgb2YuvTable()
+{
+    for (unsigned int rr = 0; rr < 256; rr++)
+        for (unsigned int gg = 0; gg < 256; gg++)
+            for (unsigned int bb = 0;bb < 256; bb++)
+            {
+                unsigned char *addr = rgb2yuvtable + ((rr << 16) + (gg << 8) + bb) * 3;
+
+                double r = rr;
+                double g = gg;
+                double b = bb;
+
+                addr[0] = clampd( 0.299 * r
+                                  + 0.587 * g
+                                  + 0.114 * b);
+
+                addr[1] = clampd((0.436 * 255
+                                  - 0.14713 * r
+                                  - 0.28886 * g
+                                  + 0.436 * b) / 0.872);
+                addr[2] = clampd((0.615 * 255
+                                  + 0.615 * r
+                                  - 0.51499 * g
+                                  - 0.10001 * b) / 1.230);
+
+            }
+}
+
 void OgvExport::Rgb2Yuv(unsigned char *rgb)
 {
     uint x;
     uint y;
 
-    for (y = 0; y < height; y++)
+    if (rgb2yuvtable)
     {
-        for (x = 0; x < width; x++)
+        for (y = 0; y < height; y++)
+            for (x = 0; x < width; x++)
+            {
+                unsigned char *p = rgb + (((height - 1 - y) * width * 3) + (x * 3));
+                unsigned char *yp = yuvbuffer + (3 * (x + width * y) + 0);
+                unsigned char *addr = rgb2yuvtable + ((((unsigned long)p[0]) << 16) + (((unsigned long)p[1]) << 8) + p[2]) *3;
+                yp[0] = addr[0];
+                yp[1] = addr[1];
+                yp[2] = addr[2];
+            }
+    }
+    else
+    {
+        for (y = 0; y < height; y++)
         {
-            double r;
-            double g;
-            double b;
+            for (x = 0; x < width; x++)
+            {
+                double r;
+                double g;
+                double b;
 
-            r = rgb[((height - 1 - y) * width * 3) + (x * 3) + 0];
-            g = rgb[((height - 1 - y) * width * 3) + (x * 3) + 1];
-            b = rgb[((height - 1 - y) * width * 3) + (x * 3) + 2];
+                r = rgb[((height - 1 - y) * width * 3) + (x * 3) + 0];
+                g = rgb[((height - 1 - y) * width * 3) + (x * 3) + 1];
+                b = rgb[((height - 1 - y) * width * 3) + (x * 3) + 2];
 
-            /* XXX: Cringe. */
-            yuvbuffer[3 * (x + width * y) + 0] = clampd(
-                                                     0.299 * r
-                                                     + 0.587 * g
-                                                     + 0.114 * b);
-            yuvbuffer[3 * (x + width * y) + 1] = clampd((0.436 * 255
-                                                 - 0.14713 * r
-                                                 - 0.28886 * g
-                                                 + 0.436 * b) / 0.872);
-            yuvbuffer[3 * (x + width * y) + 2] = clampd((0.615 * 255
-                                                 + 0.615 * r
-                                                 - 0.51499 * g
-                                                 - 0.10001 * b) / 1.230);
+                yuvbuffer[3 * (x + width * y) + 0] = clampd(
+                                                         0.299 * r
+                                                         + 0.587 * g
+                                                         + 0.114 * b);
+                yuvbuffer[3 * (x + width * y) + 1] = clampd((0.436 * 255
+                                                     - 0.14713 * r
+                                                     - 0.28886 * g
+                                                     + 0.436 * b) / 0.872);
+                yuvbuffer[3 * (x + width * y) + 2] = clampd((0.615 * 255
+                                                     + 0.615 * r
+                                                     - 0.51499 * g
+                                                     - 0.10001 * b) / 1.230);
+
+            }
         }
     }
 }

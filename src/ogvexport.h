@@ -54,9 +54,12 @@ class OgvExport
     unsigned char *yuvbuffer;
     bool firstFrame;
 
+	unsigned char *rgb2yuvtable;
+
     void OggClose();
     void OggOpen(const string pathname);
     void Rgb2Yuv(unsigned char* rgb);
+	void CreateRgb2YuvTable();
     void OggWriteVideoFrame(int last);
     void OggWriteAudioFrame(char *buff);
 

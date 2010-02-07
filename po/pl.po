@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zaz 0.3.1\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2010-01-31 15:47+0000\n"
+"POT-Creation-Date: 2010-02-07 15:15+0000\n"
 "PO-Revision-Date: 2009-08-25 21:05+0100\n"
 "Last-Translator: mal1ce <remigiusz.dybka@gmail.com>\n"
 "Language-Team: Polish\n"
@@ -42,7 +42,7 @@ msgstr "Zasługi"
 msgid "Exit"
 msgstr "Wyjście"
 
-#: src/mainmenu.cpp:39 src/mainmenu.cpp:298
+#: src/mainmenu.cpp:39 src/mainmenu.cpp:304
 msgid "Profile:"
 msgstr "Profil:"
 
@@ -98,51 +98,55 @@ msgstr "Gł. dźwięków"
 msgid "Music volume"
 msgstr "Gł. muzyki"
 
-#: src/mainmenu.cpp:133 src/gameloop.cpp:51
-msgid "Back to main menu"
-msgstr "Powrót do menu"
+#: src/mainmenu.cpp:133
+msgid "Cancel"
+msgstr "Anuluj"
 
-#: src/mainmenu.cpp:549
+#: src/mainmenu.cpp:134
+msgid "Apply"
+msgstr "Użyj"
+
+#: src/mainmenu.cpp:574
 msgid "Hall of Fame"
 msgstr "Najlepsze wyniki"
 
-#: src/mainmenu.cpp:605
+#: src/mainmenu.cpp:630
 msgid "code, gfx, snd & design:"
 msgstr "programowanie, grafika, dźwięk i plansze:"
 
-#: src/mainmenu.cpp:606
+#: src/mainmenu.cpp:631
 msgid "Remigiusz Dybka"
 msgstr ""
 
-#: src/mainmenu.cpp:607
+#: src/mainmenu.cpp:632
 msgid "[remigiusz.dybka@gmail.com]"
 msgstr ""
 
-#: src/mainmenu.cpp:609
+#: src/mainmenu.cpp:634
 msgid "music:"
 msgstr "muzyka:"
 
-#: src/mainmenu.cpp:610
+#: src/mainmenu.cpp:635
 msgid "paniq"
 msgstr ""
 
-#: src/mainmenu.cpp:611
+#: src/mainmenu.cpp:636
 msgid "[http://www.paniq.org] Released under CC BY-SA License"
 msgstr ""
 
-#: src/mainmenu.cpp:613
+#: src/mainmenu.cpp:638
 msgid "quality assurance:"
 msgstr "kontrola jakości:"
 
-#: src/mainmenu.cpp:614
+#: src/mainmenu.cpp:639
 msgid "Kinga Dybka"
 msgstr ""
 
-#: src/mainmenu.cpp:637
+#: src/mainmenu.cpp:662
 msgid "choose a level set"
 msgstr "wybierz zestaw plansz"
 
-#: src/mainmenu.cpp:859
+#: src/mainmenu.cpp:884
 msgid "locked"
 msgstr "blokada"
 
@@ -165,6 +169,10 @@ msgstr "Pokaż powtórkę"
 #: src/gameloop.cpp:47 src/gameloop.cpp:54 src/gameloop.cpp:61
 msgid "Export video"
 msgstr "Eksport wideo"
+
+#: src/gameloop.cpp:51
+msgid "Back to main menu"
+msgstr "Powrót do menu"
 
 #: src/gameloop.cpp:52
 msgid "Restart game"

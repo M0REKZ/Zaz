@@ -5,6 +5,8 @@ Zaz 0.3.2
  * added extra digit in score (now 6)
  * added menu shadows
  * switched win32 build system to (cblocks/mingw)
+ * added rgb2yuv lookup table (speeds up video export a bit)
+ * added apply/cancel in options menu instead of "back to main menu"
 
 Zaz 0.3.1
  * compressed all data

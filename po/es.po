@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zaz\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2010-01-31 15:47+0000\n"
+"POT-Creation-Date: 2010-02-07 15:15+0000\n"
 "PO-Revision-Date: 2010-01-18 13:36+0100\n"
 "Last-Translator: Miriam Ruiz <miriam@debian.org>\n"
 "Language-Team: español\n"
@@ -42,7 +42,7 @@ msgstr "Créditos"
 msgid "Exit"
 msgstr "Salir"
 
-#: src/mainmenu.cpp:39 src/mainmenu.cpp:298
+#: src/mainmenu.cpp:39 src/mainmenu.cpp:304
 msgid "Profile:"
 msgstr "Perfil:"
 
@@ -100,51 +100,55 @@ msgstr "Vol. de sonidos"
 msgid "Music volume"
 msgstr "Vol. de música"
 
-#: src/mainmenu.cpp:133 src/gameloop.cpp:51
-msgid "Back to main menu"
-msgstr "Volver al menú principal"
+#: src/mainmenu.cpp:133
+msgid "Cancel"
+msgstr ""
 
-#: src/mainmenu.cpp:549
+#: src/mainmenu.cpp:134
+msgid "Apply"
+msgstr ""
+
+#: src/mainmenu.cpp:574
 msgid "Hall of Fame"
 msgstr "Mejores"
 
-#: src/mainmenu.cpp:605
+#: src/mainmenu.cpp:630
 msgid "code, gfx, snd & design:"
 msgstr "código, gráficos, sonido y diseño"
 
-#: src/mainmenu.cpp:606
+#: src/mainmenu.cpp:631
 msgid "Remigiusz Dybka"
 msgstr ""
 
-#: src/mainmenu.cpp:607
+#: src/mainmenu.cpp:632
 msgid "[remigiusz.dybka@gmail.com]"
 msgstr ""
 
-#: src/mainmenu.cpp:609
+#: src/mainmenu.cpp:634
 msgid "music:"
 msgstr "música"
 
-#: src/mainmenu.cpp:610
+#: src/mainmenu.cpp:635
 msgid "paniq"
 msgstr ""
 
-#: src/mainmenu.cpp:611
+#: src/mainmenu.cpp:636
 msgid "[http://www.paniq.org] Released under CC BY-SA License"
 msgstr "[http://www.paniq.org] Publicado bajo la licencia CC BY-SA"
 
-#: src/mainmenu.cpp:613
+#: src/mainmenu.cpp:638
 msgid "quality assurance:"
 msgstr "aseguramiento de la calidad:"
 
-#: src/mainmenu.cpp:614
+#: src/mainmenu.cpp:639
 msgid "Kinga Dybka"
 msgstr "Rey Dybka"
 
-#: src/mainmenu.cpp:637
+#: src/mainmenu.cpp:662
 msgid "choose a level set"
 msgstr "elige un conjunto de niveles"
 
-#: src/mainmenu.cpp:859
+#: src/mainmenu.cpp:884
 msgid "locked"
 msgstr "bloqueado"
 
@@ -167,6 +171,10 @@ msgstr "Ver repetición"
 #: src/gameloop.cpp:47 src/gameloop.cpp:54 src/gameloop.cpp:61
 msgid "Export video"
 msgstr "Exportar vídeo"
+
+#: src/gameloop.cpp:51
+msgid "Back to main menu"
+msgstr "Volver al menú principal"
 
 #: src/gameloop.cpp:52
 msgid "Restart game"

@@ -44,7 +44,7 @@ MainMenu::MainMenu(SDL_Surface *surf, uint fps)
     startMenu.items[4]->y = 6;
     startMenu.items[4]->x = 10;
 
-    creditsMenu.Add(new GenericMenuItem(_("Back"), optionsMenuBackHandler, this));
+    creditsMenu.Add(new GenericMenuItem(_("Back"), menuBackHandler, this));
     creditsMenu.SetDimensions(30, 10, 40);
 
     std::vector<std::string>game_types;
@@ -52,7 +52,7 @@ MainMenu::MainMenu(SDL_Surface *surf, uint fps)
     game_types.push_back(_("Sequential"));
     game_types.push_back(_("Survival"));
 
-    browserMenu.Add(new GenericMenuItem(_("Back"), optionsMenuBackHandler, this));
+    browserMenu.Add(new GenericMenuItem(_("Back"), menuBackHandler, this));
     browserMenu.Add(new GenericMenuItem("<<", browserMenuRightHandler, this));
     browserMenu.Add(new GenericMenuItem(">>", browserMenuLeftHandler, this));
     browserMenu.Add(new OptionMenuItem(_("Game type:"), game_types, NULL, "game_type"));
@@ -130,8 +130,14 @@ void MainMenu::CreateOptionsMenu()
     optionsMenu.Add(new ValueMenuItem(_("Keyb. sensivity"), 1, 10, &settings, "keyboardSensivity"));
     optionsMenu.Add(new ValueMenuItem(_("SFX volume"), 0, 100, &settings, "sfxVolume"));
     optionsMenu.Add(new ValueMenuItem(_("Music volume"), 0, 100, &settings, "musicVolume"));
-    optionsMenu.Add(new GenericMenuItem(_("Back to main menu"), optionsMenuBackHandler, this));
+    optionsMenu.Add(new GenericMenuItem(_("Cancel"), optionsMenuCancelHandler, this));
+    optionsMenu.Add(new GenericMenuItem(_("Apply"), optionsMenuApplyHandler, this));
     optionsMenu.SetDimensions(55, 50, 60);
+
+    optionsMenu.items[7]->width = 29;
+    optionsMenu.items[8]->width = 29;
+    optionsMenu.items[8]->x = 86;
+    optionsMenu.items[8]->y = optionsMenu.items[7]->y;
 }
 
 void MainMenu::RenderStartupProgress()
@@ -341,7 +347,40 @@ void browserMenuRightHandler(void *ptr)
 
 }
 
-void optionsMenuBackHandler(void *ptr)
+void optionsMenuApplyHandler(void *ptr)
+{
+    MainMenu *p = (MainMenu *)ptr;
+
+    menuBackHandler (ptr);
+
+    wantReinit = false;
+
+    if (p->oldFullscreen != settings.getb("fullscreen", false))
+        wantReinit = true;
+
+    if (p->oldRes != settings.get("resolution", ""))
+        wantReinit = true;
+
+    if (wantReinit)
+    {
+        p->quit = true;
+        p->StopMusic();
+    }
+};
+
+
+void optionsMenuCancelHandler(void *ptr)
+{
+    MainMenu *p = (MainMenu *)ptr;
+
+    menuBackHandler (ptr);
+
+    for (int f = 0; f < 7; f++)
+        p->optionsMenu.items[f]->Revert();
+
+}
+
+void menuBackHandler(void *ptr)
 {
     MainMenu *p = (MainMenu *)ptr;
     if (p->showBrowser)
@@ -359,21 +398,7 @@ void optionsMenuBackHandler(void *ptr)
     ((MainMenu*)ptr)->showCredits = false;
     ((MainMenu*)ptr)->showBrowser = false;
     ((MainMenu*)ptr)->showSets = false;
-
-    wantReinit = false;
-
-    if (((MainMenu*)ptr)->oldFullscreen != settings.getb("fullscreen", false))
-        wantReinit = true;
-
-    if (((MainMenu*)ptr)->oldRes != settings.get("resolution", ""))
-        wantReinit = true;
-
-    if (wantReinit)
-    {
-        ((MainMenu*)ptr)->quit = true;
-        ((MainMenu*)ptr)->StopMusic();
-    }
-};
+}
 
 void startMenuOptionsHandler(void *ptr)
 {
@@ -922,15 +947,7 @@ void MainMenu::Logic(ulong frame)
                     {
                         if (currentMenu == &optionsMenu)
                         {
-                            for (int f = 0; f < 7; f++)
-                                optionsMenu.items[f]->Revert();
-
-                            currentMenu = &startMenu;
-                            renderHiscores = true;
-                            showBrowser = false;
-                            showCredits = false;
-                            showSets = false;
-
+                            optionsMenuCancelHandler(this);
                             return;
                         }
 

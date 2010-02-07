@@ -54,7 +54,9 @@ struct LevelDesc
 
 class MainMenu : public Scenes::Scene
 {
-    friend void optionsMenuBackHandler(void *ptr);
+    friend void menuBackHandler(void *ptr);
+    friend void optionsMenuCancelHandler(void *ptr);
+    friend void optionsMenuApplyHandler(void *ptr);
     friend void startMenuOptionsHandler(void *ptr);
     friend void startMenuExitHandler(void *ptr);
     friend void startMenuStartHandler(void *ptr);
@@ -152,7 +154,9 @@ public:
     void Logic(ulong frame);
 };
 
-void optionsMenuBackHandler(void *ptr);
+void menuBackHandler(void *ptr);
+void optionsMenuCancelHandler(void *ptr);
+void optionsMenuApplyHandler(void *ptr);
 void startMenuOptionsHandler(void *ptr);
 void startMenuExitHandler(void *ptr);
 void startMenuStartHandler(void *ptr);

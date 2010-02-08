@@ -56,7 +56,7 @@ GameLoop::GameLoop(SDL_Surface *surf, GLuint *gameTextures, uint startLevel, uin
     gameOverMenu.SetDimensions(30, 40, 40);
 
     lifeLostMenu.Add(new GenericMenuItem(_("Retry level"), lifeLostMenuRetryLevelHandler, this));
-    lifeLostMenu.Add(new GenericMenuItem(_("End game"), pauseMenuEndGameHandler, this));
+    lifeLostMenu.Add(new GenericMenuItem(_("End game"), lifeLostMenuEndGameHandler, this));
     lifeLostMenu.Add(new GenericMenuItem(_("View replay"), nextLevelMenuViewReplayHandler, this));
     lifeLostMenu.Add(new GenericMenuItem(_("Export video"), nextLevelMenuExportVideoHandler, this));
 
@@ -94,6 +94,9 @@ void sureQuitMenuNoHandler(void *ptr)
 void sureQuitMenuYesHandler(void *ptr)
 {
     GameLoop *p = (GameLoop*)ptr;
+    if (p->lifeLostSaveHiScoreOnQuit)
+        p->SaveAdventureHiScore();
+
     p->quit = true;
     p->ClearGame();
 }
@@ -102,8 +105,14 @@ void gameOverMenuEndGameHandler(void *ptr)
 {
     GameLoop *p = (GameLoop*)ptr;
     p->quit = true;
-    p->SaveAdventureHiScore();
     p->ClearGame();
+}
+
+void lifeLostMenuEndGameHandler(void *ptr)
+{
+    GameLoop *p = (GameLoop*)ptr;
+    p->lifeLostSaveHiScoreOnQuit = true;
+    p->showSureQuitMenu = true;
 }
 
 void gameOverMenuRestartHandler(void *ptr)
@@ -234,6 +243,7 @@ void pauseMenuContinueHandler(void *ptr)
 void pauseMenuEndGameHandler(void *ptr)
 {
     GameLoop *p = (GameLoop*)ptr;
+    p->lifeLostSaveHiScoreOnQuit = false;
     p->showSureQuitMenu = true;
 };
 
@@ -441,6 +451,7 @@ void GameLoop::Logic(ulong frame)
                         adventureHiScore = true;
                         SaveAdventureHiScore ();
                     }
+
                 }
                 GenScreenShotTexture();
                 GLSetup();

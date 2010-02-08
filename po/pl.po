@@ -116,11 +116,11 @@ msgstr "programowanie, grafika, dźwięk i plansze:"
 
 #: src/mainmenu.cpp:631
 msgid "Remigiusz Dybka"
-msgstr ""
+msgstr "Remigiusz Dybka"
 
 #: src/mainmenu.cpp:632
 msgid "[remigiusz.dybka@gmail.com]"
-msgstr ""
+msgstr "[remigiusz.dybka@gmail.com]"
 
 #: src/mainmenu.cpp:634
 msgid "music:"
@@ -128,11 +128,11 @@ msgstr "muzyka:"
 
 #: src/mainmenu.cpp:635
 msgid "paniq"
-msgstr ""
+msgstr "paniq"
 
 #: src/mainmenu.cpp:636
 msgid "[http://www.paniq.org] Released under CC BY-SA License"
-msgstr ""
+msgstr "[http://www.paniq.org] Released under CC BY-SA License"
 
 #: src/mainmenu.cpp:638
 msgid "quality assurance:"
@@ -140,7 +140,7 @@ msgstr "kontrola jakości:"
 
 #: src/mainmenu.cpp:639
 msgid "Kinga Dybka"
-msgstr ""
+msgstr "Kinga Dybka"
 
 #: src/mainmenu.cpp:662
 msgid "choose a level set"
@@ -196,7 +196,7 @@ msgid "Lives left: %d"
 msgstr "Pozostało żyć: %d"
 
 #: src/gameloop.cpp:551 src/gameloop.cpp:584
-#, fuzzy, c-format
+#, c-format
 msgid "Current score: %06d"
 msgstr "Aktualny wynik: %05d"
 
@@ -217,7 +217,7 @@ msgid "Game Over"
 msgstr "Koniec gry"
 
 #: src/gameloop.cpp:601
-#, fuzzy, c-format
+#, c-format
 msgid "Score: %06d"
 msgstr "Wynik: %05d"
 

@@ -40,6 +40,7 @@ class GameLoop : public Scenes::Scene
     friend void gameOverMenuRestartHandler(void *ptr);
     friend void gameOverMenuEndGameHandler(void *ptr);
     friend void lifeLostMenuRetryLevelHandler(void *ptr);
+    friend void lifeLostMenuEndGameHandler(void *ptr);
     friend void sureQuitMenuNoHandler(void *ptr);
     friend void sureQuitMenuYesHandler(void *ptr);
 
@@ -69,6 +70,7 @@ class GameLoop : public Scenes::Scene
     bool timeHiScore;
     bool adventureHiScore;
     bool playedFromStart;
+    bool lifeLostSaveHiScoreOnQuit;
 
     Game *game;
     Level level;
@@ -115,6 +117,7 @@ void sureQuitMenuNoHandler(void *ptr);
 void sureQuitMenuYesHandler(void *ptr);
 void pauseMenuContinueHandler(void *ptr);
 void pauseMenuEndGameHandler(void *ptr);
+void lifeLostMenuEndGameHandler(void *ptr);
 void nextLevelMenuNextLevelHandler(void *ptr);
 void nextLevelMenuViewReplayHandler(void *ptr);
 void nextLevelMenuExportVideoHandler(void *ptr);

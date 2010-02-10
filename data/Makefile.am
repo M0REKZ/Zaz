@@ -1,5 +1,6 @@
 
 shared_DATA = \
+	copyright.txt\
 	balls1.png\
 	balls2.png\
 	bonus1.png\

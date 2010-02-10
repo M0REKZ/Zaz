@@ -629,10 +629,10 @@ void MainMenu::Render(ulong frame)
         glColor4f(1.0, 1.0, 1.0, 1.0);
         CenterMsg(_("code, gfx, snd & design:"), 46, font, 0.08);
         CenterMsg(_("Remigiusz Dybka"), 43.5, font, 0.1);
-        CenterMsg(_("[remigiusz.dybka@gmail.com]"), 41.5, font, 0.08);
+        CenterMsg(_("[remigiusz.dybka@gmail.com] Released under GPLv3 License"), 41.5, font, 0.08);
 
         CenterMsg(_("music:"), 37, font, 0.08);
-        CenterMsg(_("paniq"), 34.5, font, 0.1);
+        CenterMsg(_("paniq - Leonard Ritter"), 34.5, font, 0.1);
         CenterMsg(_("[http://www.paniq.org] Released under CC BY-SA License"), 32.5, font, 0.08);
 
         CenterMsg(_("quality assurance:"), 28, font, 0.08);

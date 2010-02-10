@@ -1,0 +1,11 @@
+mus1.ogg, mus2.ogg, mus3.ogg, mus4.ogg:
+	Copyright Leonard Ritter
+	Released under CC-BY-SA license
+
+gpl3.png:
+	Copyright © 2007, 2008 Free Software Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
+
+rest of files:
+	Copyright © 2009, 2010 Remigiusz Dybka
+	Released under GPLv3 license
+

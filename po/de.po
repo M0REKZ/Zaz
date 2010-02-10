@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: de\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2010-02-07 15:15+0000\n"
+"POT-Creation-Date: 2010-02-10 14:41+0000\n"
 "PO-Revision-Date: 2010-01-18 12:03+0100\n"
 "Last-Translator: Frederik Schwarzer <schwarzerf@gmail.com>\n"
 "Language-Team: Frederik Schwarzer <schwarzerf@gmail.com>\n"
@@ -119,7 +119,8 @@ msgid "Remigiusz Dybka"
 msgstr "Remigiusz Dybka"
 
 #: src/mainmenu.cpp:632
-msgid "[remigiusz.dybka@gmail.com]"
+#, fuzzy
+msgid "[remigiusz.dybka@gmail.com] Released under GPLv3 License"
 msgstr "[remigiusz.dybka@gmail.com]"
 
 #: src/mainmenu.cpp:634
@@ -127,8 +128,8 @@ msgid "music:"
 msgstr "Musik:"
 
 #: src/mainmenu.cpp:635
-msgid "paniq"
-msgstr "paniq"
+msgid "paniq - Leonard Ritter"
+msgstr ""
 
 #: src/mainmenu.cpp:636
 msgid "[http://www.paniq.org] Released under CC BY-SA License"
@@ -190,54 +191,54 @@ msgstr "Ja"
 msgid "No"
 msgstr "Nein"
 
-#: src/gameloop.cpp:548
+#: src/gameloop.cpp:559
 #, c-format
 msgid "Lives left: %d"
 msgstr "Verbleibende Leben: %d"
 
-#: src/gameloop.cpp:551 src/gameloop.cpp:584
+#: src/gameloop.cpp:562 src/gameloop.cpp:595
 #, fuzzy, c-format
 msgid "Current score: %06d"
 msgstr "Aktuelle Punktzahl: %05d"
 
-#: src/gameloop.cpp:559
+#: src/gameloop.cpp:570
 msgid "Sure you want to end game?"
 msgstr "Möchten Sie das Spiel wirklich beenden?"
 
-#: src/gameloop.cpp:568
+#: src/gameloop.cpp:579
 msgid "Game paused"
 msgstr "Spiel pausiert"
 
-#: src/gameloop.cpp:581
+#: src/gameloop.cpp:592
 msgid "Level cleared"
 msgstr "Ebene geschafft"
 
-#: src/gameloop.cpp:595
+#: src/gameloop.cpp:606
 msgid "Game Over"
 msgstr "Spiel beendet"
 
-#: src/gameloop.cpp:601
+#: src/gameloop.cpp:612
 #, fuzzy, c-format
 msgid "Score: %06d"
 msgstr "Punkte: %05d"
 
-#: src/gameloop.cpp:609
+#: src/gameloop.cpp:620
 msgid "Congratulations !!! You just pwned"
 msgstr "Glückwunsch! Sie haben gewonnen."
 
-#: src/gameloop.cpp:614
+#: src/gameloop.cpp:625
 msgid "Extra points for remaining lives : "
 msgstr "Zusatzpunkte für übrige Leben:"
 
-#: src/gameloop.cpp:643
+#: src/gameloop.cpp:654
 msgid "Shortest time for this level!"
 msgstr "Zeitrekord für diese Ebene!"
 
-#: src/gameloop.cpp:649
+#: src/gameloop.cpp:660
 msgid "Shortest time for this level and a hi score!"
 msgstr "Zeit- und Punkterekord für diese Ebene!"
 
-#: src/gameloop.cpp:655
+#: src/gameloop.cpp:666
 msgid "You have a hi score!"
 msgstr "Sie haben einen Punkterekord aufgestellt!"
 
@@ -304,6 +305,9 @@ msgstr "Das Auge"
 #: data/levels.list:16
 msgid "Messy Bedroom"
 msgstr "Unordentliches Schlafzimmer"
+
+#~ msgid "paniq"
+#~ msgstr "paniq"
 
 #~ msgid "please enter your name"
 #~ msgstr "Geben Sie bitte Ihren Namen ein"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zaz 0.3.1\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2010-02-07 15:15+0000\n"
+"POT-Creation-Date: 2010-02-10 14:41+0000\n"
 "PO-Revision-Date: 2009-08-25 21:05+0100\n"
 "Last-Translator: mal1ce <remigiusz.dybka@gmail.com>\n"
 "Language-Team: Polish\n"
@@ -119,20 +119,20 @@ msgid "Remigiusz Dybka"
 msgstr "Remigiusz Dybka"
 
 #: src/mainmenu.cpp:632
-msgid "[remigiusz.dybka@gmail.com]"
-msgstr "[remigiusz.dybka@gmail.com]"
+msgid "[remigiusz.dybka@gmail.com] Released under GPLv3 License"
+msgstr "[remigiusz.dybka@gmail.com] na licencji GPLv3"
 
 #: src/mainmenu.cpp:634
 msgid "music:"
 msgstr "muzyka:"
 
 #: src/mainmenu.cpp:635
-msgid "paniq"
-msgstr "paniq"
+msgid "paniq - Leonard Ritter"
+msgstr "paniq - Leonard Ritter"
 
 #: src/mainmenu.cpp:636
 msgid "[http://www.paniq.org] Released under CC BY-SA License"
-msgstr "[http://www.paniq.org] Released under CC BY-SA License"
+msgstr "[http://www.paniq.org] na licencji CC BY-SA"
 
 #: src/mainmenu.cpp:638
 msgid "quality assurance:"
@@ -190,54 +190,54 @@ msgstr "Tak"
 msgid "No"
 msgstr "Nie"
 
-#: src/gameloop.cpp:548
+#: src/gameloop.cpp:559
 #, c-format
 msgid "Lives left: %d"
 msgstr "Pozostało żyć: %d"
 
-#: src/gameloop.cpp:551 src/gameloop.cpp:584
+#: src/gameloop.cpp:562 src/gameloop.cpp:595
 #, c-format
 msgid "Current score: %06d"
 msgstr "Aktualny wynik: %05d"
 
-#: src/gameloop.cpp:559
+#: src/gameloop.cpp:570
 msgid "Sure you want to end game?"
 msgstr "Napewno zakończyć grę ?"
 
-#: src/gameloop.cpp:568
+#: src/gameloop.cpp:579
 msgid "Game paused"
 msgstr "Pauza"
 
-#: src/gameloop.cpp:581
+#: src/gameloop.cpp:592
 msgid "Level cleared"
 msgstr "Koniec planszy"
 
-#: src/gameloop.cpp:595
+#: src/gameloop.cpp:606
 msgid "Game Over"
 msgstr "Koniec gry"
 
-#: src/gameloop.cpp:601
+#: src/gameloop.cpp:612
 #, c-format
 msgid "Score: %06d"
 msgstr "Wynik: %05d"
 
-#: src/gameloop.cpp:609
+#: src/gameloop.cpp:620
 msgid "Congratulations !!! You just pwned"
 msgstr "Gratulacje !!! Właśnie rozwaliłeś grę"
 
-#: src/gameloop.cpp:614
+#: src/gameloop.cpp:625
 msgid "Extra points for remaining lives : "
 msgstr "Ekstra punkty za dodatkowe życia : "
 
-#: src/gameloop.cpp:643
+#: src/gameloop.cpp:654
 msgid "Shortest time for this level!"
 msgstr "Masz najkrótszy czas!"
 
-#: src/gameloop.cpp:649
+#: src/gameloop.cpp:660
 msgid "Shortest time for this level and a hi score!"
 msgstr "Najkrótszy czas i dobry wynik!"
 
-#: src/gameloop.cpp:655
+#: src/gameloop.cpp:666
 msgid "You have a hi score!"
 msgstr "Masz nowy wynik na listę"
 

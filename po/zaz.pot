@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zaz 0.3.2\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2010-02-07 15:15+0000\n"
+"POT-Creation-Date: 2010-02-10 14:41+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -118,7 +118,7 @@ msgid "Remigiusz Dybka"
 msgstr ""
 
 #: src/mainmenu.cpp:632
-msgid "[remigiusz.dybka@gmail.com]"
+msgid "[remigiusz.dybka@gmail.com] Released under GPLv3 License"
 msgstr ""
 
 #: src/mainmenu.cpp:634
@@ -126,7 +126,7 @@ msgid "music:"
 msgstr ""
 
 #: src/mainmenu.cpp:635
-msgid "paniq"
+msgid "paniq - Leonard Ritter"
 msgstr ""
 
 #: src/mainmenu.cpp:636
@@ -189,54 +189,54 @@ msgstr ""
 msgid "No"
 msgstr ""
 
-#: src/gameloop.cpp:548
+#: src/gameloop.cpp:559
 #, c-format
 msgid "Lives left: %d"
 msgstr ""
 
-#: src/gameloop.cpp:551 src/gameloop.cpp:584
+#: src/gameloop.cpp:562 src/gameloop.cpp:595
 #, c-format
 msgid "Current score: %06d"
 msgstr ""
 
-#: src/gameloop.cpp:559
+#: src/gameloop.cpp:570
 msgid "Sure you want to end game?"
 msgstr ""
 
-#: src/gameloop.cpp:568
+#: src/gameloop.cpp:579
 msgid "Game paused"
 msgstr ""
 
-#: src/gameloop.cpp:581
+#: src/gameloop.cpp:592
 msgid "Level cleared"
 msgstr ""
 
-#: src/gameloop.cpp:595
+#: src/gameloop.cpp:606
 msgid "Game Over"
 msgstr ""
 
-#: src/gameloop.cpp:601
+#: src/gameloop.cpp:612
 #, c-format
 msgid "Score: %06d"
 msgstr ""
 
-#: src/gameloop.cpp:609
+#: src/gameloop.cpp:620
 msgid "Congratulations !!! You just pwned"
 msgstr ""
 
-#: src/gameloop.cpp:614
+#: src/gameloop.cpp:625
 msgid "Extra points for remaining lives : "
 msgstr ""
 
-#: src/gameloop.cpp:643
+#: src/gameloop.cpp:654
 msgid "Shortest time for this level!"
 msgstr ""
 
-#: src/gameloop.cpp:649
+#: src/gameloop.cpp:660
 msgid "Shortest time for this level and a hi score!"
 msgstr ""
 
-#: src/gameloop.cpp:655
+#: src/gameloop.cpp:666
 msgid "You have a hi score!"
 msgstr ""
 

@@ -7,6 +7,7 @@ Zaz 0.3.2
  * switched win32 build system to (cblocks/mingw)
  * added rgb2yuv lookup table (speeds up video export a bit)
  * added apply/cancel in options menu instead of "back to main menu"
+ * fixed copyright info for game art
 
 Zaz 0.3.1
  * compressed all data

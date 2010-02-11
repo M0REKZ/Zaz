@@ -5,7 +5,19 @@ mus1.ogg, mus2.ogg, mus3.ogg, mus4.ogg:
 gpl3.png:
 	Copyright © 2007, 2008 Free Software Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
 
-rest of files:
+font1.ttf:
+	Copyright © By Phranzysko. 2003. All Rights Reserved. Free use.
+
+FreeMonoBold.ttf:
+	Copyleft 2002, 2003, 2005, 2008, 2009 Free Software Foundation.
+
+FreeSans.ttf:
+	Copyleft 2002, 2003, 2005, 2008, 2009 Free Software Foundation.
+
+bonus.ogg, combo.ogg, eliminate.ogg, extraball.ogg, extralife.ogg,
+failedlevel.ogg, newcolor.ogg, ouch.ogg, pull.ogg, push.ogg, roll.ogg,
+timebonus.ogg, timebonus.wav, player.png, logo.png, bonus[1-5].png,
+level*.png, level*.jpg, balls*.png, *.lvl, *.set:
 	Copyright © 2009, 2010 Remigiusz Dybka
 	Released under GPLv3 license
 

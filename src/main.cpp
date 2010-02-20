@@ -53,8 +53,8 @@ int main (int argc, char *argv[])
     char *editorPhilename = 0;
     char *testplayPhilename = 0;
 
-    setlocale(LC_CTYPE, "C");
 #ifdef ENABLE_NLS
+    setlocale(LC_CTYPE, "");
     setlocale(LC_MESSAGES, "");
     bindtextdomain(PACKAGE, PACKAGE_LOCALE_DIR);
     bind_textdomain_codeset(PACKAGE, "UTF-8");

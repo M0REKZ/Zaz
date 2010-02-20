@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zaz 0.3.1\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2010-02-20 02:13+0000\n"
+"POT-Creation-Date: 2010-02-20 03:37+0000\n"
 "PO-Revision-Date: 2010-01-19 12:56-0000\n"
 "Last-Translator: Nikolay Roschupkin <nik@puppyrus.org>\n"
 "Language-Team: PuppyRus <ru@li.org>\n"
@@ -42,7 +42,7 @@ msgstr "Кредит"
 msgid "Exit"
 msgstr "Выход"
 
-#: src/mainmenu.cpp:39 src/mainmenu.cpp:304
+#: src/mainmenu.cpp:39 src/mainmenu.cpp:309
 msgid "Profile:"
 msgstr "Профиль:"
 
@@ -50,11 +50,11 @@ msgstr "Профиль:"
 msgid "Back"
 msgstr "Назад"
 
-#: src/mainmenu.cpp:52 src/hiscores.cpp:313
+#: src/mainmenu.cpp:52 src/hiscores.cpp:346
 msgid "Sequential"
 msgstr ""
 
-#: src/mainmenu.cpp:53 src/hiscores.cpp:319
+#: src/mainmenu.cpp:53 src/hiscores.cpp:352
 msgid "Survival"
 msgstr ""
 
@@ -106,47 +106,47 @@ msgstr ""
 msgid "Apply"
 msgstr ""
 
-#: src/mainmenu.cpp:574
+#: src/mainmenu.cpp:579
 msgid "Hall of Fame"
 msgstr "Зал славы"
 
-#: src/mainmenu.cpp:630
+#: src/mainmenu.cpp:635
 msgid "code, gfx, snd & design:"
 msgstr "Код, эффекты, звук и дизайн:"
 
-#: src/mainmenu.cpp:631
+#: src/mainmenu.cpp:636
 msgid "Remigiusz Dybka"
 msgstr ""
 
-#: src/mainmenu.cpp:632
+#: src/mainmenu.cpp:637
 msgid "[remigiusz.dybka@gmail.com] Released under GPLv3 License"
 msgstr ""
 
-#: src/mainmenu.cpp:634
+#: src/mainmenu.cpp:639
 msgid "music:"
 msgstr "Музыка:"
 
-#: src/mainmenu.cpp:635
+#: src/mainmenu.cpp:640
 msgid "paniq - Leonard Ritter"
 msgstr ""
 
-#: src/mainmenu.cpp:636
+#: src/mainmenu.cpp:641
 msgid "[http://www.paniq.org] Released under CC BY-SA License"
 msgstr "[http://www.paniq.org] Выпущенный под CC - SA Лицензией"
 
-#: src/mainmenu.cpp:638
+#: src/mainmenu.cpp:643
 msgid "quality assurance:"
 msgstr "Проверка качества:"
 
-#: src/mainmenu.cpp:639
+#: src/mainmenu.cpp:644
 msgid "Kinga Dybka"
 msgstr ""
 
-#: src/mainmenu.cpp:662
+#: src/mainmenu.cpp:667
 msgid "choose a level set"
 msgstr "Выберите уровень"
 
-#: src/mainmenu.cpp:884
+#: src/mainmenu.cpp:889
 msgid "locked"
 msgstr "Закрыто"
 
@@ -245,7 +245,7 @@ msgstr "Ваш лучший счёт!"
 msgid "Exporting video [press ESC to cancel]"
 msgstr "Экспорт видео [для отмены нажмите ESC]"
 
-#: src/hiscores.cpp:316
+#: src/hiscores.cpp:349
 msgid "Best times"
 msgstr "Лучшее время"
 

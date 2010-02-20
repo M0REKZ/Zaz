@@ -291,7 +291,11 @@ void profileActionsMenuDeleteHandler(void *ptr)
     // delete the profile file
     string ph = p->profileNames[p->profileListMenu.getHoverItem()];
     ph = settings.getDefaultDirectory() + SEPARATOR + ph + ".profile";
+#ifdef WIN32
+    DeleteFile(Settings::W32_GetFileName(ph).c_str());
+#else
     remove(ph.c_str());
+#endif
 
     startMenuShowProfilesHandler(ptr);
 }
@@ -299,6 +303,7 @@ void profileActionsMenuDeleteHandler(void *ptr)
 void profileActionsMenuUseHandler(void *ptr)
 {
     MainMenu *p = (MainMenu *)ptr;
+    profile.Save();
     profile = Profile(p->profileNames[p->profileListMenu.getHoverItem()]);
 
     p->startMenu.items[4] = new GenericMenuItem(_("Profile:") + profile.getName(), startMenuShowProfilesHandler, p);

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zaz 0.3.1\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2010-02-20 02:13+0000\n"
+"POT-Creation-Date: 2010-02-20 03:37+0000\n"
 "PO-Revision-Date: 2009-08-25 21:05+0100\n"
 "Last-Translator: mal1ce <remigiusz.dybka@gmail.com>\n"
 "Language-Team: Polish\n"
@@ -42,7 +42,7 @@ msgstr "Zasługi"
 msgid "Exit"
 msgstr "Wyjście"
 
-#: src/mainmenu.cpp:39 src/mainmenu.cpp:304
+#: src/mainmenu.cpp:39 src/mainmenu.cpp:309
 msgid "Profile:"
 msgstr "Profil:"
 
@@ -50,11 +50,11 @@ msgstr "Profil:"
 msgid "Back"
 msgstr "Powrót"
 
-#: src/mainmenu.cpp:52 src/hiscores.cpp:313
+#: src/mainmenu.cpp:52 src/hiscores.cpp:346
 msgid "Sequential"
 msgstr "Sekwencyjny"
 
-#: src/mainmenu.cpp:53 src/hiscores.cpp:319
+#: src/mainmenu.cpp:53 src/hiscores.cpp:352
 msgid "Survival"
 msgstr "Przetrwanie"
 
@@ -106,47 +106,47 @@ msgstr "Anuluj"
 msgid "Apply"
 msgstr "Użyj"
 
-#: src/mainmenu.cpp:574
+#: src/mainmenu.cpp:579
 msgid "Hall of Fame"
 msgstr "Najlepsze wyniki"
 
-#: src/mainmenu.cpp:630
+#: src/mainmenu.cpp:635
 msgid "code, gfx, snd & design:"
 msgstr "programowanie, grafika, dźwięk i plansze:"
 
-#: src/mainmenu.cpp:631
+#: src/mainmenu.cpp:636
 msgid "Remigiusz Dybka"
 msgstr "Remigiusz Dybka"
 
-#: src/mainmenu.cpp:632
+#: src/mainmenu.cpp:637
 msgid "[remigiusz.dybka@gmail.com] Released under GPLv3 License"
 msgstr "[remigiusz.dybka@gmail.com] na licencji GPLv3"
 
-#: src/mainmenu.cpp:634
+#: src/mainmenu.cpp:639
 msgid "music:"
 msgstr "muzyka:"
 
-#: src/mainmenu.cpp:635
+#: src/mainmenu.cpp:640
 msgid "paniq - Leonard Ritter"
 msgstr "paniq - Leonard Ritter"
 
-#: src/mainmenu.cpp:636
+#: src/mainmenu.cpp:641
 msgid "[http://www.paniq.org] Released under CC BY-SA License"
 msgstr "[http://www.paniq.org] na licencji CC BY-SA"
 
-#: src/mainmenu.cpp:638
+#: src/mainmenu.cpp:643
 msgid "quality assurance:"
 msgstr "kontrola jakości:"
 
-#: src/mainmenu.cpp:639
+#: src/mainmenu.cpp:644
 msgid "Kinga Dybka"
 msgstr "Kinga Dybka"
 
-#: src/mainmenu.cpp:662
+#: src/mainmenu.cpp:667
 msgid "choose a level set"
 msgstr "wybierz zestaw plansz"
 
-#: src/mainmenu.cpp:884
+#: src/mainmenu.cpp:889
 msgid "locked"
 msgstr "blokada"
 
@@ -245,7 +245,7 @@ msgstr "Masz nowy wynik na listę"
 msgid "Exporting video [press ESC to cancel]"
 msgstr "Eksportuję wideo [naciśnij ESC by przerwać]"
 
-#: src/hiscores.cpp:316
+#: src/hiscores.cpp:349
 msgid "Best times"
 msgstr "Najkrótszy czas"
 

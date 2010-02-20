@@ -281,6 +281,39 @@ template <class T> bool invSort(const T &t1, const T &t2)
 }
 
 
+uint utf8_strlen(const char *s)
+{
+    int i = 0;
+    int j = 0;
+
+    while (s[i])
+    {
+        if ((s[i] & 0xC0) != 0x80)
+            j++;
+        i++;
+    }
+    return (j);
+}
+
+std::string HiScores::trimUtf8(string s, unsigned int l)
+{
+    std::string txt = s;
+    while (utf8_strlen(txt.c_str()) > l)
+    {
+        if (txt[txt.size() -1] < 0)
+            txt = txt.substr(0, txt.size() - 1);
+
+        txt = txt.substr(0, txt.size() - 1);
+    }
+
+    while (utf8_strlen(txt.c_str()) < l)
+    {
+        txt.append(" ");
+    }
+
+    return txt;
+}
+
 vector<ReportPage> HiScores::GenerateReport(int entriesPerPage)
 {
     vector<ReportPage> rep;
@@ -331,7 +364,7 @@ vector<ReportPage> HiScores::GenerateReport(int entriesPerPage)
                     stringstream ln;
                     ln.clear();
                     ln << setw(7) << s->score;
-                    ln << " " << setw(12) << left << s->name.substr(0,12) << " " << _(s->level.c_str());
+                    ln << " " << setw(12) << left << trimUtf8(s->name, 12) << " " << _(s->level.c_str());
                     pag.lines.push_back(ln.str());
                     lines++;
 
@@ -355,7 +388,7 @@ vector<ReportPage> HiScores::GenerateReport(int entriesPerPage)
                     ln.clear();
                     sprintf(tm, "%02d:%02d", s->score / 60, s->score%60);
                     ln << setw(7) << tm;
-                    ln << " " << setw(12) << left << s->name.substr(0,12) << " " << _(s->level.c_str());
+                    ln << " " << setw(12) << left << trimUtf8(s->name, 12) << " " << _(s->level.c_str());
                     pag.lines.push_back(ln.str());
                     lines++;
 
@@ -377,7 +410,7 @@ vector<ReportPage> HiScores::GenerateReport(int entriesPerPage)
                     stringstream ln;
                     ln.clear();
                     ln << setw(7) << s->score;
-                    ln << " " << setw(12) << left << s->name.substr(0,12) << " " << _(s->level.c_str());
+                    ln << " " << setw(12) << left << trimUtf8(s->name, 12) << " " << _(s->level.c_str());
                     pag.lines.push_back(ln.str());
                     lines++;
 

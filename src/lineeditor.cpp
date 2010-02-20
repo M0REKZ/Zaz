@@ -160,13 +160,23 @@ void LineEditor::Logic(FrameEvents events)
             for (vector<Uint16>::iterator i = events.unicode.begin(); i != events.unicode.end(); ++i)
             {
                 char uc[8];
+                wchar_t wc[2];
+
                 char illegal[] = "/\\:*?\"<>|"; // illegal windows characters for file names
+#ifdef WIN32
+                wc[0] = *i;
+                wc[1] = 0;
+
+                int rc = WideCharToMultiByte(CP_UTF8, 0, wc, -1, uc, 8, NULL, NULL);
+#else
                 int rc = wctomb(uc, wchar_t(*i));
 
                 if (rc > 0)
                     uc[rc] = 0;
 
-                if (rc != -1)
+#endif
+
+                if (rc > 0)
                 {
                     bool legal = true;
                     int l = strlen(illegal);

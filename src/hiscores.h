@@ -68,6 +68,7 @@ struct HiScores
 {
     std::string filename;
     std::map<string, HiScoreSet> scoreSets;
+    std::string trimUtf8(string, unsigned int);
     HiScores(std::string filename = Settings::getHighscoreFileName ());
     ~HiScores();
     bool GoodEnough(HiScoreEntry ent);

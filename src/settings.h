@@ -65,6 +65,15 @@ public:
     bool installed;
     char *forcedDir; // holds directory specified by -d option
 
+#ifdef WIN32
+    // converts given filename in UTF-8 to a short filename
+    // if the file does not exist - return empty string
+    static string W32_GetFileName(string);
+
+    // creates a file from UTF-8 string and returns it short form
+    static string W32_CreateFile(string);
+#endif
+
 private:
     void Load();
 

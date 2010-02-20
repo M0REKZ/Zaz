@@ -53,8 +53,8 @@ int main (int argc, char *argv[])
     char *editorPhilename = 0;
     char *testplayPhilename = 0;
 
+    setlocale(LC_CTYPE, "C");
 #ifdef ENABLE_NLS
-    setlocale(LC_CTYPE, "");
     setlocale(LC_MESSAGES, "");
     bindtextdomain(PACKAGE, PACKAGE_LOCALE_DIR);
     bind_textdomain_codeset(PACKAGE, "UTF-8");
@@ -88,6 +88,7 @@ int main (int argc, char *argv[])
         }
     }
 
+
     try
     {
         char err[256];
@@ -96,7 +97,9 @@ int main (int argc, char *argv[])
         string dir = Settings::getDefaultDirectory ();
         mkdir(dir.c_str(), S_IRUSR | S_IWUSR | S_IXUSR);
 #else
-        _mkdir(Settings::getDefaultDirectory().c_str());
+        wchar_t wd[PATH_MAX];
+        MultiByteToWideChar(CP_UTF8, 0, Settings::getDefaultDirectory().c_str(), -1, wd, MAX_PATH);
+        _wmkdir(wd);
 #endif
 
         // load default settings for things we might not ask too quickly about

@@ -43,7 +43,11 @@ Profile::Profile(string _name)
     fileName = Scenes::Settings::getDefaultDirectory() + SEPARATOR + name + ".profile";
 
     ifstream phile;
+#ifdef WIN32
+    phile.open(Scenes::Settings::W32_GetFileName(fileName).c_str());
+#else
     phile.open(fileName.c_str());
+#endif
 
     if (!phile)
     {
@@ -93,7 +97,12 @@ void Profile::Save()
 {
     ofstream phile;
 
+#ifdef WIN32
+    phile.open(Scenes::Settings::W32_CreateFile(fileName).c_str());
+#else
     phile.open(fileName.c_str());
+#endif
+
     if (!phile)
     {
         ERR("Could not save profile in " + fileName);
@@ -163,6 +172,7 @@ void Profile::setb(const string name, bool value)
 
 string Profile::getDefaultProfileName()
 {
+#ifndef WIN32
     char *r = getenv(ENVUSERNAME);
     string n;
     if (r)
@@ -175,4 +185,17 @@ string Profile::getDefaultProfileName()
     }
 
     return n;
+#else
+    wchar_t wu[256];
+
+    DWORD n = 256;
+    if (GetUserNameW(wu, &n))
+    {
+        char userName[n * 2];
+        if (WideCharToMultiByte(CP_UTF8, 0, wu, -1, userName, MAX_PATH * 2, NULL, NULL))
+            return string(userName);
+    }
+
+    return string(_("Anonymous"));
+#endif
 }

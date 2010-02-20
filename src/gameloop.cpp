@@ -191,14 +191,17 @@ void GameLoop::ExportReplay()
     string exportpath = ".";
 
 #ifdef WIN32
-    TCHAR path[MAX_PATH];
-    if (SUCCEEDED(SHGetFolderPath(NULL,
-                                  CSIDL_PERSONAL,
-                                  NULL,
-                                  0,
-                                  path)))
+    wchar_t path[MAX_PATH];
+    if (SUCCEEDED(SHGetFolderPathW(NULL,
+                                   CSIDL_PERSONAL,
+                                   NULL,
+                                   0,
+                                   path)))
     {
-        exportpath = path;
+        char utfpath[MAX_PATH];
+        WideCharToMultiByte(CP_UTF8, 0, path, -1, utfpath, MAX_PATH, NULL, NULL);
+
+        exportpath = string(utfpath);
     }
 #endif
 
@@ -209,7 +212,12 @@ void GameLoop::ExportReplay()
     int f = 1;
     while (!ok)
     {
+#ifdef WIN32
+        ifstream inph(Settings::W32_GetFileName(tempbuff).c_str());
+#else
         ifstream inph(tempbuff);
+#endif
+
         if (!inph)
         {
             ok = true;

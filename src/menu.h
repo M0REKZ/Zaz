@@ -233,6 +233,8 @@ public:
 
         for (i = items.begin(); i != items.end(); ++i)
             delete (*i);
+
+        items.clear();
     }
 
     uint getHoverItem()

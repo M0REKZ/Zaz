@@ -32,7 +32,12 @@ namespace Scenes
 HiScores::HiScores(string filename)
         : filename(filename)
 {
-    ifstream inph(filename.c_str());
+    ifstream inph;
+#ifdef WIN32
+    inph.open(Settings::W32_GetFileName(filename).c_str());
+#else
+    inph.open(filename.c_str());
+#endif
     if (!inph) // may be empty or not exist
         return;
 
@@ -99,7 +104,12 @@ HiScores::HiScores(string filename)
 
 HiScores::~HiScores()
 {
-    ofstream oph(filename.c_str());
+    ofstream oph;
+#ifdef WIN32
+    oph.open(Settings::W32_CreateFile(filename).c_str());
+#else
+    oph.open(filename.c_str());
+#endif
     if (!oph) // very bad
     {
         ERR(filename + ": could not save hi scores");

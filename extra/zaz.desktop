@@ -2,7 +2,9 @@
 Version=1.0
 Type=Application
 Name=Zaz
+Name[ru]=Zaz
 Comment=Zaz ain't Z***
+Comment[ru]=Zaz не клон Z***
 TryExec=zaz
 Exec=zaz
 Categories=Game

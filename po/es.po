@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zaz\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2010-02-10 14:41+0000\n"
+"POT-Creation-Date: 2010-02-20 02:13+0000\n"
 "PO-Revision-Date: 2010-01-18 13:36+0100\n"
 "Last-Translator: Miriam Ruiz <miriam@debian.org>\n"
 "Language-Team: español\n"
@@ -17,11 +17,11 @@ msgstr ""
 "X-Generator: KBabel 1.11.4\n"
 "Plural-Forms:  nplurals=2; plural=(n != 1);\n"
 
-#: src/game.cpp:779
+#: src/game.cpp:787
 msgid "Extra Life !"
 msgstr "¡ Vida extra !"
 
-#: src/game.cpp:860
+#: src/game.cpp:868
 #, c-format
 msgid "Time Bonus ! (%d sec * %d = %d)"
 msgstr "¡ Bono de tiempo ! (%d seg * %d = %d)"
@@ -50,11 +50,11 @@ msgstr "Perfil:"
 msgid "Back"
 msgstr "Volver"
 
-#: src/mainmenu.cpp:52 src/hiscores.cpp:303
+#: src/mainmenu.cpp:52 src/hiscores.cpp:313
 msgid "Sequential"
 msgstr "Secuencial"
 
-#: src/mainmenu.cpp:53 src/hiscores.cpp:309
+#: src/mainmenu.cpp:53 src/hiscores.cpp:319
 msgid "Survival"
 msgstr "Supervivencia"
 
@@ -193,63 +193,63 @@ msgstr "Sí"
 msgid "No"
 msgstr "No"
 
-#: src/gameloop.cpp:559
+#: src/gameloop.cpp:567
 #, c-format
 msgid "Lives left: %d"
 msgstr "Vidas restantes: %d"
 
-#: src/gameloop.cpp:562 src/gameloop.cpp:595
+#: src/gameloop.cpp:570 src/gameloop.cpp:603
 #, fuzzy, c-format
 msgid "Current score: %06d"
 msgstr "Puntuación actual: %05d"
 
-#: src/gameloop.cpp:570
+#: src/gameloop.cpp:578
 msgid "Sure you want to end game?"
 msgstr "¿Abandonar realmente el juego?"
 
-#: src/gameloop.cpp:579
+#: src/gameloop.cpp:587
 msgid "Game paused"
 msgstr "Juego parado"
 
-#: src/gameloop.cpp:592
+#: src/gameloop.cpp:600
 msgid "Level cleared"
 msgstr "Nivel superado"
 
-#: src/gameloop.cpp:606
+#: src/gameloop.cpp:614
 msgid "Game Over"
 msgstr "Fin del juego"
 
-#: src/gameloop.cpp:612
+#: src/gameloop.cpp:620
 #, fuzzy, c-format
 msgid "Score: %06d"
 msgstr "Puntuación: %05d"
 
-#: src/gameloop.cpp:620
+#: src/gameloop.cpp:628
 msgid "Congratulations !!! You just pwned"
 msgstr "¡¡ Enhorabuena !! ¡¡ Has triunfado !!"
 
-#: src/gameloop.cpp:625
+#: src/gameloop.cpp:633
 msgid "Extra points for remaining lives : "
 msgstr "Puntos extra por las vidas restantes : "
 
-#: src/gameloop.cpp:654
+#: src/gameloop.cpp:662
 msgid "Shortest time for this level!"
 msgstr "¡ Menor tiempo para este nivel !"
 
-#: src/gameloop.cpp:660
+#: src/gameloop.cpp:668
 msgid "Shortest time for this level and a hi score!"
 msgstr "¡ Menor tiempo para este nivel y record !"
 
-#: src/gameloop.cpp:666
+#: src/gameloop.cpp:674
 #, fuzzy
 msgid "You have a hi score!"
 msgstr "¡Cuidado! ¡ojo!"
 
-#: src/scene.cpp:238
+#: src/scene.cpp:245
 msgid "Exporting video [press ESC to cancel]"
 msgstr "Exportando vídeo [pulse ESC para cancelar]"
 
-#: src/hiscores.cpp:306
+#: src/hiscores.cpp:316
 msgid "Best times"
 msgstr "Mejores tiempos"
 

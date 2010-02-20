@@ -995,10 +995,16 @@ void MainMenu::Logic(ulong frame)
                     showNewProfile = false;
                     if (!newProfileEditor->txt.empty())
                     {
+#ifndef WIN32
                         string ph = settings.getDefaultDirectory() + SEPARATOR + newProfileEditor->txt + ".profile";
                         FILE *phile = fopen(ph.c_str(), "wb");
                         if (phile)
                             fclose(phile);
+#endif
+
+#ifdef WIN32
+                        Settings::W32_CreateFile(settings.getDefaultDirectory() + SEPARATOR + newProfileEditor->txt + ".profile");
+#endif
                         startMenuShowProfilesHandler(this);
                     }
 

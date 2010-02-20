@@ -1,3 +1,6 @@
+Zaz 0.3.3
+ * fixed unicode filename bugs in win32
+
 Zaz 0.3.2
  * fixed memory leaks in mixer
  * fixed - ESC reverts changes in options

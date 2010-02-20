@@ -25,6 +25,11 @@
 #include <cstring>
 #include <vector>
 
+#ifdef WIN32
+#include <shlobj.h>
+#include <shlwapi.h>
+#endif
+
 #ifndef WIN32
 #include <dirent.h>
 #endif
@@ -78,9 +83,33 @@ namespace Scenes
 {
 string Settings::getDefaultDirectory(void)
 {
-    string dir = getenv(ENVVAR);
+#ifdef WIN32
+    char mbpath[MAX_PATH *2];
+    wchar_t path[MAX_PATH *2];
+    if (SUCCEEDED(SHGetFolderPathW(NULL,
+                                   CSIDL_APPDATA,
+                                   NULL,
+                                   0,
+                                   path)))
+    {
+        if (WideCharToMultiByte(CP_UTF8, 0, path, -1, mbpath, MAX_PATH * 2, NULL, NULL))
+        {
+            return string(mbpath) + SEPARATOR + DEFAULT_DIRECTORY;
+        }
+        else
+        {
+            ERR("Error converting APPDATA to mb");
+        }
 
+    }
+    else
+    {
+        ERR("Could not retrieve APPDATA path");
+    }
+#else
+    string dir = getenv(ENVVAR);
     return dir + SEPARATOR + DEFAULT_DIRECTORY;
+#endif
 }
 
 string Settings::getDefaultFileName(void)
@@ -127,7 +156,12 @@ void Settings::Save(string fileName)
 {
     ofstream phile;
 
+#ifdef WIN32
+    phile.open(W32_CreateFile(fileName).c_str());
+#else
     phile.open(fileName.c_str());
+#endif
+
     if (!phile)
     {
         cerr << "Could not save config in " << fileName << endl;
@@ -149,10 +183,53 @@ void Settings::Save(string fileName)
     phile.close();
 }
 
+#ifdef WIN32
+string Settings::W32_GetFileName(string phname)
+{
+    wchar_t wfn[MAX_PATH];
+    wchar_t pthname[MAX_PATH];
+    char shrt[MAX_PATH];
+
+    MultiByteToWideChar(CP_UTF8, 0, phname.c_str(), -1, wfn, MAX_PATH);
+    if (GetShortPathNameW(wfn, pthname, MAX_PATH) > 0)
+    {
+        WideCharToMultiByte(CP_UTF8, 0, pthname, -1, shrt, MAX_PATH, NULL, NULL);
+        return string(shrt);
+    }
+    else return string("");
+    //
+}
+
+string Settings::W32_CreateFile(string phname)
+{
+    string ret = W32_GetFileName(phname);
+
+    if (ret.empty())
+    {
+        wchar_t wfn[MAX_PATH];
+        wchar_t wb[16];
+
+        MultiByteToWideChar(CP_UTF8, 0, phname.c_str(), -1, wfn, MAX_PATH);
+        MultiByteToWideChar(CP_UTF8, 0, "wb", -1, wb, 16);
+
+        FILE *ph = _wfopen(wfn, wb);
+        fclose(ph);
+
+        ret = W32_GetFileName(phname);
+    }
+
+    return ret;
+}
+#endif
+
 void Settings::Load()
 {
     ifstream phile;
+#ifdef WIN32
+    phile.open(W32_GetFileName(fileNameInUse).c_str());
+#else
     phile.open(fileNameInUse.c_str());
+#endif
 
     if (!phile)
     {

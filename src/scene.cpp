@@ -75,7 +75,14 @@ void Scene::Play(istream &instr)
 
 void Scene::Export(string philename, istream &instr, uint skipframes)
 {
-    ogvexp = new OgvExport(philename, surface->w, surface->h, desiredFPS / skipframes);
+    string phn;
+#ifdef WIN32
+    phn = Settings::W32_CreateFile(philename);
+#else
+    phn = philename;
+#endif
+    ogvexp = new OgvExport(phn, surface->w, surface->h, desiredFPS / skipframes);
+
     mode = RENDER;
     renderframedecimator = skipframes;
     mixerMode = Nonrealtime;
@@ -513,8 +520,11 @@ void Scene::SaveScreenshot(string philename)
                pixels + 3*surface->w * (surface->h-i-1),
                surface->w*3);
     free(pixels);
-
+#ifdef WIN32
+    SDL_SaveBMP(temp, Settings::W32_CreateFile(philename).c_str());
+#else
     SDL_SaveBMP(temp, philename.c_str());
+#endif
     SDL_FreeSurface(temp);
 }
 

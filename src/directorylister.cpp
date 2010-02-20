@@ -17,7 +17,7 @@
  */
 
 #include "directorylister.h"
-
+#ifndef WIN32
 vector<string> ListFiles(string dir, const string extension)
 {
     vector<string> ret;
@@ -29,9 +29,7 @@ vector<string> ListFiles(string dir, const string extension)
     struct dirent *file = readdir(d);
     while (file)
     {
-#ifndef WIN32
         if (file->d_type == DT_REG)
-#endif
         {
 
             string ext = file->d_name;
@@ -53,3 +51,53 @@ vector<string> ListFiles(string dir, const string extension)
     closedir(d);
     return ret;
 };
+#endif
+
+#ifdef WIN32
+
+#include <windows.h>
+
+vector<string> ListFiles(string dir, const string extension)
+{
+    vector<string> ret;
+    WIN32_FIND_DATAW FindFileData;
+    HANDLE hFind;
+
+    wchar_t ff[1024];
+    string s;
+
+    s = dir + "\\*";
+
+    if (extension.empty())
+    {
+        s+= ".*";
+    }
+    else
+    {
+        s+= extension;
+    }
+
+    MultiByteToWideChar(CP_UTF8, 0, s.c_str(), -1, ff, MAX_PATH);
+
+    hFind = FindFirstFileW(ff, &FindFileData);
+    bool found = (hFind != INVALID_HANDLE_VALUE);
+    while (found)
+    {
+        char utf8name[1024];
+
+        WideCharToMultiByte(CP_UTF8, 0, FindFileData.cFileName, -1, utf8name, MAX_PATH, NULL, NULL);
+        ret.push_back(utf8name);
+
+
+        found = FindNextFileW(hFind, &FindFileData);
+    }
+
+    if (hFind != INVALID_HANDLE_VALUE)
+    {
+        FindClose(hFind);
+    }
+
+    return ret;
+}
+#endif
+

@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: de\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
 "POT-Creation-Date: 2010-02-20 03:37+0000\n"
-"PO-Revision-Date: 2010-01-18 12:03+0100\n"
+"PO-Revision-Date: 2010-02-11 22:34+0100\n"
 "Last-Translator: Frederik Schwarzer <schwarzerf@gmail.com>\n"
 "Language-Team: Frederik Schwarzer <schwarzerf@gmail.com>\n"
 "MIME-Version: 1.0\n"
@@ -100,11 +100,11 @@ msgstr "Musiklautstärke"
 
 #: src/mainmenu.cpp:133
 msgid "Cancel"
-msgstr ""
+msgstr "Abbrechen"
 
 #: src/mainmenu.cpp:134
 msgid "Apply"
-msgstr ""
+msgstr "Übernehmen"
 
 #: src/mainmenu.cpp:579
 msgid "Hall of Fame"
@@ -119,9 +119,8 @@ msgid "Remigiusz Dybka"
 msgstr "Remigiusz Dybka"
 
 #: src/mainmenu.cpp:637
-#, fuzzy
 msgid "[remigiusz.dybka@gmail.com] Released under GPLv3 License"
-msgstr "[remigiusz.dybka@gmail.com]"
+msgstr "[remigiusz.dybka@gmail.com] Unter der Lizenz GPLv3"
 
 #: src/mainmenu.cpp:639
 msgid "music:"
@@ -129,7 +128,7 @@ msgstr "Musik:"
 
 #: src/mainmenu.cpp:640
 msgid "paniq - Leonard Ritter"
-msgstr ""
+msgstr "paniq - Leonard Ritter"
 
 #: src/mainmenu.cpp:641
 msgid "[http://www.paniq.org] Released under CC BY-SA License"
@@ -197,9 +196,9 @@ msgid "Lives left: %d"
 msgstr "Verbleibende Leben: %d"
 
 #: src/gameloop.cpp:570 src/gameloop.cpp:603
-#, fuzzy, c-format
+#, c-format
 msgid "Current score: %06d"
-msgstr "Aktuelle Punktzahl: %05d"
+msgstr "Aktuelle Punktzahl: %06d"
 
 #: src/gameloop.cpp:578
 msgid "Sure you want to end game?"
@@ -218,9 +217,9 @@ msgid "Game Over"
 msgstr "Spiel beendet"
 
 #: src/gameloop.cpp:620
-#, fuzzy, c-format
+#, c-format
 msgid "Score: %06d"
-msgstr "Punkte: %05d"
+msgstr "Punkte: %06d"
 
 #: src/gameloop.cpp:628
 msgid "Congratulations !!! You just pwned"

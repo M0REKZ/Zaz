@@ -42,6 +42,7 @@ FTFont *font3;
 FTFont *font4;
 
 bool wantReinit;
+bool resReset;
 bool audioHardwareInitialized;
 SDL_Rect **screenModes = NULL;
 
@@ -60,6 +61,8 @@ int main (int argc, char *argv[])
     bind_textdomain_codeset(PACKAGE, "UTF-8");
     textdomain(PACKAGE);
 #endif
+
+    resReset = false;
 
     if (argc > 1)
     {
@@ -87,7 +90,6 @@ int main (int argc, char *argv[])
             settings.forcedDir = argv[2];
         }
     }
-
 
     try
     {

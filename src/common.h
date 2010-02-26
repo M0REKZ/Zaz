@@ -53,6 +53,7 @@ extern FTFont *font4;
 
 extern Scenes::Settings settings;
 extern bool wantReinit;
+extern bool resReset;
 
 extern SDL_Rect **screenModes;
 

@@ -43,7 +43,7 @@ FTFont *font4;
 
 bool wantReinit;
 bool audioHardwareInitialized;
-SDL_Rect **screenModes;
+SDL_Rect **screenModes = NULL;
 
 int main (int argc, char *argv[])
 {
@@ -150,7 +150,9 @@ int main (int argc, char *argv[])
                 ERR("This program requires at least 16bit display");
             }
 
-            screenModes=SDL_ListModes(NULL, SDL_OPENGL | SDL_FULLSCREEN|SDL_HWSURFACE);
+            if (!screenModes)
+                screenModes=SDL_ListModes(NULL, SDL_OPENGL | SDL_FULLSCREEN|SDL_HWSURFACE);
+
             string res = settings.get("resolution", "640x480");
 
             int vmx = atoi(res.c_str());

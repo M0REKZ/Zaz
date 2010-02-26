@@ -918,6 +918,18 @@ void MainMenu::Logic(ulong frame)
 {
     if (startup)
     {
+        // handle LCTRL to reset screenmode
+        if (SDL_GetModState() & KMOD_LCTRL)
+        {
+            settings.setb("fullscreen", false);
+            settings.set("resolution", "640x480");
+
+            wantReinit = true;
+            quit = true;
+            StopMusic();
+            return;
+        }
+
         startupProgressSteps = (float)(24 + setNames.size());
         GLSetup();
         LoadTextures();

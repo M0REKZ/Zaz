@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zaz 0.3.1\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2010-02-20 03:37+0000\n"
+"POT-Creation-Date: 2010-02-28 11:03+0000\n"
 "PO-Revision-Date: 2010-02-21 15:05-0000\n"
 "Last-Translator: Nikolay Roschupkin <nik@puppyrus.org>\n"
 "Language-Team: PuppyRus <ru@li.org>\n"
@@ -42,23 +42,19 @@ msgstr "О проекте"
 msgid "Exit"
 msgstr "Выход"
 
-#: src/mainmenu.cpp:39
-#: src/mainmenu.cpp:309
+#: src/mainmenu.cpp:39 src/mainmenu.cpp:309
 msgid "Profile:"
 msgstr "Профиль:"
 
-#: src/mainmenu.cpp:47
-#: src/mainmenu.cpp:55
+#: src/mainmenu.cpp:47 src/mainmenu.cpp:55
 msgid "Back"
 msgstr "Назад"
 
-#: src/mainmenu.cpp:52
-#: src/hiscores.cpp:346
+#: src/mainmenu.cpp:52 src/hiscores.cpp:346
 msgid "Sequential"
 msgstr "Последовательный"
 
-#: src/mainmenu.cpp:53
-#: src/hiscores.cpp:352
+#: src/mainmenu.cpp:53 src/hiscores.cpp:352
 msgid "Survival"
 msgstr "Выживание"
 
@@ -154,9 +150,7 @@ msgstr "Выберите уровень"
 msgid "locked"
 msgstr "Закрыто"
 
-#: src/gameloop.cpp:39
-#: src/gameloop.cpp:45
-#: src/gameloop.cpp:59
+#: src/gameloop.cpp:39 src/gameloop.cpp:45 src/gameloop.cpp:59
 msgid "End game"
 msgstr "Конец игры"
 
@@ -168,15 +162,11 @@ msgstr "Продолжить"
 msgid "Next level"
 msgstr "Новый уровень"
 
-#: src/gameloop.cpp:46
-#: src/gameloop.cpp:53
-#: src/gameloop.cpp:60
+#: src/gameloop.cpp:46 src/gameloop.cpp:53 src/gameloop.cpp:60
 msgid "View replay"
 msgstr "Просмотреть повтор"
 
-#: src/gameloop.cpp:47
-#: src/gameloop.cpp:54
-#: src/gameloop.cpp:61
+#: src/gameloop.cpp:47 src/gameloop.cpp:54 src/gameloop.cpp:61
 msgid "Export video"
 msgstr "Экспорт видео"
 
@@ -205,8 +195,8 @@ msgstr "Нет"
 msgid "Lives left: %d"
 msgstr "Осталось жизней: %d"
 
-#: src/gameloop.cpp:570
-#: src/gameloop.cpp:603
+#: src/gameloop.cpp:570 src/gameloop.cpp:603
+#, c-format
 msgid "Current score: %06d"
 msgstr "Текущий счёт: %06d"
 
@@ -227,6 +217,7 @@ msgid "Game Over"
 msgstr "Вы проиграли"
 
 #: src/gameloop.cpp:620
+#, c-format
 msgid "Score: %06d"
 msgstr "Счёт: %06d"
 
@@ -313,4 +304,3 @@ msgstr "Глаз"
 #: data/levels.list:16
 msgid "Messy Bedroom"
 msgstr "Неубранная постель"
-

@@ -174,20 +174,19 @@ int main (int argc, char *argv[])
             glColor3f(1.0, 0, 1.0);
             font = new FTTextureFont(settings.getCFilename ("FreeSans.ttf"));
             if (font->Error())
-                ERR("Could not open:" + settings.getFilename ("FreeSans.ttf"));
-
+                ERR("Could not open FreeSans.ttf [" + settings.getFilename ("FreeSans.ttf") + "]");
 
             font2 = new FTPixmapFont(settings.getCFilename ("FreeMonoBold.ttf"));
             if (font->Error())
-                ERR("Could not open:" + settings.getFilename ("FreeMonoBold.ttf"));
+                ERR("Could not open FreeMonoBold.ttf [" + settings.getFilename ("FreeMonoBold.ttf") + "]");
 
             font3 = new FTTextureFont(settings.getCFilename ("font1.ttf"));
             if (font->Error())
-                ERR("Could not open:" + settings.getFilename ("font1.ttf"));
+                ERR("Could not open font1.ttf [" + settings.getFilename ("font1.ttf") + "]");
 
             font4 = new FTTextureFont(settings.getCFilename ("FreeMonoBold.ttf"));
             if (font->Error())
-                ERR("Could not open:" + settings.getFilename ("FreeMonoBold.ttf"));
+                ERR("Could not open FreeMonoBold.ttf [" + settings.getFilename ("FreeMonoBold.ttf") + "]");
 
             font->FaceSize(24);
             font2->FaceSize(12);
@@ -254,7 +253,18 @@ int main (int argc, char *argv[])
         ostringstream ss;
         ss << e.file << ":" << e.line << ":" << e.msg;
 #ifdef WIN32
-        MessageBox(0, ss.str().c_str(), "Zaz exception", MB_OK | MB_ICONERROR);
+        const char caption[] = "Zaz exception";
+
+        int l1 = MultiByteToWideChar(CP_UTF8, 0, ss.str().c_str(), -1, 0, 0);
+        wchar_t wmsg[l1];
+
+        int l2 = MultiByteToWideChar(CP_UTF8, 0, caption, -1, 0, 0);
+        wchar_t wcap[l2];
+
+        MultiByteToWideChar(CP_UTF8, 0, ss.str().c_str(), -1, wmsg, l1);
+        MultiByteToWideChar(CP_UTF8, 0, caption, -1, wcap, l2);
+
+        MessageBoxW(0, wmsg, wcap, MB_OK | MB_ICONERROR);
 #endif
         cout << ss.str() << endl;
         return(1);

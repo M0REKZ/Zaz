@@ -150,7 +150,6 @@ LevelSet::LevelSet(string philename)
         while (lev.ballsToDraw.size() < npaths)
             lev.ballsToDraw.push_back(val);
 
-
         // ballsfromstart
         lev.ballsFromStart.clear();
         ff = Split(attributes[3], ";");

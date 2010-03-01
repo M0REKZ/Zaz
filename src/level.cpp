@@ -167,7 +167,7 @@ void Level::LoadData(const char *philename)
 
     if (!in)
     {
-        return;
+        ERR(string("Could not open level : ") + philename);
     }
 
     paths.clear();
@@ -436,8 +436,6 @@ Level::Level(const char *philename, bool editor)
 
         return;
     }
-
-
 
     LoadData(philename);
 }

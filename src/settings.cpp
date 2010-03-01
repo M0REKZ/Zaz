@@ -330,13 +330,22 @@ const string Settings::getDataDir()
 
 string Settings::getFilename(const string phname)
 {
+#ifdef WIN32
+    string dphn = W32_GetFileName(getDataDir() + SEPARATOR + phname);
+#else
     string dphn = getDataDir() + SEPARATOR + phname;
+#endif
+
     if (forcedDir)
     {
         return dphn;
     }
 
+#ifdef WIN32
+    string lphn = W32_GetFileName(getLocalDataDir() + SEPARATOR + phname);
+#else
     string lphn = getLocalDataDir() + SEPARATOR + phname;
+#endif
 
     FILE *inph = fopen(lphn.c_str(), "rb");
     if (inph != NULL)

@@ -7,6 +7,6 @@ Comment=Zaz ain't Z***
 Comment[ru]=Zaz не клон Z***
 TryExec=zaz
 Exec=zaz
-Categories=Game
+Categories=Game;LogicGame;
 Icon=zaz
 MimeType=

@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: zaz 0.3.1\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
 "POT-Creation-Date: 2010-02-28 11:03+0000\n"
-"PO-Revision-Date: 2010-02-21 15:05-0000\n"
+"PO-Revision-Date: 2010-01-19 12:56-0000\n"
 "Last-Translator: Nikolay Roschupkin <nik@puppyrus.org>\n"
 "Language-Team: PuppyRus <ru@li.org>\n"
 "MIME-Version: 1.0\n"
@@ -36,7 +36,7 @@ msgstr "Опции"
 
 #: src/mainmenu.cpp:37
 msgid "Credits"
-msgstr "О проекте"
+msgstr "Кредит"
 
 #: src/mainmenu.cpp:38
 msgid "Exit"
@@ -52,11 +52,11 @@ msgstr "Назад"
 
 #: src/mainmenu.cpp:52 src/hiscores.cpp:346
 msgid "Sequential"
-msgstr "Последовательный"
+msgstr ""
 
 #: src/mainmenu.cpp:53 src/hiscores.cpp:352
 msgid "Survival"
-msgstr "Выживание"
+msgstr ""
 
 #: src/mainmenu.cpp:58
 msgid "Game type:"
@@ -92,7 +92,7 @@ msgstr "Реакция клав."
 
 #: src/mainmenu.cpp:131
 msgid "SFX volume"
-msgstr "Громкость SFX"
+msgstr "Громкость эффектов"
 
 #: src/mainmenu.cpp:132
 msgid "Music volume"
@@ -100,11 +100,11 @@ msgstr "Громкость музыки"
 
 #: src/mainmenu.cpp:133
 msgid "Cancel"
-msgstr "Отмена"
+msgstr ""
 
 #: src/mainmenu.cpp:134
 msgid "Apply"
-msgstr "Применить"
+msgstr ""
 
 #: src/mainmenu.cpp:579
 msgid "Hall of Fame"
@@ -120,7 +120,7 @@ msgstr ""
 
 #: src/mainmenu.cpp:637
 msgid "[remigiusz.dybka@gmail.com] Released under GPLv3 License"
-msgstr "[remigiusz.dybka@gmail.com] Выпущенный под GPLv3 лицензией"
+msgstr ""
 
 #: src/mainmenu.cpp:639
 msgid "music:"
@@ -196,9 +196,9 @@ msgid "Lives left: %d"
 msgstr "Осталось жизней: %d"
 
 #: src/gameloop.cpp:570 src/gameloop.cpp:603
-#, c-format
+#, fuzzy, c-format
 msgid "Current score: %06d"
-msgstr "Текущий счёт: %06d"
+msgstr "Текущий счёт: %05d"
 
 #: src/gameloop.cpp:578
 msgid "Sure you want to end game?"
@@ -217,9 +217,9 @@ msgid "Game Over"
 msgstr "Вы проиграли"
 
 #: src/gameloop.cpp:620
-#, c-format
+#, fuzzy, c-format
 msgid "Score: %06d"
-msgstr "Счёт: %06d"
+msgstr "Счёт: %05d"
 
 #: src/gameloop.cpp:628
 msgid "Congratulations !!! You just pwned"
@@ -271,7 +271,7 @@ msgstr ""
 
 #: data/levels.list:8
 msgid "You have been warned"
-msgstr "Засада"
+msgstr "Вы были предупреждены"
 
 #: data/levels.list:9
 msgid "Double D"

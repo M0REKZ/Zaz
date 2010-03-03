@@ -235,6 +235,21 @@ void Level::LoadData(const char *philename)
     sl.str(l);
     sl >> invert;
 
+    while (ballSizes.size() < npaths - 1)
+        ballSizes.push_back(ballSizes[0]);
+
+    while (startFeedRates.size() < npaths - 1)
+        startFeedRates.push_back(startFeedRates[0]);
+
+    while (endFeedRates.size() < npaths - 1)
+        endFeedRates.push_back(endFeedRates[0]);
+
+    while (ballsFromStart.size() < npaths - 1)
+        ballsFromStart.push_back(ballsFromStart[0]);
+
+    while (ballsToDraw.size() < npaths - 1)
+        ballsToDraw.push_back(ballsToDraw[0]);
+
     return;
 
     // startFeedRate

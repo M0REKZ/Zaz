@@ -17,6 +17,7 @@
  */
 
 #include "bezier.h"
+#include "error.h"
 
 #define MIDP(a, b, t) XY(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t, a.under, a.hidden)
 
@@ -70,6 +71,9 @@ double veclen(XY a, XY b)
 
 std::vector<XY> Bezier::GenerateUniform(double step)
 {
+    if (step == 0.0)
+        ERR("0 step in bezier !");
+
     std::vector<XY> ret;
     std::vector<BezierPoint>::iterator iter;
     std::vector<BezierPoint>::iterator iter2;

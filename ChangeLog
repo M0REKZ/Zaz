@@ -2,6 +2,7 @@ Zaz 0.3.4
  * added LCTRL held while starting will reset screen res to 640x480 windowed
  * added italian translation
  * [win32] added user data dir
+ * fixed level editor (broken since 0.3.0)
 
 Zaz 0.3.3
  * fixed unicode filename bugs in win32

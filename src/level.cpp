@@ -68,7 +68,7 @@ void Level::NewLevel()
     startFeedRates.push_back(1.0);
     endFeedRates.push_back(1.0);
     ballsToDraw.push_back(50);
-    ballsFromStart.push_back(20);
+    ballsFromStart.push_back(2);
     ballSizes.push_back(1.0);
     colors = 5;
     backgroundTex = 0;

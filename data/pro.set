@@ -36,5 +36,8 @@ level11.lvl, level11.jpg, ,level11_thumb.jpg
 Messy Bedroom
 level12.lvl, level12.jpg, level12_overlay.png,level12_thumb.jpg
 1.5,2.5,120,25,6,210,-1,0,1.0,0,0
+TwinTlantis
+level13.lvl, level13.jpg, level13_overlay.png, level13_thumb.jpg
+2,3,120;120,20;20,5,180,-1,0,1.0,0,0
 -
 

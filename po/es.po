@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zaz\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2010-02-28 11:03+0000\n"
+"POT-Creation-Date: 2010-03-07 12:26+0000\n"
 "PO-Revision-Date: 2010-01-18 13:36+0100\n"
 "Last-Translator: Miriam Ruiz <miriam@debian.org>\n"
 "Language-Team: español\n"
@@ -308,3 +308,7 @@ msgstr "El Ojo"
 #: data/levels.list:16
 msgid "Messy Bedroom"
 msgstr "Habitación desordenada"
+
+#: data/levels.list:17
+msgid "TwinTlantis"
+msgstr ""

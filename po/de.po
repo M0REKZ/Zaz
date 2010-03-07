@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: de\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2010-02-28 11:03+0000\n"
+"POT-Creation-Date: 2010-03-07 12:26+0000\n"
 "PO-Revision-Date: 2010-02-11 22:34+0100\n"
 "Last-Translator: Frederik Schwarzer <schwarzerf@gmail.com>\n"
 "Language-Team: Frederik Schwarzer <schwarzerf@gmail.com>\n"
@@ -304,6 +304,10 @@ msgstr "Das Auge"
 #: data/levels.list:16
 msgid "Messy Bedroom"
 msgstr "Unordentliches Schlafzimmer"
+
+#: data/levels.list:17
+msgid "TwinTlantis"
+msgstr ""
 
 #~ msgid "paniq"
 #~ msgstr "paniq"

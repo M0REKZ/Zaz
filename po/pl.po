@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zaz 0.3.1\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2010-02-28 11:03+0000\n"
+"POT-Creation-Date: 2010-03-07 12:26+0000\n"
 "PO-Revision-Date: 2009-08-25 21:05+0100\n"
 "Last-Translator: mal1ce <remigiusz.dybka@gmail.com>\n"
 "Language-Team: Polish\n"
@@ -304,3 +304,7 @@ msgstr "Oko"
 #: data/levels.list:16
 msgid "Messy Bedroom"
 msgstr "Brudna Sypialnia"
+
+#: data/levels.list:17
+msgid "TwinTlantis"
+msgstr "Lustrzantyda"

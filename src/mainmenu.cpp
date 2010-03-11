@@ -227,7 +227,8 @@ void MainMenu::LoadTextures()
     RenderStartupProgress();
     ballText[6] = LoadBallsTexture("balls1.png", 30, 30, 30);
     RenderStartupProgress();
-    ballText[7] = LoadBallsTexture("balls1.png", 0, 255, 255);
+//	ballText[7] = LoadBallsTexture("balls1.png", 0, 255, 255);
+    ballText[7] = LoadBallsTexture("balls1.png", 189, 108, 28);
     RenderStartupProgress();
 
     ballText[8] = LoadBallsTexture("balls2.png", 255, 0, 0);
@@ -244,7 +245,8 @@ void MainMenu::LoadTextures()
     RenderStartupProgress();
     ballText[14] = LoadBallsTexture("balls2.png", 30, 30, 30);
     RenderStartupProgress();
-    ballText[15] = LoadBallsTexture("balls2.png", 0, 255, 255);
+    //ballText[15] = LoadBallsTexture("balls2.png", 0, 255, 255);
+    ballText[15] = LoadBallsTexture("balls2.png", 189, 108, 28);
     RenderStartupProgress();
 
     ballText[16] = LoadTexture("bonus1.png");

@@ -159,6 +159,26 @@ void Level::Save(const char *philename)
     out << endl;
 }
 
+void Level::FixData()
+{
+    uint npaths = paths.size();
+
+    while (ballSizes.size() < npaths - 1)
+        ballSizes.push_back(ballSizes[0]);
+
+    while (startFeedRates.size() < npaths - 1)
+        startFeedRates.push_back(startFeedRates[0]);
+
+    while (endFeedRates.size() < npaths - 1)
+        endFeedRates.push_back(endFeedRates[0]);
+
+    while (ballsFromStart.size() < npaths - 1)
+        ballsFromStart.push_back(ballsFromStart[0]);
+
+    while (ballsToDraw.size() < npaths - 1)
+        ballsToDraw.push_back(ballsToDraw[0]);
+}
+
 void Level::LoadData(const char *philename)
 {
     savePhilename = philename;
@@ -167,7 +187,8 @@ void Level::LoadData(const char *philename)
 
     if (!in)
     {
-        ERR(string("Could not open level : ") + philename);
+        return;
+//		ERR(string("Could not open level : ") + philename);
     }
 
     paths.clear();
@@ -235,7 +256,9 @@ void Level::LoadData(const char *philename)
     sl.str(l);
     sl >> invert;
 
-    while (ballSizes.size() < npaths - 1)
+    FixData();
+
+    /*while (ballSizes.size() < npaths - 1)
         ballSizes.push_back(ballSizes[0]);
 
     while (startFeedRates.size() < npaths - 1)
@@ -249,7 +272,7 @@ void Level::LoadData(const char *philename)
 
     while (ballsToDraw.size() < npaths - 1)
         ballsToDraw.push_back(ballsToDraw[0]);
-
+    */
     return;
 
     // startFeedRate
@@ -453,4 +476,5 @@ Level::Level(const char *philename, bool editor)
     }
 
     LoadData(philename);
+    FixData();
 }

@@ -222,8 +222,8 @@ int main (int argc, char *argv[])
                     editorPhilename = defPhn;
                 }
 
-                Level level(editorPhilename, true);
 
+                Level level(editorPhilename, true);
                 Editor ed(screen, level);
                 ed.Run();
             }

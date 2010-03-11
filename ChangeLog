@@ -3,6 +3,8 @@ Zaz 0.3.4
  * added italian translation
  * [win32] added user data dir
  * fixed level editor (broken since 0.3.0)
+ * changed cyan ball into brown
+
 
 Zaz 0.3.3
  * fixed unicode filename bugs in win32

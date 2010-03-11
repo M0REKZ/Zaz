@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zaz 0.3.3\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2010-03-07 12:26+0000\n"
+"POT-Creation-Date: 2010-03-11 20:45+0000\n"
 "PO-Revision-Date: 2010-03-01 21:32+0100\n"
 "Last-Translator: Andrea Musuruane <musuruan@gmail.com>\n"
 "Language-Team: Andrea Musuruane <musuruan@gmail.com>\n"
@@ -17,11 +17,11 @@ msgstr ""
 "X-Poedit-Language: Italian\n"
 "X-Poedit-Country: ITALY\n"
 
-#: src/game.cpp:787
+#: src/game.cpp:792
 msgid "Extra Life !"
 msgstr "Vita in più!"
 
-#: src/game.cpp:868
+#: src/game.cpp:873
 #, c-format
 msgid "Time Bonus ! (%d sec * %d = %d)"
 msgstr "Bonus di tempo! (%d sec * %d = %d)"
@@ -42,7 +42,7 @@ msgstr "Riconoscimenti"
 msgid "Exit"
 msgstr "Esci"
 
-#: src/mainmenu.cpp:39 src/mainmenu.cpp:309
+#: src/mainmenu.cpp:39 src/mainmenu.cpp:311
 msgid "Profile:"
 msgstr "Profilo: "
 
@@ -106,47 +106,47 @@ msgstr "Annulla"
 msgid "Apply"
 msgstr "Applica"
 
-#: src/mainmenu.cpp:579
+#: src/mainmenu.cpp:581
 msgid "Hall of Fame"
 msgstr "Classifica"
 
-#: src/mainmenu.cpp:635
+#: src/mainmenu.cpp:637
 msgid "code, gfx, snd & design:"
 msgstr "codice, grafica, sonoro e progetto:"
 
-#: src/mainmenu.cpp:636
+#: src/mainmenu.cpp:638
 msgid "Remigiusz Dybka"
 msgstr "Remigiusz Dybka"
 
-#: src/mainmenu.cpp:637
+#: src/mainmenu.cpp:639
 msgid "[remigiusz.dybka@gmail.com] Released under GPLv3 License"
 msgstr "[remigiusz.dybka@gmail.com] Distribuiti sotto licenza GPLv3"
 
-#: src/mainmenu.cpp:639
+#: src/mainmenu.cpp:641
 msgid "music:"
 msgstr "musica:"
 
-#: src/mainmenu.cpp:640
+#: src/mainmenu.cpp:642
 msgid "paniq - Leonard Ritter"
 msgstr "paniq - Leonard Ritter"
 
-#: src/mainmenu.cpp:641
+#: src/mainmenu.cpp:643
 msgid "[http://www.paniq.org] Released under CC BY-SA License"
 msgstr "[http://www.paniq.org] Distribuita sotto licenza CC BY-SA"
 
-#: src/mainmenu.cpp:643
+#: src/mainmenu.cpp:645
 msgid "quality assurance:"
 msgstr "controllo qualità:"
 
-#: src/mainmenu.cpp:644
+#: src/mainmenu.cpp:646
 msgid "Kinga Dybka"
 msgstr "Kinga Dybka"
 
-#: src/mainmenu.cpp:667
+#: src/mainmenu.cpp:669
 msgid "choose a level set"
 msgstr "scegli una serie di livelli"
 
-#: src/mainmenu.cpp:889
+#: src/mainmenu.cpp:891
 msgid "locked"
 msgstr "bloccato"
 
@@ -307,4 +307,8 @@ msgstr "Camera da letto in disordine"
 
 #: data/levels.list:17
 msgid "TwinTlantis"
+msgstr ""
+
+#: data/levels.list:18
+msgid "The Tunnel"
 msgstr ""

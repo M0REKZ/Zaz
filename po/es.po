@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zaz\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2010-03-07 12:26+0000\n"
+"POT-Creation-Date: 2010-03-11 20:45+0000\n"
 "PO-Revision-Date: 2010-01-18 13:36+0100\n"
 "Last-Translator: Miriam Ruiz <miriam@debian.org>\n"
 "Language-Team: español\n"
@@ -17,11 +17,11 @@ msgstr ""
 "X-Generator: KBabel 1.11.4\n"
 "Plural-Forms:  nplurals=2; plural=(n != 1);\n"
 
-#: src/game.cpp:787
+#: src/game.cpp:792
 msgid "Extra Life !"
 msgstr "¡ Vida extra !"
 
-#: src/game.cpp:868
+#: src/game.cpp:873
 #, c-format
 msgid "Time Bonus ! (%d sec * %d = %d)"
 msgstr "¡ Bono de tiempo ! (%d seg * %d = %d)"
@@ -42,7 +42,7 @@ msgstr "Créditos"
 msgid "Exit"
 msgstr "Salir"
 
-#: src/mainmenu.cpp:39 src/mainmenu.cpp:309
+#: src/mainmenu.cpp:39 src/mainmenu.cpp:311
 msgid "Profile:"
 msgstr "Perfil:"
 
@@ -108,47 +108,47 @@ msgstr ""
 msgid "Apply"
 msgstr ""
 
-#: src/mainmenu.cpp:579
+#: src/mainmenu.cpp:581
 msgid "Hall of Fame"
 msgstr "Mejores"
 
-#: src/mainmenu.cpp:635
+#: src/mainmenu.cpp:637
 msgid "code, gfx, snd & design:"
 msgstr "código, gráficos, sonido y diseño"
 
-#: src/mainmenu.cpp:636
+#: src/mainmenu.cpp:638
 msgid "Remigiusz Dybka"
 msgstr ""
 
-#: src/mainmenu.cpp:637
+#: src/mainmenu.cpp:639
 msgid "[remigiusz.dybka@gmail.com] Released under GPLv3 License"
 msgstr ""
 
-#: src/mainmenu.cpp:639
+#: src/mainmenu.cpp:641
 msgid "music:"
 msgstr "música"
 
-#: src/mainmenu.cpp:640
+#: src/mainmenu.cpp:642
 msgid "paniq - Leonard Ritter"
 msgstr ""
 
-#: src/mainmenu.cpp:641
+#: src/mainmenu.cpp:643
 msgid "[http://www.paniq.org] Released under CC BY-SA License"
 msgstr "[http://www.paniq.org] Publicado bajo la licencia CC BY-SA"
 
-#: src/mainmenu.cpp:643
+#: src/mainmenu.cpp:645
 msgid "quality assurance:"
 msgstr "aseguramiento de la calidad:"
 
-#: src/mainmenu.cpp:644
+#: src/mainmenu.cpp:646
 msgid "Kinga Dybka"
 msgstr "Rey Dybka"
 
-#: src/mainmenu.cpp:667
+#: src/mainmenu.cpp:669
 msgid "choose a level set"
 msgstr "elige un conjunto de niveles"
 
-#: src/mainmenu.cpp:889
+#: src/mainmenu.cpp:891
 msgid "locked"
 msgstr "bloqueado"
 
@@ -311,4 +311,8 @@ msgstr "Habitación desordenada"
 
 #: data/levels.list:17
 msgid "TwinTlantis"
+msgstr ""
+
+#: data/levels.list:18
+msgid "The Tunnel"
 msgstr ""

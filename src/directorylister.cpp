@@ -18,6 +18,9 @@
 
 #include "directorylister.h"
 #ifndef WIN32
+
+#include <sys/stat.h>
+
 vector<string> ListFiles(string dir, const string extension)
 {
     vector<string> ret;
@@ -29,9 +32,22 @@ vector<string> ListFiles(string dir, const string extension)
     struct dirent *file = readdir(d);
     while (file)
     {
-        if (file->d_type == DT_REG)
-        {
+        bool isFile = false;
 
+        if (file->d_type == DT_REG)
+            isFile = true;
+
+        if (!isFile)
+        { // do additional test
+            struct stat s;
+            string pth = dir + "/" + file->d_name;
+
+            if (!stat(pth.c_str(), &s))
+                isFile = S_ISREG(s.st_mode);
+        }
+
+        if (isFile)
+        {
             string ext = file->d_name;
             size_t extpos = ext.find(extension);
 
@@ -41,7 +57,6 @@ vector<string> ListFiles(string dir, const string extension)
                 {
                     ret.push_back(file->d_name);
                 }
-
             }
         }
 

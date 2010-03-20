@@ -44,6 +44,15 @@ extern AudioBuffer *rollSoundBuff;
 extern int sfxVol;
 extern int musicVol;
 
+struct BallDesc
+{
+    const char *fileName;
+    unsigned char r, g, b;
+    int overlay;
+};
+
+extern BallDesc BallDescriptions[];
+
 class Game : public Scene
 {
     friend class GameLoop;

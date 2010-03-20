@@ -164,9 +164,19 @@ int main (int argc, char *argv[])
 
             if (screen == NULL)
             {
-                sprintf(err, "%s \n", SDL_GetError());
-                ERR(err);
-                return 1;
+                // fallback to a safe resolution
+                screen = SDL_SetVideoMode(640, 480, bpp, SDL_OPENGL);
+                cout << "Falling back to 640x480 resolution" << endl;
+                if (!screen)
+                {
+                    sprintf(err, "%s \n", SDL_GetError());
+                    ERR(err);
+                    return 1;
+                }
+
+                // if fallback worked, let's save the changes
+                settings.setb("fullscreen", false);
+                settings.set("resolution", "640x480");
             }
 
             SDL_WM_SetCaption("Zaz", NULL);

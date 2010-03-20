@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zaz 0.3.1\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2010-03-11 20:45+0000\n"
+"POT-Creation-Date: 2010-03-20 23:01+0000\n"
 "PO-Revision-Date: 2009-08-25 21:05+0100\n"
 "Last-Translator: mal1ce <remigiusz.dybka@gmail.com>\n"
 "Language-Team: Polish\n"
@@ -17,11 +17,11 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
 "|| n%100>=20) ? 1 : 2);\n"
 
-#: src/game.cpp:792
+#: src/game.cpp:794
 msgid "Extra Life !"
 msgstr "Dodatkowe życie!"
 
-#: src/game.cpp:873
+#: src/game.cpp:875
 #, c-format
 msgid "Time Bonus ! (%d sec * %d = %d)"
 msgstr "Bonus czasowy ! (%d sek * %d = %d)"
@@ -42,7 +42,7 @@ msgstr "Zasługi"
 msgid "Exit"
 msgstr "Wyjście"
 
-#: src/mainmenu.cpp:39 src/mainmenu.cpp:311
+#: src/mainmenu.cpp:39 src/mainmenu.cpp:263
 msgid "Profile:"
 msgstr "Profil:"
 
@@ -83,70 +83,74 @@ msgid "Show FPS"
 msgstr "Pokazuj ilość klatek"
 
 #: src/mainmenu.cpp:129
+msgid "Colour hints"
+msgstr "Ślepota barw"
+
+#: src/mainmenu.cpp:130
 msgid "Mouse sensivity"
 msgstr "Czułość myszki"
 
-#: src/mainmenu.cpp:130
+#: src/mainmenu.cpp:131
 msgid "Keyb. sensivity"
 msgstr "Czułość klawiszy"
 
-#: src/mainmenu.cpp:131
+#: src/mainmenu.cpp:132
 msgid "SFX volume"
 msgstr "Gł. dźwięków"
 
-#: src/mainmenu.cpp:132
+#: src/mainmenu.cpp:133
 msgid "Music volume"
 msgstr "Gł. muzyki"
 
-#: src/mainmenu.cpp:133
+#: src/mainmenu.cpp:134
 msgid "Cancel"
 msgstr "Anuluj"
 
-#: src/mainmenu.cpp:134
+#: src/mainmenu.cpp:135
 msgid "Apply"
 msgstr "Użyj"
 
-#: src/mainmenu.cpp:581
+#: src/mainmenu.cpp:537
 msgid "Hall of Fame"
 msgstr "Najlepsze wyniki"
 
-#: src/mainmenu.cpp:637
+#: src/mainmenu.cpp:593
 msgid "code, gfx, snd & design:"
 msgstr "programowanie, grafika, dźwięk i plansze:"
 
-#: src/mainmenu.cpp:638
+#: src/mainmenu.cpp:594
 msgid "Remigiusz Dybka"
 msgstr "Remigiusz Dybka"
 
-#: src/mainmenu.cpp:639
+#: src/mainmenu.cpp:595
 msgid "[remigiusz.dybka@gmail.com] Released under GPLv3 License"
 msgstr "[remigiusz.dybka@gmail.com] na licencji GPLv3"
 
-#: src/mainmenu.cpp:641
+#: src/mainmenu.cpp:597
 msgid "music:"
 msgstr "muzyka:"
 
-#: src/mainmenu.cpp:642
+#: src/mainmenu.cpp:598
 msgid "paniq - Leonard Ritter"
 msgstr "paniq - Leonard Ritter"
 
-#: src/mainmenu.cpp:643
+#: src/mainmenu.cpp:599
 msgid "[http://www.paniq.org] Released under CC BY-SA License"
 msgstr "[http://www.paniq.org] na licencji CC BY-SA"
 
-#: src/mainmenu.cpp:645
+#: src/mainmenu.cpp:601
 msgid "quality assurance:"
 msgstr "kontrola jakości:"
 
-#: src/mainmenu.cpp:646
+#: src/mainmenu.cpp:602
 msgid "Kinga Dybka"
 msgstr "Kinga Dybka"
 
-#: src/mainmenu.cpp:669
+#: src/mainmenu.cpp:625
 msgid "choose a level set"
 msgstr "wybierz zestaw plansz"
 
-#: src/mainmenu.cpp:891
+#: src/mainmenu.cpp:847
 msgid "locked"
 msgstr "blokada"
 

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: hu\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2010-03-11 20:45+0000\n"
+"POT-Creation-Date: 2010-03-20 23:01+0000\n"
 "PO-Revision-Date: 2010-02-15 12:03+0100\n"
 "Last-Translator: kilo aka Gabor Kmetyko <kg.kilo@gmail.com>\n"
 "Language-Team: Hungarian <kg.kilo@gmail.com>\n"
@@ -19,11 +19,11 @@ msgstr ""
 "X-Poedit-Language: Hungarian\n"
 "X-Poedit-Country: HUNGARY\n"
 
-#: src/game.cpp:792
+#: src/game.cpp:794
 msgid "Extra Life !"
 msgstr "Extra élet!"
 
-#: src/game.cpp:873
+#: src/game.cpp:875
 #, c-format
 msgid "Time Bonus ! (%d sec * %d = %d)"
 msgstr "Időjóváírás! (%d mp * %d = %d)"
@@ -44,7 +44,7 @@ msgstr "Köszönet"
 msgid "Exit"
 msgstr "Kilépés"
 
-#: src/mainmenu.cpp:39 src/mainmenu.cpp:311
+#: src/mainmenu.cpp:39 src/mainmenu.cpp:263
 msgid "Profile:"
 msgstr "Profil:"
 
@@ -85,70 +85,74 @@ msgid "Show FPS"
 msgstr "FPS megjelenítése"
 
 #: src/mainmenu.cpp:129
+msgid "Colour hints"
+msgstr ""
+
+#: src/mainmenu.cpp:130
 msgid "Mouse sensivity"
 msgstr "Egér érzékenység"
 
-#: src/mainmenu.cpp:130
+#: src/mainmenu.cpp:131
 msgid "Keyb. sensivity"
 msgstr "Bill. érzékenység"
 
-#: src/mainmenu.cpp:131
+#: src/mainmenu.cpp:132
 msgid "SFX volume"
 msgstr "Effekt hangerő"
 
-#: src/mainmenu.cpp:132
+#: src/mainmenu.cpp:133
 msgid "Music volume"
 msgstr "Zene hangerő"
 
-#: src/mainmenu.cpp:133
+#: src/mainmenu.cpp:134
 msgid "Cancel"
 msgstr "Mégsem"
 
-#: src/mainmenu.cpp:134
+#: src/mainmenu.cpp:135
 msgid "Apply"
 msgstr "Alkalmaz"
 
-#: src/mainmenu.cpp:581
+#: src/mainmenu.cpp:537
 msgid "Hall of Fame"
 msgstr "Dicsőségfal"
 
-#: src/mainmenu.cpp:637
+#: src/mainmenu.cpp:593
 msgid "code, gfx, snd & design:"
 msgstr "kód, grafika, hang & design:"
 
-#: src/mainmenu.cpp:638
+#: src/mainmenu.cpp:594
 msgid "Remigiusz Dybka"
 msgstr "Remigiusz Dybka"
 
-#: src/mainmenu.cpp:639
+#: src/mainmenu.cpp:595
 msgid "[remigiusz.dybka@gmail.com] Released under GPLv3 License"
 msgstr "[remigiusz.dybka@gmail.com] GPLv3 licensz alatt kiadva"
 
-#: src/mainmenu.cpp:641
+#: src/mainmenu.cpp:597
 msgid "music:"
 msgstr "zene:"
 
-#: src/mainmenu.cpp:642
+#: src/mainmenu.cpp:598
 msgid "paniq - Leonard Ritter"
 msgstr "paniq - Leonard Ritter"
 
-#: src/mainmenu.cpp:643
+#: src/mainmenu.cpp:599
 msgid "[http://www.paniq.org] Released under CC BY-SA License"
 msgstr "[http://www.paniq.org] Kiadva CC BY-SA Licensz alatt"
 
-#: src/mainmenu.cpp:645
+#: src/mainmenu.cpp:601
 msgid "quality assurance:"
 msgstr "minőségbiztosítás:"
 
-#: src/mainmenu.cpp:646
+#: src/mainmenu.cpp:602
 msgid "Kinga Dybka"
 msgstr "Kinga Dybka"
 
-#: src/mainmenu.cpp:669
+#: src/mainmenu.cpp:625
 msgid "choose a level set"
 msgstr "Válassz készletet!"
 
-#: src/mainmenu.cpp:891
+#: src/mainmenu.cpp:847
 msgid "locked"
 msgstr "lezárva"
 

@@ -126,18 +126,19 @@ void MainMenu::CreateOptionsMenu()
     optionsMenu.Add(new OptionMenuItem(_("Resolution"), resolutions, &settings, "resolution"));
     optionsMenu.Add(new BooleanMenuItem(_("Fullscreen"), &settings, "fullscreen"));
     optionsMenu.Add(new BooleanMenuItem(_("Show FPS"), &settings, "showFps"));
+    optionsMenu.Add(new BooleanMenuItem(_("Colour hints"), &settings, "colourHints"));
     optionsMenu.Add(new ValueMenuItem(_("Mouse sensivity"), 1, 10, &settings, "mouseSensivity"));
     optionsMenu.Add(new ValueMenuItem(_("Keyb. sensivity"), 1, 10, &settings, "keyboardSensivity"));
     optionsMenu.Add(new ValueMenuItem(_("SFX volume"), 0, 100, &settings, "sfxVolume"));
     optionsMenu.Add(new ValueMenuItem(_("Music volume"), 0, 100, &settings, "musicVolume"));
     optionsMenu.Add(new GenericMenuItem(_("Cancel"), optionsMenuCancelHandler, this));
     optionsMenu.Add(new GenericMenuItem(_("Apply"), optionsMenuApplyHandler, this));
-    optionsMenu.SetDimensions(55, 50, 60);
+    optionsMenu.SetDimensions(55, 55, 60);
 
-    optionsMenu.items[7]->width = 29;
     optionsMenu.items[8]->width = 29;
-    optionsMenu.items[8]->x = 86;
-    optionsMenu.items[8]->y = optionsMenu.items[7]->y;
+    optionsMenu.items[9]->width = 29;
+    optionsMenu.items[9]->x = 86;
+    optionsMenu.items[9]->y = optionsMenu.items[8]->y;
 }
 
 void MainMenu::RenderStartupProgress()
@@ -189,65 +190,16 @@ void MainMenu::LoadLevelSets()
 
 void MainMenu::LoadTextures()
 {
-    /*    bool found = true;
-        int f = 1;
-
-        while (found)
-        {
-            std::stringstream ss;
-            ss << "level" << f << ".lvl";
-
-            std::ifstream inph(settings.getCFilename(ss.str()));
-            if (inph)
-            {
-                levels.push_back(settings.getCFilename(ss.str()));
-                ++f;
-            }
-            else
-            {
-                found = false;
-            }
-        }
-    */
-
     startupProgress = 0;
 
-    // load the textures
-    ballText[0] = LoadBallsTexture("balls1.png", 255, 0, 0);
-    RenderStartupProgress();
-    ballText[1] = LoadBallsTexture("balls1.png", 255, 255, 255);
-    RenderStartupProgress();
-    ballText[2] = LoadBallsTexture("balls1.png", 0, 255, 0);
-    RenderStartupProgress();
-    ballText[3] = LoadBallsTexture("balls1.png", 0, 0, 255);
-    RenderStartupProgress();
-    ballText[4] = LoadBallsTexture("balls1.png", 255, 0, 255);
-    RenderStartupProgress();
-    ballText[5] = LoadBallsTexture("balls1.png", 255, 255, 0);
-    RenderStartupProgress();
-    ballText[6] = LoadBallsTexture("balls1.png", 30, 30, 30);
-    RenderStartupProgress();
-//	ballText[7] = LoadBallsTexture("balls1.png", 0, 255, 255);
-    ballText[7] = LoadBallsTexture("balls1.png", 189, 108, 28);
-    RenderStartupProgress();
+    bool useColourHints = settings.getb("colourHints", false);
 
-    ballText[8] = LoadBallsTexture("balls2.png", 255, 0, 0);
-    RenderStartupProgress();
-    ballText[9] = LoadBallsTexture("balls2.png", 255, 255, 255);
-    RenderStartupProgress();
-    ballText[10] = LoadBallsTexture("balls2.png", 0, 255, 0);
-    RenderStartupProgress();
-    ballText[11] = LoadBallsTexture("balls2.png", 0, 0, 255);
-    RenderStartupProgress();
-    ballText[12] = LoadBallsTexture("balls2.png", 255, 0, 255);
-    RenderStartupProgress();
-    ballText[13] = LoadBallsTexture("balls2.png", 255, 255, 0);
-    RenderStartupProgress();
-    ballText[14] = LoadBallsTexture("balls2.png", 30, 30, 30);
-    RenderStartupProgress();
-    //ballText[15] = LoadBallsTexture("balls2.png", 0, 255, 255);
-    ballText[15] = LoadBallsTexture("balls2.png", 189, 108, 28);
-    RenderStartupProgress();
+    for (int b = 0; b < 16; b++)
+    {
+        BallDesc bd = BallDescriptions[b];
+        ballText[b] = LoadBallsTexture(bd.fileName, bd.r, bd.g, bd.b, useColourHints?bd.overlay:0);
+        RenderStartupProgress();
+    }
 
     ballText[16] = LoadTexture("bonus1.png");
     RenderStartupProgress();
@@ -368,13 +320,15 @@ void optionsMenuApplyHandler(void *ptr)
     if (p->oldRes != settings.get("resolution", ""))
         wantReinit = true;
 
+    if (p->oldColourHints != settings.getb("colourHints", false))
+        wantReinit = true;
+
     if (wantReinit)
     {
         p->quit = true;
         p->StopMusic();
     }
 };
-
 
 void optionsMenuCancelHandler(void *ptr)
 {
@@ -411,6 +365,8 @@ void startMenuOptionsHandler(void *ptr)
 {
     ((MainMenu*)ptr)->oldFullscreen = settings.getb("fullscreen", false);
     ((MainMenu*)ptr)->oldRes = settings.get("resolution", "");
+    ((MainMenu*)ptr)->oldColourHints = settings.getb("colourHints", "");
+
 
     ((MainMenu*)ptr)->currentMenu = &((MainMenu*)ptr)->optionsMenu;
     ((MainMenu*)ptr)->renderHiscores = true;

@@ -106,7 +106,7 @@ int LoadTextureFile( const char *filename )
     return texture;
 }
 
-int LoadBallsTextureFile(const char *filename, unsigned char r, unsigned char g, unsigned char b)
+int LoadBallsTextureFile(const char *filename, unsigned char r, unsigned char g, unsigned char b, int cb)
 {
     GLuint texture;			// This is a handle to our texture object
     SDL_Surface *surface;	// This surface will tell us the details of the image
@@ -162,6 +162,37 @@ int LoadBallsTextureFile(const char *filename, unsigned char r, unsigned char g,
                 pixdest[3] = pixsrc[3];
             }
 
+        SDL_Surface *ol = 0;
+
+        if (cb)
+            ol = IMG_Load(settings.getCFilename("cb.png"));
+
+        // apply overlay image
+        if (ol)
+        {
+            int olx = cb * 64;
+            int oly = 0;
+
+            for (int y = 0; y < 8; y++)
+                for (int x = 0; x < 8; x++)
+                    for (int yy = 0; yy < 64; yy++)
+                        for (int xx = 0; xx < 64; xx++)
+                        {
+                            unsigned char *pixsrc = ((unsigned char *)ol->pixels) + (ol->pitch * yy) + ((xx + (olx)) * nOfColors);
+                            unsigned char *pixdest = ((unsigned char *)temp->pixels) + (temp->pitch * (yy + (64 * y))) + ((xx + (64 * x)) * 4);
+
+                            if (pixsrc[3] > 0)
+                            {
+                                pixdest[0] = 255 - pixdest[0];
+                                pixdest[1] = 255 - pixdest[1];
+                                pixdest[2] = 255 - pixdest[2];
+                            }
+
+                        }
+
+            SDL_FreeSurface(ol);
+        }
+
         // Have OpenGL generate a texture object handle for us
         glGenTextures( 1, &texture );
 
@@ -199,8 +230,8 @@ int LoadTexture(const char *filename)
     return LoadTextureFile(settings.getCFilename(filename));
 };
 
-int LoadBallsTexture(const char *filename, unsigned char r, unsigned char g, unsigned char b)
+int LoadBallsTexture(const char *filename, unsigned char r, unsigned char g, unsigned char b, int cb)
 {
-    return LoadBallsTextureFile(settings.getCFilename(filename), r, g, b);
+    return LoadBallsTextureFile(settings.getCFilename(filename), r, g, b, cb);
 };
 

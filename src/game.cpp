@@ -39,6 +39,26 @@ Sample *sfx_timebonus;
 Sample *sfx_newcolor;
 Sample *sfx_failedlevel;
 
+BallDesc BallDescriptions[] =
+{
+    {"balls1.png", 255, 0, 0, 1},
+    {"balls1.png", 255, 255, 255, 0},
+    {"balls1.png", 0, 255, 0, 2},
+    {"balls1.png", 0, 0, 255, 3},
+    {"balls1.png", 255, 0, 255, 4},
+    {"balls1.png", 255, 255, 0, 5},
+    {"balls1.png", 30, 30, 30, 0},
+    {"balls1.png", 189, 108, 28, 6},
+    {"balls2.png", 255, 0, 0, 1},
+    {"balls2.png", 255, 255, 255, 0},
+    {"balls2.png", 0, 255, 0, 2},
+    {"balls2.png", 0, 0, 255, 3},
+    {"balls2.png", 255, 0, 255, 4},
+    {"balls2.png", 255, 255, 0, 5},
+    {"balls2.png", 30, 30, 30, 0},
+    {"balls2.png", 189, 108, 28, 6}
+};
+
 Mixer *mix;
 int sfxVol;
 int musicVol;
@@ -51,31 +71,13 @@ Game::Game(SDL_Surface *surf, Level &level, GLuint *textures, uint randomSeed, u
 {
     if (textures == NULL)
     {
-        // load the textures
-        ballText[0] = LoadBallsTexture("balls1.png", 255, 0, 0);
-        ballText[1] = LoadBallsTexture("balls1.png", 255, 255, 255);
-        ballText[2] = LoadBallsTexture("balls1.png", 0, 255, 0);
-        ballText[3] = LoadBallsTexture("balls1.png", 0, 0, 255);
-        ballText[4] = LoadBallsTexture("balls1.png", 255, 0, 255);
+        bool useColourHints = settings.getb("colourHints", false);
 
-        ballText[5] = LoadBallsTexture("balls1.png", 255, 255, 0);
-
-        ballText[6] = LoadBallsTexture("balls1.png", 30, 30, 30);
-//        ballText[7] = LoadBallsTexture("balls1.png", 0, 255, 255);
-        ballText[7] = LoadBallsTexture("balls2.png", 189, 108, 28);
-
-        ballText[8] = LoadBallsTexture("balls2.png", 255, 0, 0);
-        ballText[9] = LoadBallsTexture("balls2.png", 255, 255, 255);
-        ballText[10] = LoadBallsTexture("balls2.png", 0, 255, 0);
-        ballText[11] = LoadBallsTexture("balls2.png", 0, 0, 255);
-        ballText[12] = LoadBallsTexture("balls2.png", 255, 0, 255);
-
-        ballText[13] = LoadBallsTexture("balls2.png", 255, 255, 0);
-
-        ballText[14] = LoadBallsTexture("balls2.png", 30, 30, 30);
-//        ballText[15] = LoadBallsTexture("balls2.png", 0, 255, 255);
-        ballText[15] = LoadBallsTexture("balls2.png", 189, 108, 28);
-
+        for (int b = 0; b < 16; b++)
+        {
+            BallDesc bd = BallDescriptions[b];
+            ballText[b] = LoadBallsTexture(bd.fileName, bd.r, bd.g, bd.b, useColourHints?bd.overlay:0);
+        }
 
         ballText[16] = LoadTexture("bonus1.png");
         ballText[17] = LoadTexture("bonus2.png");

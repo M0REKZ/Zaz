@@ -4,7 +4,9 @@ Zaz 0.3.4
  * [win32] added user data dir
  * fixed level editor (broken since 0.3.0)
  * changed cyan ball into brown
-
+ * added colour hints for colour blind players
+ * fixed directory listing for platforms that don't fill in dirent.d_type
+ * added fallback to 640x480 windowed if last resolution can't be set
 
 Zaz 0.3.3
  * fixed unicode filename bugs in win32

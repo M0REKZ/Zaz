@@ -41,6 +41,6 @@ level13.lvl, level13.jpg, level13_overlay.png, level13_thumb.jpg
 2,3,120;120,20;20,5,150,-1,0,1.0,0,0
 The Tunnel
 level14.lvl, level14.jpg, level14_overlay.png, level14_thumb.jpg
-1,2,120,20,6,180,-1,1,0.6;1.0;0.8,0,0
+0.7,1,120,20,6,300,-1,1,0.6;1.0;0.8,0,0
 -
 

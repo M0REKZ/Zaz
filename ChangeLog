@@ -7,6 +7,7 @@ Zaz 0.3.4
  * added colour hints for colour blind players
  * fixed directory listing for platforms that don't fill in dirent.d_type
  * added fallback to 640x480 windowed if last resolution can't be set
+ * added 4 new levels (16 total)
 
 Zaz 0.3.3
  * fixed unicode filename bugs in win32

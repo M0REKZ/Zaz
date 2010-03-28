@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zaz 0.3.4\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2010-03-20 23:01+0000\n"
+"POT-Creation-Date: 2010-03-28 02:42+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -314,4 +314,12 @@ msgstr ""
 
 #: data/levels.list:18
 msgid "The Tunnel"
+msgstr ""
+
+#: data/levels.list:19
+msgid "Snail"
+msgstr ""
+
+#: data/levels.list:20
+msgid "Spiralis"
 msgstr ""

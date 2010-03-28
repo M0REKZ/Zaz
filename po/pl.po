@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zaz 0.3.1\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2010-03-20 23:01+0000\n"
+"POT-Creation-Date: 2010-03-28 02:42+0100\n"
 "PO-Revision-Date: 2009-08-25 21:05+0100\n"
 "Last-Translator: mal1ce <remigiusz.dybka@gmail.com>\n"
 "Language-Team: Polish\n"
@@ -316,3 +316,11 @@ msgstr "Lustrzantyda"
 #: data/levels.list:18
 msgid "The Tunnel"
 msgstr "Tunel"
+
+#: data/levels.list:19
+msgid "Snail"
+msgstr "Ślimak"
+
+#: data/levels.list:20
+msgid "Spiralis"
+msgstr "Spiralka"

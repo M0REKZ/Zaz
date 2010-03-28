@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: de\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2010-03-20 23:01+0000\n"
+"POT-Creation-Date: 2010-03-28 02:42+0100\n"
 "PO-Revision-Date: 2010-02-11 22:34+0100\n"
 "Last-Translator: Frederik Schwarzer <schwarzerf@gmail.com>\n"
 "Language-Team: Frederik Schwarzer <schwarzerf@gmail.com>\n"
@@ -315,6 +315,14 @@ msgstr ""
 
 #: data/levels.list:18
 msgid "The Tunnel"
+msgstr ""
+
+#: data/levels.list:19
+msgid "Snail"
+msgstr ""
+
+#: data/levels.list:20
+msgid "Spiralis"
 msgstr ""
 
 #~ msgid "paniq"

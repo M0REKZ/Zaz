@@ -41,6 +41,12 @@ level13.lvl, level13.jpg, level13_overlay.png, level13_thumb.jpg
 2,3,120;120,20;20,5,150,-1,0,1.0,0,0
 The Tunnel
 level14.lvl, level14.jpg, level14_overlay.png, level14_thumb.jpg
-0.7,1,120,20,6,300,-1,1,0.6;1.0;0.8,0,0
+1,1.5,120,20,6,240,-1,1,0.6;1.0;0.8,0,0
+Snail
+level15.lvl, level15.jpg, , level15_thumb.jpg
+1.5,3,180,80,6,240,-1,0,1.0,0,0
+Spiralis
+level16.lvl, level16.jpg, level16_overlay.png, level16_thumb.jpg
+0.5,0.5,60,0,4,300,-1,0,1.0,0,0
 -
 

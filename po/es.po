@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zaz\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2010-03-20 23:01+0000\n"
+"POT-Creation-Date: 2010-03-28 02:42+0100\n"
 "PO-Revision-Date: 2010-01-18 13:36+0100\n"
 "Last-Translator: Miriam Ruiz <miriam@debian.org>\n"
 "Language-Team: español\n"
@@ -319,4 +319,12 @@ msgstr ""
 
 #: data/levels.list:18
 msgid "The Tunnel"
+msgstr ""
+
+#: data/levels.list:19
+msgid "Snail"
+msgstr ""
+
+#: data/levels.list:20
+msgid "Spiralis"
 msgstr ""

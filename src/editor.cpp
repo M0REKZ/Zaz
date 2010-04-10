@@ -239,7 +239,7 @@ void Editor::Render(ulong frame)
                         "ctrl  - snap",
                         "space - run test",
                         "enter - run game",
-                        "s     - save (default.lvl)",
+                        "s     - save",
                         "f1    - help",
                         ""
                        };

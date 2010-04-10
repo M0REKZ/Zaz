@@ -24,9 +24,6 @@ level7.lvl, level7.jpg, ,level7_thumb.jpg
 Midnight Queen
 level8.lvl, level8.jpg, ,level8_thumb.jpg
 1.5,1.5,80,20,5,180,-1,0,1.0,0,0
-The Eye
-level9.lvl, level9.jpg, level9_overlay.png,level9_thumb.jpg
-1,2,120,25,6,270,-1,0,1.0,0,0
 Joker
 level10.lvl, level10.jpg, ,level10_thumb.jpg
 0.5,0.5,60,0,4,300,-1,0,1.0,0,0
@@ -44,7 +41,7 @@ level14.lvl, level14.jpg, level14_overlay.png, level14_thumb.jpg
 1,1.5,120,20,6,240,-1,1,0.6;1.0;0.8,0,0
 Snail
 level15.lvl, level15.jpg, , level15_thumb.jpg
-1.5,3,180,80,6,240,-1,0,1.0,0,0
+1.5,3,180,80,6,120,-1,0,1.0,0,0
 Spiralis
 level16.lvl, level16.jpg, level16_overlay.png, level16_thumb.jpg
 0.5,0.5,60,0,4,300,-1,0,1.0,0,0

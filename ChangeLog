@@ -10,7 +10,7 @@ Zaz 0.3.4
  * added 4 new levels (15 total)
  * removed The Eye
  * fixed freeing of textures between levels
- * fixed some endianess issues 
+ * fixed some endianness issues 
 
 Zaz 0.3.3
  * fixed unicode filename bugs in win32

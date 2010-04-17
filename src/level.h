@@ -60,6 +60,7 @@ struct Level
     void Save();
     void LoadTex();
     void LoadData(const char *philename);
+    void FreeTex();
     // call after modifying paths
     void FixData();
     void NewLevel();

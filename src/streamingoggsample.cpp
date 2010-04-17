@@ -83,7 +83,11 @@ Sint16 * StreamingOggSample::getSampleData(uint requested_length, uint &returned
 
     while (!eof && rem)
     {
+#if SDL_BYTEORDER == SDL_BIG_ENDIAN
+        long ret=ov_read(&vf,((char *)buff) + offset,rem,1,2,1,&current_section);
+#else
         long ret=ov_read(&vf,((char *)buff) + offset,rem,0,2,1,&current_section);
+#endif
         if (ret == 0)
         {
             /* EOF */

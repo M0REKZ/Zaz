@@ -9,6 +9,8 @@ Zaz 0.3.4
  * added fallback to 640x480 windowed if last resolution can't be set
  * added 4 new levels (15 total)
  * removed The Eye
+ * fixed freeing of textures between levels
+ * fixed some endianess issues 
 
 Zaz 0.3.3
  * fixed unicode filename bugs in win32

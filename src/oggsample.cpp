@@ -53,7 +53,11 @@ OggSample::OggSample(const string filename)
 
     while (!eof)
     {
+#if SDL_BYTEORDER == SDL_BIG_ENDIAN
+        long ret=ov_read(&vf,pcmout,sizeof(pcmout),1,2,1,&current_section);
+#else
         long ret=ov_read(&vf,pcmout,sizeof(pcmout),0,2,1,&current_section);
+#endif
         if (ret == 0)
         {
             /* EOF */

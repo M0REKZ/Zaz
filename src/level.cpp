@@ -32,24 +32,20 @@ Level::Level(Bezier paths[], int npaths, bool loop, bool invert, string name)
 
 Level::~Level()
 {
-    if (backgroundTex)
-    {
-        glDeleteTextures(1, &backgroundTex);
-    }
-
-    if (overlayTex)
-    {
-        glDeleteTextures(1, &overlayTex);
-    }
+    FreeTex();
 
     if (thumbTex)
     {
         glDeleteTextures(1, &thumbTex);
     }
+
+    thumbTex = 0;
 }
 
 void Level::LoadTex()
 {
+    FreeTex();
+
     backgroundTex = LoadTextureFile (backgroundTexFilename.c_str());
 
     if (!overlayTexFilename.empty())
@@ -75,6 +71,21 @@ void Level::NewLevel()
     overlayTex = 0;
     time = 180;
 };
+
+void Level::FreeTex()
+{
+    if (backgroundTex)
+    {
+        glDeleteTextures(1, &backgroundTex);
+    }
+
+    if (overlayTex)
+    {
+        glDeleteTextures(1, &overlayTex);
+    }
+
+    backgroundTex = overlayTex = 0;
+}
 
 void Level::Save()
 {

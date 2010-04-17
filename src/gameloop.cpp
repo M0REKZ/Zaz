@@ -80,7 +80,6 @@ void GameLoop::ClearGame()
     if (game)
     {
         delete game;
-
         game = 0;
     }
 }
@@ -142,7 +141,7 @@ void GameLoop::ViewReplay()
 
     ClearGame();
     level = currentLevelSet.levels[currentLevelName];
-    level.LoadTex();
+    //level.LoadTex();
     game = new Game(surface, level, gameTextures, randomSeed, livesLeftInReplay, lastscore, false, false, survival);
     game->Play(rec);
     ClearGame();
@@ -177,7 +176,7 @@ void GameLoop::ExportReplay()
     ClearGame();
 
     level = currentLevelSet.levels[currentLevelName];
-    level.LoadTex();
+    //level.LoadTex();
     stringstream rec;
     rec << recording;
     game = new Game(surface, level, gameTextures, randomSeed, livesLeftInReplay, lastscore, false, false, survival);
@@ -263,6 +262,7 @@ GameLoop::~GameLoop()
 
     glDeleteTextures(1, &logoTexture);
 
+    ClearGame();
 }
 
 void GameLoop::GLSetup()
@@ -386,7 +386,7 @@ void GameLoop::Logic(ulong frame)
             adventureHiScore = timeHiScore = survivalHiScore = false;
 
             level = currentLevelSet.levels[currentLevelName];
-            level.LoadTex();
+            //level.LoadTex();
             randomSeed = (uint)time(0);
             tempRecording.clear();
             tempRecording.seekp(0);

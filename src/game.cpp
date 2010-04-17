@@ -221,6 +221,8 @@ Game::Game(SDL_Surface *surf, Level &level, GLuint *textures, uint randomSeed, u
     levelNameDisplayTime = levelNameDisplayTimeout;
 
     extraLifeLastScore = (score/pointsForNewLife) * pointsForNewLife;
+
+    level.LoadTex();
 }
 
 const string Game::getRandomMusic()
@@ -262,6 +264,8 @@ Game::~Game()
         glDeleteTextures(14, ballText);
 
     delete pl;
+
+    level.FreeTex();
 }
 
 void Game::Logic(ulong frame)

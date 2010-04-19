@@ -296,8 +296,12 @@ void OgvExport::OggWriteAudioFrame(char *buff)
     {
         for (int j=0;j<2;j++)
         {
+#if SDL_BYTEORDER == SDL_BIG_ENDIAN
+            vbuff[j][i]= ((buff[count]<<8) | (0xff00&(int)buff[count + 1]))/32768.f;
+#else
             vbuff[j][i]= ((buff[count+1]<<8) | (0x00ff&(int)buff[count]))/32768.f;
-            count+=2;
+#endif
+			count+=2;
         }
     }
 

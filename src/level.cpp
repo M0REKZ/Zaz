@@ -472,11 +472,13 @@ Level::Level(const char *philename, bool editor)
 
         string bckPhname = phn + ".png";
         backgroundTex = LoadTextureFile(bckPhname.c_str());
+        backgroundTexFilename = bckPhname;
 
         string ovlPhname = phn + "_overlay.png";
         try
         {
             overlayTex = LoadTextureFile(ovlPhname.c_str());
+            overlayTexFilename = ovlPhname;
         }
         catch (Error e)
         {

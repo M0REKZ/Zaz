@@ -37,6 +37,11 @@ int LoadTextureFile( const char *filename )
 
     surface = IMG_Load(filename);
 
+    if (strlen(filename) == 0)
+    {
+        ERR(string("Empty filename"));
+    }
+
     if (!surface)
     { // try jpg instead
         char phname[256];

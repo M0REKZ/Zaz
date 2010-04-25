@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zaz 0.3.1\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2010-03-28 02:42+0100\n"
+"POT-Creation-Date: 2010-04-25 02:35+0100\n"
 "PO-Revision-Date: 2009-08-25 21:05+0100\n"
 "Last-Translator: mal1ce <remigiusz.dybka@gmail.com>\n"
 "Language-Team: Polish\n"
@@ -17,11 +17,11 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
 "|| n%100>=20) ? 1 : 2);\n"
 
-#: src/game.cpp:794
+#: src/game.cpp:798
 msgid "Extra Life !"
 msgstr "Dodatkowe życie!"
 
-#: src/game.cpp:875
+#: src/game.cpp:879
 #, c-format
 msgid "Time Bonus ! (%d sec * %d = %d)"
 msgstr "Bonus czasowy ! (%d sek * %d = %d)"
@@ -324,3 +324,15 @@ msgstr "Ślimak"
 #: data/levels.list:20
 msgid "Spiralis"
 msgstr "Spiralka"
+
+#: data/levels.list:21
+msgid "Butterfly"
+msgstr "Motylek"
+
+#: data/levels.list:22
+msgid "Sonar"
+msgstr "Sonar"
+
+#: data/levels.list:23
+msgid "Specs"
+msgstr "Okulary"

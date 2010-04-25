@@ -11,6 +11,7 @@ Zaz 0.3.4
  * removed The Eye
  * fixed freeing of textures between levels
  * fixed some endianness issues 
+ * fixed drawing of looped player path in editor
 
 Zaz 0.3.3
  * fixed unicode filename bugs in win32

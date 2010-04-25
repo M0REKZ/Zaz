@@ -24,9 +24,9 @@
 Editor::Editor(SDL_Surface *surf, Level &level, uint fps)
         : Scene(surf, fps), level(level), mx(0), my(0), msgTime(0),
         selectedPoint(-1), hoverPoint(-1), selPointIsControl(false), hoverPointIsControl(false),
-        hoverPointIsInvertedControl(false), grab(false), snap(false), showHelp(false), showOverlay(true)
+        hoverPointIsInvertedControl(false), grab(false), snap(false), showHelp(false), showOverlay(true),
+        backgroundTex(0), overlayTex(0)
 {
-
     // if level empty - fill in some default data
     if (level.paths.size() == 0)
     {
@@ -34,6 +34,9 @@ Editor::Editor(SDL_Surface *surf, Level &level, uint fps)
     }
 
     currentPath = &level.paths[0];
+    backgroundTex = LoadTextureFile(level.backgroundTexFilename.c_str());
+    if (!level.overlayTexFilename.empty())
+        overlayTex = LoadTextureFile(level.overlayTexFilename.c_str());
 }
 
 void Editor::New()
@@ -58,6 +61,15 @@ void Editor::New()
 
 Editor::~Editor()
 {
+    if (backgroundTex)
+    {
+        glDeleteTextures(1, &backgroundTex);
+    }
+
+    if (overlayTex)
+    {
+        glDeleteTextures(1, &overlayTex);
+    }
 }
 
 void Editor::Render(ulong frame)
@@ -73,7 +85,7 @@ void Editor::Render(ulong frame)
     glPushMatrix();
     glTranslatef(0.0, 0.0, -5);
     glEnable(GL_TEXTURE_2D);
-    glBindTexture(GL_TEXTURE_2D, level.backgroundTex);
+    glBindTexture(GL_TEXTURE_2D, backgroundTex);
     glBegin(GL_QUADS);
     glTexCoord2d(0, 0);
     glVertex3d(vleft, 100, 0);
@@ -173,8 +185,26 @@ void Editor::Render(ulong frame)
 
         glColor3d(0.0, 0.0, 0.0);
         glBegin(GL_POINTS);
+
         vector<XY>::iterator i;
-        vector<XY> path = level.paths[p].GenerateUniform(0.5);
+        vector<XY> path;
+
+        if ((p > 0) || (!level.loop))
+        { // for ball paths
+            path = level.paths[p].GenerateUniform(0.5);
+        }
+        else   // looped player path
+        {
+            Bezier tmpb = level.paths[p];
+            BezierPoint p0 = tmpb.points[0];
+
+            p0.cx = p0.x + (p0.x - p0.cx);
+            p0.cy = p0.y + (p0.y - p0.cy);
+
+            tmpb.points.push_back(p0);
+
+            path = tmpb.GenerateUniform(0.5);
+        }
 
         for (i = path.begin(); i != path.end(); ++i)
         {
@@ -199,13 +229,13 @@ void Editor::Render(ulong frame)
 
     // render overlay
     if (showOverlay)
-        if (level.overlayTex)
+        if (overlayTex)
         {
             glPushMatrix();
             glTranslatef(0.0, 0.0, 1);
             glEnable(GL_TEXTURE_2D);
             glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
-            glBindTexture(GL_TEXTURE_2D, level.overlayTex);
+            glBindTexture(GL_TEXTURE_2D, overlayTex);
             glColor4f(1.0, 1.0, 1.0, 1.0);
             glBegin(GL_QUADS);
             glTexCoord2d(0, 0);

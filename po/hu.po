@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: hu\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2010-03-28 02:42+0100\n"
+"POT-Creation-Date: 2010-04-25 02:35+0100\n"
 "PO-Revision-Date: 2010-02-15 12:03+0100\n"
 "Last-Translator: kilo aka Gabor Kmetyko <kg.kilo@gmail.com>\n"
 "Language-Team: Hungarian <kg.kilo@gmail.com>\n"
@@ -19,11 +19,11 @@ msgstr ""
 "X-Poedit-Language: Hungarian\n"
 "X-Poedit-Country: HUNGARY\n"
 
-#: src/game.cpp:794
+#: src/game.cpp:798
 msgid "Extra Life !"
 msgstr "Extra élet!"
 
-#: src/game.cpp:875
+#: src/game.cpp:879
 #, c-format
 msgid "Time Bonus ! (%d sec * %d = %d)"
 msgstr "Időjóváírás! (%d mp * %d = %d)"
@@ -325,6 +325,18 @@ msgstr ""
 
 #: data/levels.list:20
 msgid "Spiralis"
+msgstr ""
+
+#: data/levels.list:21
+msgid "Butterfly"
+msgstr ""
+
+#: data/levels.list:22
+msgid "Sonar"
+msgstr ""
+
+#: data/levels.list:23
+msgid "Specs"
 msgstr ""
 
 #~ msgid "paniq"

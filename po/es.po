@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zaz\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2010-03-28 02:42+0100\n"
+"POT-Creation-Date: 2010-04-25 02:35+0100\n"
 "PO-Revision-Date: 2010-01-18 13:36+0100\n"
 "Last-Translator: Miriam Ruiz <miriam@debian.org>\n"
 "Language-Team: español\n"
@@ -17,11 +17,11 @@ msgstr ""
 "X-Generator: KBabel 1.11.4\n"
 "Plural-Forms:  nplurals=2; plural=(n != 1);\n"
 
-#: src/game.cpp:794
+#: src/game.cpp:798
 msgid "Extra Life !"
 msgstr "¡ Vida extra !"
 
-#: src/game.cpp:875
+#: src/game.cpp:879
 #, c-format
 msgid "Time Bonus ! (%d sec * %d = %d)"
 msgstr "¡ Bono de tiempo ! (%d seg * %d = %d)"
@@ -327,4 +327,16 @@ msgstr ""
 
 #: data/levels.list:20
 msgid "Spiralis"
+msgstr ""
+
+#: data/levels.list:21
+msgid "Butterfly"
+msgstr ""
+
+#: data/levels.list:22
+msgid "Sonar"
+msgstr ""
+
+#: data/levels.list:23
+msgid "Specs"
 msgstr ""

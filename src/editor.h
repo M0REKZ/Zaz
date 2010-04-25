@@ -57,6 +57,8 @@ class Editor : public Scenes::Scene
     void Message(string m);
     void New();
     const char *StatusLine();
+    GLuint backgroundTex;
+    GLuint overlayTex;
 
 public:
     Editor(SDL_Surface *surf, Level &level, uint fps = 100);

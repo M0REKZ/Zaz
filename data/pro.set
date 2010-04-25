@@ -24,6 +24,9 @@ level7.lvl, level7.jpg, ,level7_thumb.jpg
 Midnight Queen
 level8.lvl, level8.jpg, ,level8_thumb.jpg
 1.5,1.5,80,20,5,180,-1,0,1.0,0,0
+Butterfly
+level9.lvl, level9.jpg, ,level9_thumb.jpg
+1,2,120,10,5,240,-1,0,1.0,0,0
 Joker
 level10.lvl, level10.jpg, ,level10_thumb.jpg
 0.5,0.5,60,0,4,300,-1,0,1.0,0,0
@@ -45,5 +48,8 @@ level15.lvl, level15.jpg, , level15_thumb.jpg
 Spiralis
 level16.lvl, level16.jpg, level16_overlay.png, level16_thumb.jpg
 0.5,0.5,60,0,4,300,-1,0,1.0,0,0
+Specs
+level18.lvl, level18.jpg, ,level18_thumb.jpg
+1,2,200,60,7,180,-1,0,1.0,0,0
 -
 

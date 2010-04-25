@@ -58,6 +58,9 @@ shared_DATA = \
 	level8.lvl\
 	level8.jpg\
 	level8_thumb.jpg\
+	level9.lvl\
+	level9.jpg\
+	level9_thumb.jpg\
 	level10.lvl\
 	level10.jpg\
 	level10_thumb.jpg\
@@ -83,6 +86,9 @@ shared_DATA = \
 	level16.jpg\
 	level16_thumb.jpg\
 	level16_overlay.png\
+	level18.lvl\
+	level18.jpg\
+	level18_thumb.jpg\
 	pro.set\
 	easy.set
 

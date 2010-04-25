@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zaz 0.3.1\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2010-03-28 02:42+0100\n"
+"POT-Creation-Date: 2010-04-25 02:35+0100\n"
 "PO-Revision-Date: 2010-02-21 15:05-0000\n"
 "Last-Translator: Nikolay Roschupkin <nik@puppyrus.org>\n"
 "Language-Team: PuppyRus <ru@li.org>\n"
@@ -17,11 +17,11 @@ msgstr ""
 "X-Poedit-Language: Russian\n"
 "X-Poedit-Country: RUSSIAN FEDERATION\n"
 
-#: src/game.cpp:794
+#: src/game.cpp:798
 msgid "Extra Life !"
 msgstr "Дополнительная жизнь!"
 
-#: src/game.cpp:875
+#: src/game.cpp:879
 #, c-format
 msgid "Time Bonus ! (%d sec * %d = %d)"
 msgstr "Бонус сремени! (%d sec * %d = %d)"
@@ -323,4 +323,16 @@ msgstr ""
 
 #: data/levels.list:20
 msgid "Spiralis"
+msgstr ""
+
+#: data/levels.list:21
+msgid "Butterfly"
+msgstr ""
+
+#: data/levels.list:22
+msgid "Sonar"
+msgstr ""
+
+#: data/levels.list:23
+msgid "Specs"
 msgstr ""

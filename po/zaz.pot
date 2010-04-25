@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zaz 0.3.4\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2010-03-28 02:42+0100\n"
+"POT-Creation-Date: 2010-04-25 02:35+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,11 +16,11 @@ msgstr ""
 "Content-Type: text/plain; charset=CHARSET\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/game.cpp:794
+#: src/game.cpp:798
 msgid "Extra Life !"
 msgstr ""
 
-#: src/game.cpp:875
+#: src/game.cpp:879
 #, c-format
 msgid "Time Bonus ! (%d sec * %d = %d)"
 msgstr ""
@@ -322,4 +322,16 @@ msgstr ""
 
 #: data/levels.list:20
 msgid "Spiralis"
+msgstr ""
+
+#: data/levels.list:21
+msgid "Butterfly"
+msgstr ""
+
+#: data/levels.list:22
+msgid "Sonar"
+msgstr ""
+
+#: data/levels.list:23
+msgid "Specs"
 msgstr ""

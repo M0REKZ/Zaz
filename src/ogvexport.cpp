@@ -301,7 +301,7 @@ void OgvExport::OggWriteAudioFrame(char *buff)
 #else
             vbuff[j][i]= ((buff[count+1]<<8) | (0x00ff&(int)buff[count]))/32768.f;
 #endif
-			count+=2;
+            count+=2;
         }
     }
 

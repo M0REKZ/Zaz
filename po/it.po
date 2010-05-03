@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: zaz 0.3.3\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
 "POT-Creation-Date: 2010-05-03 14:13+0100\n"
-"PO-Revision-Date: 2010-03-01 21:32+0100\n"
+"PO-Revision-Date: 2010-05-03 17:51+0100\n"
 "Last-Translator: Andrea Musuruane <musuruan@gmail.com>\n"
 "Language-Team: Andrea Musuruane <musuruan@gmail.com>\n"
 "MIME-Version: 1.0\n"
@@ -42,19 +42,23 @@ msgstr "Riconoscimenti"
 msgid "Exit"
 msgstr "Esci"
 
-#: src/mainmenu.cpp:39 src/mainmenu.cpp:263
+#: src/mainmenu.cpp:39
+#: src/mainmenu.cpp:263
 msgid "Profile:"
 msgstr "Profilo: "
 
-#: src/mainmenu.cpp:47 src/mainmenu.cpp:55
+#: src/mainmenu.cpp:47
+#: src/mainmenu.cpp:55
 msgid "Back"
 msgstr "Indietro"
 
-#: src/mainmenu.cpp:52 src/hiscores.cpp:346
+#: src/mainmenu.cpp:52
+#: src/hiscores.cpp:346
 msgid "Sequential"
 msgstr "Sequenziale"
 
-#: src/mainmenu.cpp:53 src/hiscores.cpp:352
+#: src/mainmenu.cpp:53
+#: src/hiscores.cpp:352
 msgid "Survival"
 msgstr "Sopravvivenza"
 
@@ -84,7 +88,7 @@ msgstr "Mostra FPS"
 
 #: src/mainmenu.cpp:129
 msgid "Colour hints"
-msgstr ""
+msgstr "Aiuto per daltonici"
 
 #: src/mainmenu.cpp:130
 msgid "Mouse sensivity"
@@ -154,7 +158,9 @@ msgstr "scegli una serie di livelli"
 msgid "locked"
 msgstr "bloccato"
 
-#: src/gameloop.cpp:39 src/gameloop.cpp:45 src/gameloop.cpp:59
+#: src/gameloop.cpp:39
+#: src/gameloop.cpp:45
+#: src/gameloop.cpp:59
 msgid "End game"
 msgstr "Fine gioco"
 
@@ -166,11 +172,15 @@ msgstr "Continua"
 msgid "Next level"
 msgstr "Prossimo livello"
 
-#: src/gameloop.cpp:46 src/gameloop.cpp:53 src/gameloop.cpp:60
+#: src/gameloop.cpp:46
+#: src/gameloop.cpp:53
+#: src/gameloop.cpp:60
 msgid "View replay"
 msgstr "Guarda replay"
 
-#: src/gameloop.cpp:47 src/gameloop.cpp:54 src/gameloop.cpp:61
+#: src/gameloop.cpp:47
+#: src/gameloop.cpp:54
+#: src/gameloop.cpp:61
 msgid "Export video"
 msgstr "Esporta video"
 
@@ -199,7 +209,8 @@ msgstr "No"
 msgid "Lives left: %d"
 msgstr "Vite rimaste: %d"
 
-#: src/gameloop.cpp:570 src/gameloop.cpp:603
+#: src/gameloop.cpp:570
+#: src/gameloop.cpp:603
 #, c-format
 msgid "Current score: %06d"
 msgstr "Punteggio attuale: %06d"
@@ -311,28 +322,29 @@ msgstr "Camera da letto in disordine"
 
 #: data/levels.list:17
 msgid "TwinTlantis"
-msgstr ""
+msgstr "TwinTlantis"
 
 #: data/levels.list:18
 msgid "The Tunnel"
-msgstr ""
+msgstr "La galleria"
 
 #: data/levels.list:19
 msgid "Snail"
-msgstr ""
+msgstr "Lumaca"
 
 #: data/levels.list:20
 msgid "Spiralis"
-msgstr ""
+msgstr "Spiralis"
 
 #: data/levels.list:21
 msgid "Butterfly"
-msgstr ""
+msgstr "Farfalla"
 
 #: data/levels.list:22
 msgid "Sonar"
-msgstr ""
+msgstr "Sonar"
 
 #: data/levels.list:23
 msgid "Specs"
-msgstr ""
+msgstr "Specs"
+

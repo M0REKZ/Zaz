@@ -5,12 +5,12 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: zaz 0.3.1\n"
+"Project-Id-Version: zaz 0.7.0\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
 "POT-Creation-Date: 2010-05-03 14:13+0100\n"
-"PO-Revision-Date: 2010-02-21 15:05-0000\n"
+"PO-Revision-Date: 2010-05-03 23:02-0000\n"
 "Last-Translator: Nikolay Roschupkin <nik@puppyrus.org>\n"
-"Language-Team: PuppyRus <ru@li.org>\n"
+"Language-Team: RUSSIAN <RU@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -42,19 +42,23 @@ msgstr "О проекте"
 msgid "Exit"
 msgstr "Выход"
 
-#: src/mainmenu.cpp:39 src/mainmenu.cpp:263
+#: src/mainmenu.cpp:39
+#: src/mainmenu.cpp:263
 msgid "Profile:"
 msgstr "Профиль:"
 
-#: src/mainmenu.cpp:47 src/mainmenu.cpp:55
+#: src/mainmenu.cpp:47
+#: src/mainmenu.cpp:55
 msgid "Back"
 msgstr "Назад"
 
-#: src/mainmenu.cpp:52 src/hiscores.cpp:346
+#: src/mainmenu.cpp:52
+#: src/hiscores.cpp:346
 msgid "Sequential"
 msgstr "Последовательный"
 
-#: src/mainmenu.cpp:53 src/hiscores.cpp:352
+#: src/mainmenu.cpp:53
+#: src/hiscores.cpp:352
 msgid "Survival"
 msgstr "Выживание"
 
@@ -80,11 +84,11 @@ msgstr "Полноэкранный"
 
 #: src/mainmenu.cpp:128
 msgid "Show FPS"
-msgstr "Позать FPS"
+msgstr "Показать FPS"
 
 #: src/mainmenu.cpp:129
 msgid "Colour hints"
-msgstr ""
+msgstr "Цветные намёки"
 
 #: src/mainmenu.cpp:130
 msgid "Mouse sensivity"
@@ -92,7 +96,7 @@ msgstr "Реакция мыши"
 
 #: src/mainmenu.cpp:131
 msgid "Keyb. sensivity"
-msgstr "Реакция клав."
+msgstr "Реакция клав..."
 
 #: src/mainmenu.cpp:132
 msgid "SFX volume"
@@ -154,9 +158,11 @@ msgstr "Выберите уровень"
 msgid "locked"
 msgstr "Закрыто"
 
-#: src/gameloop.cpp:39 src/gameloop.cpp:45 src/gameloop.cpp:59
+#: src/gameloop.cpp:39
+#: src/gameloop.cpp:45
+#: src/gameloop.cpp:59
 msgid "End game"
-msgstr "Конец игры"
+msgstr "Закончить игру"
 
 #: src/gameloop.cpp:40
 msgid "Continue"
@@ -166,11 +172,15 @@ msgstr "Продолжить"
 msgid "Next level"
 msgstr "Новый уровень"
 
-#: src/gameloop.cpp:46 src/gameloop.cpp:53 src/gameloop.cpp:60
+#: src/gameloop.cpp:46
+#: src/gameloop.cpp:53
+#: src/gameloop.cpp:60
 msgid "View replay"
 msgstr "Просмотреть повтор"
 
-#: src/gameloop.cpp:47 src/gameloop.cpp:54 src/gameloop.cpp:61
+#: src/gameloop.cpp:47
+#: src/gameloop.cpp:54
+#: src/gameloop.cpp:61
 msgid "Export video"
 msgstr "Экспорт видео"
 
@@ -199,7 +209,8 @@ msgstr "Нет"
 msgid "Lives left: %d"
 msgstr "Осталось жизней: %d"
 
-#: src/gameloop.cpp:570 src/gameloop.cpp:603
+#: src/gameloop.cpp:570
+#: src/gameloop.cpp:603
 #, c-format
 msgid "Current score: %06d"
 msgstr "Текущий счёт: %06d"
@@ -311,28 +322,29 @@ msgstr "Неубранная постель"
 
 #: data/levels.list:17
 msgid "TwinTlantis"
-msgstr ""
+msgstr "Близнецы"
 
 #: data/levels.list:18
 msgid "The Tunnel"
-msgstr ""
+msgstr "Туннель"
 
 #: data/levels.list:19
 msgid "Snail"
-msgstr ""
+msgstr "Улитка"
 
 #: data/levels.list:20
 msgid "Spiralis"
-msgstr ""
+msgstr "Спирали"
 
 #: data/levels.list:21
 msgid "Butterfly"
-msgstr ""
+msgstr "Бабочка"
 
 #: data/levels.list:22
 msgid "Sonar"
-msgstr ""
+msgstr "Сонар"
 
 #: data/levels.list:23
 msgid "Specs"
-msgstr ""
+msgstr "Очки"
+

@@ -1,4 +1,4 @@
-Zaz 0.3.4
+Zaz 0.7.0
  * added LCTRL held while starting will reset screen res to 640x480 windowed
  * added italian translation
  * [win32] added user data dir
@@ -7,11 +7,13 @@ Zaz 0.3.4
  * added colour hints for colour blind players
  * fixed directory listing for platforms that don't fill in dirent.d_type
  * added fallback to 640x480 windowed if last resolution can't be set
- * added 4 new levels (15 total)
+ * 18 level in total
  * removed The Eye
  * fixed freeing of textures between levels
  * fixed some endianness issues 
  * fixed drawing of looped player path in editor
+ * added french translation
+ * added turkish translation
 
 Zaz 0.3.3
  * fixed unicode filename bugs in win32

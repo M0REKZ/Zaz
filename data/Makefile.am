@@ -86,6 +86,10 @@ shared_DATA = \
 	level16.jpg\
 	level16_thumb.jpg\
 	level16_overlay.png\
+	level17.lvl\
+	level17.jpg\
+	level17_thumb.jpg\
+	level17_overlay.png\
 	level18.lvl\
 	level18.jpg\
 	level18_thumb.jpg\

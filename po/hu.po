@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: hu\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
 "POT-Creation-Date: 2010-05-03 14:13+0100\n"
-"PO-Revision-Date: 2010-02-15 12:03+0100\n"
+"PO-Revision-Date: 2010-05-04 11:20+0100\n"
 "Last-Translator: kilo aka Gabor Kmetyko <kg.kilo@gmail.com>\n"
 "Language-Team: Hungarian <kg.kilo@gmail.com>\n"
 "MIME-Version: 1.0\n"
@@ -44,19 +44,23 @@ msgstr "Köszönet"
 msgid "Exit"
 msgstr "Kilépés"
 
-#: src/mainmenu.cpp:39 src/mainmenu.cpp:263
+#: src/mainmenu.cpp:39
+#: src/mainmenu.cpp:263
 msgid "Profile:"
 msgstr "Profil:"
 
-#: src/mainmenu.cpp:47 src/mainmenu.cpp:55
+#: src/mainmenu.cpp:47
+#: src/mainmenu.cpp:55
 msgid "Back"
 msgstr "Vissza"
 
-#: src/mainmenu.cpp:52 src/hiscores.cpp:346
+#: src/mainmenu.cpp:52
+#: src/hiscores.cpp:346
 msgid "Sequential"
 msgstr "Sorozat"
 
-#: src/mainmenu.cpp:53 src/hiscores.cpp:352
+#: src/mainmenu.cpp:53
+#: src/hiscores.cpp:352
 msgid "Survival"
 msgstr "Túlélő"
 
@@ -86,7 +90,7 @@ msgstr "FPS megjelenítése"
 
 #: src/mainmenu.cpp:129
 msgid "Colour hints"
-msgstr ""
+msgstr "Szín segítség"
 
 #: src/mainmenu.cpp:130
 msgid "Mouse sensivity"
@@ -156,7 +160,9 @@ msgstr "Válassz készletet!"
 msgid "locked"
 msgstr "lezárva"
 
-#: src/gameloop.cpp:39 src/gameloop.cpp:45 src/gameloop.cpp:59
+#: src/gameloop.cpp:39
+#: src/gameloop.cpp:45
+#: src/gameloop.cpp:59
 msgid "End game"
 msgstr "Játék befejezése"
 
@@ -168,11 +174,15 @@ msgstr "Folytatás"
 msgid "Next level"
 msgstr "Következő szint"
 
-#: src/gameloop.cpp:46 src/gameloop.cpp:53 src/gameloop.cpp:60
+#: src/gameloop.cpp:46
+#: src/gameloop.cpp:53
+#: src/gameloop.cpp:60
 msgid "View replay"
 msgstr "Visszajátszás"
 
-#: src/gameloop.cpp:47 src/gameloop.cpp:54 src/gameloop.cpp:61
+#: src/gameloop.cpp:47
+#: src/gameloop.cpp:54
+#: src/gameloop.cpp:61
 msgid "Export video"
 msgstr "Videó export"
 
@@ -201,7 +211,8 @@ msgstr "Nem"
 msgid "Lives left: %d"
 msgstr "Maradék élet: %d"
 
-#: src/gameloop.cpp:570 src/gameloop.cpp:603
+#: src/gameloop.cpp:570
+#: src/gameloop.cpp:603
 #, c-format
 msgid "Current score: %06d"
 msgstr "Jelenlegi eredmény: %06d"
@@ -313,47 +324,44 @@ msgstr "Rendetlen hálószoba"
 
 #: data/levels.list:17
 msgid "TwinTlantis"
-msgstr ""
+msgstr "Iker-atlisz"
 
 #: data/levels.list:18
 msgid "The Tunnel"
-msgstr ""
+msgstr "Az alagút"
 
 #: data/levels.list:19
 msgid "Snail"
-msgstr ""
+msgstr "Csiga"
 
 #: data/levels.list:20
 msgid "Spiralis"
-msgstr ""
+msgstr "Spirál"
 
 #: data/levels.list:21
 msgid "Butterfly"
-msgstr ""
+msgstr "Pillangó"
 
 #: data/levels.list:22
 msgid "Sonar"
-msgstr ""
+msgstr "Szonár"
 
 #: data/levels.list:23
 msgid "Specs"
-msgstr ""
+msgstr "Spéci"
 
 #~ msgid "paniq"
 #~ msgstr "paniq"
-
 #~ msgid "please enter your name"
 #~ msgstr "add meg a neved"
-
 #~ msgid "Use"
 #~ msgstr "Használ"
-
 #~ msgid "Irena Klon & Kamil Krzyspiak"
 #~ msgstr "Irena Klon & Kamil Krzyspiak"
-
 #~ msgid ""
 #~ "[http://nin.com] Released under Creative Commons Attribution Non-"
 #~ "Commercial Share Alike License"
 #~ msgstr ""
 #~ "[http://nin.com] Publicado bajo la licencia Creative Commons "
 #~ "Reconocimiento-No comercial-Compartir bajo la misma licencia"
+

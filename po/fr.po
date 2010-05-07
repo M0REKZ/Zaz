@@ -40,23 +40,19 @@ msgstr "A propos de "
 msgid "Exit"
 msgstr "Quitter"
 
-#: src/mainmenu.cpp:39
-#: src/mainmenu.cpp:263
+#: src/mainmenu.cpp:39 src/mainmenu.cpp:263
 msgid "Profile:"
 msgstr "Profil:"
 
-#: src/mainmenu.cpp:47
-#: src/mainmenu.cpp:55
+#: src/mainmenu.cpp:47 src/mainmenu.cpp:55
 msgid "Back"
 msgstr "Retour"
 
-#: src/mainmenu.cpp:52
-#: src/hiscores.cpp:346
+#: src/mainmenu.cpp:52 src/hiscores.cpp:346
 msgid "Sequential"
 msgstr "Séquentiel"
 
-#: src/mainmenu.cpp:53
-#: src/hiscores.cpp:352
+#: src/mainmenu.cpp:53 src/hiscores.cpp:352
 msgid "Survival"
 msgstr "Survie"
 
@@ -156,9 +152,7 @@ msgstr "Choisir un type de niveau"
 msgid "locked"
 msgstr "Bloquer"
 
-#: src/gameloop.cpp:39
-#: src/gameloop.cpp:45
-#: src/gameloop.cpp:59
+#: src/gameloop.cpp:39 src/gameloop.cpp:45 src/gameloop.cpp:59
 msgid "End game"
 msgstr "Quitter le jeu"
 
@@ -170,15 +164,11 @@ msgstr "Continuer"
 msgid "Next level"
 msgstr "Niveau suivant"
 
-#: src/gameloop.cpp:46
-#: src/gameloop.cpp:53
-#: src/gameloop.cpp:60
+#: src/gameloop.cpp:46 src/gameloop.cpp:53 src/gameloop.cpp:60
 msgid "View replay"
 msgstr "Voir le replay"
 
-#: src/gameloop.cpp:47
-#: src/gameloop.cpp:54
-#: src/gameloop.cpp:61
+#: src/gameloop.cpp:47 src/gameloop.cpp:54 src/gameloop.cpp:61
 msgid "Export video"
 msgstr "Exporter en video"
 
@@ -207,8 +197,7 @@ msgstr "Non"
 msgid "Lives left: %d"
 msgstr "Vies restantes: %d"
 
-#: src/gameloop.cpp:570
-#: src/gameloop.cpp:603
+#: src/gameloop.cpp:570 src/gameloop.cpp:603
 #, c-format
 msgid "Current score: %06d"
 msgstr "Derniers scores: %06d"
@@ -345,4 +334,3 @@ msgstr "Sonar"
 #: data/levels.list:23
 msgid "Specs"
 msgstr "Specs"
-

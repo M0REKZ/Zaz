@@ -42,23 +42,19 @@ msgstr "О проекте"
 msgid "Exit"
 msgstr "Выход"
 
-#: src/mainmenu.cpp:39
-#: src/mainmenu.cpp:263
+#: src/mainmenu.cpp:39 src/mainmenu.cpp:263
 msgid "Profile:"
 msgstr "Профиль:"
 
-#: src/mainmenu.cpp:47
-#: src/mainmenu.cpp:55
+#: src/mainmenu.cpp:47 src/mainmenu.cpp:55
 msgid "Back"
 msgstr "Назад"
 
-#: src/mainmenu.cpp:52
-#: src/hiscores.cpp:346
+#: src/mainmenu.cpp:52 src/hiscores.cpp:346
 msgid "Sequential"
 msgstr "Последовательный"
 
-#: src/mainmenu.cpp:53
-#: src/hiscores.cpp:352
+#: src/mainmenu.cpp:53 src/hiscores.cpp:352
 msgid "Survival"
 msgstr "Выживание"
 
@@ -158,9 +154,7 @@ msgstr "Выберите уровень"
 msgid "locked"
 msgstr "Закрыто"
 
-#: src/gameloop.cpp:39
-#: src/gameloop.cpp:45
-#: src/gameloop.cpp:59
+#: src/gameloop.cpp:39 src/gameloop.cpp:45 src/gameloop.cpp:59
 msgid "End game"
 msgstr "Закончить игру"
 
@@ -172,15 +166,11 @@ msgstr "Продолжить"
 msgid "Next level"
 msgstr "Новый уровень"
 
-#: src/gameloop.cpp:46
-#: src/gameloop.cpp:53
-#: src/gameloop.cpp:60
+#: src/gameloop.cpp:46 src/gameloop.cpp:53 src/gameloop.cpp:60
 msgid "View replay"
 msgstr "Просмотреть повтор"
 
-#: src/gameloop.cpp:47
-#: src/gameloop.cpp:54
-#: src/gameloop.cpp:61
+#: src/gameloop.cpp:47 src/gameloop.cpp:54 src/gameloop.cpp:61
 msgid "Export video"
 msgstr "Экспорт видео"
 
@@ -209,8 +199,7 @@ msgstr "Нет"
 msgid "Lives left: %d"
 msgstr "Осталось жизней: %d"
 
-#: src/gameloop.cpp:570
-#: src/gameloop.cpp:603
+#: src/gameloop.cpp:570 src/gameloop.cpp:603
 #, c-format
 msgid "Current score: %06d"
 msgstr "Текущий счёт: %06d"
@@ -347,4 +336,3 @@ msgstr "Сонар"
 #: data/levels.list:23
 msgid "Specs"
 msgstr "Очки"
-

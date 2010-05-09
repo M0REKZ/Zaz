@@ -1,12 +1,10 @@
-#!/usr/bin/env xdg-open
 [Desktop Entry]
 Version=1.0
 Type=Application
 Name=Zaz
-Name[ru]=Zaz
 Comment=Zaz ain't Z***
 Comment[ru]=Zaz не клон Z***
-GenericName[tr]=Top Yok Etme Oyunu
+Comment[tr]=Top Yok Etme Oyunu
 TryExec=zaz
 Exec=zaz
 Categories=Game;LogicGame;

@@ -116,6 +116,7 @@ class MainMenu : public Scenes::Scene
     bool oldFullscreen;
     string oldRes;
     bool oldColourHints;
+    string oldLanguage;
     void CenterMsg(string msg, double y, FTFont *font, double size = 0.2);
     void LoadTextures();
     void LoadLevelSets();

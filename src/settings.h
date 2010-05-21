@@ -31,6 +31,8 @@
 #define SEPARATOR "/"
 #endif
 
+#define LANGENVVAR	"LANGUAGE"
+
 #define DEFAULT_FILENAME "settings"
 #define HIGHSCORE_FILENAME "hiscores"
 #define DEFAULT_DIRECTORY ".zaz"
@@ -64,6 +66,11 @@ public:
     static string getHighscoreFileName(void);
     bool installed;
     char *forcedDir; // holds directory specified by -d option
+
+#ifdef ENABLE_NLS
+    map<string, string> languages;
+    void setLanguage(string lang);
+#endif
 
 #ifdef WIN32
     // converts given filename in UTF-8 to a short filename

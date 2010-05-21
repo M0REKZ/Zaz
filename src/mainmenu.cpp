@@ -30,7 +30,7 @@ MainMenu::MainMenu(SDL_Surface *surf, uint fps)
         menuLev(settings.getCFilename("menu.lvl")), nBallPaths(menuLev.paths.size() - 1), music(NULL),
         renderHiscores(true), showCredits(false), showBrowser(false), showProfiles(false), showNewProfile(false), showSets(false),
         oldFullscreen(settings.getb("fullscreen", false)),
-        oldRes(settings.get("resolution", "")), startup(true), browserSelectedLevel(-1), browserUsedKeyboard(false)
+        oldRes(settings.get("resolution", "")), oldLanguage(settings.get("language", "")),startup(true), browserSelectedLevel(-1), browserUsedKeyboard(false)
 {
     startMenu.Add(new GenericMenuItem(_("Start game"), startMenuStartHandler, this));
     startMenu.Add(new GenericMenuItem(_("Options"), startMenuOptionsHandler, this));
@@ -123,6 +123,21 @@ void MainMenu::CreateOptionsMenu()
         resolutions.push_back(tempRes[m]);
     }
 
+    std::vector<std::string>languages;
+    std::map<std::string, std::string>::iterator iter;
+
+    for (iter = settings.languages.begin(); iter != settings.languages.end(); ++iter)
+    {
+        languages.push_back(iter->first);
+    }
+
+    int y = 8;
+
+#ifdef ENABLE_NLS
+    y++;
+    optionsMenu.Add(new OptionMenuItem(_("Language"), languages, &settings, "language"));
+#endif
+
     optionsMenu.Add(new OptionMenuItem(_("Resolution"), resolutions, &settings, "resolution"));
     optionsMenu.Add(new BooleanMenuItem(_("Fullscreen"), &settings, "fullscreen"));
     optionsMenu.Add(new BooleanMenuItem(_("Show FPS"), &settings, "showFps"));
@@ -133,12 +148,12 @@ void MainMenu::CreateOptionsMenu()
     optionsMenu.Add(new ValueMenuItem(_("Music volume"), 0, 100, &settings, "musicVolume"));
     optionsMenu.Add(new GenericMenuItem(_("Cancel"), optionsMenuCancelHandler, this));
     optionsMenu.Add(new GenericMenuItem(_("Apply"), optionsMenuApplyHandler, this));
-    optionsMenu.SetDimensions(55, 55, 60);
+    optionsMenu.SetDimensions(10, 80, 80);
 
-    optionsMenu.items[8]->width = 29;
-    optionsMenu.items[9]->width = 29;
-    optionsMenu.items[9]->x = 86;
-    optionsMenu.items[9]->y = optionsMenu.items[8]->y;
+    optionsMenu.items[y]->width = 29;
+    optionsMenu.items[y+1]->width = 29;
+    optionsMenu.items[y+1]->x = 61;
+    optionsMenu.items[y+1]->y = optionsMenu.items[y]->y;
 }
 
 void MainMenu::RenderStartupProgress()
@@ -314,6 +329,12 @@ void optionsMenuApplyHandler(void *ptr)
 
     wantReinit = false;
 
+    if (p->oldLanguage != settings.get("language", ""))
+    {
+        settings.setLanguage(settings.get("language", ""));
+        wantReinit = true;
+    }
+
     if (p->oldFullscreen != settings.getb("fullscreen", false))
         wantReinit = true;
 
@@ -328,6 +349,8 @@ void optionsMenuApplyHandler(void *ptr)
         p->quit = true;
         p->StopMusic();
     }
+
+    ((Scene *)p)->show_fps = settings.getb("showFps", false);
 };
 
 void optionsMenuCancelHandler(void *ptr)
@@ -336,7 +359,12 @@ void optionsMenuCancelHandler(void *ptr)
 
     menuBackHandler (ptr);
 
-    for (int f = 0; f < 7; f++)
+    int y = 7;
+
+#ifdef ENABLE_NLS
+    y++;
+#endif
+    for (int f = 0; f < y; f++)
         p->optionsMenu.items[f]->Revert();
 
 }
@@ -366,10 +394,10 @@ void startMenuOptionsHandler(void *ptr)
     ((MainMenu*)ptr)->oldFullscreen = settings.getb("fullscreen", false);
     ((MainMenu*)ptr)->oldRes = settings.get("resolution", "");
     ((MainMenu*)ptr)->oldColourHints = settings.getb("colourHints", "");
-
+    ((MainMenu*)ptr)->oldLanguage = settings.get("language", "");
 
     ((MainMenu*)ptr)->currentMenu = &((MainMenu*)ptr)->optionsMenu;
-    ((MainMenu*)ptr)->renderHiscores = true;
+    ((MainMenu*)ptr)->renderHiscores = false;
 };
 
 void startMenuCreditsHandler(void *ptr)

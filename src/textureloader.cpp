@@ -30,8 +30,8 @@
 
 int LoadTextureFile( const char *filename )
 {
-    GLuint texture;			// This is a handle to our texture object
-    SDL_Surface *surface;	// This surface will tell us the details of the image
+    GLuint texture;                     // This is a handle to our texture object
+    SDL_Surface *surface;       // This surface will tell us the details of the image
     GLenum texture_format;
     GLint  nOfColors;
 
@@ -62,17 +62,25 @@ int LoadTextureFile( const char *filename )
         nOfColors = surface->format->BytesPerPixel;
         if (nOfColors == 4)     // contains an alpha channel
         {
+#ifdef  __amigaos4__
+            texture_format = GL_RGBA;
+#else
             if (surface->format->Rmask == 0x000000ff)
                 texture_format = GL_RGBA;
             else
                 texture_format = GL_BGRA;
+#endif
         }
         else if (nOfColors == 3)     // no alpha channel
         {
+#ifdef  __amigaos4__
+            texture_format = GL_RGB;
+#else
             if (surface->format->Rmask == 0x000000ff)
                 texture_format = GL_RGB;
             else
                 texture_format = GL_BGR;
+#endif
         }
         else
         {
@@ -113,8 +121,8 @@ int LoadTextureFile( const char *filename )
 
 int LoadBallsTextureFile(const char *filename, unsigned char r, unsigned char g, unsigned char b, int cb)
 {
-    GLuint texture;			// This is a handle to our texture object
-    SDL_Surface *surface;	// This surface will tell us the details of the image
+    GLuint texture;                     // This is a handle to our texture object
+    SDL_Surface *surface;       // This surface will tell us the details of the image
     GLenum texture_format;
     GLint  nOfColors;
 
@@ -125,11 +133,14 @@ int LoadBallsTextureFile(const char *filename, unsigned char r, unsigned char g,
 
         // get the number of channels in the SDL surface
         nOfColors = surface->format->BytesPerPixel;
-
+#ifdef  __amigaos4__
+        texture_format = GL_RGBA;
+#else
         if (surface->format->Rmask == 0x000000ff)
             texture_format = GL_RGBA;
         else
             texture_format = GL_BGRA;
+#endif
 
         Uint32 rmask, gmask, bmask, amask;
 
@@ -239,4 +250,3 @@ int LoadBallsTexture(const char *filename, unsigned char r, unsigned char g, uns
 {
     return LoadBallsTextureFile(settings.getCFilename(filename), r, g, b, cb);
 };
-

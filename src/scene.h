@@ -66,16 +66,17 @@ protected:
     istream *in_stream;
     MixerMode mixerMode;
     OgvExport *ogvexp;
+
 protected:
     SceneMode mode;
     SDL_Surface *surface;
     bool quit;
     FrameEvents events;
-    bool show_fps;
     uint desiredFPS;
 
 public:
     Scene(SDL_Surface *surf, uint fps = DEFAULT_FPS);
+    bool show_fps;
     void Run();
     void Record(ostream &outstr, uint fromFrame);
     void Play(istream &instr);

@@ -1,3 +1,10 @@
+Zaz 0.8.0
+ * fixed texture loading for amigaOs4
+ * fixed fps in main menu after changing it in options
+ * added language option in options menu
+ * added i18n in win32
+ * fixed options menu size and position
+
 Zaz 0.7.0
  * added LCTRL held while starting will reset screen res to 640x480 windowed
  * added italian translation

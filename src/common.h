@@ -61,7 +61,6 @@ extern SDL_Rect **screenModes;
 vector<string> Split(string str, string sep);
 void Strip(string &str);
 
-
 #define PI 3.1415926535
 
 #define iround(x) floor((x)+0.5)

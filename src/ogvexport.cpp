@@ -97,7 +97,7 @@ void OgvExport::CreateRgb2YuvTable()
 {
     for (unsigned int rr = 0; rr < 256; rr++)
         for (unsigned int gg = 0; gg < 256; gg++)
-            for (unsigned int bb = 0;bb < 256; bb++)
+            for (unsigned int bb = 0; bb < 256; bb++)
             {
                 unsigned char *addr = rgb2yuvtable + ((rr << 16) + (gg << 8) + bb) * 3;
 
@@ -292,9 +292,9 @@ void OgvExport::OggWriteAudioFrame(char *buff)
     float **vbuff = vorbis_analysis_buffer(&vd, audiosamples);
     /* uninterleave samples */
     int count = 0;
-    for (uint i=0;i<audiosamples;i++)
+    for (uint i=0; i<audiosamples; i++)
     {
-        for (int j=0;j<2;j++)
+        for (int j=0; j<2; j++)
         {
 #if SDL_BYTEORDER == SDL_BIG_ENDIAN
             vbuff[j][i]= ((buff[count]<<8) | (0xff00&(int)buff[count + 1]))/32768.f;

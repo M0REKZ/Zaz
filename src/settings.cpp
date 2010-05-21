@@ -112,6 +112,22 @@ string Settings::getDefaultDirectory(void)
 #endif
 }
 
+#ifdef ENABLE_NLS
+void Settings::setLanguage(string lang)
+{
+    static char envString[1024];
+    sprintf(envString, "%s=%s", LANGENVVAR, languages[lang].c_str());
+    putenv(envString);
+
+    setlocale(LC_CTYPE, "");
+    setlocale(LC_MESSAGES, "");
+    bindtextdomain(PACKAGE, PACKAGE_LOCALE_DIR);
+    bind_textdomain_codeset(PACKAGE, "UTF-8");
+    textdomain(PACKAGE);
+
+}
+#endif
+
 string Settings::getDefaultFileName(void)
 {
     string retstr = DEFAULT_FILENAME;
@@ -139,6 +155,7 @@ Settings::Settings(string fileName)
     Load();
 
     installed = true;
+
 #ifndef WIN32
     DIR *d = opendir((string(PACKAGE_DATA_DIR) + SEPARATOR + PACKAGE_NAME).c_str());
     if (d == NULL)
@@ -149,6 +166,73 @@ Settings::Settings(string fileName)
     {
         closedir(d);
     }
+#endif
+
+#ifdef ENABLE_NLS
+    // load language list
+    languages.clear();
+
+    string langPhname = getCFilename ("languages");
+    if (!langPhname.empty())
+    {
+        ifstream ph;
+        ph.open(langPhname.c_str());
+
+        string langline;
+
+        while (getline(ph, langline))
+        {
+            int col = langline.find_last_of(";");
+
+            if (col == -1)
+                continue; // format error
+
+            string value = langline.substr(0, col);
+            string name = langline.substr(col + 1);
+
+            Strip(name);
+            Strip(value);
+
+            languages[name] = value;
+        }
+
+        ph.close();
+    }
+    else
+    {
+        languages["English"] = "en";
+    }
+
+    // determine the language to use
+
+    // do we have a proper language set in environment ?
+    char *cenvLang = getenv(LANGENVVAR);
+    string languageFromEnv;
+    char envLang[1024];
+
+    if (cenvLang)
+    {
+        strcpy(envLang, cenvLang);
+        for (int f = 0; f < strlen(envLang); f++)
+            envLang[f] = tolower(envLang[f]);
+
+        int l = strlen(envLang);
+
+        map<string, string>::iterator iter;
+
+        for (iter = languages.begin(); iter != languages.end(); ++iter)
+        {
+            string lng = iter->second;
+            if (l >= lng.size())
+                if (lng.compare(0, lng.size(), envLang, 0, lng.size()) == 0)
+                    languageFromEnv = iter->first;
+        }
+    }
+
+    if (!languageFromEnv.size())
+        languageFromEnv = "English";
+
+    setLanguage(get("language", languageFromEnv));
 #endif
 }
 

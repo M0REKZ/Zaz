@@ -1,6 +1,7 @@
 
 shared_DATA = \
 	copyright.txt\
+	languages\
 	balls1.png\
 	balls2.png\
 	cb.png\

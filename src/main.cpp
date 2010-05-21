@@ -29,6 +29,7 @@
 #include <sys/stat.h>
 #include <ctime>
 #include <sstream>
+#include <cstdlib>
 
 #include "directorylister.h"
 
@@ -53,14 +54,6 @@ int main (int argc, char *argv[])
     bool tests = false;
     char *editorPhilename = 0;
     char *testplayPhilename = 0;
-
-#ifdef ENABLE_NLS
-    setlocale(LC_CTYPE, "");
-    setlocale(LC_MESSAGES, "");
-    bindtextdomain(PACKAGE, PACKAGE_LOCALE_DIR);
-    bind_textdomain_codeset(PACKAGE, "UTF-8");
-    textdomain(PACKAGE);
-#endif
 
     resReset = false;
 

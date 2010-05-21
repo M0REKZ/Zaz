@@ -25,7 +25,7 @@
 #include <string>
 #include <sstream>
 
-#define RENDERZHEIGHT 5
+#define RENDERZHEIGHT 10
 
 class MenuItem
 {

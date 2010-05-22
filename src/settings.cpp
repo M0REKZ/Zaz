@@ -36,6 +36,26 @@
 
 using namespace std;
 
+struct langlist_tag
+{
+    char *name;
+    char *description;
+};
+
+struct langlist_tag langlist[] =
+{
+    {"en", "English"},
+    {"pl", "Polski"},
+    {"ru", "Русский"},
+    {"de", "Deutsch"},
+    {"es", "Castellano"},
+    {"hu", "Magyar"},
+    {"it", "Italiano"},
+    {"fr", "Français"},
+    {"tr", "Türkçe"},
+    {NULL, NULL}
+};
+
 vector<string> Split(string str, string sep)
 {
     vector<string> ret;
@@ -116,7 +136,7 @@ string Settings::getDefaultDirectory(void)
 void Settings::setLanguage(string lang)
 {
     static char envString[1024];
-    sprintf(envString, "%s=%s", LANGENVVAR, languages[lang].c_str());
+    sprintf(envString, "%s=%s", LANGENVVAR, lang.c_str());
     putenv(envString);
 
     setlocale(LC_CTYPE, "");
@@ -172,35 +192,9 @@ Settings::Settings(string fileName)
     // load language list
     languages.clear();
 
-    string langPhname = getCFilename ("languages");
-    if (!langPhname.empty())
+    for (int f = 0; langlist[f].name; f++)
     {
-        ifstream ph;
-        ph.open(langPhname.c_str());
-
-        string langline;
-
-        while (getline(ph, langline))
-        {
-            int col = langline.find_last_of(";");
-
-            if (col == -1)
-                continue; // format error
-
-            string value = langline.substr(0, col);
-            string name = langline.substr(col + 1);
-
-            Strip(name);
-            Strip(value);
-
-            languages[name] = value;
-        }
-
-        ph.close();
-    }
-    else
-    {
-        languages["English"] = "en";
+        languages[langlist[f].name] = langlist[f].description;
     }
 
     // determine the language to use
@@ -213,24 +207,24 @@ Settings::Settings(string fileName)
     if (cenvLang)
     {
         strcpy(envLang, cenvLang);
-        for (int f = 0; f < strlen(envLang); f++)
+        for (uint f = 0; f < strlen(envLang); f++)
             envLang[f] = tolower(envLang[f]);
 
-        int l = strlen(envLang);
+        uint l = strlen(envLang);
 
         map<string, string>::iterator iter;
 
         for (iter = languages.begin(); iter != languages.end(); ++iter)
         {
-            string lng = iter->second;
+            string lng = iter->first;
             if (l >= lng.size())
                 if (lng.compare(0, lng.size(), envLang, 0, lng.size()) == 0)
-                    languageFromEnv = iter->first;
+                    languageFromEnv = lng;
         }
     }
 
     if (!languageFromEnv.size())
-        languageFromEnv = "English";
+        languageFromEnv = "en";
 
     setLanguage(get("language", languageFromEnv));
 #endif

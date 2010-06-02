@@ -189,7 +189,16 @@ void Scene::Go()
             {
                 stringstream fpsmsg;
                 fpsmsg << "fps: " << renderFPS;
-                font2->Render(fpsmsg.str().c_str(), -1, FTPoint(10, surface->h - 20));
+                glLoadIdentity( );                
+                double vleft = (100 - 100 * (640.0/480.0)) / 2;
+
+                glTranslated(vleft, 98, 50);
+                glScaled(0.1, 0.1, 0.1);
+
+                glColor3f(1.0f, 1.0f, 1.0f);
+                glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
+                if ((renderFPS < 200) && (renderFPS > 0))
+                    font->Render(fpsmsg.str().c_str());
             }
 
             SDL_GL_SwapBuffers();

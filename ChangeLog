@@ -4,6 +4,7 @@ Zaz 0.8.0
  * added language option in options menu
  * added i18n in win32
  * fixed options menu size and position
+ * changed FPS font to textured font
 
 Zaz 0.7.0
  * added LCTRL held while starting will reset screen res to 640x480 windowed

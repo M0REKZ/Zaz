@@ -48,7 +48,7 @@ struct langlist_tag langlist[] =
     {"pl", "Polski"},
     {"ru", "Русский"},
     {"de", "Deutsch"},
-    {"es", "Castellano"},
+    {"es", "Español"},
     {"hu", "Magyar"},
     {"it", "Italiano"},
     {"fr", "Français"},

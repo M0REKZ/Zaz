@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zaz 0.3.3\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2010-05-21 17:49+0100\n"
+"POT-Creation-Date: 2010-06-10 22:48+0100\n"
 "PO-Revision-Date: 2010-05-01 00:41+0300\n"
 "Last-Translator: Anıl Özbek <ozbekanil@gmail.com>\n"
 "Language-Team: Turkish <kde-i18n-doc@kde.org>\n"
@@ -41,7 +41,7 @@ msgstr "Emeği Geçenler"
 msgid "Exit"
 msgstr "Çıkış"
 
-#: src/mainmenu.cpp:39 src/mainmenu.cpp:278
+#: src/mainmenu.cpp:39 src/mainmenu.cpp:280
 msgid "Profile:"
 msgstr "Profil"
 
@@ -69,91 +69,91 @@ msgstr "Yeni profil"
 msgid "Delete"
 msgstr "Sil"
 
-#: src/mainmenu.cpp:138
+#: src/mainmenu.cpp:140
 msgid "Language"
 msgstr ""
 
-#: src/mainmenu.cpp:141
+#: src/mainmenu.cpp:143
 msgid "Resolution"
 msgstr "Çözünürlük"
 
-#: src/mainmenu.cpp:142
+#: src/mainmenu.cpp:144
 msgid "Fullscreen"
 msgstr "Tam Ekran"
 
-#: src/mainmenu.cpp:143
+#: src/mainmenu.cpp:145
 msgid "Show FPS"
 msgstr "SBK'yı Göster"
 
-#: src/mainmenu.cpp:144
+#: src/mainmenu.cpp:146
 msgid "Colour hints"
 msgstr ""
 
-#: src/mainmenu.cpp:145
+#: src/mainmenu.cpp:147
 msgid "Mouse sensivity"
 msgstr "Fare hassasiyeti"
 
-#: src/mainmenu.cpp:146
+#: src/mainmenu.cpp:148
 msgid "Keyb. sensivity"
 msgstr "Klavye hassasiyeti"
 
-#: src/mainmenu.cpp:147
+#: src/mainmenu.cpp:149
 msgid "SFX volume"
 msgstr "Efektlerin ses seviyesi"
 
-#: src/mainmenu.cpp:148
+#: src/mainmenu.cpp:150
 msgid "Music volume"
 msgstr "Müzik"
 
-#: src/mainmenu.cpp:149
+#: src/mainmenu.cpp:151
 msgid "Cancel"
 msgstr "İptal"
 
-#: src/mainmenu.cpp:150
+#: src/mainmenu.cpp:152
 msgid "Apply"
 msgstr "Uygulama"
 
-#: src/mainmenu.cpp:565
+#: src/mainmenu.cpp:566
 msgid "Hall of Fame"
 msgstr "Onur Listesi"
 
-#: src/mainmenu.cpp:621
+#: src/mainmenu.cpp:622
 msgid "code, gfx, snd & design:"
 msgstr "kod, grafikler, ses ve tasarım"
 
-#: src/mainmenu.cpp:622
+#: src/mainmenu.cpp:623
 msgid "Remigiusz Dybka"
 msgstr "Remigiusz Dybka"
 
-#: src/mainmenu.cpp:623
+#: src/mainmenu.cpp:624
 msgid "[remigiusz.dybka@gmail.com] Released under GPLv3 License"
 msgstr "[remigiusz.dybka@gmail.com] GPLv3 lisansı ile yayımlanmıştır"
 
-#: src/mainmenu.cpp:625
+#: src/mainmenu.cpp:626
 msgid "music:"
 msgstr "müzik:"
 
-#: src/mainmenu.cpp:626
+#: src/mainmenu.cpp:627
 msgid "paniq - Leonard Ritter"
 msgstr "paniq - Leonard Ritter"
 
-#: src/mainmenu.cpp:627
+#: src/mainmenu.cpp:628
 msgid "[http://www.paniq.org] Released under CC BY-SA License"
 msgstr "[http://www.paniq.org] CC BY-SA lisansı ile yayımlanmıştır"
 
-#: src/mainmenu.cpp:629
+#: src/mainmenu.cpp:630
 msgid "quality assurance:"
 msgstr "kalite kontrol:"
 
-#: src/mainmenu.cpp:630
+#: src/mainmenu.cpp:631
 msgid "Kinga Dybka"
 msgstr "Kinga Dybka"
 
-#: src/mainmenu.cpp:653
+#: src/mainmenu.cpp:654
 msgid "choose a level set"
 msgstr "bir bölüm grubu seçin"
 
-#: src/mainmenu.cpp:875
+#: src/mainmenu.cpp:876
 msgid "locked"
 msgstr "kilitli"
 
@@ -248,7 +248,7 @@ msgstr "Bu bölüm için en iyi zaman ve yeni bir yüksek puan!"
 msgid "You have a hi score!"
 msgstr "Bir yüksek puan yaptınız!"
 
-#: src/scene.cpp:245
+#: src/scene.cpp:254
 msgid "Exporting video [press ESC to cancel]"
 msgstr "Video aktarılıyor [iptal etmek için ESC'ye basın]"
 

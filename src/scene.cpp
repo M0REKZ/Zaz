@@ -189,7 +189,7 @@ void Scene::Go()
             {
                 stringstream fpsmsg;
                 fpsmsg << "fps: " << renderFPS;
-                glLoadIdentity( );                
+                glLoadIdentity( );
                 double vleft = (100 - 100 * (640.0/480.0)) / 2;
 
                 glTranslated(vleft, 98, 50);

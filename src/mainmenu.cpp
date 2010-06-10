@@ -55,7 +55,7 @@ MainMenu::MainMenu(SDL_Surface *surf, uint fps)
     browserMenu.Add(new GenericMenuItem(_("Back"), menuBackHandler, this));
     browserMenu.Add(new GenericMenuItem("<<", browserMenuRightHandler, this));
     browserMenu.Add(new GenericMenuItem(">>", browserMenuLeftHandler, this));
-    browserMenu.Add(new OptionMenuItem(_("Game type:"), game_types, NULL, "game_type"));
+    browserMenu.Add(new OptionMenuItem(_("Game type:"), game_types, "game_type"));
 
     browserMenu.SetDimensions(30, 6, 40);
 
@@ -123,22 +123,24 @@ void MainMenu::CreateOptionsMenu()
         resolutions.push_back(tempRes[m]);
     }
 
+    int y = 8;
+
+#ifdef ENABLE_NLS
+    y++;
     std::vector<std::string>languages;
+    std::vector<std::string>descriptions;
     std::map<std::string, std::string>::iterator iter;
 
     for (iter = settings.languages.begin(); iter != settings.languages.end(); ++iter)
     {
-        languages.push_back(iter->second);
+        languages.push_back(iter->first);
+        descriptions.push_back(iter->second);
     }
 
-    int y = 8;
-
-#ifdef ENABLE_NLS
-    y++;    string l = settings.get("language", "");    string ldesc = settings.languages[settings.get("language", "")];    settings.set("language", ldesc);
-    optionsMenu.Add(new OptionMenuItem(_("Language"), languages, &settings, "language"));    settings.set("language", l);
+    optionsMenu.Add(new OptionMenuItem(_("Language"), languages, "language", &settings, descriptions));
 #endif
 
-    optionsMenu.Add(new OptionMenuItem(_("Resolution"), resolutions, &settings, "resolution"));
+    optionsMenu.Add(new OptionMenuItem(_("Resolution"), resolutions, "resolution", &settings));
     optionsMenu.Add(new BooleanMenuItem(_("Fullscreen"), &settings, "fullscreen"));
     optionsMenu.Add(new BooleanMenuItem(_("Show FPS"), &settings, "showFps"));
     optionsMenu.Add(new BooleanMenuItem(_("Colour hints"), &settings, "colourHints"));
@@ -328,7 +330,7 @@ void optionsMenuApplyHandler(void *ptr)
     menuBackHandler (ptr);
 
     wantReinit = false;
-#ifdef ENABLE_NLS    string l = settings.get("language", "");    std::map<std::string, std::string>::iterator iter;    for (iter = settings.languages.begin(); iter != settings.languages.end(); ++iter)    {        if (l == iter->second)            settings.set("language", iter->first);    }#endif    if (p->oldLanguage != settings.get("language", ""))
+    if (p->oldLanguage != settings.get("language", ""))
     {
         settings.setLanguage(settings.get("language", ""));
         wantReinit = true;
@@ -361,10 +363,11 @@ void optionsMenuCancelHandler(void *ptr)
     int y = 7;
 
 #ifdef ENABLE_NLS
-    y++;#endif
+    y++;
+#endif
     for (int f = 0; f < y; f++)
         p->optionsMenu.items[f]->Revert();
-#ifdef ENABLE_NLS    string l = settings.get("language", "");    std::map<std::string, std::string>::iterator iter;    for (iter = settings.languages.begin(); iter != settings.languages.end(); ++iter)    {        if (l == iter->second)            settings.set("language", iter->first);    }#endif}
+}
 
 void menuBackHandler(void *ptr)
 {
@@ -388,10 +391,10 @@ void menuBackHandler(void *ptr)
 
 void startMenuOptionsHandler(void *ptr)
 {
-    string l = settings.get("language", "");    string ldesc = settings.languages[settings.get("language", "")];    settings.set("language", ldesc);    ((MainMenu*)ptr)->oldFullscreen = settings.getb("fullscreen", false);
+    ((MainMenu*)ptr)->oldFullscreen = settings.getb("fullscreen", false);
     ((MainMenu*)ptr)->oldRes = settings.get("resolution", "");
     ((MainMenu*)ptr)->oldColourHints = settings.getb("colourHints", "");
-    ((MainMenu*)ptr)->oldLanguage = l;
+    ((MainMenu*)ptr)->oldLanguage = settings.get("language", "");
 
     ((MainMenu*)ptr)->currentMenu = &((MainMenu*)ptr)->optionsMenu;
     ((MainMenu*)ptr)->renderHiscores = false;

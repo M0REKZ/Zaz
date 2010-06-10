@@ -210,10 +210,17 @@ void OptionMenuItem::Render()
 
     GenericMenuItem::Render();
     glPushMatrix();
-    FTBBox b = font->BBox(values[v].c_str());
+    const char *val = values[v].c_str();
+
+    if (useDescriptions)
+    {
+        val = descriptions[v].c_str();
+    }
+
+    FTBBox b = font->BBox(val);
     glTranslated(x + (width - (b.Upper().X() / 6.67)) - 2, y - height / 2 - 1, RENDERZHEIGHT + 1);
     glScaled(0.15, 0.15, 0.15);
-    font->Render(values[v].c_str());
+    font->Render(val);
     glPopMatrix();
 }
 

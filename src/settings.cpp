@@ -38,8 +38,8 @@ using namespace std;
 
 struct langlist_tag
 {
-    char *name;
-    char *description;
+    const char *name;
+    const char *description;
 };
 
 struct langlist_tag langlist[] =

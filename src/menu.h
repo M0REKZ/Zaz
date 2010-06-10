@@ -121,16 +121,18 @@ class OptionMenuItem : public GenericMenuItem
     Scenes::Settings *settings;
     std::string option;
     std::vector<std::string>values;
+    std::vector<std::string>descriptions;
     int GetVNum();
     uint v;
     uint originalv;
     std::string original;
+    bool useDescriptions;
 
 public:
-    OptionMenuItem(const std::string txt, 	std::vector<std::string>values, Scenes::Settings *settings, const std::string option)
+    OptionMenuItem(const std::string txt, std::vector<std::string>values, const std::string option, Scenes::Settings *settings = NULL, std::vector<std::string>descriptions = std::vector<std::string>())
             : GenericMenuItem(txt),
             settings(settings), option(option),
-            values(values), v(GetVNum()), originalv(v), original(values[v]) {};
+            values(values), v(GetVNum()), originalv(v), original(values[v]), useDescriptions(!descriptions.empty()), descriptions(descriptions) {};
 
     int getV()
     {

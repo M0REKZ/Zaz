@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zaz 0.8.0\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2010-05-21 17:49+0100\n"
+"POT-Creation-Date: 2010-06-10 22:48+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -41,7 +41,7 @@ msgstr ""
 msgid "Exit"
 msgstr ""
 
-#: src/mainmenu.cpp:39 src/mainmenu.cpp:278
+#: src/mainmenu.cpp:39 src/mainmenu.cpp:280
 msgid "Profile:"
 msgstr ""
 
@@ -69,91 +69,91 @@ msgstr ""
 msgid "Delete"
 msgstr ""
 
-#: src/mainmenu.cpp:138
+#: src/mainmenu.cpp:140
 msgid "Language"
 msgstr ""
 
-#: src/mainmenu.cpp:141
+#: src/mainmenu.cpp:143
 msgid "Resolution"
 msgstr ""
 
-#: src/mainmenu.cpp:142
+#: src/mainmenu.cpp:144
 msgid "Fullscreen"
 msgstr ""
 
-#: src/mainmenu.cpp:143
+#: src/mainmenu.cpp:145
 msgid "Show FPS"
 msgstr ""
 
-#: src/mainmenu.cpp:144
+#: src/mainmenu.cpp:146
 msgid "Colour hints"
 msgstr ""
 
-#: src/mainmenu.cpp:145
+#: src/mainmenu.cpp:147
 msgid "Mouse sensivity"
 msgstr ""
 
-#: src/mainmenu.cpp:146
+#: src/mainmenu.cpp:148
 msgid "Keyb. sensivity"
 msgstr ""
 
-#: src/mainmenu.cpp:147
+#: src/mainmenu.cpp:149
 msgid "SFX volume"
 msgstr ""
 
-#: src/mainmenu.cpp:148
+#: src/mainmenu.cpp:150
 msgid "Music volume"
 msgstr ""
 
-#: src/mainmenu.cpp:149
+#: src/mainmenu.cpp:151
 msgid "Cancel"
 msgstr ""
 
-#: src/mainmenu.cpp:150
+#: src/mainmenu.cpp:152
 msgid "Apply"
 msgstr ""
 
-#: src/mainmenu.cpp:565
+#: src/mainmenu.cpp:566
 msgid "Hall of Fame"
 msgstr ""
 
-#: src/mainmenu.cpp:621
+#: src/mainmenu.cpp:622
 msgid "code, gfx, snd & design:"
 msgstr ""
 
-#: src/mainmenu.cpp:622
+#: src/mainmenu.cpp:623
 msgid "Remigiusz Dybka"
 msgstr ""
 
-#: src/mainmenu.cpp:623
+#: src/mainmenu.cpp:624
 msgid "[remigiusz.dybka@gmail.com] Released under GPLv3 License"
 msgstr ""
 
-#: src/mainmenu.cpp:625
+#: src/mainmenu.cpp:626
 msgid "music:"
 msgstr ""
 
-#: src/mainmenu.cpp:626
+#: src/mainmenu.cpp:627
 msgid "paniq - Leonard Ritter"
 msgstr ""
 
-#: src/mainmenu.cpp:627
+#: src/mainmenu.cpp:628
 msgid "[http://www.paniq.org] Released under CC BY-SA License"
 msgstr ""
 
-#: src/mainmenu.cpp:629
+#: src/mainmenu.cpp:630
 msgid "quality assurance:"
 msgstr ""
 
-#: src/mainmenu.cpp:630
+#: src/mainmenu.cpp:631
 msgid "Kinga Dybka"
 msgstr ""
 
-#: src/mainmenu.cpp:653
+#: src/mainmenu.cpp:654
 msgid "choose a level set"
 msgstr ""
 
-#: src/mainmenu.cpp:875
+#: src/mainmenu.cpp:876
 msgid "locked"
 msgstr ""
 
@@ -248,7 +248,7 @@ msgstr ""
 msgid "You have a hi score!"
 msgstr ""
 
-#: src/scene.cpp:245
+#: src/scene.cpp:254
 msgid "Exporting video [press ESC to cancel]"
 msgstr ""
 

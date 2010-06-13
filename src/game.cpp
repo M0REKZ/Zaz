@@ -223,6 +223,11 @@ Game::Game(SDL_Surface *surf, Level &level, GLuint *textures, uint randomSeed, u
     extraLifeLastScore = (score/pointsForNewLife) * pointsForNewLife;
 
     level.LoadTex();
+
+    // create an empty cursor
+
+    Uint8 cursdata[] = {0, 0, 0, 0, 0, 0, 0, 0};
+    cursor  = SDL_CreateCursor(cursdata, cursdata, 8, 1, 0, 0);
 }
 
 const string Game::getRandomMusic()
@@ -265,6 +270,7 @@ Game::~Game()
 
     delete pl;
 
+    SDL_FreeCursor(cursor);
     level.FreeTex();
 }
 
@@ -731,7 +737,6 @@ void Game::Render(ulong frame)
         ballPaths[b]->Render(false, true);
     }
 
-    glLoadIdentity( );
     pl->Render();
 
     // render score
@@ -788,7 +793,6 @@ void Game::Render(ulong frame)
             glVertex3d(0.5, 0.5, 0);
             glEnd();
             glDisable(GL_TEXTURE_2D);
-
             glPopMatrix();
         }
 
@@ -817,8 +821,6 @@ void Game::Render(ulong frame)
         glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
         font->Render(extraLifeTxt);
         glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
-
-        glPopMatrix();
     };
 
     // render level name
@@ -826,7 +828,6 @@ void Game::Render(ulong frame)
         if (displayLevelName)
         {
             glLoadIdentity( );
-            glPushMatrix();
 
             FTBBox b = font->BBox(gettext(level.name.c_str()));
             double tw = b.Upper().X() / 5;
@@ -846,7 +847,6 @@ void Game::Render(ulong frame)
             font->Render(gettext(level.name.c_str()));
             glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
 
-            glPopMatrix();
         }
 
     // time
@@ -861,7 +861,6 @@ void Game::Render(ulong frame)
     }
 
     glLoadIdentity( );
-    glPushMatrix();
 
     FTBBox b = font3->BBox(tbuff);
     double tw = b.Upper().X() / 5;
@@ -892,7 +891,6 @@ void Game::Render(ulong frame)
         font->Render(buff);
         glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
 
-        glPopMatrix();
     }
 
     if (renderingForThumb)
@@ -906,7 +904,7 @@ void Game::GLSetup()
 {
     if ((mode == RUN) || (mode == RECORD))
     {
-        SDL_ShowCursor(SDL_DISABLE);
+        SDL_SetCursor(cursor);
         SDL_WM_GrabInput(SDL_GRAB_ON);
     }
 

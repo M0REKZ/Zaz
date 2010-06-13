@@ -52,6 +52,15 @@ struct LevelDesc
     }
 };
 
+struct CreditsLine
+{
+    bool fat;
+    string txt;
+
+    CreditsLine(string txt, bool fat = false)
+            : fat(fat), txt(txt) {};
+};
+
 class MainMenu : public Scenes::Scene
 {
     friend void menuBackHandler(void *ptr);
@@ -122,11 +131,13 @@ class MainMenu : public Scenes::Scene
     void LoadLevelSets();
     void FixLevelLocks();
     void CreateOptionsMenu();
+    void CreateCredits();
 
     GLuint logoGpl;
     LevelDesc *levels;
     int nleveldesc;
     vector<string> profileNames;
+    vector<CreditsLine> credits;
 
     bool startup;
     float startupProgress;
@@ -145,6 +156,8 @@ class MainMenu : public Scenes::Scene
     std::vector<ReportPage> hiScoreRep;
     uint hiScorePage;
     uint hiScoreTimeout;
+    int creditsScroll;
+    const static int creditsScrollClearance = 900;
 
 public:
     MainMenu(SDL_Surface *surf, uint fps = Scenes::DEFAULT_FPS);

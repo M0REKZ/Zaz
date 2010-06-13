@@ -38,7 +38,7 @@ HiScores hiScores;
 
 SDL_Surface *screen;
 FTFont *font; // the default font for the game/engine/universe
-FTFont *font2;
+//FTFont *font2;
 FTFont *font3;
 FTFont *font4;
 
@@ -179,10 +179,6 @@ int main (int argc, char *argv[])
             if (font->Error())
                 ERR("Could not open FreeSans.ttf [" + settings.getFilename ("FreeSans.ttf") + "]");
 
-            font2 = new FTPixmapFont(settings.getCFilename ("FreeMonoBold.ttf"));
-            if (font->Error())
-                ERR("Could not open FreeMonoBold.ttf [" + settings.getFilename ("FreeMonoBold.ttf") + "]");
-
             font3 = new FTTextureFont(settings.getCFilename ("font1.ttf"));
             if (font->Error())
                 ERR("Could not open font1.ttf [" + settings.getFilename ("font1.ttf") + "]");
@@ -192,7 +188,6 @@ int main (int argc, char *argv[])
                 ERR("Could not open FreeMonoBold.ttf [" + settings.getFilename ("FreeMonoBold.ttf") + "]");
 
             font->FaceSize(24);
-            font2->FaceSize(12);
             font3->FaceSize(24);
             font4->FaceSize(24);
 
@@ -244,7 +239,6 @@ int main (int argc, char *argv[])
             }
 
             delete font;
-            delete font2;
             delete font3;
             delete font4;
 //            SDL_Quit();

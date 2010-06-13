@@ -154,7 +154,9 @@ struct Ball
     uint upos()
     {
         if (pos > 0)
+        {
             return (uint)iround(pos);
+        }
 
         return 0;
     }

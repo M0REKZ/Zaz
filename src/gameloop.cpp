@@ -69,7 +69,7 @@ GameLoop::GameLoop(SDL_Surface *surf, GLuint *gameTextures, uint startLevel, uin
 
     pwned = false;
     playedFromStart = !startLevel;
-
+    cursor = SDL_GetCursor();
 #ifdef WIN32
     tempRecording << " "; // braindead !!!
 #endif
@@ -263,12 +263,13 @@ GameLoop::~GameLoop()
     glDeleteTextures(1, &logoTexture);
 
     ClearGame();
+    SDL_FreeCursor(cursor);
 }
 
 void GameLoop::GLSetup()
 {
-    SDL_ShowCursor(SDL_ENABLE);
     SDL_WM_GrabInput(SDL_GRAB_OFF);
+    SDL_SetCursor(cursor);
 
     int width = surface->w;
     int height = surface->h;
@@ -364,7 +365,9 @@ void GameLoop::Logic(ulong frame)
             lifeLostMenu.Logic(tempEvents);
 
         if ((showPauseMenu) && (!showSureQuitMenu))
+        {
             pauseMenu.Logic(tempEvents);
+        }
 
         if (showMenu)
             nextLevelMenu.Logic(tempEvents);
@@ -386,7 +389,6 @@ void GameLoop::Logic(ulong frame)
             adventureHiScore = timeHiScore = survivalHiScore = false;
 
             level = currentLevelSet.levels[currentLevelName];
-            //level.LoadTex();
             randomSeed = (uint)time(0);
             tempRecording.clear();
             tempRecording.seekp(0);

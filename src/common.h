@@ -47,7 +47,7 @@ typedef unsigned long ulong;
 
 extern SDL_Surface *screen;
 extern FTFont *font;
-extern FTFont *font2;
+//extern FTFont *font2;
 extern FTFont *font3;
 extern FTFont *font4;
 

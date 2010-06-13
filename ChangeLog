@@ -5,6 +5,9 @@ Zaz 0.8.0
  * added i18n in win32
  * fixed options menu size and position
  * changed FPS font to textured font
+ * changed all texts in editor to textured font
+ * fixed non working first clicks in gameloop menus
+ * added credits scroller
 
 Zaz 0.7.0
  * added LCTRL held while starting will reset screen res to 640x480 windowed

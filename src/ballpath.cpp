@@ -408,7 +408,7 @@ void BallPath::Drive(double d)
 
     // is a ball outside
     int lball = balls.size() - 1;
-    if (balls[lball].pos >= pthLen)
+    if (balls[lball].upos() >= pthLen)
     {
         state.ballOut = true;
         deque<Ball>::iterator i;

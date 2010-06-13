@@ -100,6 +100,70 @@ MainMenu::MainMenu(SDL_Surface *surf, uint fps)
     hiScoreTimeout = hiScoreWaitPageSec * desiredFPS;
 
     CreateOptionsMenu();
+    CreateCredits();
+    creditsScroll = creditsScrollClearance * -1;
+}
+
+void MainMenu::CreateCredits()
+{
+    credits.push_back(CreditsLine(_("code, gfx, snd & design:")));
+    credits.push_back(CreditsLine(_("Remigiusz Dybka"), true));
+    credits.push_back(CreditsLine(_("[remigiusz.dybka@gmail.com] Released under GPLv3 License")));
+    credits.push_back(CreditsLine("-"));
+    credits.push_back(CreditsLine(_("music:")));
+    credits.push_back(CreditsLine(_("paniq - Leonard Ritter"), true));
+    credits.push_back(CreditsLine(_("[http://www.paniq.org] Released under CC BY-SA License")));
+    credits.push_back(CreditsLine("-"));
+    credits.push_back(CreditsLine(_("quality assurance:")));
+    credits.push_back(CreditsLine(_("Kinga Dybka"), true));
+    credits.push_back(CreditsLine("-"));
+    credits.push_back(CreditsLine("-"));
+    credits.push_back(CreditsLine(_("translations:"), true));
+    credits.push_back(CreditsLine("-"));
+    credits.push_back(CreditsLine(_("German:")));
+    credits.push_back(CreditsLine(_("Frederik Schwarzer"), true));
+    credits.push_back(CreditsLine("-"));
+    credits.push_back(CreditsLine(_("Spanish:")));
+    credits.push_back(CreditsLine(_("Miriam Ruiz"), true));
+    credits.push_back(CreditsLine("-"));
+    credits.push_back(CreditsLine(_("French:")));
+    credits.push_back(CreditsLine(_("Nouvel Hugues"), true));
+    credits.push_back(CreditsLine("-"));
+    credits.push_back(CreditsLine(_("Hungarian:")));
+    credits.push_back(CreditsLine(_("Gabor Kmetyko"), true));
+    credits.push_back(CreditsLine("-"));
+    credits.push_back(CreditsLine(_("Italian:")));
+    credits.push_back(CreditsLine(_("Andrea Musuruane"), true));
+    credits.push_back(CreditsLine("-"));
+    credits.push_back(CreditsLine(_("Russian:")));
+    credits.push_back(CreditsLine(_("Nikolay Roschupkin"), true));
+    credits.push_back(CreditsLine("-"));
+    credits.push_back(CreditsLine(_("Turkish:")));
+    credits.push_back(CreditsLine(_("Anil Ozbek"), true));
+    credits.push_back(CreditsLine("-"));
+    credits.push_back(CreditsLine("-"));
+    credits.push_back(CreditsLine(_("additional coding:")));
+    credits.push_back(CreditsLine(_("Nouvel Hugues"), true));
+    credits.push_back(CreditsLine("-"));
+    credits.push_back(CreditsLine(_("additional testing:")));
+    credits.push_back(CreditsLine(_("Irena Klon"), true));
+    credits.push_back(CreditsLine(_("Kamil Krzyspiak"), true));
+    credits.push_back(CreditsLine(_("Mateusz Jakubowski"), true));
+    credits.push_back(CreditsLine("-"));
+    credits.push_back(CreditsLine("Copyright (C) Remigiusz Dybka 2009-2010 <remigiusz.dybka@gmail.com>"));
+    credits.push_back(CreditsLine("-"));
+    credits.push_back(CreditsLine("Zaz is free software: you can redistribute it and/or modify it"));
+    credits.push_back(CreditsLine("under the terms of the GNU General Public License as published by the"));
+    credits.push_back(CreditsLine("Free Software Foundation, either version 3 of the License, or"));
+    credits.push_back(CreditsLine("(at your option) any later version."));
+    credits.push_back(CreditsLine("-"));
+    credits.push_back(CreditsLine("Zaz is distributed in the hope that it will be useful, but"));
+    credits.push_back(CreditsLine("WITHOUT ANY WARRANTY; without even the implied warranty of"));
+    credits.push_back(CreditsLine("MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE."));
+    credits.push_back(CreditsLine("See the GNU General Public License for more details."));
+    credits.push_back(CreditsLine("-"));
+    credits.push_back(CreditsLine("You should have received a copy of the GNU General Public License along"));
+    credits.push_back(CreditsLine("with this program.  If not, see <http://www.gnu.org/licenses/>."));
 }
 
 void MainMenu::CreateOptionsMenu()
@@ -617,17 +681,47 @@ void MainMenu::Render(ulong frame)
 
     if (showCredits)
     {
-        glColor4f(1.0, 1.0, 1.0, 1.0);
-        CenterMsg(_("code, gfx, snd & design:"), 46, font, 0.08);
-        CenterMsg(_("Remigiusz Dybka"), 43.5, font, 0.1);
-        CenterMsg(_("[remigiusz.dybka@gmail.com] Released under GPLv3 License"), 41.5, font, 0.08);
+        double creditsY = 45;
+        double scrollLength = 21;
+        int pos = creditsScroll / 100;
 
-        CenterMsg(_("music:"), 37, font, 0.08);
-        CenterMsg(_("paniq - Leonard Ritter"), 34.5, font, 0.1);
-        CenterMsg(_("[http://www.paniq.org] Released under CC BY-SA License"), 32.5, font, 0.08);
+        double starty = creditsY + ((creditsScroll%100) / 100.0) * 2.5;
+        double y = starty;
 
-        CenterMsg(_("quality assurance:"), 28, font, 0.08);
-        CenterMsg(_("Kinga Dybka"), 25.5, font, 0.1);
+        while (y > (starty - scrollLength))
+        {
+            if (pos < 0)
+            {
+                y = y - 2.5;
+                pos++;
+                continue;
+            }
+
+            if (pos >= credits.size())
+            {
+                y = y - 2.5;
+                continue;
+            }
+
+            if (creditsY - y < (scrollLength) / 2)
+            {
+                glColor4f(1.0, 1.0, 1.0, (creditsY - y) / (scrollLength / 4));
+            }
+            else
+            {
+                glColor4f(1.0, 1.0, 1.0, (scrollLength - (creditsY - y)) / (scrollLength / 4) - 0.2);
+            }
+
+            double size = 0.08;
+            if (credits[pos].fat)
+                size = 0.12;
+            if (credits[pos].txt != "-")
+                CenterMsg(_(credits[pos].txt.c_str()), y, font, size);
+
+            pos++;
+
+            y = y - 2.5;
+        }
 
         glLoadIdentity();
         glEnable(GL_TEXTURE_2D);
@@ -1181,6 +1275,13 @@ void MainMenu::Logic(ulong frame)
                 hiScorePage = 0;
             }
         }
+    }
+
+    if (showCredits)
+    {
+        creditsScroll++;
+        if (creditsScroll > (int)((credits.size() * 100)))
+            creditsScroll = -creditsScrollClearance;
     }
 }
 

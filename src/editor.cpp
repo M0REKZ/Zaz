@@ -252,11 +252,13 @@ void Editor::Render(ulong frame)
             glPopMatrix();
         }
 
+    double vleft = (100 - 100 * (640.0/480.0)) / 2;
+
     if (showHelp)
     {
         double y = surface->h - 30;
 
-        string msg[] = {"Editor help",
+        string msg[] = {"---------- Editor help -----------",
                         "d     - delete current path",
                         "a     - add a path",
                         "n     - default paths",
@@ -274,21 +276,38 @@ void Editor::Render(ulong frame)
                         ""
                        };
 
+        glLoadIdentity( );
+        glTranslated(vleft, 98, 50);
+        glScaled(0.1, 0.1, 0.1);
+        glColor3f(1.0f, 1.0f, 1.0f);
+        glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
+
         for (int imsg = 0; msg[imsg].length() != 0; ++imsg)
         {
-            FTBBox b = font2->BBox(msg[imsg].c_str());
-            font2->Render(msg[imsg].c_str(), -1, FTPoint(20, y));
-            y-= b.Upper().Y() + 5.0;
+            font4->Render(msg[imsg].c_str());
+            glTranslated(0, -25, 0);
         }
     }
 
-    font2->Render(StatusLine(), -1, FTPoint(10, 10));
-
+    glLoadIdentity( );
+    glTranslated(vleft, 1, 50);
+    glScaled(0.1, 0.1, 0.1);
+    glColor3f(1.0f, 1.0f, 1.0f);
+    glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
+    font4->Render(StatusLine());
 
     if (msgTime)
     {
-        FTBBox b = font2->BBox(msg.c_str());
-        font2->Render(msg.c_str(), -1, FTPoint((surface->w - b.Upper().X()) / 2, (surface->h - b.Lower().Y()) / 2));
+        glLoadIdentity( );
+        FTBBox b = font->BBox(msg.c_str());
+        double tw = b.Upper().X() / 7;
+
+        glTranslated((100 - tw) / 2, 50, 50);
+        glScaled(1.0/7.0, 1.0/7.0, 1.0/7.0);
+
+        glColor3f(1.0f, 1.0f, 1.0f);
+        glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
+        font->Render(msg.c_str());
     }
 }
 

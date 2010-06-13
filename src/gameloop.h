@@ -80,6 +80,8 @@ class GameLoop : public Scenes::Scene
 
     double pwnedr;
 
+    SDL_Cursor *cursor;
+
     Menu pauseMenu;
     Menu nextLevelMenu;
     Menu gameOverMenu;

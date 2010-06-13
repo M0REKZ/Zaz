@@ -1,37 +1,17 @@
 <?xml version="1.0"?>
 <gtodo>
   <category title="Osobiste" place="0">
-    <item>
-      <attribute id="1276201654" priority="1" done="0" start_date="733933" enddate="99999999" notify="0" endtime="-60" last_edited="1276201654"/>
-      <summary>first click in gameloop menu</summary>
-      <comment/>
-    </item>
-    <item>
-      <attribute id="1276201680" priority="1" done="0" start_date="733933" enddate="99999999" notify="0" endtime="-60" last_edited="1276201680"/>
-      <summary>get rid of font2</summary>
-      <comment/>
-    </item>
+    
+    
     <item>
       <attribute id="1276201687" priority="1" done="0" start_date="733933" enddate="99999999" notify="0" endtime="-60" last_edited="1276201687"/>
       <summary>2 new levels</summary>
       <comment/>
     </item>
-    <item>
-      <attribute id="1276201750" priority="1" done="0" start_date="733933" enddate="99999999" notify="0" endtime="-60" last_edited="1276201750"/>
-      <summary>clean up language selection / option menu</summary>
-      <comment/>
-    </item>
-    <item>
-      <attribute id="1276201770" priority="1" done="0" start_date="733933" enddate="99999999" notify="0" endtime="-60" last_edited="1276201770"/>
-      <summary>add additional credits scroller</summary>
-      <comment/>
-    </item>
-    <item>
-      <attribute id="1276203698" priority="1" done="0" start_date="733933" enddate="99999999" notify="0" endtime="-60" last_edited="1276203698"/>
-      <summary>deprecated conversion from bleble to char *</summary>
-      <comment></comment>
-    </item>
-  </category>
+    
+    
+    
+  <item><attribute id="1276201750" priority="1" done="1" start_date="733933" completed_date="733933" notify="0" last_edited="1276207253"/><summary>clean up language selection / option menu</summary><comment/></item><item><attribute id="1276203698" priority="1" done="1" start_date="733933" completed_date="733933" notify="0" last_edited="1276207257"/><summary>deprecated conversion from bleble to char *</summary><comment/></item><item><attribute id="1276201680" priority="1" done="1" start_date="733933" completed_date="733935" notify="0" last_edited="1276381097"/><summary>get rid of font2</summary><comment></comment></item><item><attribute id="1276201654" priority="1" done="1" start_date="733933" completed_date="733936" notify="0" last_edited="1276384192"/><summary>first click in gameloop menu</summary><comment></comment></item><item><attribute id="1276201770" priority="1" done="1" start_date="733933" completed_date="733936" notify="0" last_edited="1276394639"/><summary>add additional credits scroller</summary><comment></comment></item></category>
   <category title="Biznes" place="1"/>
   <category title="Brak kategorii" place="2"/>
 </gtodo>

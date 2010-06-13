@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: hu\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2010-06-13 03:04+0100\n"
+"POT-Creation-Date: 2010-06-13 03:22+0100\n"
 "PO-Revision-Date: 2010-05-04 11:20+0100\n"
 "Last-Translator: kilo aka Gabor Kmetyko <kg.kilo@gmail.com>\n"
 "Language-Team: Hungarian <kg.kilo@gmail.com>\n"
@@ -19,11 +19,11 @@ msgstr ""
 "X-Poedit-Language: Hungarian\n"
 "X-Poedit-Country: HUNGARY\n"
 
-#: src/game.cpp:802
+#: src/game.cpp:806
 msgid "Extra Life !"
 msgstr "Extra élet!"
 
-#: src/game.cpp:878
+#: src/game.cpp:882
 #, c-format
 msgid "Time Bonus ! (%d sec * %d = %d)"
 msgstr "Időjóváírás! (%d mp * %d = %d)"
@@ -282,54 +282,54 @@ msgstr "Igen"
 msgid "No"
 msgstr "Nem"
 
-#: src/gameloop.cpp:569
+#: src/gameloop.cpp:570
 #, c-format
 msgid "Lives left: %d"
 msgstr "Maradék élet: %d"
 
-#: src/gameloop.cpp:572 src/gameloop.cpp:605
+#: src/gameloop.cpp:573 src/gameloop.cpp:606
 #, c-format
 msgid "Current score: %06d"
 msgstr "Jelenlegi eredmény: %06d"
 
-#: src/gameloop.cpp:580
+#: src/gameloop.cpp:581
 msgid "Sure you want to end game?"
 msgstr "Biztosan befejezed a játékot?"
 
-#: src/gameloop.cpp:589
+#: src/gameloop.cpp:590
 msgid "Game paused"
 msgstr "Játék felfüggesztve"
 
-#: src/gameloop.cpp:602
+#: src/gameloop.cpp:603
 msgid "Level cleared"
 msgstr "Szint teljesítve"
 
-#: src/gameloop.cpp:616
+#: src/gameloop.cpp:617
 msgid "Game Over"
 msgstr "Játék vége"
 
-#: src/gameloop.cpp:622
+#: src/gameloop.cpp:623
 #, c-format
 msgid "Score: %06d"
 msgstr "Eredmény: %06d"
 
-#: src/gameloop.cpp:630
+#: src/gameloop.cpp:631
 msgid "Congratulations !!! You just pwned"
 msgstr "Gratulálunk!!! Nyertél!"
 
-#: src/gameloop.cpp:635
+#: src/gameloop.cpp:636
 msgid "Extra points for remaining lives : "
 msgstr "Megmaradt életek extra pontjai: "
 
-#: src/gameloop.cpp:664
+#: src/gameloop.cpp:665
 msgid "Shortest time for this level!"
 msgstr "Legjobb idő ezen a szinten!"
 
-#: src/gameloop.cpp:670
+#: src/gameloop.cpp:671
 msgid "Shortest time for this level and a hi score!"
 msgstr "Legjobb idő ezen a szinten és pontrekord!"
 
-#: src/gameloop.cpp:676
+#: src/gameloop.cpp:677
 msgid "You have a hi score!"
 msgstr "Új rekordot értél el!"
 

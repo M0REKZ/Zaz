@@ -111,7 +111,6 @@ class Game : public Scene
     bool renderingForThumb;
     bool survival;
     bool dyingSound;
-    SDL_Cursor *cursor;
 
 public:
     Game(SDL_Surface *surf,  Level &level, GLuint *textures, uint randomSeed, uint lives, int score = 0,

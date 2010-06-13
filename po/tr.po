@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zaz 0.3.3\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2010-06-13 03:04+0100\n"
+"POT-Creation-Date: 2010-06-13 03:22+0100\n"
 "PO-Revision-Date: 2010-05-01 00:41+0300\n"
 "Last-Translator: Anıl Özbek <ozbekanil@gmail.com>\n"
 "Language-Team: Turkish <kde-i18n-doc@kde.org>\n"
@@ -16,11 +16,11 @@ msgstr ""
 "X-Generator: Lokalize 1.0\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: src/game.cpp:802
+#: src/game.cpp:806
 msgid "Extra Life !"
 msgstr "Ekstra Can!"
 
-#: src/game.cpp:878
+#: src/game.cpp:882
 #, c-format
 msgid "Time Bonus ! (%d sec * %d = %d)"
 msgstr "Zaman Bonusu! (%d sec * %d = %d)"
@@ -277,54 +277,54 @@ msgstr "Evet"
 msgid "No"
 msgstr "Hayır"
 
-#: src/gameloop.cpp:569
+#: src/gameloop.cpp:570
 #, c-format
 msgid "Lives left: %d"
 msgstr "Kalan canlar: %d"
 
-#: src/gameloop.cpp:572 src/gameloop.cpp:605
+#: src/gameloop.cpp:573 src/gameloop.cpp:606
 #, c-format
 msgid "Current score: %06d"
 msgstr "Şu anki puan: %06d"
 
-#: src/gameloop.cpp:580
+#: src/gameloop.cpp:581
 msgid "Sure you want to end game?"
 msgstr "Oyunu bitirmek istediğinizden emin misiniz?"
 
-#: src/gameloop.cpp:589
+#: src/gameloop.cpp:590
 msgid "Game paused"
 msgstr "Oyun duraklatıldı"
 
-#: src/gameloop.cpp:602
+#: src/gameloop.cpp:603
 msgid "Level cleared"
 msgstr "Bölüm tamamlandı"
 
-#: src/gameloop.cpp:616
+#: src/gameloop.cpp:617
 msgid "Game Over"
 msgstr "Oyun Bitti"
 
-#: src/gameloop.cpp:622
+#: src/gameloop.cpp:623
 #, c-format
 msgid "Score: %06d"
 msgstr "Puan: %06d"
 
-#: src/gameloop.cpp:630
+#: src/gameloop.cpp:631
 msgid "Congratulations !!! You just pwned"
 msgstr "Tebrikler!!! Kazandınız"
 
-#: src/gameloop.cpp:635
+#: src/gameloop.cpp:636
 msgid "Extra points for remaining lives : "
 msgstr "Kalan canlar için ekstra puanlar: "
 
-#: src/gameloop.cpp:664
+#: src/gameloop.cpp:665
 msgid "Shortest time for this level!"
 msgstr "Bu bölüm için en iyi zaman!"
 
-#: src/gameloop.cpp:670
+#: src/gameloop.cpp:671
 msgid "Shortest time for this level and a hi score!"
 msgstr "Bu bölüm için en iyi zaman ve yeni bir yüksek puan!"
 
-#: src/gameloop.cpp:676
+#: src/gameloop.cpp:677
 msgid "You have a hi score!"
 msgstr "Bir yüksek puan yaptınız!"
 

@@ -69,7 +69,6 @@ GameLoop::GameLoop(SDL_Surface *surf, GLuint *gameTextures, uint startLevel, uin
 
     pwned = false;
     playedFromStart = !startLevel;
-    cursor = SDL_GetCursor();
 #ifdef WIN32
     tempRecording << " "; // braindead !!!
 #endif
@@ -263,13 +262,12 @@ GameLoop::~GameLoop()
     glDeleteTextures(1, &logoTexture);
 
     ClearGame();
-    SDL_FreeCursor(cursor);
 }
 
 void GameLoop::GLSetup()
 {
+    SDL_ShowCursor(1);
     SDL_WM_GrabInput(SDL_GRAB_OFF);
-    SDL_SetCursor(cursor);
 
     int width = surface->w;
     int height = surface->h;

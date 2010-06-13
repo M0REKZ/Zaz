@@ -227,7 +227,6 @@ Game::Game(SDL_Surface *surf, Level &level, GLuint *textures, uint randomSeed, u
     // create an empty cursor
 
     Uint8 cursdata[] = {0, 0, 0, 0, 0, 0, 0, 0};
-    cursor  = SDL_CreateCursor(cursdata, cursdata, 8, 1, 0, 0);
 }
 
 const string Game::getRandomMusic()
@@ -270,7 +269,6 @@ Game::~Game()
 
     delete pl;
 
-    SDL_FreeCursor(cursor);
     level.FreeTex();
 }
 
@@ -637,6 +635,10 @@ void Game::Logic(ulong frame)
         if (levelNameDisplayTime <= 0)
             displayLevelName = false;
     }
+    
+    /*SDL_EventState(SDL_MOUSEMOTION, SDL_IGNORE);
+    SDL_WarpMouse(surface->w / 2, surface->h / 2);
+    SDL_EventState(SDL_MOUSEMOTION, SDL_ENABLE);*/
 }
 
 void Game::Render(ulong frame)
@@ -904,8 +906,8 @@ void Game::GLSetup()
 {
     if ((mode == RUN) || (mode == RECORD))
     {
-        SDL_SetCursor(cursor);
         SDL_WM_GrabInput(SDL_GRAB_ON);
+        SDL_ShowCursor(0);
     }
 
     int width = surface->w;

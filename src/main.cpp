@@ -46,6 +46,9 @@ bool wantReinit;
 bool resReset;
 bool audioHardwareInitialized;
 SDL_Rect **screenModes = NULL;
+GLuint pointer = 0;
+int pointerFrame = 0;
+double pointerRot = 0.0;
 
 int main (int argc, char *argv[])
 {

@@ -56,6 +56,9 @@ extern bool wantReinit;
 extern bool resReset;
 
 extern SDL_Rect **screenModes;
+extern GLuint pointer;
+extern int pointerFrame;
+extern double pointerRot;
 
 // some useful tools for text processing - defined in settings.cpp
 vector<string> Split(string str, string sep);
@@ -68,6 +71,10 @@ void Strip(string &str);
 #define _(string) gettext(string)
 
 #define clamp(a, b, c) if (a < b) a = b; if (a > c) a = c;
+
+#ifndef VERSION
+#define VERSION "0.8.0"
+#endif
 
 #define __COMMON_H__
 #endif // __COMMON_H__

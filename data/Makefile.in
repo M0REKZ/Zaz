@@ -200,6 +200,7 @@ top_builddir = @top_builddir@
 top_srcdir = @top_srcdir@
 shared_DATA = \
 	copyright.txt\
+	ptr.png\
 	balls1.png\
 	balls2.png\
 	cb.png\

@@ -7,6 +7,7 @@ Zaz 0.8.0
  * changed FPS font to textured font
  * changed all texts in editor to textured font
  * added credits scroller
+ * added own (uber-cool) mouse pointer
 
 Zaz 0.7.0
  * added LCTRL held while starting will reset screen res to 640x480 windowed

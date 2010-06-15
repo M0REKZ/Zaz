@@ -57,6 +57,7 @@ class GameLoop : public Scenes::Scene
     double vwidth;
     double vleft;
     double vheight;
+    double mx, my;
 
     bool showMenu;
     bool gameOver;

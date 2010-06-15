@@ -91,6 +91,8 @@ MainMenu::MainMenu(SDL_Surface *surf, uint fps)
     }
 
     lmx = lmy = 0;
+    mx = my = 50.0;
+
 
     setNames = LevelSet::getSetNames();
     nleveldesc = 0;
@@ -106,6 +108,8 @@ MainMenu::MainMenu(SDL_Surface *surf, uint fps)
 
 void MainMenu::CreateCredits()
 {
+    credits.push_back(CreditsLine(string("Zaz ") + VERSION, true));
+    credits.push_back(CreditsLine("-"));
     credits.push_back(CreditsLine(_("code, gfx, snd & design:")));
     credits.push_back(CreditsLine(_("Remigiusz Dybka"), true));
     credits.push_back(CreditsLine(_("[remigiusz.dybka@gmail.com] Released under GPLv3 License")));
@@ -299,6 +303,8 @@ void MainMenu::LoadTextures()
     RenderStartupProgress();
     logoGpl = LoadTexture ("gpl3.png");
     RenderStartupProgress();
+
+    pointer = LoadTexture("ptr.png");
 }
 
 
@@ -537,6 +543,7 @@ MainMenu::~MainMenu()
 {
     glDeleteTextures(1, &logoTex);
     glDeleteTextures(1, &logoGpl);
+    glDeleteTextures(1, &pointer);
     glDeleteTextures(14, ballText);
 
     for (uint f = 0; f < setTex.size(); f++)
@@ -550,6 +557,8 @@ void MainMenu::GLSetup()
 {
     int width = surface->w;
     int height = surface->h;
+
+    SDL_ShowCursor(0);
 
     /* Our shading model--Gouraud (smooth). */
     glShadeModel( GL_SMOOTH );
@@ -984,6 +993,50 @@ void MainMenu::Render(ulong frame)
             xx += 1.0;
         }
     }
+
+    // render pointer
+    glLoadIdentity();
+    glEnable(GL_TEXTURE_2D);
+    glTranslatef(mx, my, 20);
+    glColor4f(1.0, 1.0, 1.0, 1.0);
+    glBindTexture(GL_TEXTURE_2D, pointer);
+    glScalef(5, 5, 5);
+    glBegin(GL_QUADS);
+    glTexCoord2d(0, 0);
+    glVertex3d(0, 0, 0);
+    glTexCoord2d(0, 1);
+    glVertex3d(0, -1, 0);
+    glTexCoord2d(1, 1);
+    glVertex3d(1, -1, 0);
+    glTexCoord2d(1, 0);
+    glVertex3d(1, 0, 0);
+    glEnd();
+    glDisable(GL_TEXTURE_2D);
+
+    int pf = pointerFrame / 2;
+    double ts = 1.0 / double(BALLTEXTURECOUNT);
+    double tx = (double)((pf % BALLTEXTURECOUNT)) * ts;
+    double ty = (double)((pf / BALLTEXTURECOUNT)) * ts;
+
+    glLoadIdentity();
+    glEnable(GL_TEXTURE_2D);
+    glTranslated(mx, my, 20);
+    glBindTexture(GL_TEXTURE_2D, ballText[0]);
+    glTranslated(3.5, -3.5, 0);
+    glScalef(3, 3, 3);
+    glRotated(pointerRot, 0, 0, 1.0);
+
+    glBegin(GL_QUADS);
+    glTexCoord2d(tx, ty);
+    glVertex3d(-0.5, 0.5, 0);
+    glTexCoord2d(tx, ty + ts);
+    glVertex3d(-0.5, -0.5, 0);
+    glTexCoord2d(tx + ts, ty + ts);
+    glVertex3d(0.5, -0.5, 0);
+    glTexCoord2d(tx + ts, ty);
+    glVertex3d(0.5, 0.5, 0);
+    glEnd();
+    glDisable(GL_TEXTURE_2D);
 }
 
 void MainMenu::FixLevelLocks()
@@ -996,6 +1049,12 @@ void MainMenu::FixLevelLocks()
 
 void MainMenu::Logic(ulong frame)
 {
+    pointerFrame++;
+    if (pointerFrame >= BALLTEXTURECOUNT*BALLTEXTURECOUNT*2)
+        pointerFrame = 0;
+
+    pointerRot = pointerRot + 0.1;
+
     if (startup)
     {
         // handle LCTRL to reset screenmode
@@ -1011,7 +1070,7 @@ void MainMenu::Logic(ulong frame)
             return;
         }
 
-        startupProgressSteps = (float)(24 + setNames.size());
+        startupProgressSteps = (float)(25 + setNames.size());
         GLSetup();
         LoadTextures();
         LoadLevelSets();

@@ -635,7 +635,7 @@ void Game::Logic(ulong frame)
         if (levelNameDisplayTime <= 0)
             displayLevelName = false;
     }
-    
+
     /*SDL_EventState(SDL_MOUSEMOTION, SDL_IGNORE);
     SDL_WarpMouse(surface->w / 2, surface->h / 2);
     SDL_EventState(SDL_MOUSEMOTION, SDL_ENABLE);*/
@@ -907,7 +907,6 @@ void Game::GLSetup()
     if ((mode == RUN) || (mode == RECORD))
     {
         SDL_WM_GrabInput(SDL_GRAB_ON);
-        SDL_ShowCursor(0);
     }
 
     int width = surface->w;

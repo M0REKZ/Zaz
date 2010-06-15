@@ -266,7 +266,6 @@ GameLoop::~GameLoop()
 
 void GameLoop::GLSetup()
 {
-    SDL_ShowCursor(1);
     SDL_WM_GrabInput(SDL_GRAB_OFF);
 
     int width = surface->w;
@@ -308,6 +307,12 @@ void GameLoop::GLSetup()
 
 void GameLoop::Logic(ulong frame)
 {
+    pointerFrame++;
+    if (pointerFrame >= BALLTEXTURECOUNT*BALLTEXTURECOUNT*2)
+        pointerFrame = 0;
+
+    pointerRot = pointerRot + 0.1;
+
     if (!events.empty)
     {
         if (events.keyDown.size() > 0)
@@ -341,8 +346,9 @@ void GameLoop::Logic(ulong frame)
                 }
             }
 
-        double mx = (vwidth * events.mouseX) + vleft;
-        double my = vheight - (vheight * events.mouseY);
+        mx = (vwidth * events.mouseX) + vleft;
+        my = vheight - (vheight * events.mouseY);
+
         bool click = false;
 
         // we have to translate mouse events to local coords for the menu
@@ -673,6 +679,50 @@ void GameLoop::Render(ulong frame)
         glColor3d(1.0, 1.0, 1.0);
         CenterMsg(_("You have a hi score!"), 10, font);
     }
+
+    // render pointer
+    glLoadIdentity();
+    glEnable(GL_TEXTURE_2D);
+    glTranslatef(mx, my, 20);
+    glColor4f(1.0, 1.0, 1.0, 1.0);
+    glBindTexture(GL_TEXTURE_2D, pointer);
+    glScalef(5, 5, 5);
+    glBegin(GL_QUADS);
+    glTexCoord2d(0, 0);
+    glVertex3d(0, 0, 0);
+    glTexCoord2d(0, 1);
+    glVertex3d(0, -1, 0);
+    glTexCoord2d(1, 1);
+    glVertex3d(1, -1, 0);
+    glTexCoord2d(1, 0);
+    glVertex3d(1, 0, 0);
+    glEnd();
+    glDisable(GL_TEXTURE_2D);
+
+    int pf = pointerFrame / 2;
+    double ts = 1.0 / double(BALLTEXTURECOUNT);
+    double tx = (double)((pf % BALLTEXTURECOUNT)) * ts;
+    double ty = (double)((pf / BALLTEXTURECOUNT)) * ts;
+
+    glLoadIdentity();
+    glEnable(GL_TEXTURE_2D);
+    glTranslated(mx, my, 20);
+    glBindTexture(GL_TEXTURE_2D, gameTextures[0]);
+    glTranslated(3.5, -3.5, 0);
+    glScalef(3, 3, 3);
+    glRotated(pointerRot, 0, 0, 1.0);
+
+    glBegin(GL_QUADS);
+    glTexCoord2d(tx, ty);
+    glVertex3d(-0.5, 0.5, 0);
+    glTexCoord2d(tx, ty + ts);
+    glVertex3d(-0.5, -0.5, 0);
+    glTexCoord2d(tx + ts, ty + ts);
+    glVertex3d(0.5, -0.5, 0);
+    glTexCoord2d(tx + ts, ty);
+    glVertex3d(0.5, 0.5, 0);
+    glEnd();
+    glDisable(GL_TEXTURE_2D);
 }
 
 void GameLoop::GenScreenShotTexture()

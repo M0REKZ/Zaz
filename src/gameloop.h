@@ -54,11 +54,6 @@ class GameLoop : public Scenes::Scene
 
     GLuint *gameTextures;
 
-    double vwidth;
-    double vleft;
-    double vheight;
-    double mx, my;
-
     bool showMenu;
     bool gameOver;
     bool showPauseMenu;

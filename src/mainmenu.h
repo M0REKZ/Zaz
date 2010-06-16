@@ -82,11 +82,6 @@ class MainMenu : public Scenes::Scene
     const static uint hiScoreWaitPageSec = 10;
     const static int linesPerHiScorePage = 10;
 
-    double vwidth;
-    double vleft;
-    double vheight;
-    double mx;
-    double my;
     double lmx;
     double lmy;
 

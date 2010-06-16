@@ -39,6 +39,10 @@ Scene::Scene(SDL_Surface *surf, uint fps)
     show_fps = settings.getb("showFps", false);
     restartFromFrame = 0;
     screenshotRequested = false;
+
+    vwidth = 100 * (640.0/480.0);
+    vleft = (100 - vwidth) / 2;
+    vheight = 100.0;
 }
 
 void Scene::RestartTimers()
@@ -308,6 +312,13 @@ FrameEvents Scene::CreateFrameEvents()
     SDL_Event event;
     FrameEvents ev;
 
+    bool mmotion = false;
+    int mmx = 0;
+    int mmy = 0;
+    int rmx = 0;
+    int rmy = 0;
+
+
     while (SDL_PollEvent(&event))
     {
         switch (event.type)
@@ -344,34 +355,36 @@ FrameEvents Scene::CreateFrameEvents()
             break;
 
         case SDL_MOUSEMOTION:
-            ev.empty = false;
+            mmx = event.motion.x;
+            mmy = event.motion.y;
+            rmx = event.motion.xrel;
+            rmy = event.motion.yrel;
+
+            mmotion = true;
             break;
         }
     }
 
-    int mx = 0;
-    int my = 0;
-    int rmx = 0;
-    int rmy = 0;
-
-    if (!ev.empty)
+    if (mmotion)
     {
-        SDL_GetMouseState(&mx, &my);
-        SDL_GetRelativeMouseState(&rmx, &rmy);
+        if (logicInputFrame == 0)
+            rmx = rmy = 0;
+
+        ev.mouseX = (double)mmx / (double)surface->w;
+        ev.mouseY = (double)mmy / (double)surface->h;
+
+        // convert to int and back exactly as recording/playback would have done
+        ev.mouseX = (double)((int)(ev.mouseX * MOUSE_RESOLUTION)) / MOUSE_RESOLUTION;
+        ev.mouseY = (double)((int)(ev.mouseY * MOUSE_RESOLUTION)) / MOUSE_RESOLUTION;
+
+        ev.relmouseX = rmx;
+        ev.relmouseY = rmy;
+
+        mx = (vwidth * events.mouseX) + vleft;
+        my = vheight - (vheight * events.mouseY);
+
+        ev.empty = false;
     }
-
-    if (logicInputFrame == 0)
-        rmx = rmy = 0;
-
-    ev.mouseX = (double)mx / (double)surface->w;
-    ev.mouseY = (double)my / (double)surface->h;
-
-    // convert to int and back exactly as recording/playback would have done
-    ev.mouseX = (double)((int)(ev.mouseX * MOUSE_RESOLUTION)) / MOUSE_RESOLUTION;
-    ev.mouseY = (double)((int)(ev.mouseY * MOUSE_RESOLUTION)) / MOUSE_RESOLUTION;
-
-    ev.relmouseX = rmx;
-    ev.relmouseY = rmy;
 
     return ev;
 }

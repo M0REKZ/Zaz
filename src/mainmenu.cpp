@@ -91,8 +91,6 @@ MainMenu::MainMenu(SDL_Surface *surf, uint fps)
     }
 
     lmx = lmy = 0;
-    mx = my = 50.0;
-
 
     setNames = LevelSet::getSetNames();
     nleveldesc = 0;
@@ -583,10 +581,6 @@ void MainMenu::GLSetup()
     glViewport( 0, 0, width, height);
     glMatrixMode( GL_PROJECTION );
     glLoadIdentity( );
-
-    vwidth = 100 * (640.0/480.0);
-    vleft = (100 - vwidth) / 2;
-    vheight = 100.0;
 
     glOrtho(vleft, vwidth + vleft, 0, 100, -100, 100);
     glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
@@ -1208,9 +1202,6 @@ void MainMenu::Logic(ulong frame)
                     }
                 }
             }
-
-        mx = (vwidth * events.mouseX) + vleft;
-        my = vheight - (vheight * events.mouseY);
 
         if (lmx != mx || lmy != my)
             browserUsedKeyboard = false;

@@ -297,10 +297,6 @@ void GameLoop::GLSetup()
     glMatrixMode( GL_PROJECTION );
     glLoadIdentity( );
 
-    vwidth = 100 * (640.0/480.0);
-    vleft = (100 - vwidth) / 2;
-    vheight = 100.0;
-
     glOrtho(vleft, vwidth + vleft, 0, 100, -100, 100);
     glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
 }
@@ -345,9 +341,6 @@ void GameLoop::Logic(ulong frame)
 
                 }
             }
-
-        mx = (vwidth * events.mouseX) + vleft;
-        my = vheight - (vheight * events.mouseY);
 
         bool click = false;
 

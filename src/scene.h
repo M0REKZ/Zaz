@@ -50,6 +50,11 @@ protected:
     uint restartFromFrame;
     uint renderframedecimator; // render every n'th frame when exporting
 
+    double mx, my;
+    double vwidth;
+    double vleft;
+    double vheight;
+
     double logicInterval;
     bool resync;
     bool screenshotRequested;

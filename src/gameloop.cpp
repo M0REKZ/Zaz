@@ -700,7 +700,7 @@ void GameLoop::Render(ulong frame)
     glLoadIdentity();
     glEnable(GL_TEXTURE_2D);
     glTranslated(mx, my, 20);
-    glBindTexture(GL_TEXTURE_2D, gameTextures[0]);
+    glBindTexture(GL_TEXTURE_2D, gameTextures[1]);
     glTranslated(3.5, -3.5, 0);
     glScalef(3, 3, 3);
     glRotated(pointerRot, 0, 0, 1.0);

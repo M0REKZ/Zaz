@@ -473,6 +473,7 @@ void startMenuCreditsHandler(void *ptr)
     ((MainMenu*)ptr)->currentMenu = &((MainMenu*)ptr)->creditsMenu;
     ((MainMenu*)ptr)->renderHiscores = false;
     ((MainMenu*)ptr)->showCredits = true;
+    ((MainMenu*)ptr)->creditsScroll = ((MainMenu*)ptr)->creditsScrollClearance * -1;
 };
 
 void startMenuExitHandler(void *ptr)
@@ -1015,7 +1016,7 @@ void MainMenu::Render(ulong frame)
     glLoadIdentity();
     glEnable(GL_TEXTURE_2D);
     glTranslated(mx, my, 20);
-    glBindTexture(GL_TEXTURE_2D, ballText[0]);
+    glBindTexture(GL_TEXTURE_2D, ballText[1]);
     glTranslated(3.5, -3.5, 0);
     glScalef(3, 3, 3);
     glRotated(pointerRot, 0, 0, 1.0);

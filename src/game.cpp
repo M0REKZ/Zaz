@@ -43,7 +43,7 @@ BallDesc BallDescriptions[] =
 {
     {"balls1.png", 255, 0, 0, 1},
     {"balls1.png", 255, 255, 255, 0},
-    {"balls1.png", 0, 255, 0, 2},
+    {"balls1.png", 0, 170, 0, 2},
     {"balls1.png", 0, 0, 255, 3},
     {"balls1.png", 255, 0, 255, 4},
     {"balls1.png", 255, 255, 0, 5},
@@ -51,7 +51,7 @@ BallDesc BallDescriptions[] =
     {"balls1.png", 189, 108, 28, 6},
     {"balls2.png", 255, 0, 0, 1},
     {"balls2.png", 255, 255, 255, 0},
-    {"balls2.png", 0, 255, 0, 2},
+    {"balls2.png", 0, 170, 0, 2},
     {"balls2.png", 0, 0, 255, 3},
     {"balls2.png", 255, 0, 255, 4},
     {"balls2.png", 255, 255, 0, 5},

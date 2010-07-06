@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: de\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2010-06-20 02:39+0100\n"
+"POT-Creation-Date: 2010-07-06 21:36+0100\n"
 "PO-Revision-Date: 2010-05-03 20:03+0200\n"
 "Last-Translator: Frederik Schwarzer <schwarzerf@gmail.com>\n"
 "Language-Team: Frederik Schwarzer <schwarzerf@gmail.com>\n"
@@ -425,6 +425,10 @@ msgstr "Specs"
 
 #: data/levels.list:24
 msgid "Triad"
+msgstr ""
+
+#: data/levels.list:25
+msgid "Over N' Under"
 msgstr ""
 
 #~ msgid "paniq"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zaz 0.3.1\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2010-06-20 02:39+0100\n"
+"POT-Creation-Date: 2010-07-06 21:36+0100\n"
 "PO-Revision-Date: 2009-08-25 21:05+0100\n"
 "Last-Translator: mal1ce <remigiusz.dybka@gmail.com>\n"
 "Language-Team: Polish\n"
@@ -424,3 +424,7 @@ msgstr "Okulary"
 #: data/levels.list:24
 msgid "Triad"
 msgstr "Triada"
+
+#: data/levels.list:25
+msgid "Over N' Under"
+msgstr "Nad i pod"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zaz\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2010-07-06 21:36+0100\n"
+"POT-Creation-Date: 2010-07-08 21:12+0100\n"
 "PO-Revision-Date: 2010-01-18 13:36+0100\n"
 "Last-Translator: Miriam Ruiz <miriam@debian.org>\n"
 "Language-Team: español\n"
@@ -160,7 +160,7 @@ msgid "Turkish:"
 msgstr ""
 
 #: src/mainmenu.cpp:144
-msgid "Anil Ozbek"
+msgid "Anıl Özbek"
 msgstr ""
 
 #: src/mainmenu.cpp:147

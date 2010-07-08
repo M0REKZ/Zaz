@@ -141,7 +141,7 @@ void MainMenu::CreateCredits()
     credits.push_back(CreditsLine(_("Nikolay Roschupkin"), true));
     credits.push_back(CreditsLine("-"));
     credits.push_back(CreditsLine(_("Turkish:")));
-    credits.push_back(CreditsLine(_("Anil Ozbek"), true));
+    credits.push_back(CreditsLine(_("Anıl Özbek"), true));
     credits.push_back(CreditsLine("-"));
     credits.push_back(CreditsLine("-"));
     credits.push_back(CreditsLine(_("additional coding:")));

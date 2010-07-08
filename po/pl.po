@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zaz 0.3.1\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2010-07-06 21:36+0100\n"
+"POT-Creation-Date: 2010-07-08 21:12+0100\n"
 "PO-Revision-Date: 2009-08-25 21:05+0100\n"
 "Last-Translator: mal1ce <remigiusz.dybka@gmail.com>\n"
 "Language-Team: Polish\n"
@@ -159,8 +159,8 @@ msgid "Turkish:"
 msgstr "Turecki:"
 
 #: src/mainmenu.cpp:144
-msgid "Anil Ozbek"
-msgstr "Anıl Özbek"
+msgid "Anıl Özbek"
+msgstr ""
 
 #: src/mainmenu.cpp:147
 msgid "additional coding:"

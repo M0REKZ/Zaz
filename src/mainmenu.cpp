@@ -126,7 +126,7 @@ void MainMenu::CreateCredits()
     credits.push_back(CreditsLine(_("Frederik Schwarzer"), true));
     credits.push_back(CreditsLine("-"));
     credits.push_back(CreditsLine(_("Spanish:")));
-    credits.push_back(CreditsLine(_("Miriam Ruiz"), true));
+    credits.push_back(CreditsLine(_("Dámaso Domínguez (AmiSpaTra)"), true));
     credits.push_back(CreditsLine("-"));
     credits.push_back(CreditsLine(_("French:")));
     credits.push_back(CreditsLine(_("Nouvel Hugues"), true));
@@ -138,7 +138,7 @@ void MainMenu::CreateCredits()
     credits.push_back(CreditsLine(_("Andrea Musuruane"), true));
     credits.push_back(CreditsLine("-"));
     credits.push_back(CreditsLine(_("Russian:")));
-    credits.push_back(CreditsLine(_("Nikolay Roschupkin"), true));
+    credits.push_back(CreditsLine(_("Николай Рощупкин"), true));
     credits.push_back(CreditsLine("-"));
     credits.push_back(CreditsLine(_("Turkish:")));
     credits.push_back(CreditsLine(_("Anıl Özbek"), true));

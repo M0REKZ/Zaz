@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zaz 0.7.0\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2010-07-08 21:12+0100\n"
-"PO-Revision-Date: 2010-05-03 23:02-0000\n"
+"POT-Creation-Date: 2010-07-12 11:10+0100\n"
+"PO-Revision-Date: 2010-07-10 00:17-0000\n"
 "Last-Translator: Nikolay Roschupkin <nik@puppyrus.org>\n"
 "Language-Team: RUSSIAN <RU@li.org>\n"
 "MIME-Version: 1.0\n"
@@ -24,7 +24,7 @@ msgstr "Дополнительная жизнь!"
 #: src/game.cpp:880
 #, c-format
 msgid "Time Bonus ! (%d sec * %d = %d)"
-msgstr "Бонус сремени! (%d sec * %d = %d)"
+msgstr "Бонус времени! (%d sec * %d = %d)"
 
 #: src/mainmenu.cpp:35
 msgid "Start game"
@@ -104,28 +104,27 @@ msgstr ""
 
 #: src/mainmenu.cpp:123
 msgid "translations:"
-msgstr ""
+msgstr "Переводы:"
 
 #: src/mainmenu.cpp:125
 msgid "German:"
-msgstr ""
+msgstr "Немецкий:"
 
 #: src/mainmenu.cpp:126
 msgid "Frederik Schwarzer"
 msgstr ""
 
 #: src/mainmenu.cpp:128
-#, fuzzy
 msgid "Spanish:"
-msgstr "Спирали"
+msgstr "Испанский:"
 
 #: src/mainmenu.cpp:129
-msgid "Miriam Ruiz"
+msgid "Dámaso Domínguez (AmiSpaTra)"
 msgstr ""
 
 #: src/mainmenu.cpp:131
 msgid "French:"
-msgstr ""
+msgstr "Французский:"
 
 #: src/mainmenu.cpp:132 src/mainmenu.cpp:148
 msgid "Nouvel Hugues"
@@ -133,7 +132,7 @@ msgstr ""
 
 #: src/mainmenu.cpp:134
 msgid "Hungarian:"
-msgstr ""
+msgstr "Венгерский:"
 
 #: src/mainmenu.cpp:135
 msgid "Gabor Kmetyko"
@@ -141,7 +140,7 @@ msgstr ""
 
 #: src/mainmenu.cpp:137
 msgid "Italian:"
-msgstr ""
+msgstr "Итальянский:"
 
 #: src/mainmenu.cpp:138
 msgid "Andrea Musuruane"
@@ -149,15 +148,15 @@ msgstr ""
 
 #: src/mainmenu.cpp:140
 msgid "Russian:"
-msgstr ""
+msgstr "Русский:"
 
 #: src/mainmenu.cpp:141
-msgid "Nikolay Roschupkin"
+msgid "Николай Рощупкин"
 msgstr ""
 
 #: src/mainmenu.cpp:143
 msgid "Turkish:"
-msgstr ""
+msgstr "Турецкий"
 
 #: src/mainmenu.cpp:144
 msgid "Anıl Özbek"
@@ -165,11 +164,11 @@ msgstr ""
 
 #: src/mainmenu.cpp:147
 msgid "additional coding:"
-msgstr ""
+msgstr "Дополнительное программирование"
 
 #: src/mainmenu.cpp:150
 msgid "additional testing:"
-msgstr ""
+msgstr "Дополнительное тестирование"
 
 #: src/mainmenu.cpp:151
 msgid "Irena Klon"
@@ -185,7 +184,7 @@ msgstr ""
 
 #: src/mainmenu.cpp:206
 msgid "Language"
-msgstr ""
+msgstr "Язык"
 
 #: src/mainmenu.cpp:209
 msgid "Resolution"
@@ -424,7 +423,7 @@ msgstr "Очки"
 
 #: data/levels.list:24
 msgid "Triad"
-msgstr ""
+msgstr "Триада"
 
 #: data/levels.list:25
 msgid "Over N' Under"

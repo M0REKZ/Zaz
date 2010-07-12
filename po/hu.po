@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: hu\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2010-07-08 21:12+0100\n"
+"POT-Creation-Date: 2010-07-12 11:10+0100\n"
 "PO-Revision-Date: 2010-05-04 11:20+0100\n"
 "Last-Translator: kilo aka Gabor Kmetyko <kg.kilo@gmail.com>\n"
 "Language-Team: Hungarian <kg.kilo@gmail.com>\n"
@@ -122,7 +122,7 @@ msgid "Spanish:"
 msgstr "Spirál"
 
 #: src/mainmenu.cpp:129
-msgid "Miriam Ruiz"
+msgid "Dámaso Domínguez (AmiSpaTra)"
 msgstr ""
 
 #: src/mainmenu.cpp:131
@@ -154,7 +154,7 @@ msgid "Russian:"
 msgstr ""
 
 #: src/mainmenu.cpp:141
-msgid "Nikolay Roschupkin"
+msgid "Николай Рощупкин"
 msgstr ""
 
 #: src/mainmenu.cpp:143

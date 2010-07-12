@@ -6,9 +6,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zaz 0.3.3\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2010-07-08 21:12+0100\n"
-"PO-Revision-Date: 2010-05-01 00:41+0300\n"
-"Last-Translator: Anıl Özbek <ozbekanil@gmail.com>\n"
+"POT-Creation-Date: 2010-07-12 11:10+0100\n"
+"PO-Revision-Date: 2010-07-11 13:25+0300\n"
+"Last-Translator: Anıl Özbek <anil@artistanbulpr.com>\n"
 "Language-Team: Turkish <kde-i18n-doc@kde.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -103,87 +103,87 @@ msgstr "Kinga Dybka"
 
 #: src/mainmenu.cpp:123
 msgid "translations:"
-msgstr ""
+msgstr "çeviriler:"
 
 #: src/mainmenu.cpp:125
 msgid "German:"
-msgstr ""
+msgstr "Almanca:"
 
 #: src/mainmenu.cpp:126
 msgid "Frederik Schwarzer"
-msgstr ""
+msgstr "Frederik Schwarzer"
 
 #: src/mainmenu.cpp:128
 msgid "Spanish:"
-msgstr ""
+msgstr "İspanyolca:"
 
 #: src/mainmenu.cpp:129
-msgid "Miriam Ruiz"
+msgid "Dámaso Domínguez (AmiSpaTra)"
 msgstr ""
 
 #: src/mainmenu.cpp:131
 msgid "French:"
-msgstr ""
+msgstr "Fransızca:"
 
 #: src/mainmenu.cpp:132 src/mainmenu.cpp:148
 msgid "Nouvel Hugues"
-msgstr ""
+msgstr "Nouvel Hugues"
 
 #: src/mainmenu.cpp:134
 msgid "Hungarian:"
-msgstr ""
+msgstr "Macarca:"
 
 #: src/mainmenu.cpp:135
 msgid "Gabor Kmetyko"
-msgstr ""
+msgstr "Gabor Kmetyko"
 
 #: src/mainmenu.cpp:137
 msgid "Italian:"
-msgstr ""
+msgstr "İtalyanca:"
 
 #: src/mainmenu.cpp:138
 msgid "Andrea Musuruane"
-msgstr ""
+msgstr "Andrea Musuruane"
 
 #: src/mainmenu.cpp:140
 msgid "Russian:"
-msgstr ""
+msgstr "Rusça:"
 
 #: src/mainmenu.cpp:141
-msgid "Nikolay Roschupkin"
+msgid "Николай Рощупкин"
 msgstr ""
 
 #: src/mainmenu.cpp:143
 msgid "Turkish:"
-msgstr ""
+msgstr "Türkçe:"
 
 #: src/mainmenu.cpp:144
 msgid "Anıl Özbek"
-msgstr ""
+msgstr "Anıl Özbek"
 
 #: src/mainmenu.cpp:147
 msgid "additional coding:"
-msgstr ""
+msgstr "Ek kodlamalar:"
 
 #: src/mainmenu.cpp:150
 msgid "additional testing:"
-msgstr ""
+msgstr "Ek testler:"
 
 #: src/mainmenu.cpp:151
 msgid "Irena Klon"
-msgstr ""
+msgstr "Irena Klon"
 
 #: src/mainmenu.cpp:152
 msgid "Kamil Krzyspiak"
-msgstr ""
+msgstr "Kamil Krzyspiak"
 
 #: src/mainmenu.cpp:153
 msgid "Mateusz Jakubowski"
-msgstr ""
+msgstr "Mateusz Jakubowski"
 
 #: src/mainmenu.cpp:206
 msgid "Language"
-msgstr ""
+msgstr "Dil"
 
 #: src/mainmenu.cpp:209
 msgid "Resolution"
@@ -199,7 +199,7 @@ msgstr "SBK'yı Göster"
 
 #: src/mainmenu.cpp:212
 msgid "Colour hints"
-msgstr ""
+msgstr "Renk ipuçları"
 
 #: src/mainmenu.cpp:213
 msgid "Mouse sensivity"
@@ -346,84 +346,84 @@ msgstr "Kolay"
 
 #: data/levels.list:5
 msgid "Zatlantiz"
-msgstr ""
+msgstr "Zatlantiz"
 
 #: data/levels.list:6
 msgid "Zuza"
-msgstr ""
+msgstr "Zuza"
 
 #: data/levels.list:7
 msgid "Bendlantiz"
-msgstr ""
+msgstr "Bendlantiz"
 
 #: data/levels.list:8
 msgid "You have been warned"
-msgstr ""
+msgstr "You have been warned"
 
 #: data/levels.list:9
 msgid "Double D"
-msgstr ""
+msgstr "Double D"
 
 #: data/levels.list:10
 msgid "SuperZaz"
-msgstr ""
+msgstr "SuperZaz"
 
 #: data/levels.list:11
 msgid "Bacteria"
-msgstr ""
+msgstr "Bacteria"
 
 #: data/levels.list:12
 msgid "Midnight Queen"
-msgstr ""
+msgstr "Midnight Queen"
 
 #: data/levels.list:13
 msgid "Joker"
-msgstr ""
+msgstr "Joker"
 
 #: data/levels.list:14
 msgid "The Three Dragonz"
-msgstr ""
+msgstr "The Three Dragonz"
 
 #: data/levels.list:15
 msgid "The Eye"
-msgstr ""
+msgstr "The Eye"
 
 #: data/levels.list:16
 msgid "Messy Bedroom"
-msgstr ""
+msgstr "Messy Bedroom"
 
 #: data/levels.list:17
 msgid "TwinTlantis"
-msgstr ""
+msgstr "TwinTlantis"
 
 #: data/levels.list:18
 msgid "The Tunnel"
-msgstr ""
+msgstr "The Tunnel"
 
 #: data/levels.list:19
 msgid "Snail"
-msgstr ""
+msgstr "Snail"
 
 #: data/levels.list:20
 msgid "Spiralis"
-msgstr ""
+msgstr "Spiralis"
 
 #: data/levels.list:21
 msgid "Butterfly"
-msgstr ""
+msgstr "Butterfly"
 
 #: data/levels.list:22
 msgid "Sonar"
-msgstr ""
+msgstr "Sonar"
 
 #: data/levels.list:23
 msgid "Specs"
-msgstr ""
+msgstr "Specs"
 
 #: data/levels.list:24
 msgid "Triad"
-msgstr ""
+msgstr "Triad"
 
 #: data/levels.list:25
 msgid "Over N' Under"
-msgstr ""
+msgstr "Over N' Under"

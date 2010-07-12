@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zaz 0.3.1\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2010-07-08 21:12+0100\n"
+"POT-Creation-Date: 2010-07-12 11:10+0100\n"
 "PO-Revision-Date: 2009-08-25 21:05+0100\n"
 "Last-Translator: mal1ce <remigiusz.dybka@gmail.com>\n"
 "Language-Team: Polish\n"
@@ -119,7 +119,7 @@ msgid "Spanish:"
 msgstr "Hiszpański:"
 
 #: src/mainmenu.cpp:129
-msgid "Miriam Ruiz"
+msgid "Dámaso Domínguez (AmiSpaTra)"
 msgstr ""
 
 #: src/mainmenu.cpp:131
@@ -151,7 +151,7 @@ msgid "Russian:"
 msgstr "Rosyjski:"
 
 #: src/mainmenu.cpp:141
-msgid "Nikolay Roschupkin"
+msgid "Николай Рощупкин"
 msgstr ""
 
 #: src/mainmenu.cpp:143

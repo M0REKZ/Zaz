@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zaz 0.3.3\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2010-07-12 11:10+0100\n"
-"PO-Revision-Date: 2010-05-03 17:51+0100\n"
+"POT-Creation-Date: 2010-07-08 21:12+0100\n"
+"PO-Revision-Date: 2010-07-17 09:25+0100\n"
 "Last-Translator: Andrea Musuruane <musuruan@gmail.com>\n"
 "Language-Team: Andrea Musuruane <musuruan@gmail.com>\n"
 "MIME-Version: 1.0\n"
@@ -42,19 +42,23 @@ msgstr "Riconoscimenti"
 msgid "Exit"
 msgstr "Esci"
 
-#: src/mainmenu.cpp:39 src/mainmenu.cpp:348
+#: src/mainmenu.cpp:39
+#: src/mainmenu.cpp:348
 msgid "Profile:"
 msgstr "Profilo: "
 
-#: src/mainmenu.cpp:47 src/mainmenu.cpp:55
+#: src/mainmenu.cpp:47
+#: src/mainmenu.cpp:55
 msgid "Back"
 msgstr "Indietro"
 
-#: src/mainmenu.cpp:52 src/hiscores.cpp:346
+#: src/mainmenu.cpp:52
+#: src/hiscores.cpp:346
 msgid "Sequential"
 msgstr "Sequenziale"
 
-#: src/mainmenu.cpp:53 src/hiscores.cpp:352
+#: src/mainmenu.cpp:53
+#: src/hiscores.cpp:352
 msgid "Survival"
 msgstr "Sopravvivenza"
 
@@ -104,20 +108,19 @@ msgstr "Kinga Dybka"
 
 #: src/mainmenu.cpp:123
 msgid "translations:"
-msgstr ""
+msgstr "traduzioni:"
 
 #: src/mainmenu.cpp:125
 msgid "German:"
-msgstr ""
+msgstr "Tedesco:"
 
 #: src/mainmenu.cpp:126
 msgid "Frederik Schwarzer"
-msgstr ""
+msgstr "Frederik Schwarzer"
 
 #: src/mainmenu.cpp:128
-#, fuzzy
 msgid "Spanish:"
-msgstr "Spiralis"
+msgstr "Spagnolo:"
 
 #: src/mainmenu.cpp:129
 msgid "Dámaso Domínguez (AmiSpaTra)"
@@ -125,31 +128,32 @@ msgstr ""
 
 #: src/mainmenu.cpp:131
 msgid "French:"
-msgstr ""
+msgstr "Francese:"
 
-#: src/mainmenu.cpp:132 src/mainmenu.cpp:148
+#: src/mainmenu.cpp:132
+#: src/mainmenu.cpp:148
 msgid "Nouvel Hugues"
-msgstr ""
+msgstr "Nouvel Hugues"
 
 #: src/mainmenu.cpp:134
 msgid "Hungarian:"
-msgstr ""
+msgstr "Ungherese:"
 
 #: src/mainmenu.cpp:135
 msgid "Gabor Kmetyko"
-msgstr ""
+msgstr "Gabor Kmetyko"
 
 #: src/mainmenu.cpp:137
 msgid "Italian:"
-msgstr ""
+msgstr "Italiano:"
 
 #: src/mainmenu.cpp:138
 msgid "Andrea Musuruane"
-msgstr ""
+msgstr "Andrea Musuruane"
 
 #: src/mainmenu.cpp:140
 msgid "Russian:"
-msgstr ""
+msgstr "Russo:"
 
 #: src/mainmenu.cpp:141
 msgid "Николай Рощупкин"
@@ -157,35 +161,35 @@ msgstr ""
 
 #: src/mainmenu.cpp:143
 msgid "Turkish:"
-msgstr ""
+msgstr "Turco:"
 
 #: src/mainmenu.cpp:144
 msgid "Anıl Özbek"
-msgstr ""
+msgstr "Anıl Özbek"
 
 #: src/mainmenu.cpp:147
 msgid "additional coding:"
-msgstr ""
+msgstr "aiuto programmazione:"
 
 #: src/mainmenu.cpp:150
 msgid "additional testing:"
-msgstr ""
+msgstr "aiuto test:"
 
 #: src/mainmenu.cpp:151
 msgid "Irena Klon"
-msgstr ""
+msgstr "Irena Klon"
 
 #: src/mainmenu.cpp:152
 msgid "Kamil Krzyspiak"
-msgstr ""
+msgstr "Kamil Krzyspiak"
 
 #: src/mainmenu.cpp:153
 msgid "Mateusz Jakubowski"
-msgstr ""
+msgstr "Mateusz Jakubowski"
 
 #: src/mainmenu.cpp:206
 msgid "Language"
-msgstr ""
+msgstr "Lingua"
 
 #: src/mainmenu.cpp:209
 msgid "Resolution"
@@ -239,7 +243,9 @@ msgstr "scegli una serie di livelli"
 msgid "locked"
 msgstr "bloccato"
 
-#: src/gameloop.cpp:39 src/gameloop.cpp:45 src/gameloop.cpp:59
+#: src/gameloop.cpp:39
+#: src/gameloop.cpp:45
+#: src/gameloop.cpp:59
 msgid "End game"
 msgstr "Fine gioco"
 
@@ -251,11 +257,15 @@ msgstr "Continua"
 msgid "Next level"
 msgstr "Prossimo livello"
 
-#: src/gameloop.cpp:46 src/gameloop.cpp:53 src/gameloop.cpp:60
+#: src/gameloop.cpp:46
+#: src/gameloop.cpp:53
+#: src/gameloop.cpp:60
 msgid "View replay"
 msgstr "Guarda replay"
 
-#: src/gameloop.cpp:47 src/gameloop.cpp:54 src/gameloop.cpp:61
+#: src/gameloop.cpp:47
+#: src/gameloop.cpp:54
+#: src/gameloop.cpp:61
 msgid "Export video"
 msgstr "Esporta video"
 
@@ -284,7 +294,8 @@ msgstr "No"
 msgid "Lives left: %d"
 msgstr "Vite rimaste: %d"
 
-#: src/gameloop.cpp:569 src/gameloop.cpp:602
+#: src/gameloop.cpp:569
+#: src/gameloop.cpp:602
 #, c-format
 msgid "Current score: %06d"
 msgstr "Punteggio attuale: %06d"
@@ -424,8 +435,9 @@ msgstr "Specs"
 
 #: data/levels.list:24
 msgid "Triad"
-msgstr ""
+msgstr "Triade"
 
 #: data/levels.list:25
 msgid "Over N' Under"
-msgstr ""
+msgstr "Sopra e Sotto"
+

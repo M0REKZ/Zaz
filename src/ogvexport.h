@@ -71,7 +71,7 @@ class OgvExport
     }
 
 public:
-    OgvExport(string philename, int width, int height, int fps, int quality = 63, int videorate = 2000000, int audiorate = 192000);
+    OgvExport(string philename, int width, int height, int fps, int quality = 63, int videorate = 0, int audiorate = 192000);
     void FeedFrame(void *gfx, void *snd);
     ~OgvExport();
 };

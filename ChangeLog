@@ -9,6 +9,7 @@ Zaz 0.8.0
  * added credits scroller
  * added own (uber-cool) mouse pointer
  * 20 levels
+ * fixed video export (always VBR max quality)
 
 Zaz 0.7.0
  * added LCTRL held while starting will reset screen res to 640x480 windowed

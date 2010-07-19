@@ -59,7 +59,8 @@ am_zaz_OBJECTS = main.$(OBJEXT) audiobuffer.$(OBJEXT) mixer.$(OBJEXT) \
 	ballpath.$(OBJEXT) game.$(OBJEXT) editor.$(OBJEXT) \
 	mainmenu.$(OBJEXT) menu.$(OBJEXT) gameloop.$(OBJEXT) \
 	hiscores.$(OBJEXT) lineeditor.$(OBJEXT) tests.$(OBJEXT) \
-	profile.$(OBJEXT) directorylister.$(OBJEXT) levelset.$(OBJEXT)
+	profile.$(OBJEXT) directorylister.$(OBJEXT) levelset.$(OBJEXT) \
+	splash.$(OBJEXT)
 zaz_OBJECTS = $(am_zaz_OBJECTS)
 am__DEPENDENCIES_1 =
 zaz_DEPENDENCIES = $(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1)
@@ -270,7 +271,9 @@ zaz_SOURCES = \
 	directorylister.cpp \
 	directorylister.h \
 	levelset.h \
-	levelset.cpp
+	levelset.cpp \
+	splash.h \
+	splash.cpp 
 
 zaz_LDFLAGS = 
 zaz_LDADD = $(ZAZ_LIBS) $(FTGL_LIBS) $(GL_LIBS) @LIBINTL@
@@ -377,6 +380,7 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/profile.Po@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/scene.Po@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/settings.Po@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/splash.Po@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/streamingoggsample.Po@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/tests.Po@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/textureloader.Po@am__quote@

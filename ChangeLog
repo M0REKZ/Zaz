@@ -1,3 +1,6 @@
+Zaz 1.0.0
+ * added splash screen
+
 Zaz 0.8.0
  * fixed texture loading for amigaOs4
  * fixed fps in main menu after changing it in options

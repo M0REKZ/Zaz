@@ -24,6 +24,7 @@
 #include "tests.h"
 #include "profile.h"
 #include "levelset.h"
+#include "splash.h"
 #include <fstream>
 #include <vector>
 #include <sys/stat.h>
@@ -52,6 +53,7 @@ double pointerRot = 0.0;
 
 int main (int argc, char *argv[])
 {
+    bool showSplash = true;
     bool editor = false;
     bool testplay = false;
     bool tests = false;
@@ -212,6 +214,8 @@ int main (int argc, char *argv[])
                 {
                     ERR("Must give a level to play");
                 }
+
+                showSplash = false;
             };
 
             if (editor)
@@ -227,12 +231,21 @@ int main (int argc, char *argv[])
                 Level level(editorPhilename, true);
                 Editor ed(screen, level);
                 ed.Run();
+                showSplash = false;
             }
 
             if (tests)
             {
                 Tests t(screen);
                 t.Run();
+                showSplash = false;
+            }
+
+            if (showSplash)
+            {
+                Splash s(screen);
+                s.Run();
+                showSplash = false;
             }
 
             if (!editor && !testplay && !tests)

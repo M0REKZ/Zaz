@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zaz 0.3.3\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2010-07-08 21:12+0100\n"
+"POT-Creation-Date: 2010-07-19 02:09+0100\n"
 "PO-Revision-Date: 2010-07-17 09:25+0100\n"
 "Last-Translator: Andrea Musuruane <musuruan@gmail.com>\n"
 "Language-Team: Andrea Musuruane <musuruan@gmail.com>\n"
@@ -17,11 +17,11 @@ msgstr ""
 "X-Poedit-Language: Italian\n"
 "X-Poedit-Country: ITALY\n"
 
-#: src/game.cpp:804
+#: src/game.cpp:806
 msgid "Extra Life !"
 msgstr "Vita in più!"
 
-#: src/game.cpp:880
+#: src/game.cpp:882
 #, c-format
 msgid "Time Bonus ! (%d sec * %d = %d)"
 msgstr "Bonus di tempo! (%d sec * %d = %d)"
@@ -42,23 +42,19 @@ msgstr "Riconoscimenti"
 msgid "Exit"
 msgstr "Esci"
 
-#: src/mainmenu.cpp:39
-#: src/mainmenu.cpp:348
+#: src/mainmenu.cpp:39 src/mainmenu.cpp:348
 msgid "Profile:"
 msgstr "Profilo: "
 
-#: src/mainmenu.cpp:47
-#: src/mainmenu.cpp:55
+#: src/mainmenu.cpp:47 src/mainmenu.cpp:55
 msgid "Back"
 msgstr "Indietro"
 
-#: src/mainmenu.cpp:52
-#: src/hiscores.cpp:346
+#: src/mainmenu.cpp:52 src/hiscores.cpp:346
 msgid "Sequential"
 msgstr "Sequenziale"
 
-#: src/mainmenu.cpp:53
-#: src/hiscores.cpp:352
+#: src/mainmenu.cpp:53 src/hiscores.cpp:352
 msgid "Survival"
 msgstr "Sopravvivenza"
 
@@ -130,8 +126,7 @@ msgstr ""
 msgid "French:"
 msgstr "Francese:"
 
-#: src/mainmenu.cpp:132
-#: src/mainmenu.cpp:148
+#: src/mainmenu.cpp:132 src/mainmenu.cpp:148
 msgid "Nouvel Hugues"
 msgstr "Nouvel Hugues"
 
@@ -243,9 +238,7 @@ msgstr "scegli una serie di livelli"
 msgid "locked"
 msgstr "bloccato"
 
-#: src/gameloop.cpp:39
-#: src/gameloop.cpp:45
-#: src/gameloop.cpp:59
+#: src/gameloop.cpp:39 src/gameloop.cpp:45 src/gameloop.cpp:59
 msgid "End game"
 msgstr "Fine gioco"
 
@@ -257,15 +250,11 @@ msgstr "Continua"
 msgid "Next level"
 msgstr "Prossimo livello"
 
-#: src/gameloop.cpp:46
-#: src/gameloop.cpp:53
-#: src/gameloop.cpp:60
+#: src/gameloop.cpp:46 src/gameloop.cpp:53 src/gameloop.cpp:60
 msgid "View replay"
 msgstr "Guarda replay"
 
-#: src/gameloop.cpp:47
-#: src/gameloop.cpp:54
-#: src/gameloop.cpp:61
+#: src/gameloop.cpp:47 src/gameloop.cpp:54 src/gameloop.cpp:61
 msgid "Export video"
 msgstr "Esporta video"
 
@@ -294,8 +283,7 @@ msgstr "No"
 msgid "Lives left: %d"
 msgstr "Vite rimaste: %d"
 
-#: src/gameloop.cpp:569
-#: src/gameloop.cpp:602
+#: src/gameloop.cpp:569 src/gameloop.cpp:602
 #, c-format
 msgid "Current score: %06d"
 msgstr "Punteggio attuale: %06d"
@@ -440,4 +428,3 @@ msgstr "Triade"
 #: data/levels.list:25
 msgid "Over N' Under"
 msgstr "Sopra e Sotto"
-

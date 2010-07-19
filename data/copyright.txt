@@ -21,6 +21,7 @@ FreeSans.ttf:
 bonus.ogg, combo.ogg, eliminate.ogg, extraball.ogg, extralife.ogg,
 failedlevel.ogg, newcolor.ogg, ouch.ogg, pull.ogg, push.ogg, roll.ogg,
 timebonus.ogg, timebonus.wav, player.png, logo.png, bonus[1-5].png,
+phbx_logo.png, phbx_logo_overlay.png, phbx_snd.ogg,
 level*.png, level*.jpg, balls*.png, *.lvl, *.set:
 	Copyright © 2009, 2010 Remigiusz Dybka
 	Released under GPLv3 license

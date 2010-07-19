@@ -68,7 +68,9 @@ zaz_SOURCES = \
 	directorylister.cpp \
 	directorylister.h \
 	levelset.h \
-	levelset.cpp
+	levelset.cpp \
+	splash.h \
+	splash.cpp 
 
 zaz_LDFLAGS = 
 

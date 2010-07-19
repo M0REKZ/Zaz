@@ -234,6 +234,8 @@ const string Game::getRandomMusic()
     char phname[1024];
     int maxM = 0;
 
+    phname[0] = 0;
+
     for (int f = 1; f < 100; f++)
     {
         sprintf(phname, "mus%d.ogg", f);

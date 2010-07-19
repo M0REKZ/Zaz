@@ -7,9 +7,10 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zaz 0.8.0\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2010-07-12 11:10+0100\n"
+"POT-Creation-Date: 2010-07-19 02:09+0100\n"
 "PO-Revision-Date: 2010-07-17 09:54+0100\n"
-"Last-Translator: Dámaso Domínguez (AmiSpaTra) <correoamidde-aminet000@yahoo.es>\n"
+"Last-Translator: Dámaso Domínguez (AmiSpaTra) <correoamidde-aminet000@yahoo."
+"es>\n"
 "Language-Team: SAM440ep-Flex / LG R510 <correoamidde-aminet000@yahoo.es>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -19,11 +20,11 @@ msgstr ""
 "X-Poedit-SourceCharset: utf-8\n"
 "Plural-Forms: s es\n"
 
-#: src/game.cpp:804
+#: src/game.cpp:806
 msgid "Extra Life !"
 msgstr "¡Vida extra!"
 
-#: src/game.cpp:880
+#: src/game.cpp:882
 #, c-format
 msgid "Time Bonus ! (%d sec * %d = %d)"
 msgstr "¡Tiempo de bonificación! (%d s * %d = %d)"
@@ -44,23 +45,19 @@ msgstr "Créditos"
 msgid "Exit"
 msgstr "Salir"
 
-#: src/mainmenu.cpp:39
-#: src/mainmenu.cpp:344
+#: src/mainmenu.cpp:39 src/mainmenu.cpp:348
 msgid "Profile:"
 msgstr "Perfil: "
 
-#: src/mainmenu.cpp:47
-#: src/mainmenu.cpp:55
+#: src/mainmenu.cpp:47 src/mainmenu.cpp:55
 msgid "Back"
 msgstr "Retroceder"
 
-#: src/mainmenu.cpp:52
-#: src/hiscores.cpp:346
+#: src/mainmenu.cpp:52 src/hiscores.cpp:346
 msgid "Sequential"
 msgstr "Secuencial"
 
-#: src/mainmenu.cpp:53
-#: src/hiscores.cpp:352
+#: src/mainmenu.cpp:53 src/hiscores.cpp:352
 msgid "Survival"
 msgstr "Supervivencia"
 
@@ -133,8 +130,7 @@ msgstr ""
 msgid "French:"
 msgstr "Francés:"
 
-#: src/mainmenu.cpp:132
-#: src/mainmenu.cpp:148
+#: src/mainmenu.cpp:132 src/mainmenu.cpp:148
 msgid "Nouvel Hugues"
 msgstr "Nouvel Hugues"
 
@@ -167,7 +163,8 @@ msgid "Turkish:"
 msgstr "Turco:"
 
 #: src/mainmenu.cpp:144
-msgid "Anil Ozbek"
+#, fuzzy
+msgid "Anıl Özbek"
 msgstr "Anıl Özbek"
 
 #: src/mainmenu.cpp:147
@@ -248,9 +245,7 @@ msgstr "elija una colección de niveles"
 msgid "locked"
 msgstr "bloqueado"
 
-#: src/gameloop.cpp:39
-#: src/gameloop.cpp:45
-#: src/gameloop.cpp:59
+#: src/gameloop.cpp:39 src/gameloop.cpp:45 src/gameloop.cpp:59
 msgid "End game"
 msgstr "Finalizar la partida"
 
@@ -262,15 +257,11 @@ msgstr "Continuar"
 msgid "Next level"
 msgstr "Siguiente nivel"
 
-#: src/gameloop.cpp:46
-#: src/gameloop.cpp:53
-#: src/gameloop.cpp:60
+#: src/gameloop.cpp:46 src/gameloop.cpp:53 src/gameloop.cpp:60
 msgid "View replay"
 msgstr "Ver la repetición"
 
-#: src/gameloop.cpp:47
-#: src/gameloop.cpp:54
-#: src/gameloop.cpp:61
+#: src/gameloop.cpp:47 src/gameloop.cpp:54 src/gameloop.cpp:61
 msgid "Export video"
 msgstr "Exportar video"
 
@@ -299,8 +290,7 @@ msgstr "No"
 msgid "Lives left: %d"
 msgstr "Le quedan %d vidas"
 
-#: src/gameloop.cpp:569
-#: src/gameloop.cpp:602
+#: src/gameloop.cpp:569 src/gameloop.cpp:602
 #, c-format
 msgid "Current score: %06d"
 msgstr "Puntuación actual: %06d"
@@ -446,4 +436,3 @@ msgstr "Tríada"
 #: data/levels.list:25
 msgid "Over N' Under"
 msgstr "Superposición"
-

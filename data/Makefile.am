@@ -1,5 +1,8 @@
 
 shared_DATA = \
+	phbx_logo.png\
+	phbx_logo_overlay.png\
+	phbx_snd.ogg\
 	copyright.txt\
 	ptr.png\
 	balls1.png\

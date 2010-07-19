@@ -53,7 +53,7 @@ double pointerRot = 0.0;
 
 int main (int argc, char *argv[])
 {
-    bool showSplash = true;
+    bool showSplash = SHOW_SPLASH;
     bool editor = false;
     bool testplay = false;
     bool tests = false;

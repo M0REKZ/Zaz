@@ -118,6 +118,7 @@ void MainMenu::CreateCredits()
     credits.push_back(CreditsLine("-"));
     credits.push_back(CreditsLine(_("quality assurance:")));
     credits.push_back(CreditsLine(_("Kinga Dybka"), true));
+    credits.push_back(CreditsLine(_("Michael Sterrett"), true));
     credits.push_back(CreditsLine("-"));
     credits.push_back(CreditsLine("-"));
     credits.push_back(CreditsLine(_("translations:"), true));
@@ -398,12 +399,13 @@ void optionsMenuApplyHandler(void *ptr)
     menuBackHandler (ptr);
 
     wantReinit = false;
+#ifdef ENABLE_NLS
     if (p->oldLanguage != settings.get("language", ""))
     {
         settings.setLanguage(settings.get("language", ""));
         wantReinit = true;
     }
-
+#endif
     if (p->oldFullscreen != settings.getb("fullscreen", false))
         wantReinit = true;
 

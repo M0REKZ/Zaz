@@ -76,5 +76,7 @@ void Strip(string &str);
 #define VERSION "0.8.0"
 #endif
 
+#define SHOW_SPLASH false
+
 #define __COMMON_H__
 #endif // __COMMON_H__

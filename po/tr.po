@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zaz 0.3.3\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2010-07-12 11:10+0100\n"
+"POT-Creation-Date: 2010-07-19 02:09+0100\n"
 "PO-Revision-Date: 2010-07-11 13:25+0300\n"
 "Last-Translator: Anıl Özbek <anil@artistanbulpr.com>\n"
 "Language-Team: Turkish <kde-i18n-doc@kde.org>\n"
@@ -16,11 +16,11 @@ msgstr ""
 "X-Generator: Lokalize 1.0\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: src/game.cpp:804
+#: src/game.cpp:806
 msgid "Extra Life !"
 msgstr "Ekstra Can!"
 
-#: src/game.cpp:880
+#: src/game.cpp:882
 #, c-format
 msgid "Time Bonus ! (%d sec * %d = %d)"
 msgstr "Zaman Bonusu! (%d sec * %d = %d)"

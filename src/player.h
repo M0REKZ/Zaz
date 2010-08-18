@@ -78,6 +78,7 @@ class Player
     bool leftPressed;
     bool rightPressed;
     bool alwaysAccuracy;
+    bool disableSpeedup;
 
 public:
     Player(Bezier path, BallPath **ballPaths, bool pathLooped = false, bool invert = false, bool drawPath = false, bool alwaysAccuracy = false);

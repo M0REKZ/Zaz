@@ -121,6 +121,7 @@ class MainMenu : public Scenes::Scene
     string oldRes;
     bool oldColourHints;
     string oldLanguage;
+    int oldMusicVol;
     void CenterMsg(string msg, double y, FTFont *font, double size = 0.2);
     void LoadTextures();
     void LoadLevelSets();

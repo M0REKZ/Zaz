@@ -3,6 +3,7 @@ AM_CPPFLAGS = \
 	-DPACKAGE_SRC_DIR=\""$(srcdir)"\" \
 	-DPACKAGE_DATA_DIR=\""$(datadir)"\"\
 	-I/usr/include/freetype2\
+	-DENABLE_SPLASH=$(enable_splash)
 	$(FTGL_CFLAGS)
 
 AM_CFLAGS =\

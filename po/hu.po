@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: hu\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2010-07-19 02:09+0100\n"
+"POT-Creation-Date: 2010-08-18 22:21+0100\n"
 "PO-Revision-Date: 2010-05-04 11:20+0100\n"
 "Last-Translator: kilo aka Gabor Kmetyko <kg.kilo@gmail.com>\n"
 "Language-Team: Hungarian <kg.kilo@gmail.com>\n"
@@ -28,217 +28,225 @@ msgstr "Extra élet!"
 msgid "Time Bonus ! (%d sec * %d = %d)"
 msgstr "Időjóváírás! (%d mp * %d = %d)"
 
-#: src/mainmenu.cpp:35
+#: src/mainmenu.cpp:36
 msgid "Start game"
 msgstr "Játék indítása"
 
-#: src/mainmenu.cpp:36
+#: src/mainmenu.cpp:37
 msgid "Options"
 msgstr "Beállítások"
 
-#: src/mainmenu.cpp:37
+#: src/mainmenu.cpp:38
 msgid "Credits"
 msgstr "Köszönet"
 
-#: src/mainmenu.cpp:38
+#: src/mainmenu.cpp:39
 msgid "Exit"
 msgstr "Kilépés"
 
-#: src/mainmenu.cpp:39 src/mainmenu.cpp:348
+#: src/mainmenu.cpp:40 src/mainmenu.cpp:353
 msgid "Profile:"
 msgstr "Profil:"
 
-#: src/mainmenu.cpp:47 src/mainmenu.cpp:55
+#: src/mainmenu.cpp:48 src/mainmenu.cpp:56
 msgid "Back"
 msgstr "Vissza"
 
-#: src/mainmenu.cpp:52 src/hiscores.cpp:346
+#: src/mainmenu.cpp:53 src/hiscores.cpp:346
 msgid "Sequential"
 msgstr "Sorozat"
 
-#: src/mainmenu.cpp:53 src/hiscores.cpp:352
+#: src/mainmenu.cpp:54 src/hiscores.cpp:352
 msgid "Survival"
 msgstr "Túlélő"
 
-#: src/mainmenu.cpp:58
+#: src/mainmenu.cpp:59
 msgid "Game type:"
 msgstr "Játéktípus:"
 
-#: src/mainmenu.cpp:74
+#: src/mainmenu.cpp:75
 msgid "New profile"
 msgstr "Új profil"
 
-#: src/mainmenu.cpp:75
+#: src/mainmenu.cpp:76
 msgid "Delete"
 msgstr "Töröl"
 
-#: src/mainmenu.cpp:111
+#: src/mainmenu.cpp:112
 msgid "code, gfx, snd & design:"
 msgstr "kód, grafika, hang & design:"
 
-#: src/mainmenu.cpp:112
+#: src/mainmenu.cpp:113
 msgid "Remigiusz Dybka"
 msgstr "Remigiusz Dybka"
 
-#: src/mainmenu.cpp:113
+#: src/mainmenu.cpp:114
 msgid "[remigiusz.dybka@gmail.com] Released under GPLv3 License"
 msgstr "[remigiusz.dybka@gmail.com] GPLv3 licensz alatt kiadva"
 
-#: src/mainmenu.cpp:115
+#: src/mainmenu.cpp:116
 msgid "music:"
 msgstr "zene:"
 
-#: src/mainmenu.cpp:116
+#: src/mainmenu.cpp:117
 msgid "paniq - Leonard Ritter"
 msgstr "paniq - Leonard Ritter"
 
-#: src/mainmenu.cpp:117
+#: src/mainmenu.cpp:118
 msgid "[http://www.paniq.org] Released under CC BY-SA License"
 msgstr "[http://www.paniq.org] Kiadva CC BY-SA Licensz alatt"
 
-#: src/mainmenu.cpp:119
+#: src/mainmenu.cpp:120
 msgid "quality assurance:"
 msgstr "minőségbiztosítás:"
 
-#: src/mainmenu.cpp:120
+#: src/mainmenu.cpp:121
 msgid "Kinga Dybka"
 msgstr "Kinga Dybka"
 
-#: src/mainmenu.cpp:123
-msgid "translations:"
+#: src/mainmenu.cpp:122
+msgid "Michael Sterrett"
 msgstr ""
 
 #: src/mainmenu.cpp:125
+msgid "translations:"
+msgstr ""
+
+#: src/mainmenu.cpp:127
 msgid "German:"
 msgstr ""
 
-#: src/mainmenu.cpp:126
+#: src/mainmenu.cpp:128
 msgid "Frederik Schwarzer"
 msgstr ""
 
-#: src/mainmenu.cpp:128
+#: src/mainmenu.cpp:130
 #, fuzzy
 msgid "Spanish:"
 msgstr "Spirál"
 
-#: src/mainmenu.cpp:129
+#: src/mainmenu.cpp:131
 msgid "Dámaso Domínguez (AmiSpaTra)"
 msgstr ""
 
-#: src/mainmenu.cpp:131
+#: src/mainmenu.cpp:133
 msgid "French:"
 msgstr ""
 
-#: src/mainmenu.cpp:132 src/mainmenu.cpp:148
+#: src/mainmenu.cpp:134 src/mainmenu.cpp:150
 msgid "Nouvel Hugues"
 msgstr ""
 
-#: src/mainmenu.cpp:134
+#: src/mainmenu.cpp:136
 msgid "Hungarian:"
 msgstr ""
 
-#: src/mainmenu.cpp:135
+#: src/mainmenu.cpp:137
 msgid "Gabor Kmetyko"
 msgstr ""
 
-#: src/mainmenu.cpp:137
+#: src/mainmenu.cpp:139
 msgid "Italian:"
 msgstr ""
 
-#: src/mainmenu.cpp:138
+#: src/mainmenu.cpp:140
 msgid "Andrea Musuruane"
 msgstr ""
 
-#: src/mainmenu.cpp:140
+#: src/mainmenu.cpp:142
 msgid "Russian:"
 msgstr ""
 
-#: src/mainmenu.cpp:141
+#: src/mainmenu.cpp:143
 msgid "Николай Рощупкин"
 msgstr ""
 
-#: src/mainmenu.cpp:143
+#: src/mainmenu.cpp:145
 msgid "Turkish:"
 msgstr ""
 
-#: src/mainmenu.cpp:144
+#: src/mainmenu.cpp:146
 msgid "Anıl Özbek"
 msgstr ""
 
-#: src/mainmenu.cpp:147
+#: src/mainmenu.cpp:149
 msgid "additional coding:"
 msgstr ""
 
-#: src/mainmenu.cpp:150
+#: src/mainmenu.cpp:152
 msgid "additional testing:"
 msgstr ""
 
-#: src/mainmenu.cpp:151
+#: src/mainmenu.cpp:153
 msgid "Irena Klon"
 msgstr ""
 
-#: src/mainmenu.cpp:152
+#: src/mainmenu.cpp:154
 #, fuzzy
 msgid "Kamil Krzyspiak"
 msgstr "Irena Klon & Kamil Krzyspiak"
 
-#: src/mainmenu.cpp:153
+#: src/mainmenu.cpp:155
 msgid "Mateusz Jakubowski"
 msgstr ""
 
-#: src/mainmenu.cpp:206
+#: src/mainmenu.cpp:208
 msgid "Language"
 msgstr ""
 
-#: src/mainmenu.cpp:209
+#: src/mainmenu.cpp:211
 msgid "Resolution"
 msgstr "Felbontás"
 
-#: src/mainmenu.cpp:210
+#: src/mainmenu.cpp:212
 msgid "Fullscreen"
 msgstr "Teljes képernyő"
 
-#: src/mainmenu.cpp:211
+#: src/mainmenu.cpp:213
 msgid "Show FPS"
 msgstr "FPS megjelenítése"
 
-#: src/mainmenu.cpp:212
+#: src/mainmenu.cpp:214
 msgid "Colour hints"
 msgstr "Szín segítség"
 
-#: src/mainmenu.cpp:213
+#: src/mainmenu.cpp:215
+msgid "Disable warp"
+msgstr ""
+
+#: src/mainmenu.cpp:216
 msgid "Mouse sensivity"
 msgstr "Egér érzékenység"
 
-#: src/mainmenu.cpp:214
+#: src/mainmenu.cpp:217
 msgid "Keyb. sensivity"
 msgstr "Bill. érzékenység"
 
-#: src/mainmenu.cpp:215
+#: src/mainmenu.cpp:218
 msgid "SFX volume"
 msgstr "Effekt hangerő"
 
-#: src/mainmenu.cpp:216
+#: src/mainmenu.cpp:219
 msgid "Music volume"
 msgstr "Zene hangerő"
 
-#: src/mainmenu.cpp:217
+#: src/mainmenu.cpp:220
 msgid "Cancel"
 msgstr "Mégsem"
 
-#: src/mainmenu.cpp:218
+#: src/mainmenu.cpp:221
 msgid "Apply"
 msgstr "Alkalmaz"
 
-#: src/mainmenu.cpp:633
+#: src/mainmenu.cpp:643
 msgid "Hall of Fame"
 msgstr "Dicsőségfal"
 
-#: src/mainmenu.cpp:751
+#: src/mainmenu.cpp:761
 msgid "choose a level set"
 msgstr "Válassz készletet!"
 
-#: src/mainmenu.cpp:973
+#: src/mainmenu.cpp:983
 msgid "locked"
 msgstr "lezárva"
 
@@ -282,54 +290,54 @@ msgstr "Igen"
 msgid "No"
 msgstr "Nem"
 
-#: src/gameloop.cpp:566
+#: src/gameloop.cpp:567
 #, c-format
 msgid "Lives left: %d"
 msgstr "Maradék élet: %d"
 
-#: src/gameloop.cpp:569 src/gameloop.cpp:602
+#: src/gameloop.cpp:570 src/gameloop.cpp:603
 #, c-format
 msgid "Current score: %06d"
 msgstr "Jelenlegi eredmény: %06d"
 
-#: src/gameloop.cpp:577
+#: src/gameloop.cpp:578
 msgid "Sure you want to end game?"
 msgstr "Biztosan befejezed a játékot?"
 
-#: src/gameloop.cpp:586
+#: src/gameloop.cpp:587
 msgid "Game paused"
 msgstr "Játék felfüggesztve"
 
-#: src/gameloop.cpp:599
+#: src/gameloop.cpp:600
 msgid "Level cleared"
 msgstr "Szint teljesítve"
 
-#: src/gameloop.cpp:613
+#: src/gameloop.cpp:614
 msgid "Game Over"
 msgstr "Játék vége"
 
-#: src/gameloop.cpp:619
+#: src/gameloop.cpp:620
 #, c-format
 msgid "Score: %06d"
 msgstr "Eredmény: %06d"
 
-#: src/gameloop.cpp:627
+#: src/gameloop.cpp:628
 msgid "Congratulations !!! You just pwned"
 msgstr "Gratulálunk!!! Nyertél!"
 
-#: src/gameloop.cpp:632
+#: src/gameloop.cpp:633
 msgid "Extra points for remaining lives : "
 msgstr "Megmaradt életek extra pontjai: "
 
-#: src/gameloop.cpp:661
+#: src/gameloop.cpp:662
 msgid "Shortest time for this level!"
 msgstr "Legjobb idő ezen a szinten!"
 
-#: src/gameloop.cpp:667
+#: src/gameloop.cpp:668
 msgid "Shortest time for this level and a hi score!"
 msgstr "Legjobb idő ezen a szinten és pontrekord!"
 
-#: src/gameloop.cpp:673
+#: src/gameloop.cpp:674
 msgid "You have a hi score!"
 msgstr "Új rekordot értél el!"
 
@@ -431,6 +439,10 @@ msgstr ""
 
 #: data/levels.list:25
 msgid "Over N' Under"
+msgstr ""
+
+#: data/levels.list:26
+msgid "Infinity"
 msgstr ""
 
 #~ msgid "paniq"

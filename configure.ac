@@ -30,6 +30,13 @@ AC_ARG_WITH(applicationdir,
 	[ with_applicationdir=${withval} ], [ with_applicationdir=${datadir}/applications ])
 AC_SUBST([applicationdir], [${with_applicationdir}])
 
+ac_enable_splash=true
+AC_ARG_ENABLE([splash],
+    AS_HELP_STRING([--disable-splash], [disable splash screen]),
+    [ac_enable_splash=false], [ac_enable_splash=true])
+
+AC_SUBST([enable_splash], [${ac_enable_splash}])
+
 AC_OUTPUT([ po/Makefile.in
 Makefile
 data/Makefile

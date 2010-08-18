@@ -30,7 +30,8 @@ MainMenu::MainMenu(SDL_Surface *surf, uint fps)
         menuLev(settings.getCFilename("menu.lvl")), nBallPaths(menuLev.paths.size() - 1), music(NULL),
         renderHiscores(true), showCredits(false), showBrowser(false), showProfiles(false), showNewProfile(false), showSets(false),
         oldFullscreen(settings.getb("fullscreen", false)),
-        oldRes(settings.get("resolution", "")), oldLanguage(settings.get("language", "")),startup(true), browserSelectedLevel(-1), browserUsedKeyboard(false)
+        oldRes(settings.get("resolution", "")), oldMusicVol(atoi(settings.get("musicVolume", "50").c_str())),
+        oldLanguage(settings.get("language", "")),startup(true), browserSelectedLevel(-1), browserUsedKeyboard(false)
 {
     startMenu.Add(new GenericMenuItem(_("Start game"), startMenuStartHandler, this));
     startMenu.Add(new GenericMenuItem(_("Options"), startMenuOptionsHandler, this));
@@ -190,7 +191,7 @@ void MainMenu::CreateOptionsMenu()
         resolutions.push_back(tempRes[m]);
     }
 
-    int y = 8;
+    int y = 9;
 
 #ifdef ENABLE_NLS
     y++;
@@ -211,6 +212,7 @@ void MainMenu::CreateOptionsMenu()
     optionsMenu.Add(new BooleanMenuItem(_("Fullscreen"), &settings, "fullscreen"));
     optionsMenu.Add(new BooleanMenuItem(_("Show FPS"), &settings, "showFps"));
     optionsMenu.Add(new BooleanMenuItem(_("Colour hints"), &settings, "colourHints"));
+    optionsMenu.Add(new BooleanMenuItem(_("Disable warp"), &settings, "disableSpeedup"));
     optionsMenu.Add(new ValueMenuItem(_("Mouse sensivity"), 1, 10, &settings, "mouseSensivity"));
     optionsMenu.Add(new ValueMenuItem(_("Keyb. sensivity"), 1, 10, &settings, "keyboardSensivity"));
     optionsMenu.Add(new ValueMenuItem(_("SFX volume"), 0, 100, &settings, "sfxVolume"));
@@ -309,8 +311,10 @@ void MainMenu::LoadTextures()
 
 void MainMenu::StartMusic()
 {
+    int musicVol = atoi(settings.get("musicVolume", "50").c_str());
+
     music = (Scenes::Sample *)new Scenes::StreamingOggSample(Game::getRandomMusic());
-    mixer->EnqueueSample(music, 100, 0, true);
+    mixer->EnqueueSample(music, musicVol, 0, true);
 }
 
 void MainMenu::StopMusic()
@@ -415,6 +419,9 @@ void optionsMenuApplyHandler(void *ptr)
     if (p->oldColourHints != settings.getb("colourHints", false))
         wantReinit = true;
 
+    if (p->oldMusicVol != atoi(settings.get("musicVolume", "50").c_str()))
+        wantReinit = true;
+
     if (wantReinit)
     {
         p->quit = true;
@@ -430,7 +437,7 @@ void optionsMenuCancelHandler(void *ptr)
 
     menuBackHandler (ptr);
 
-    int y = 7;
+    int y = 9;
 
 #ifdef ENABLE_NLS
     y++;
@@ -465,6 +472,7 @@ void startMenuOptionsHandler(void *ptr)
     ((MainMenu*)ptr)->oldRes = settings.get("resolution", "");
     ((MainMenu*)ptr)->oldColourHints = settings.getb("colourHints", "");
     ((MainMenu*)ptr)->oldLanguage = settings.get("language", "");
+    ((MainMenu*)ptr)->oldMusicVol = atoi(settings.get("musicVolume", "50").c_str());
 
     ((MainMenu*)ptr)->currentMenu = &((MainMenu*)ptr)->optionsMenu;
     ((MainMenu*)ptr)->renderHiscores = false;

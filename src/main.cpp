@@ -107,6 +107,7 @@ int main (int argc, char *argv[])
         settings.get("keyboardSensivity", "5");
         settings.get("musicVolume", "80");
         settings.get("sfxVolume", "80");
+        settings.get("disableSpeedup", "FALSE");
 
         if (SDL_Init(SDL_INIT_AUDIO | SDL_INIT_VIDEO | SDL_INIT_TIMER) < 0)
         {
@@ -258,6 +259,8 @@ int main (int argc, char *argv[])
             delete font3;
             delete font4;
 //            SDL_Quit();
+
+            profile.Save();
         }
         while (wantReinit);
     }

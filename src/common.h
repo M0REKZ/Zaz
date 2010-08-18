@@ -73,10 +73,14 @@ void Strip(string &str);
 #define clamp(a, b, c) if (a < b) a = b; if (a > c) a = c;
 
 #ifndef VERSION
-#define VERSION "0.8.0"
+#define VERSION "1.0.0"
 #endif
 
-#define SHOW_SPLASH false
+#ifdef ENABLE_SPLASH
+#define SHOW_SPLASH ENABLE_SPLASH
+#else
+#define SHOW_SPLASH true
+#endif
 
 #define __COMMON_H__
 #endif // __COMMON_H__

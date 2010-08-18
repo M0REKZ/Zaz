@@ -23,7 +23,7 @@
 Player::Player(Bezier path, BallPath **ballPaths, bool pathLooped, bool invert, bool drawPath, bool alwaysAccuracy)
         : tex(LoadTexture("player.png")), path(path), drawPath(drawPath), pathLooped(pathLooped), invert(invert),
         ballPaths(ballPaths),  pickedCol(-1), pickedBonus(BONUS_NONE), picking(false), shooting(false), score(0),
-        accuracyShot(false), alwaysAccuracy(alwaysAccuracy)
+        accuracyShot(false), alwaysAccuracy(alwaysAccuracy), disableSpeedup(settings.getb("disableSpeedup", false))
 {
     BezierPoint p0 = path.points[0];
 
@@ -414,17 +414,18 @@ void Player::Logic(Scenes::FrameEvents events)
             }
         }
 
-    if (speedUp != 0)
-    {
-        bool s = speedUp==1?true:false;
-
-        int p = 0;
-        while (ballPaths[p] != NULL)
+    if (!disableSpeedup)
+        if (speedUp != 0)
         {
-            ballPaths[p]->state.speedUp = s;
-            ++p;
+            bool s = speedUp==1?true:false;
+
+            int p = 0;
+            while (ballPaths[p] != NULL)
+            {
+                ballPaths[p]->state.speedUp = s;
+                ++p;
+            }
         }
-    }
 }
 
 void Player::Render()

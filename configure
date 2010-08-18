@@ -595,6 +595,7 @@ ac_subst_vars='am__EXEEXT_FALSE
 am__EXEEXT_TRUE
 LTLIBOBJS
 LIBOBJS
+enable_splash
 applicationdir
 icondir
 FTGL_LIBS
@@ -729,6 +730,7 @@ with_libiconv_prefix
 with_libintl_prefix
 with_icondir
 with_applicationdir
+enable_splash
 '
       ac_precious_vars='build_alias
 host_alias
@@ -1372,6 +1374,7 @@ Optional Features:
   --disable-dependency-tracking  speeds up one-time build
   --enable-dependency-tracking   do not reject slow dependency extractors
   --disable-rpath         do not hardcode runtime library paths
+  --disable-splash        disable splash screen
 
 Optional Packages:
   --with-PACKAGE[=ARG]    use PACKAGE [ARG=yes]
@@ -7697,6 +7700,18 @@ else
 fi
 
 applicationdir=${with_applicationdir}
+
+
+ac_enable_splash=true
+# Check whether --enable-splash was given.
+if test "${enable_splash+set}" = set; then :
+  enableval=$enable_splash; ac_enable_splash=false
+else
+  ac_enable_splash=true
+fi
+
+
+enable_splash=${ac_enable_splash}
 
 
 ac_config_files="$ac_config_files po/Makefile.in Makefile data/Makefile src/Makefile extra/Makefile"

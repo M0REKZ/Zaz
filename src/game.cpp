@@ -307,20 +307,20 @@ void Game::Logic(ulong frame)
                     escaped = true;
                 }
 
-                if (*i == SDLK_F1)
-                {
-                    ballPaths[0]->state.ballOut = true;
+                /*                if (*i == SDLK_F1)
+                                {
+                                    ballPaths[0]->state.ballOut = true;
 
-                    return;
-                }
+                                    return;
+                                }
 
-                if (*i == SDLK_F2)
-                {
-                    gameOver = false;
-                    quit = true;
-                    return;
-                }
-
+                                if (*i == SDLK_F2)
+                                {
+                                    gameOver = false;
+                                    quit = true;
+                                    return;
+                                }
+                */
                 if (*i == SDLK_F12)
                 {
                     time_t theTime;

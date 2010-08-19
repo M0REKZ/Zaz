@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zaz 0.3.3\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2010-08-18 22:21+0100\n"
+"POT-Creation-Date: 2010-08-19 23:41+0100\n"
 "PO-Revision-Date: 2010-07-11 13:25+0300\n"
 "Last-Translator: Anıl Özbek <anil@artistanbulpr.com>\n"
 "Language-Team: Turkish <kde-i18n-doc@kde.org>\n"
@@ -438,4 +438,8 @@ msgstr "Over N' Under"
 
 #: data/levels.list:26
 msgid "Infinity"
+msgstr ""
+
+#: data/levels.list:27
+msgid "Nightmare"
 msgstr ""

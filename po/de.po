@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: de\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2010-08-18 22:21+0100\n"
+"POT-Creation-Date: 2010-08-19 23:41+0100\n"
 "PO-Revision-Date: 2010-07-08 22:57+0200\n"
 "Last-Translator: Frederik Schwarzer <schwarzerf@gmail.com>\n"
 "Language-Team: German <kde-i18n-de@kde.org>\n"
@@ -439,6 +439,10 @@ msgstr "Drunter&Drüber"
 
 #: data/levels.list:26
 msgid "Infinity"
+msgstr ""
+
+#: data/levels.list:27
+msgid "Nightmare"
 msgstr ""
 
 #~ msgid "paniq"

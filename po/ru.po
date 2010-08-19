@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zaz 0.7.0\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2010-08-18 22:21+0100\n"
+"POT-Creation-Date: 2010-08-19 23:41+0100\n"
 "PO-Revision-Date: 2010-07-10 00:17-0000\n"
 "Last-Translator: Nikolay Roschupkin <nik@puppyrus.org>\n"
 "Language-Team: RUSSIAN <RU@li.org>\n"
@@ -439,4 +439,8 @@ msgstr ""
 
 #: data/levels.list:26
 msgid "Infinity"
+msgstr ""
+
+#: data/levels.list:27
+msgid "Nightmare"
 msgstr ""

@@ -118,8 +118,8 @@ void gameOverMenuRestartHandler(void *ptr)
     GameLoop *p = (GameLoop*)ptr;
     p->score = 0;
 
-    //p->currentLevelName = p->startLevel;
-    p->currentLevelName = 0;
+    p->currentLevelName = p->startLevel;
+    //p->currentLevelName = 0;
 
     p->gameOver = false;
     p->pwned = false;

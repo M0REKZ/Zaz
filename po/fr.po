@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zaz 0.7.0\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2010-08-19 23:41+0100\n"
+"POT-Creation-Date: 2010-08-22 03:51+0100\n"
 "PO-Revision-Date: 2010-07-10 11:07+0100\n"
 "Last-Translator: hunoppc\n"
 "Language-Team: \n"
@@ -285,54 +285,54 @@ msgstr "Oui"
 msgid "No"
 msgstr "Non"
 
-#: src/gameloop.cpp:567
+#: src/gameloop.cpp:576
 #, c-format
 msgid "Lives left: %d"
 msgstr "Vies restantes : %d"
 
-#: src/gameloop.cpp:570 src/gameloop.cpp:603
+#: src/gameloop.cpp:579 src/gameloop.cpp:612
 #, c-format
 msgid "Current score: %06d"
 msgstr "Derniers scores : %06d"
 
-#: src/gameloop.cpp:578
+#: src/gameloop.cpp:587
 msgid "Sure you want to end game?"
 msgstr "Êtes vous sûr de vouloir quitter le jeu ?"
 
-#: src/gameloop.cpp:587
+#: src/gameloop.cpp:596
 msgid "Game paused"
 msgstr "Jeu en pause"
 
-#: src/gameloop.cpp:600
+#: src/gameloop.cpp:609
 msgid "Level cleared"
 msgstr "Niveau terminé"
 
-#: src/gameloop.cpp:614
+#: src/gameloop.cpp:623
 msgid "Game Over"
 msgstr "Perdu, fin du jeu..."
 
-#: src/gameloop.cpp:620
+#: src/gameloop.cpp:629
 #, c-format
 msgid "Score: %06d"
 msgstr "Score: %06d"
 
-#: src/gameloop.cpp:628
+#: src/gameloop.cpp:637
 msgid "Congratulations !!! You just pwned"
 msgstr "Félicitations !!! Vous êtes au top"
 
-#: src/gameloop.cpp:633
+#: src/gameloop.cpp:642
 msgid "Extra points for remaining lives : "
 msgstr "Points supplémentaires pour les vies :"
 
-#: src/gameloop.cpp:662
+#: src/gameloop.cpp:671
 msgid "Shortest time for this level!"
 msgstr "Temps le plus court pour ce niveau !"
 
-#: src/gameloop.cpp:668
+#: src/gameloop.cpp:677
 msgid "Shortest time for this level and a hi score!"
 msgstr "Temps le plus court et score élevé pour ce niveau !"
 
-#: src/gameloop.cpp:674
+#: src/gameloop.cpp:683
 msgid "You have a hi score!"
 msgstr "Vous avez un super score !"
 

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: hu\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2010-08-19 23:41+0100\n"
+"POT-Creation-Date: 2010-08-22 03:51+0100\n"
 "PO-Revision-Date: 2010-05-04 11:20+0100\n"
 "Last-Translator: kilo aka Gabor Kmetyko <kg.kilo@gmail.com>\n"
 "Language-Team: Hungarian <kg.kilo@gmail.com>\n"
@@ -290,54 +290,54 @@ msgstr "Igen"
 msgid "No"
 msgstr "Nem"
 
-#: src/gameloop.cpp:567
+#: src/gameloop.cpp:576
 #, c-format
 msgid "Lives left: %d"
 msgstr "Maradék élet: %d"
 
-#: src/gameloop.cpp:570 src/gameloop.cpp:603
+#: src/gameloop.cpp:579 src/gameloop.cpp:612
 #, c-format
 msgid "Current score: %06d"
 msgstr "Jelenlegi eredmény: %06d"
 
-#: src/gameloop.cpp:578
+#: src/gameloop.cpp:587
 msgid "Sure you want to end game?"
 msgstr "Biztosan befejezed a játékot?"
 
-#: src/gameloop.cpp:587
+#: src/gameloop.cpp:596
 msgid "Game paused"
 msgstr "Játék felfüggesztve"
 
-#: src/gameloop.cpp:600
+#: src/gameloop.cpp:609
 msgid "Level cleared"
 msgstr "Szint teljesítve"
 
-#: src/gameloop.cpp:614
+#: src/gameloop.cpp:623
 msgid "Game Over"
 msgstr "Játék vége"
 
-#: src/gameloop.cpp:620
+#: src/gameloop.cpp:629
 #, c-format
 msgid "Score: %06d"
 msgstr "Eredmény: %06d"
 
-#: src/gameloop.cpp:628
+#: src/gameloop.cpp:637
 msgid "Congratulations !!! You just pwned"
 msgstr "Gratulálunk!!! Nyertél!"
 
-#: src/gameloop.cpp:633
+#: src/gameloop.cpp:642
 msgid "Extra points for remaining lives : "
 msgstr "Megmaradt életek extra pontjai: "
 
-#: src/gameloop.cpp:662
+#: src/gameloop.cpp:671
 msgid "Shortest time for this level!"
 msgstr "Legjobb idő ezen a szinten!"
 
-#: src/gameloop.cpp:668
+#: src/gameloop.cpp:677
 msgid "Shortest time for this level and a hi score!"
 msgstr "Legjobb idő ezen a szinten és pontrekord!"
 
-#: src/gameloop.cpp:674
+#: src/gameloop.cpp:683
 msgid "You have a hi score!"
 msgstr "Új rekordot értél el!"
 

@@ -38,7 +38,7 @@ void Splash::Logic(ulong frame)
     if (music == NULL)
     {
         music = (Scenes::Sample *)new Scenes::StreamingOggSample("phbx_snd.ogg");
-        mixer->EnqueueSample(music, 100, 0, true);
+        mixer->EnqueueSample(music, atoi(settings.get("musicVolume", "50").c_str()), 0, true);
     }
 
     if (!events.empty)

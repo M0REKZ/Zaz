@@ -43,9 +43,9 @@ OgvExport::OgvExport(string philename, int width, int height, int fps, int quali
     theora_ti.pic_y = 0;
     theora_ti.fps_numerator = fps;
     theora_ti.fps_denominator = 1;
-    theora_ti.aspect_numerator = 0;
-    theora_ti.aspect_denominator = 0;
-    theora_ti.colorspace = TH_CS_UNSPECIFIED;
+    theora_ti.aspect_numerator = 1;
+    theora_ti.aspect_denominator = 1;
+    theora_ti.colorspace = TH_CS_ITU_REC_470BG;
     theora_ti.pixel_fmt = TH_PF_420;
     theora_ti.target_bitrate = videorate;
     theora_ti.quality = quality;
@@ -74,6 +74,13 @@ OgvExport::OgvExport(string philename, int width, int height, int fps, int quali
 OgvExport::~OgvExport()
 {
     OggWriteVideoFrame(1);
+
+    // add a mute audiopacket with e_o_s
+    char *snd = (char *)malloc(audiosamples * 2);
+    memset(snd, 0, audiosamples * 2);
+    OggWriteAudioFrame(snd, 1);
+    free(snd);
+
     OggClose();
     free(yuvbuffer);
     if (rgb2yuvtable)
@@ -81,7 +88,7 @@ OgvExport::~OgvExport()
     th_info_clear(&theora_ti);
 }
 
-void OgvExport::FeedFrame(void *gfx, void *snd)
+void OgvExport::FeedFrame(void *gfx, void *snd, bool last)
 {
     if (!firstFrame)
     {
@@ -90,7 +97,7 @@ void OgvExport::FeedFrame(void *gfx, void *snd)
 
     firstFrame = false;
     Rgb2Yuv((unsigned char *)gfx);
-    OggWriteAudioFrame((char *)snd);
+    OggWriteAudioFrame((char *)snd, last);
 }
 
 void OgvExport::CreateRgb2YuvTable()
@@ -284,7 +291,7 @@ void OgvExport::OggClose(void)
     ogg_stream_clear(&ogg_os_v);
 }
 
-void OgvExport::OggWriteAudioFrame(char *buff)
+void OgvExport::OggWriteAudioFrame(char *buff, int last)
 {
     ogg_packet op;
     ogg_page og;
@@ -316,13 +323,16 @@ void OgvExport::OggWriteAudioFrame(char *buff)
 
         /* weld packets into the bitstream */
         while (vorbis_bitrate_flushpacket(&vd,&op))
+        {
             ogg_stream_packetin(&ogg_os_v,&op);
+        }
 
         while (ogg_stream_pageout(&ogg_os_v, &og))
         {
             fwrite(og.header, og.header_len, 1, ogg_fp);
             fwrite(og.body, og.body_len, 1, ogg_fp);
         }
+
     }
 }
 
@@ -419,6 +429,9 @@ void OgvExport::OggWriteVideoFrame(int last)
 
     if (!th_encode_packetout(theora_td, last, &op))
         ERR("could not read packets");
+
+    if (last)
+        op.e_o_s = 1;
 
     ogg_stream_packetin(&ogg_os_t, &op);
     while (ogg_stream_pageout(&ogg_os_t, &og))

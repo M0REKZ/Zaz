@@ -61,7 +61,7 @@ class OgvExport
     void Rgb2Yuv(unsigned char* rgb);
     void CreateRgb2YuvTable();
     void OggWriteVideoFrame(int last);
-    void OggWriteAudioFrame(char *buff);
+    void OggWriteAudioFrame(char *buff, int last = 0);
 
     unsigned char clampd(double d)
     {
@@ -72,7 +72,7 @@ class OgvExport
 
 public:
     OgvExport(string philename, int width, int height, int fps, int quality = 63, int videorate = 0, int audiorate = 192000);
-    void FeedFrame(void *gfx, void *snd);
+    void FeedFrame(void *gfx, void *snd, bool last = false);
     ~OgvExport();
 };
 }

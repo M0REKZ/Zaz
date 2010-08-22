@@ -397,7 +397,12 @@ void GameLoop::Logic(ulong frame)
         {
             game->quit = false;
             game->escaped = false;
+
+            int sx, sy;
+            SDL_GetMouseState(&sx, &sy);
             game->Record(tempRecording, pausedFrame);
+            SDL_WarpMouse(sx, sy);
+            RecalculateMousePos();
             continueGame = false;
             GenScreenShotTexture();
             GLSetup();
@@ -405,7 +410,11 @@ void GameLoop::Logic(ulong frame)
         else
         {
             livesLeftInReplay = livesLeft;
+            int sx, sy;
+            SDL_GetMouseState(&sx, &sy);
             game->Record(tempRecording, 0);
+            SDL_WarpMouse(sx, sy);
+            RecalculateMousePos();
             GenScreenShotTexture();
             GLSetup();
         }

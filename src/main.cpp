@@ -245,8 +245,15 @@ int main (int argc, char *argv[])
             if (showSplash)
             {
                 Splash s(screen);
+
                 s.Run();
+                /*stringstream str;
+                str << "0:::0:0:0:0:000:000/n";
+                s.Export("phbx.ogv", str, 1);
+                return 0;
+                */
                 showSplash = false;
+
             }
 
             if (!editor && !testplay && !tests)

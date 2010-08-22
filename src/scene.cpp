@@ -95,7 +95,7 @@ void Scene::Export(string philename, istream &instr, uint skipframes)
     mixer = NULL;
     Go();
     mixer = oldmixer;
-    free (ogvexp);
+    delete (ogvexp);
 }
 
 void Scene::Go()
@@ -370,6 +370,9 @@ FrameEvents Scene::CreateFrameEvents()
         if (logicInputFrame == 0)
             rmx = rmy = 0;
 
+        ev.relmouseX = rmx;
+        ev.relmouseY = rmy;
+
         ev.mouseX = (double)mmx / (double)surface->w;
         ev.mouseY = (double)mmy / (double)surface->h;
 
@@ -377,17 +380,31 @@ FrameEvents Scene::CreateFrameEvents()
         ev.mouseX = (double)((int)(ev.mouseX * MOUSE_RESOLUTION)) / MOUSE_RESOLUTION;
         ev.mouseY = (double)((int)(ev.mouseY * MOUSE_RESOLUTION)) / MOUSE_RESOLUTION;
 
-        ev.relmouseX = rmx;
-        ev.relmouseY = rmy;
-
-        mx = (vwidth * events.mouseX) + vleft;
-        my = vheight - (vheight * events.mouseY);
-
+        RecalculateMousePos(mmx, mmy);
         ev.empty = false;
     }
 
     return ev;
 }
+
+void Scene::RecalculateMousePos(int mmx, int mmy)
+{
+    if ((mmx == mmy) && (mmx == -1))
+    {
+        SDL_GetMouseState(&mmx, &mmy);
+    }
+
+    double mouseX = (double)mmx / (double)surface->w;
+    double mouseY = (double)mmy / (double)surface->h;
+
+    // convert to int and back exactly as recording/playback would have done
+    mouseX = (double)((int)(mouseX * MOUSE_RESOLUTION)) / MOUSE_RESOLUTION;
+    mouseY = (double)((int)(mouseY * MOUSE_RESOLUTION)) / MOUSE_RESOLUTION;
+
+    mx = (vwidth * mouseX) + vleft;
+    my = vheight - (vheight * mouseY);
+}
+
 
 FrameEvents Scene::LoadFrameEvents()
 {

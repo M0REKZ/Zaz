@@ -1288,6 +1288,7 @@ void MainMenu::Logic(ulong frame)
 
             GameLoop(surface, ballText, browserSelectedLevel, Scenes::DEFAULT_FPS, survival).Run();
             resync = true;
+            RecalculateMousePos();
 
             StartMusic();
             GLSetup();

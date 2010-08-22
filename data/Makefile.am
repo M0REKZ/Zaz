@@ -112,6 +112,10 @@ shared_DATA = \
 	level22.lvl\
 	level22.jpg\
 	level22_thumb.jpg\
+	level23.lvl\
+	level23.jpg\
+	level23_thumb.jpg\
+	level23_overlay.png\
 	pro.set\
 	easy.set
 

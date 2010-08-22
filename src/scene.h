@@ -63,6 +63,7 @@ protected:
     FrameEvents CreateFrameEvents();
     FrameEvents LoadFrameEvents();
     void SaveFrameEvents();
+    void RecalculateMousePos(int mmx = -1, int mmy = -1);
 
     string nextEventLine;
 

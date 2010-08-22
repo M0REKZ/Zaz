@@ -1,9 +1,10 @@
 Zaz 1.0.0
  * added splash screen  ...and a --disable-splash configure option :)
  * music volume option is honoured in main menu
- * restart game after pwned starts from first level in set
  * added disable warp button option
  * fixed saving of profile after changes in options
+ * fixed mouse glitches
+ * 23 levels in total :))))
 
 Zaz 0.8.0
  * fixed texture loading for amigaOs4

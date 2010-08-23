@@ -249,4 +249,4 @@ int LoadTexture(const char *filename)
 int LoadBallsTexture(const char *filename, unsigned char r, unsigned char g, unsigned char b, int cb)
 {
     return LoadBallsTextureFile(settings.getCFilename(filename), r, g, b, cb);
-};
+};

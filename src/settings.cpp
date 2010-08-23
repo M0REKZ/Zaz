@@ -27,8 +27,7 @@
 
 #ifdef WIN32
 #include <shlobj.h>
-#include <shlwapi.h>
-#endif
+#include <shlwapi.h>#endif
 
 #ifndef WIN32
 #include <dirent.h>
@@ -39,21 +38,21 @@ using namespace std;
 struct langlist_tag
 {
     const char *name;
-    const char *description;
+    const char *description;    Uint16 lid;
 };
 
 struct langlist_tag langlist[] =
 {
-    {"en", "English"},
-    {"pl", "Polski"},
-    {"ru", "Русский"},
-    {"de", "Deutsch"},
-    {"es", "Español"},
-    {"hu", "Magyar"},
-    {"it", "Italiano"},
-    {"fr", "Français"},
-    {"tr", "Türkçe"},
-    {NULL, NULL}
+    {"en", "English", 0x09},
+    {"pl", "Polski", 0x15},
+    {"ru", "Русский", 0x19},
+    {"de", "Deutsch", 0x07},
+    {"es", "Español", 0x0a},
+    {"hu", "Magyar", 0x0e},
+    {"it", "Italiano", 0x10},
+    {"fr", "Français", 0x0c},
+    {"tr", "Türkçe", 0x1f},
+    {NULL, NULL, 0x00}
 };
 
 vector<string> Split(string str, string sep)
@@ -163,8 +162,7 @@ string Settings::getHighscoreFileName(void)
 {
     return getDefaultDirectory() + SEPARATOR + HIGHSCORE_FILENAME;
 }
-
-Settings::Settings(string fileName)
+Settings::Settings(string fileName)
         : fileNameInUse(fileName)
 {
     forcedDir = NULL;
@@ -222,12 +220,9 @@ Settings::Settings(string fileName)
                     languageFromEnv = lng;
         }
     }
-
-    if (!languageFromEnv.size())
-        languageFromEnv = "en";
-
-    setLanguage(get("language", languageFromEnv));
-#endif
+#ifdef WIN32
+    LANGID lid = GetUserDefaultUILanguage();    for (int l =0; langlist[l].name != NULL; l++)    {        if (langlist[l].lid == (0xFF & lid))            languageFromEnv = langlist[l].name;    }#endif //WIN32    if (!languageFromEnv.size())        languageFromEnv = "en";    setLanguage(get("language", languageFromEnv));
+#endif //ENABLE_NLS
 }
 
 void Settings::Save(string fileName)
@@ -267,8 +262,7 @@ string Settings::W32_GetFileName(string phname)
     wchar_t wfn[MAX_PATH];
     wchar_t pthname[MAX_PATH];
     char shrt[MAX_PATH];
-
-    MultiByteToWideChar(CP_UTF8, 0, phname.c_str(), -1, wfn, MAX_PATH);
+    MultiByteToWideChar(CP_UTF8, 0, phname.c_str(), -1, wfn, MAX_PATH);
     if (GetShortPathNameW(wfn, pthname, MAX_PATH) > 0)
     {
         WideCharToMultiByte(CP_UTF8, 0, pthname, -1, shrt, MAX_PATH, NULL, NULL);

@@ -5,6 +5,7 @@ Zaz 1.0.0
  * fixed saving of profile after changes in options
  * fixed mouse glitches
  * 23 levels in total :))))
+ * fixed detection of default language in win32
 
 Zaz 0.8.0
  * fixed texture loading for amigaOs4

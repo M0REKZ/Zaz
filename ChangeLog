@@ -1,7 +1,7 @@
 Zaz 1.0.0
  * added splash screen  ...and a --disable-splash configure option :)
  * music volume option is honoured in main menu
- * added disable warp button option
+ * added disable speed-up option
  * fixed saving of profile after changes in options
  * fixed mouse glitches
  * 23 levels in total :))))

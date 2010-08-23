@@ -212,7 +212,7 @@ void MainMenu::CreateOptionsMenu()
     optionsMenu.Add(new BooleanMenuItem(_("Fullscreen"), &settings, "fullscreen"));
     optionsMenu.Add(new BooleanMenuItem(_("Show FPS"), &settings, "showFps"));
     optionsMenu.Add(new BooleanMenuItem(_("Colour hints"), &settings, "colourHints"));
-    optionsMenu.Add(new BooleanMenuItem(_("Disable warp"), &settings, "disableSpeedup"));
+    optionsMenu.Add(new BooleanMenuItem(_("Disable speed-up"), &settings, "disableSpeedup"));
     optionsMenu.Add(new ValueMenuItem(_("Mouse sensivity"), 1, 10, &settings, "mouseSensivity"));
     optionsMenu.Add(new ValueMenuItem(_("Keyb. sensivity"), 1, 10, &settings, "keyboardSensivity"));
     optionsMenu.Add(new ValueMenuItem(_("SFX volume"), 0, 100, &settings, "sfxVolume"));

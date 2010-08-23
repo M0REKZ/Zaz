@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zaz 0.3.1\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2010-08-22 03:51+0100\n"
+"POT-Creation-Date: 2010-08-23 21:36+0100\n"
 "PO-Revision-Date: 2009-08-25 21:05+0100\n"
 "Last-Translator: mal1ce <remigiusz.dybka@gmail.com>\n"
 "Language-Team: Polish\n"
@@ -207,7 +207,7 @@ msgid "Colour hints"
 msgstr "Ślepota barw"
 
 #: src/mainmenu.cpp:215
-msgid "Disable warp"
+msgid "Disable speed-up"
 msgstr "Wyłącz przyśpieszanie"
 
 #: src/mainmenu.cpp:216
@@ -339,7 +339,7 @@ msgstr "Masz nowy wynik na listę"
 
 #: src/scene.cpp:258
 msgid "Exporting video [press ESC to cancel]"
-msgstr "Eksportuję wideo [naciśnij ESC by przerwać]"
+msgstr "Eksportuję wideo [naciśnij ESC aby przerwać]"
 
 #: src/hiscores.cpp:349
 msgid "Best times"
@@ -444,3 +444,7 @@ msgstr "Nieskończoność"
 #: data/levels.list:27
 msgid "Nightmare"
 msgstr "Koszmar"
+
+#: data/levels.list:28
+msgid "Twenty Three"
+msgstr "Dwadzieścia Trzy"

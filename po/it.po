@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zaz 0.3.3\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2010-08-22 03:51+0100\n"
+"POT-Creation-Date: 2010-08-23 21:36+0100\n"
 "PO-Revision-Date: 2010-07-17 09:25+0100\n"
 "Last-Translator: Andrea Musuruane <musuruan@gmail.com>\n"
 "Language-Team: Andrea Musuruane <musuruan@gmail.com>\n"
@@ -207,7 +207,7 @@ msgid "Colour hints"
 msgstr "Aiuto per daltonici"
 
 #: src/mainmenu.cpp:215
-msgid "Disable warp"
+msgid "Disable speed-up"
 msgstr ""
 
 #: src/mainmenu.cpp:216
@@ -443,4 +443,8 @@ msgstr ""
 
 #: data/levels.list:27
 msgid "Nightmare"
+msgstr ""
+
+#: data/levels.list:28
+msgid "Twenty Three"
 msgstr ""

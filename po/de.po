@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: de\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2010-08-22 03:51+0100\n"
+"POT-Creation-Date: 2010-08-23 21:36+0100\n"
 "PO-Revision-Date: 2010-07-08 22:57+0200\n"
 "Last-Translator: Frederik Schwarzer <schwarzerf@gmail.com>\n"
 "Language-Team: German <kde-i18n-de@kde.org>\n"
@@ -207,7 +207,7 @@ msgid "Colour hints"
 msgstr "Farbmarkierung"
 
 #: src/mainmenu.cpp:215
-msgid "Disable warp"
+msgid "Disable speed-up"
 msgstr ""
 
 #: src/mainmenu.cpp:216
@@ -443,6 +443,10 @@ msgstr ""
 
 #: data/levels.list:27
 msgid "Nightmare"
+msgstr ""
+
+#: data/levels.list:28
+msgid "Twenty Three"
 msgstr ""
 
 #~ msgid "paniq"

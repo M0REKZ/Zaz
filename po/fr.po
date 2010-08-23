@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zaz 0.7.0\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2010-08-22 03:51+0100\n"
+"POT-Creation-Date: 2010-08-23 21:36+0100\n"
 "PO-Revision-Date: 2010-07-10 11:07+0100\n"
 "Last-Translator: hunoppc\n"
 "Language-Team: \n"
@@ -206,7 +206,7 @@ msgid "Colour hints"
 msgstr "Marquages couleurs"
 
 #: src/mainmenu.cpp:215
-msgid "Disable warp"
+msgid "Disable speed-up"
 msgstr ""
 
 #: src/mainmenu.cpp:216
@@ -442,4 +442,8 @@ msgstr ""
 
 #: data/levels.list:27
 msgid "Nightmare"
+msgstr ""
+
+#: data/levels.list:28
+msgid "Twenty Three"
 msgstr ""

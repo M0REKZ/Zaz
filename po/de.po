@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: de\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
 "POT-Creation-Date: 2010-08-23 21:36+0100\n"
-"PO-Revision-Date: 2010-07-08 22:57+0200\n"
+"PO-Revision-Date: 2010-08-24 20:33+0200\n"
 "Last-Translator: Frederik Schwarzer <schwarzerf@gmail.com>\n"
 "Language-Team: German <kde-i18n-de@kde.org>\n"
 "MIME-Version: 1.0\n"
@@ -104,7 +104,7 @@ msgstr "Kinga Dybka"
 
 #: src/mainmenu.cpp:122
 msgid "Michael Sterrett"
-msgstr ""
+msgstr "Michael Sterrett"
 
 #: src/mainmenu.cpp:125
 msgid "translations:"
@@ -124,7 +124,7 @@ msgstr "Spanisch:"
 
 #: src/mainmenu.cpp:131
 msgid "Dámaso Domínguez (AmiSpaTra)"
-msgstr ""
+msgstr "Dámaso Domínguez (AmiSpaTra)"
 
 #: src/mainmenu.cpp:133
 msgid "French:"
@@ -156,7 +156,7 @@ msgstr "Russisch:"
 
 #: src/mainmenu.cpp:143
 msgid "Николай Рощупкин"
-msgstr ""
+msgstr "Николай Рощупкин"
 
 #: src/mainmenu.cpp:145
 msgid "Turkish:"
@@ -208,7 +208,7 @@ msgstr "Farbmarkierung"
 
 #: src/mainmenu.cpp:215
 msgid "Disable speed-up"
-msgstr ""
+msgstr "Beschleunigung deaktivieren"
 
 #: src/mainmenu.cpp:216
 msgid "Mouse sensivity"
@@ -439,15 +439,15 @@ msgstr "Drunter&Drüber"
 
 #: data/levels.list:26
 msgid "Infinity"
-msgstr ""
+msgstr "Unendlichkeit"
 
 #: data/levels.list:27
 msgid "Nightmare"
-msgstr ""
+msgstr "Albtraum"
 
 #: data/levels.list:28
 msgid "Twenty Three"
-msgstr ""
+msgstr "Dreiundzwanzig"
 
 #~ msgid "paniq"
 #~ msgstr "paniq"

@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: zaz 0.7.0\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
 "POT-Creation-Date: 2010-08-23 21:36+0100\n"
-"PO-Revision-Date: 2010-07-10 11:07+0100\n"
+"PO-Revision-Date: 2010-08-29 08:40+0100\n"
 "Last-Translator: hunoppc\n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -41,19 +41,23 @@ msgstr "A propos"
 msgid "Exit"
 msgstr "Quitter"
 
-#: src/mainmenu.cpp:40 src/mainmenu.cpp:353
+#: src/mainmenu.cpp:40
+#: src/mainmenu.cpp:353
 msgid "Profile:"
 msgstr "Profil :"
 
-#: src/mainmenu.cpp:48 src/mainmenu.cpp:56
+#: src/mainmenu.cpp:48
+#: src/mainmenu.cpp:56
 msgid "Back"
 msgstr "Retour"
 
-#: src/mainmenu.cpp:53 src/hiscores.cpp:346
+#: src/mainmenu.cpp:53
+#: src/hiscores.cpp:346
 msgid "Sequential"
 msgstr "Séquentiel"
 
-#: src/mainmenu.cpp:54 src/hiscores.cpp:352
+#: src/mainmenu.cpp:54
+#: src/hiscores.cpp:352
 msgid "Survival"
 msgstr "Survie"
 
@@ -103,7 +107,7 @@ msgstr "Kinga Dybka"
 
 #: src/mainmenu.cpp:122
 msgid "Michael Sterrett"
-msgstr ""
+msgstr "Michael Sterrett"
 
 #: src/mainmenu.cpp:125
 msgid "translations:"
@@ -123,15 +127,16 @@ msgstr "Espagnol :"
 
 #: src/mainmenu.cpp:131
 msgid "Dámaso Domínguez (AmiSpaTra)"
-msgstr ""
+msgstr "Dámaso Domínguez (AmiSpaTra)"
 
 #: src/mainmenu.cpp:133
 msgid "French:"
 msgstr "Français :"
 
-#: src/mainmenu.cpp:134 src/mainmenu.cpp:150
+#: src/mainmenu.cpp:134
+#: src/mainmenu.cpp:150
 msgid "Nouvel Hugues"
-msgstr "Nouvel Hugues"
+msgstr "Nouvel Hugues (HunoPPC)"
 
 #: src/mainmenu.cpp:136
 msgid "Hungarian:"
@@ -155,7 +160,7 @@ msgstr "Russe :"
 
 #: src/mainmenu.cpp:143
 msgid "Николай Рощупкин"
-msgstr ""
+msgstr "Николай Рощупкин"
 
 #: src/mainmenu.cpp:145
 msgid "Turkish:"
@@ -207,7 +212,7 @@ msgstr "Marquages couleurs"
 
 #: src/mainmenu.cpp:215
 msgid "Disable speed-up"
-msgstr ""
+msgstr "Désactiver accélération"
 
 #: src/mainmenu.cpp:216
 msgid "Mouse sensivity"
@@ -245,7 +250,9 @@ msgstr "Sélectionnez un type de niveau"
 msgid "locked"
 msgstr "Bloqué"
 
-#: src/gameloop.cpp:39 src/gameloop.cpp:45 src/gameloop.cpp:59
+#: src/gameloop.cpp:39
+#: src/gameloop.cpp:45
+#: src/gameloop.cpp:59
 msgid "End game"
 msgstr "Quitter le jeu"
 
@@ -257,11 +264,15 @@ msgstr "Continuer"
 msgid "Next level"
 msgstr "Niveau suivant"
 
-#: src/gameloop.cpp:46 src/gameloop.cpp:53 src/gameloop.cpp:60
+#: src/gameloop.cpp:46
+#: src/gameloop.cpp:53
+#: src/gameloop.cpp:60
 msgid "View replay"
 msgstr "Voir le replay"
 
-#: src/gameloop.cpp:47 src/gameloop.cpp:54 src/gameloop.cpp:61
+#: src/gameloop.cpp:47
+#: src/gameloop.cpp:54
+#: src/gameloop.cpp:61
 msgid "Export video"
 msgstr "Exporter en video"
 
@@ -290,7 +301,8 @@ msgstr "Non"
 msgid "Lives left: %d"
 msgstr "Vies restantes : %d"
 
-#: src/gameloop.cpp:579 src/gameloop.cpp:612
+#: src/gameloop.cpp:579
+#: src/gameloop.cpp:612
 #, c-format
 msgid "Current score: %06d"
 msgstr "Derniers scores : %06d"
@@ -438,12 +450,13 @@ msgstr "Au dessus dessous"
 
 #: data/levels.list:26
 msgid "Infinity"
-msgstr ""
+msgstr "Infini"
 
 #: data/levels.list:27
 msgid "Nightmare"
-msgstr ""
+msgstr "Cauchemar"
 
 #: data/levels.list:28
 msgid "Twenty Three"
-msgstr ""
+msgstr "Vingt Trois"
+

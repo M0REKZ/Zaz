@@ -76,7 +76,7 @@ msgstr "Код, эффекты, звук и дизайн:"
 
 #: src/mainmenu.cpp:113
 msgid "Remigiusz Dybka"
-msgstr ""
+msgstr "Remigiusz Dybka"
 
 #: src/mainmenu.cpp:114
 msgid "[remigiusz.dybka@gmail.com] Released under GPLv3 License"
@@ -88,7 +88,7 @@ msgstr "Музыка:"
 
 #: src/mainmenu.cpp:117
 msgid "paniq - Leonard Ritter"
-msgstr ""
+msgstr "paniq - Leonard Ritter"
 
 #: src/mainmenu.cpp:118
 msgid "[http://www.paniq.org] Released under CC BY-SA License"
@@ -100,11 +100,11 @@ msgstr "Проверка качества:"
 
 #: src/mainmenu.cpp:121
 msgid "Kinga Dybka"
-msgstr ""
+msgstr "Kinga Dybka"
 
 #: src/mainmenu.cpp:122
 msgid "Michael Sterrett"
-msgstr ""
+msgstr "Michael Sterrett"
 
 #: src/mainmenu.cpp:125
 msgid "translations:"
@@ -116,7 +116,7 @@ msgstr "Немецкий:"
 
 #: src/mainmenu.cpp:128
 msgid "Frederik Schwarzer"
-msgstr ""
+msgstr "Frederik Schwarzer"
 
 #: src/mainmenu.cpp:130
 msgid "Spanish:"
@@ -124,7 +124,7 @@ msgstr "Испанский:"
 
 #: src/mainmenu.cpp:131
 msgid "Dámaso Domínguez (AmiSpaTra)"
-msgstr ""
+msgstr "Dámaso Domínguez (AmiSpaTra)"
 
 #: src/mainmenu.cpp:133
 msgid "French:"
@@ -132,7 +132,7 @@ msgstr "Французский:"
 
 #: src/mainmenu.cpp:134 src/mainmenu.cpp:150
 msgid "Nouvel Hugues"
-msgstr ""
+msgstr "Nouvel Hugues"
 
 #: src/mainmenu.cpp:136
 msgid "Hungarian:"
@@ -140,7 +140,7 @@ msgstr "Венгерский:"
 
 #: src/mainmenu.cpp:137
 msgid "Gabor Kmetyko"
-msgstr ""
+msgstr "Gabor Kmetyko"
 
 #: src/mainmenu.cpp:139
 msgid "Italian:"
@@ -148,7 +148,7 @@ msgstr "Итальянский:"
 
 #: src/mainmenu.cpp:140
 msgid "Andrea Musuruane"
-msgstr ""
+msgstr "Andrea Musuruane"
 
 #: src/mainmenu.cpp:142
 msgid "Russian:"
@@ -156,7 +156,7 @@ msgstr "Русский:"
 
 #: src/mainmenu.cpp:143
 msgid "Николай Рощупкин"
-msgstr ""
+msgstr "Николай Рощупкин"
 
 #: src/mainmenu.cpp:145
 msgid "Turkish:"
@@ -164,7 +164,7 @@ msgstr "Турецкий"
 
 #: src/mainmenu.cpp:146
 msgid "Anıl Özbek"
-msgstr ""
+msgstr "Anıl Özbek"
 
 #: src/mainmenu.cpp:149
 msgid "additional coding:"
@@ -176,15 +176,15 @@ msgstr "Дополнительное тестирование"
 
 #: src/mainmenu.cpp:153
 msgid "Irena Klon"
-msgstr ""
+msgstr "Irena Klon"
 
 #: src/mainmenu.cpp:154
 msgid "Kamil Krzyspiak"
-msgstr ""
+msgstr "Kamil Krzyspiak"
 
 #: src/mainmenu.cpp:155
 msgid "Mateusz Jakubowski"
-msgstr ""
+msgstr "Mateusz Jakubowski"
 
 #: src/mainmenu.cpp:208
 msgid "Language"
@@ -208,7 +208,7 @@ msgstr "Цветные намёки"
 
 #: src/mainmenu.cpp:215
 msgid "Disable speed-up"
-msgstr ""
+msgstr "Выключу ускорение"
 
 #: src/mainmenu.cpp:216
 msgid "Mouse sensivity"
@@ -355,15 +355,15 @@ msgstr "Легкий"
 
 #: data/levels.list:5
 msgid "Zatlantiz"
-msgstr ""
+msgstr "Zatlantiz"
 
 #: data/levels.list:6
 msgid "Zuza"
-msgstr ""
+msgstr "Zuza"
 
 #: data/levels.list:7
 msgid "Bendlantiz"
-msgstr ""
+msgstr "Bendlantiz"
 
 #: data/levels.list:8
 msgid "You have been warned"
@@ -435,16 +435,16 @@ msgstr "Триада"
 
 #: data/levels.list:25
 msgid "Over N' Under"
-msgstr ""
+msgstr "Над и под"
 
 #: data/levels.list:26
 msgid "Infinity"
-msgstr ""
+msgstr "Бесконечность"
 
 #: data/levels.list:27
 msgid "Nightmare"
-msgstr ""
+msgstr "Кошмар"
 
 #: data/levels.list:28
 msgid "Twenty Three"
-msgstr ""
+msgstr "Двадцать три"

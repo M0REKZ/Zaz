@@ -41,23 +41,19 @@ msgstr "A propos"
 msgid "Exit"
 msgstr "Quitter"
 
-#: src/mainmenu.cpp:40
-#: src/mainmenu.cpp:353
+#: src/mainmenu.cpp:40 src/mainmenu.cpp:353
 msgid "Profile:"
 msgstr "Profil :"
 
-#: src/mainmenu.cpp:48
-#: src/mainmenu.cpp:56
+#: src/mainmenu.cpp:48 src/mainmenu.cpp:56
 msgid "Back"
 msgstr "Retour"
 
-#: src/mainmenu.cpp:53
-#: src/hiscores.cpp:346
+#: src/mainmenu.cpp:53 src/hiscores.cpp:346
 msgid "Sequential"
 msgstr "Séquentiel"
 
-#: src/mainmenu.cpp:54
-#: src/hiscores.cpp:352
+#: src/mainmenu.cpp:54 src/hiscores.cpp:352
 msgid "Survival"
 msgstr "Survie"
 
@@ -133,8 +129,7 @@ msgstr "Dámaso Domínguez (AmiSpaTra)"
 msgid "French:"
 msgstr "Français :"
 
-#: src/mainmenu.cpp:134
-#: src/mainmenu.cpp:150
+#: src/mainmenu.cpp:134 src/mainmenu.cpp:150
 msgid "Nouvel Hugues"
 msgstr "Nouvel Hugues (HunoPPC)"
 
@@ -250,9 +245,7 @@ msgstr "Sélectionnez un type de niveau"
 msgid "locked"
 msgstr "Bloqué"
 
-#: src/gameloop.cpp:39
-#: src/gameloop.cpp:45
-#: src/gameloop.cpp:59
+#: src/gameloop.cpp:39 src/gameloop.cpp:45 src/gameloop.cpp:59
 msgid "End game"
 msgstr "Quitter le jeu"
 
@@ -264,15 +257,11 @@ msgstr "Continuer"
 msgid "Next level"
 msgstr "Niveau suivant"
 
-#: src/gameloop.cpp:46
-#: src/gameloop.cpp:53
-#: src/gameloop.cpp:60
+#: src/gameloop.cpp:46 src/gameloop.cpp:53 src/gameloop.cpp:60
 msgid "View replay"
 msgstr "Voir le replay"
 
-#: src/gameloop.cpp:47
-#: src/gameloop.cpp:54
-#: src/gameloop.cpp:61
+#: src/gameloop.cpp:47 src/gameloop.cpp:54 src/gameloop.cpp:61
 msgid "Export video"
 msgstr "Exporter en video"
 
@@ -301,8 +290,7 @@ msgstr "Non"
 msgid "Lives left: %d"
 msgstr "Vies restantes : %d"
 
-#: src/gameloop.cpp:579
-#: src/gameloop.cpp:612
+#: src/gameloop.cpp:579 src/gameloop.cpp:612
 #, c-format
 msgid "Current score: %06d"
 msgstr "Derniers scores : %06d"
@@ -459,4 +447,3 @@ msgstr "Cauchemar"
 #: data/levels.list:28
 msgid "Twenty Three"
 msgstr "Vingt Trois"
-

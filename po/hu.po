@@ -44,23 +44,19 @@ msgstr "Köszönet"
 msgid "Exit"
 msgstr "Kilépés"
 
-#: src/mainmenu.cpp:40
-#: src/mainmenu.cpp:353
+#: src/mainmenu.cpp:40 src/mainmenu.cpp:353
 msgid "Profile:"
 msgstr "Profil:"
 
-#: src/mainmenu.cpp:48
-#: src/mainmenu.cpp:56
+#: src/mainmenu.cpp:48 src/mainmenu.cpp:56
 msgid "Back"
 msgstr "Vissza"
 
-#: src/mainmenu.cpp:53
-#: src/hiscores.cpp:346
+#: src/mainmenu.cpp:53 src/hiscores.cpp:346
 msgid "Sequential"
 msgstr "Sorozat"
 
-#: src/mainmenu.cpp:54
-#: src/hiscores.cpp:352
+#: src/mainmenu.cpp:54 src/hiscores.cpp:352
 msgid "Survival"
 msgstr "Túlélő"
 
@@ -136,8 +132,7 @@ msgstr "Dámaso Domínguez (AmiSpaTra)"
 msgid "French:"
 msgstr "francia:"
 
-#: src/mainmenu.cpp:134
-#: src/mainmenu.cpp:150
+#: src/mainmenu.cpp:134 src/mainmenu.cpp:150
 msgid "Nouvel Hugues"
 msgstr "Nouvel Hugues"
 
@@ -253,9 +248,7 @@ msgstr "Válassz készletet!"
 msgid "locked"
 msgstr "lezárva"
 
-#: src/gameloop.cpp:39
-#: src/gameloop.cpp:45
-#: src/gameloop.cpp:59
+#: src/gameloop.cpp:39 src/gameloop.cpp:45 src/gameloop.cpp:59
 msgid "End game"
 msgstr "Játék befejezése"
 
@@ -267,15 +260,11 @@ msgstr "Folytatás"
 msgid "Next level"
 msgstr "Következő szint"
 
-#: src/gameloop.cpp:46
-#: src/gameloop.cpp:53
-#: src/gameloop.cpp:60
+#: src/gameloop.cpp:46 src/gameloop.cpp:53 src/gameloop.cpp:60
 msgid "View replay"
 msgstr "Visszajátszás"
 
-#: src/gameloop.cpp:47
-#: src/gameloop.cpp:54
-#: src/gameloop.cpp:61
+#: src/gameloop.cpp:47 src/gameloop.cpp:54 src/gameloop.cpp:61
 msgid "Export video"
 msgstr "Videó export"
 
@@ -304,8 +293,7 @@ msgstr "Nem"
 msgid "Lives left: %d"
 msgstr "Maradék élet: %d"
 
-#: src/gameloop.cpp:579
-#: src/gameloop.cpp:612
+#: src/gameloop.cpp:579 src/gameloop.cpp:612
 #, c-format
 msgid "Current score: %06d"
 msgstr "Jelenlegi eredmény: %06d"
@@ -465,14 +453,16 @@ msgstr "Huszonhármas"
 
 #~ msgid "paniq"
 #~ msgstr "paniq"
+
 #~ msgid "please enter your name"
 #~ msgstr "add meg a neved"
+
 #~ msgid "Use"
 #~ msgstr "Használ"
+
 #~ msgid ""
 #~ "[http://nin.com] Released under Creative Commons Attribution Non-"
 #~ "Commercial Share Alike License"
 #~ msgstr ""
 #~ "[http://nin.com] Publicado bajo la licencia Creative Commons "
 #~ "Reconocimiento-No comercial-Compartir bajo la misma licencia"
-

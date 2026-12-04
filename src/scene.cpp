@@ -259,7 +259,7 @@ void Scene::Go()
 
                 // add progress before showing the buffer
                 char msg[256];
-                sprintf(msg, "%s", _("Exporting video [press ESC to cancel]"));
+                snprintf(msg, sizeof(msg), "%s", _("Exporting video [press ESC to cancel]"));
                 glLoadIdentity( );
                 FTBBox b = font->BBox(msg);
                 double tw = b.Upper().X() / 7;

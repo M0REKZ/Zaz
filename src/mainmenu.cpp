@@ -835,7 +835,7 @@ void MainMenu::Render(ulong frame)
             glLoadIdentity( );
             glColor4d(1.0, 1.0, 1.0, 1);
             char levelName[256];
-            sprintf(levelName, "%s", sets[f].getDesc().c_str());
+            snprintf(levelName, sizeof(levelName), "%s", sets[f].getDesc().c_str());
 
             FTBBox b = font->BBox(gettext(levelName));
             double txtw = b.Upper().X() / (1.0 / size);
@@ -965,7 +965,7 @@ void MainMenu::Render(ulong frame)
             glLoadIdentity( );
             glColor4d(1.0, 1.0, 1.0, 1);
             char levelName[256];
-            sprintf(levelName, "%s", levels[f].lev.name.c_str());
+            snprintf(levelName, sizeof(levelName), "%s", levels[f].lev.name.c_str());
 
             FTBBox b = font->BBox(gettext(levelName));
             double txtw = b.Upper().X() / (1.0 / size);
@@ -980,7 +980,7 @@ void MainMenu::Render(ulong frame)
             {
                 char lockedTxt[256];
 
-                sprintf(lockedTxt, "%s", _("locked"));
+                snprintf(lockedTxt, sizeof(lockedTxt), "%s", _("locked"));
                 size = 0.3;
                 glLoadIdentity( );
                 glColor4d(1.0, 0, 0, 1);

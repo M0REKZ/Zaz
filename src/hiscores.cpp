@@ -386,7 +386,7 @@ vector<ReportPage> HiScores::GenerateReport(int entriesPerPage)
                     char tm[256];
                     stringstream ln;
                     ln.clear();
-                    sprintf(tm, "%02d:%02d", s->score / 60, s->score%60);
+                    snprintf(tm, sizeof(tm), "%02d:%02d", s->score / 60, s->score%60);
                     ln << setw(7) << tm;
                     ln << " " << setw(12) << left << trimUtf8(s->name, 12) << " " << _(s->level.c_str());
                     pag.lines.push_back(ln.str());

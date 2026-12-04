@@ -204,9 +204,9 @@ void GameLoop::ExportReplay()
     }
 #endif
 
-    sprintf(datebuff, "%04d-%02d-%02d", 1900 + t->tm_year, t->tm_mon + 1, t->tm_mday);
+    snprintf(datebuff, sizeof(datebuff), "%04d-%02d-%02d", 1900 + t->tm_year, t->tm_mon + 1, t->tm_mday);
 
-    sprintf(tempbuff, "%s%szaz-%s.ogv", exportpath.c_str(), SEPARATOR, datebuff);
+    snprintf(tempbuff, sizeof(tempbuff), "%s%szaz-%s.ogv", exportpath.c_str(), SEPARATOR, datebuff);
     bool ok = false;
     int f = 1;
     while (!ok)
@@ -223,7 +223,7 @@ void GameLoop::ExportReplay()
         }
         else
         {
-            sprintf(tempbuff, "%s%szaz-%s-%d.ogv", exportpath.c_str(), SEPARATOR, datebuff, f);
+            snprintf(tempbuff, sizeof(tempbuff), "%s%szaz-%s-%d.ogv", exportpath.c_str(), SEPARATOR, datebuff, f);
             ++f;
         }
     }
@@ -573,10 +573,10 @@ void GameLoop::Render(ulong frame)
         glColor3d(1.0, 1.0, 1.0);
 
         char msgscore[256];
-        sprintf(msgscore, _("Lives left: %d"), livesLeft);
+        snprintf(msgscore, sizeof(msgscore), _("Lives left: %d"), livesLeft);
         CenterMsg(msgscore, 50, font);
 
-        sprintf(msgscore, _("Current score: %06d"), score);
+        snprintf(msgscore, sizeof(msgscore), _("Current score: %06d"), score);
 
         CenterMsg(msgscore, 45, font);
     }
@@ -609,7 +609,7 @@ void GameLoop::Render(ulong frame)
         CenterMsg(_("Level cleared"), 50, font);
 
         char msgscore[256];
-        sprintf(msgscore, _("Current score: %06d"), score);
+        snprintf(msgscore, sizeof(msgscore), _("Current score: %06d"), score);
 
         CenterMsg(msgscore, 45, font);
     }
@@ -626,7 +626,7 @@ void GameLoop::Render(ulong frame)
 
         CenterMsg(msg, 50, font);
         char msgscore[256];
-        sprintf(msgscore, _("Score: %06d"), score);
+        snprintf(msgscore, sizeof(msgscore), _("Score: %06d"), score);
         glColor3d(1.0, 1.0, 1.0);
         CenterMsg(msgscore, 45, font);
     }

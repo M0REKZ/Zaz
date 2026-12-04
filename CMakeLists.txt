@@ -37,12 +37,22 @@ file(GLOB ZAZ_SRC CONFIGURE_DEPENDS
     ${CMAKE_CURRENT_SOURCE_DIR}/src/*.h
 )
 
+set(CMAKE_CXX_STANDARD 98)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
 add_executable(zaz ${ZAZ_SRC})
 
 target_compile_definitions(zaz PRIVATE
     PACKAGE_NAME="zaz"
     PACKAGE_DATA_DIR="${CMAKE_INSTALL_FULL_DATADIR}"
 )
+
+if(APPLE)
+    # Silence OpenGL deprecation warnings
+    target_compile_definitions(zaz PRIVATE GL_SILENCE_DEPRECATION)
+endif()
+
 
 target_link_libraries(zaz PRIVATE
     SDL::SDL

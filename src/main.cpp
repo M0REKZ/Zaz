@@ -111,7 +111,7 @@ int main (int argc, char *argv[])
 
         if (SDL_Init(SDL_INIT_AUDIO | SDL_INIT_VIDEO | SDL_INIT_TIMER) < 0)
         {
-            sprintf(err, "Could not initialize SDL:%s\n", SDL_GetError());
+            snprintf(err, sizeof(err), "Could not initialize SDL:%s\n", SDL_GetError());
             ERR(err);
         }
 
@@ -168,7 +168,7 @@ int main (int argc, char *argv[])
                 cout << "Falling back to 640x480 resolution" << endl;
                 if (!screen)
                 {
-                    sprintf(err, "%s \n", SDL_GetError());
+                    snprintf(err, sizeof(err), "%s \n", SDL_GetError());
                     ERR(err);
                     return 1;
                 }

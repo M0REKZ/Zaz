@@ -937,7 +937,7 @@ void BallPath::Render(bool render_balls, bool render_sprites, bool render_under,
                 glScaled(0.1, 0.1, 0.1);
 
                 char scoretxt[256];
-                sprintf(scoretxt, "%d", psi->points);
+                snprintf(scoretxt, sizeof(scoretxt), "%d", psi->points);
                 glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
                 font3->Render(scoretxt);
                 glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);

@@ -238,7 +238,7 @@ const string Game::getRandomMusic()
 
     for (int f = 1; f < 100; f++)
     {
-        sprintf(phname, "mus%d.ogg", f);
+        snprintf(phname, sizeof(phname), "mus%d.ogg", f);
 
         ifstream inph(settings.getCFilename (phname));
         if (inph)
@@ -247,7 +247,7 @@ const string Game::getRandomMusic()
 
     if (maxM > 0)
     {
-        sprintf(phname, "mus%d.ogg", (rand()%maxM) + 1);
+        snprintf(phname, sizeof(phname), "mus%d.ogg", (rand()%maxM) + 1);
     }
     else
     {
@@ -346,9 +346,9 @@ void Game::Logic(ulong frame)
                     }
 #endif
 
-                    sprintf(datebuff, "%04d-%02d-%02d", 1900 + t->tm_year, t->tm_mon + 1, t->tm_mday);
+                    snprintf(datebuff, sizeof(datebuff), "%04d-%02d-%02d", 1900 + t->tm_year, t->tm_mon + 1, t->tm_mday);
 
-                    sprintf(tempbuff, "%s%szaz-%s.bmp", exportpath.c_str(), SEPARATOR, datebuff);
+                    snprintf(tempbuff, sizeof(tempbuff), "%s%szaz-%s.bmp", exportpath.c_str(), SEPARATOR, datebuff);
                     bool ok = false;
                     int f = 1;
                     while (!ok)
@@ -364,7 +364,7 @@ void Game::Logic(ulong frame)
                         }
                         else
                         {
-                            sprintf(tempbuff, "%s%szaz-%s-%d.bmp", exportpath.c_str(), SEPARATOR, datebuff, f);
+                            snprintf(tempbuff, sizeof(tempbuff), "%s%szaz-%s-%d.bmp", exportpath.c_str(), SEPARATOR, datebuff, f);
                             ++f;
                         }
                     }
@@ -753,7 +753,7 @@ void Game::Render(ulong frame)
         glScaled(0.2, 0.2, 0.2);
 
         char scoretxt[256];
-        sprintf(scoretxt, "%06d", score);
+        snprintf(scoretxt, sizeof(scoretxt), "%06d", score);
 
         font3->Render(scoretxt);
         glPopMatrix();
@@ -803,7 +803,7 @@ void Game::Render(ulong frame)
     if (displayExtraLife)
     {
         char extraLifeTxt[256];
-        sprintf(extraLifeTxt, "%s", _("Extra Life !"));
+        snprintf(extraLifeTxt, sizeof(extraLifeTxt), "%s", _("Extra Life !"));
         glLoadIdentity( );
         FTBBox b = font->BBox(extraLifeTxt);
         double tw = b.Upper().X() / 5;
@@ -857,11 +857,11 @@ void Game::Render(ulong frame)
     char tbuff[256];
     if (!survival)
     {
-        sprintf(tbuff, "%02d:%02d / %02d:%02d ", levelSeconds/60, levelSeconds%60, level.time/60, level.time%60);
+        snprintf(tbuff, sizeof(tbuff), "%02d:%02d / %02d:%02d ", levelSeconds/60, levelSeconds%60, level.time/60, level.time%60);
     }
     else
     {
-        sprintf(tbuff, "%02d:%02d", levelSeconds/60, levelSeconds%60);
+        snprintf(tbuff, sizeof(tbuff), "%02d:%02d", levelSeconds/60, levelSeconds%60);
     }
 
     glLoadIdentity( );
@@ -879,7 +879,7 @@ void Game::Render(ulong frame)
     {
         char buff[256];
 
-        sprintf(buff, _("Time Bonus ! (%d sec * %d = %d)"), timeBonusSecondsAdded, timeBonusScorePerSecond,
+        snprintf(buff, sizeof(buff), _("Time Bonus ! (%d sec * %d = %d)"), timeBonusSecondsAdded, timeBonusScorePerSecond,
                 timeBonusScorePerSecond * timeBonusSecondsAdded);
 
         glLoadIdentity( );

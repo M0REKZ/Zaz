@@ -67,6 +67,12 @@ public:
     bool installed;
     char *forcedDir; // holds directory specified by -d option
 
+// for .app bundles
+#ifdef __APPLE__
+    bool macOSAppBundle;
+    std::string macOSAppBundleDataDir;
+#endif
+
 #ifdef ENABLE_NLS
     map<string, string> languages;
     void setLanguage(string lang);

@@ -27,10 +27,15 @@
 
 #ifdef WIN32
 #include <shlobj.h>
-#include <shlwapi.h>#endif
+#include <shlwapi.h>
+#endif
 
 #ifndef WIN32
 #include <dirent.h>
+#endif
+
+#ifdef __APPLE__
+#include <mach-o/dyld.h>
 #endif
 
 using namespace std;
@@ -38,7 +43,8 @@ using namespace std;
 struct langlist_tag
 {
     const char *name;
-    const char *description;    Uint16 lid;
+    const char *description;
+    Uint16 lid;
 };
 
 struct langlist_tag langlist[] =
@@ -162,7 +168,8 @@ string Settings::getHighscoreFileName(void)
 {
     return getDefaultDirectory() + SEPARATOR + HIGHSCORE_FILENAME;
 }
-Settings::Settings(string fileName)
+
+Settings::Settings(string fileName)
         : fileNameInUse(fileName)
 {
     forcedDir = NULL;
@@ -173,6 +180,30 @@ string Settings::getHighscoreFileName(void)
     Load();
 
     installed = true;
+
+#ifdef __APPLE__
+    {
+        macOSAppBundle = false;
+
+        char pathbuf[PATH_MAX];
+        uint32_t size = sizeof(pathbuf);
+
+        if (_NSGetExecutablePath(pathbuf, &size) == 0)
+        {
+            char realbuf[PATH_MAX];
+            if(realpath(pathbuf, realbuf))
+            {
+                macOSAppBundleDataDir = realbuf;
+                size_t pos = macOSAppBundleDataDir.rfind(".app/Contents/MacOS/");
+                if (pos != std::string::npos)
+                {
+                    macOSAppBundleDataDir = macOSAppBundleDataDir.substr(0, pos) + ".app/Contents/Resources/data";
+                    macOSAppBundle = true;
+                }
+            }
+        }
+    }
+#endif
 
 #ifndef WIN32
     DIR *d = opendir((string(PACKAGE_DATA_DIR) + SEPARATOR + PACKAGE_NAME).c_str());
@@ -220,8 +251,21 @@ string Settings::getHighscoreFileName(void)
                     languageFromEnv = lng;
         }
     }
-#ifdef WIN32
-    LANGID lid = GetUserDefaultUILanguage();    for (int l =0; langlist[l].name != NULL; l++)    {        if (langlist[l].lid == (0xFF & lid))            languageFromEnv = langlist[l].name;    }#endif //WIN32    if (!languageFromEnv.size())        languageFromEnv = "en";    setLanguage(get("language", languageFromEnv));
+
+#ifdef WIN32
+    LANGID lid = GetUserDefaultUILanguage();
+
+    for (int l =0; langlist[l].name != NULL; l++)
+    {
+        if (langlist[l].lid == (0xFF & lid))
+            languageFromEnv = langlist[l].name;
+    }
+#endif //WIN32
+
+    if (!languageFromEnv.size())
+        languageFromEnv = "en";
+
+    setLanguage(get("language", languageFromEnv));
 #endif //ENABLE_NLS
 }
 
@@ -262,7 +306,8 @@ string Settings::W32_GetFileName(string phname)
     wchar_t wfn[MAX_PATH];
     wchar_t pthname[MAX_PATH];
     char shrt[MAX_PATH];
-    MultiByteToWideChar(CP_UTF8, 0, phname.c_str(), -1, wfn, MAX_PATH);
+
+    MultiByteToWideChar(CP_UTF8, 0, phname.c_str(), -1, wfn, MAX_PATH);
     if (GetShortPathNameW(wfn, pthname, MAX_PATH) > 0)
     {
         WideCharToMultiByte(CP_UTF8, 0, pthname, -1, shrt, MAX_PATH, NULL, NULL);
@@ -385,6 +430,14 @@ const string Settings::getDataDir()
 {
     if (forcedDir)
         return forcedDir;
+
+#ifdef __APPLE__
+    if (macOSAppBundle)
+    {
+        return macOSAppBundleDataDir;
+    }
+    
+#endif
 
 #ifndef WIN32
     if (installed)

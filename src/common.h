@@ -77,7 +77,7 @@ void Strip(string &str);
 #define clamp(a, b, c) if (a < b) a = b; if (a > c) a = c;
 
 #ifndef VERSION
-#define VERSION "1.0.0"
+#define VERSION "1.0.1"
 #endif
 
 #ifdef ENABLE_SPLASH

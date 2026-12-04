@@ -1,6 +1,5 @@
-AC_INIT(zaz, 1.0.0)
-
-AM_INIT_AUTOMAKE(AC_PACKAGE_NAME, AC_PACKAGE_VERSION)
+AC_INIT(zaz, 1.0.1)
+AM_INIT_AUTOMAKE([-Wall -Werror])
 AM_CONFIG_HEADER([config.h])
 AM_MAINTAINER_MODE
 AM_GNU_GETTEXT([external])
@@ -10,7 +9,7 @@ AM_PROG_CC_STDC
 AC_HEADER_STDC
 AC_PROG_RANLIB
 
-PKG_CHECK_MODULES(ZAZ, [sdl vorbisfile theoraenc theoradec])
+PKG_CHECK_MODULES(ZAZ, [sdl vorbis vorbisfile theoraenc theoradec])
 PKG_CHECK_MODULES(FTGL, ftgl >= 2.1.3)
 
 AC_CHECK_LIB(SDL_image, IMG_Load, [], AC_MSG_ERROR(no SDL_image found))
@@ -30,10 +29,10 @@ AC_ARG_WITH(applicationdir,
 	[ with_applicationdir=${withval} ], [ with_applicationdir=${datadir}/applications ])
 AC_SUBST([applicationdir], [${with_applicationdir}])
 
-ac_enable_splash=true
+ac_enable_splash=false
 AC_ARG_ENABLE([splash],
-    AS_HELP_STRING([--disable-splash], [disable splash screen]),
-    [ac_enable_splash=false], [ac_enable_splash=true])
+    AS_HELP_STRING([--enable-splash], [enable splash screen]),
+    [ac_enable_splash=true], [ac_enable_splash=false])
 
 AC_SUBST([enable_splash], [${ac_enable_splash}])
 

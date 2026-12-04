@@ -7,10 +7,11 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Zaz 1.0\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2010-08-23 21:36+0100\n"
+"POT-Creation-Date: 2021-01-31 01:43+0000\n"
 "PO-Revision-Date: 2010-08-26 11:32+0100\n"
 "Last-Translator: kilo aka Gabor Kmetyko <kg.kilo@gmail.com>\n"
 "Language-Team: Hungarian <kg.kilo@gmail.com>\n"
+"Language: hu\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -52,11 +53,11 @@ msgstr "Profil:"
 msgid "Back"
 msgstr "Vissza"
 
-#: src/mainmenu.cpp:53 src/hiscores.cpp:346
+#: src/mainmenu.cpp:53 src/hiscores.cpp:348
 msgid "Sequential"
 msgstr "Sorozat"
 
-#: src/mainmenu.cpp:54 src/hiscores.cpp:352
+#: src/mainmenu.cpp:54 src/hiscores.cpp:354
 msgid "Survival"
 msgstr "Túlélő"
 
@@ -343,7 +344,7 @@ msgstr "Új rekordot értél el!"
 msgid "Exporting video [press ESC to cancel]"
 msgstr "Videó export [félbeszakításhoz ESC]"
 
-#: src/hiscores.cpp:349
+#: src/hiscores.cpp:351
 msgid "Best times"
 msgstr "Legjobb idők"
 

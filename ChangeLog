@@ -1,3 +1,8 @@
+Zaz 1.0.1
+ * splash off by default
+ * fixed build scripts (ripped off gentoo patch)
+ * applied patch from Nathan Mills (thank you)
+
 Zaz 1.0.0
  * added splash screen  ...and a --disable-splash configure option :)
  * music volume option is honoured in main menu

@@ -7,11 +7,12 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zaz 1.0.0\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2010-08-23 21:36+0100\n"
+"POT-Creation-Date: 2021-01-31 01:43+0000\n"
 "PO-Revision-Date: 2010-08-24 06:47+0100\n"
 "Last-Translator: Dámaso Domínguez (AmiSpaTra) <correoamidde-aminet000@yahoo."
 "es>\n"
 "Language-Team: SAM440ep-Flex / LG R510 <correoamidde-aminet000@yahoo.es>\n"
+"Language: es\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -53,11 +54,11 @@ msgstr "Perfil: "
 msgid "Back"
 msgstr "Retroceder"
 
-#: src/mainmenu.cpp:53 src/hiscores.cpp:346
+#: src/mainmenu.cpp:53 src/hiscores.cpp:348
 msgid "Sequential"
 msgstr "Secuencial"
 
-#: src/mainmenu.cpp:54 src/hiscores.cpp:352
+#: src/mainmenu.cpp:54 src/hiscores.cpp:354
 msgid "Survival"
 msgstr "Supervivencia"
 
@@ -347,7 +348,7 @@ msgstr "¡Nueva plusmarca!"
 msgid "Exporting video [press ESC to cancel]"
 msgstr "Exportando el video [presione ESC para cancelar]..."
 
-#: src/hiscores.cpp:349
+#: src/hiscores.cpp:351
 msgid "Best times"
 msgstr "Los mejores tiempos"
 

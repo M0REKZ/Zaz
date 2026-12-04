@@ -70,6 +70,7 @@ target_compile_definitions(${EXECUTABLE_NAME} PRIVATE
 if(APPLE)
     set_target_properties(${EXECUTABLE_NAME} PROPERTIES
         MACOSX_BUNDLE TRUE
+        OUTPUT_NAME "Zaz"
         MACOSX_BUNDLE_BUNDLE_NAME "Zaz"
         MACOSX_BUNDLE_GUI_IDENTIFIER "io.github.m0rekz.Zaz"
         MACOSX_BUNDLE_BUNDLE_VERSION "1.0.1"

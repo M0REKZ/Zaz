@@ -17,8 +17,12 @@
  */
 
 #include "common.h"
-#include <GL/gl.h>
-#include <SDL/SDL.h>
+#ifdef __APPLE__
+    #include <OpenGL/gl.h>
+#else
+    #include <GL/gl.h>
+#endif
+#include <SDL.h>
 #include <SDL/SDL_image.h>
 
 // ugly hack for windows
@@ -249,4 +253,4 @@ int LoadTexture(const char *filename)
 int LoadBallsTexture(const char *filename, unsigned char r, unsigned char g, unsigned char b, int cb)
 {
     return LoadBallsTextureFile(settings.getCFilename(filename), r, g, b, cb);
-};
+};

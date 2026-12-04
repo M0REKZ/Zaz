@@ -37,9 +37,13 @@ typedef unsigned long ulong;
 #include <iostream>
 #include <string>
 #include <vector>
-#include <SDL/SDL.h>
+#include <SDL.h>
 #include <FTGL/ftgl.h>
-#include <GL/gl.h>
+#ifdef __APPLE__
+    #include <OpenGL/gl.h>
+#else
+    #include <GL/gl.h>
+#endif
 
 #include "gettext.h"
 #include "error.h"

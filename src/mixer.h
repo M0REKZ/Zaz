@@ -19,7 +19,7 @@
 #ifndef __MIXER_H__
 #define __MIXER_H__
 
-#include <SDL/SDL.h>
+#include <SDL.h>
 #include <vector>
 
 #include "sample.h"
@@ -46,7 +46,7 @@ private:
     bool audioHWInitialized;
 
 public:
-    Mixer(MixerMode mmode);
+    Mixer(MixerMode mmode = Realtime);
     ~Mixer();
     void Play();
     void Pause();

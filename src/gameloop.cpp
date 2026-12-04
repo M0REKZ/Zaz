@@ -184,7 +184,7 @@ void GameLoop::ExportReplay()
     time_t theTime;
     time( &theTime );
     tm *t = localtime( &theTime );
-    char tempbuff[256];
+    char tempbuff[512];
     char datebuff[256];
 
     string exportpath = ".";

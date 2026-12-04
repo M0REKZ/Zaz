@@ -7,10 +7,11 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zaz 0.3.1\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2010-08-23 21:36+0100\n"
+"POT-Creation-Date: 2021-01-31 01:43+0000\n"
 "PO-Revision-Date: 2009-08-25 21:05+0100\n"
 "Last-Translator: mal1ce <remigiusz.dybka@gmail.com>\n"
 "Language-Team: Polish\n"
+"Language: pl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -50,11 +51,11 @@ msgstr "Profil:"
 msgid "Back"
 msgstr "Powrót"
 
-#: src/mainmenu.cpp:53 src/hiscores.cpp:346
+#: src/mainmenu.cpp:53 src/hiscores.cpp:348
 msgid "Sequential"
 msgstr "Sekwencyjny"
 
-#: src/mainmenu.cpp:54 src/hiscores.cpp:352
+#: src/mainmenu.cpp:54 src/hiscores.cpp:354
 msgid "Survival"
 msgstr "Przetrwanie"
 
@@ -341,7 +342,7 @@ msgstr "Masz nowy wynik na listę"
 msgid "Exporting video [press ESC to cancel]"
 msgstr "Eksportuję wideo [naciśnij ESC aby przerwać]"
 
-#: src/hiscores.cpp:349
+#: src/hiscores.cpp:351
 msgid "Best times"
 msgstr "Najkrótszy czas"
 

@@ -73,7 +73,7 @@ zaz_SOURCES = \
 	splash.h \
 	splash.cpp 
 
-zaz_LDFLAGS = 
+zaz_CXXFLAGS = $(ZAZ_CFLAGS)
 
 zaz_LDADD = $(ZAZ_LIBS) $(FTGL_LIBS) $(GL_LIBS) @LIBINTL@
 

@@ -7,10 +7,11 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zaz 1.0\n"
 "Report-Msgid-Bugs-To: remigiusz.dybka@gmail.com\n"
-"POT-Creation-Date: 2010-08-23 21:36+0100\n"
+"POT-Creation-Date: 2021-01-31 01:43+0000\n"
 "PO-Revision-Date: 2010-09-02 15:56-0000\n"
 "Last-Translator: Nikolay Roschupkin <nik@puppyrus.org>\n"
 "Language-Team: RUSSIAN <RU@li.org>\n"
+"Language: ru\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -42,23 +43,19 @@ msgstr "О проекте"
 msgid "Exit"
 msgstr "Выход"
 
-#: src/mainmenu.cpp:40
-#: src/mainmenu.cpp:353
+#: src/mainmenu.cpp:40 src/mainmenu.cpp:353
 msgid "Profile:"
 msgstr "Профиль:"
 
-#: src/mainmenu.cpp:48
-#: src/mainmenu.cpp:56
+#: src/mainmenu.cpp:48 src/mainmenu.cpp:56
 msgid "Back"
 msgstr "Назад"
 
-#: src/mainmenu.cpp:53
-#: src/hiscores.cpp:346
+#: src/mainmenu.cpp:53 src/hiscores.cpp:348
 msgid "Sequential"
 msgstr "Последовательный"
 
-#: src/mainmenu.cpp:54
-#: src/hiscores.cpp:352
+#: src/mainmenu.cpp:54 src/hiscores.cpp:354
 msgid "Survival"
 msgstr "Выживание"
 
@@ -134,8 +131,7 @@ msgstr ""
 msgid "French:"
 msgstr "Французский:"
 
-#: src/mainmenu.cpp:134
-#: src/mainmenu.cpp:150
+#: src/mainmenu.cpp:134 src/mainmenu.cpp:150
 msgid "Nouvel Hugues"
 msgstr ""
 
@@ -251,9 +247,7 @@ msgstr "Выберите уровень"
 msgid "locked"
 msgstr "Закрыто"
 
-#: src/gameloop.cpp:39
-#: src/gameloop.cpp:45
-#: src/gameloop.cpp:59
+#: src/gameloop.cpp:39 src/gameloop.cpp:45 src/gameloop.cpp:59
 msgid "End game"
 msgstr "Закончить игру"
 
@@ -265,15 +259,11 @@ msgstr "Продолжить"
 msgid "Next level"
 msgstr "Новый уровень"
 
-#: src/gameloop.cpp:46
-#: src/gameloop.cpp:53
-#: src/gameloop.cpp:60
+#: src/gameloop.cpp:46 src/gameloop.cpp:53 src/gameloop.cpp:60
 msgid "View replay"
 msgstr "Просмотреть повтор"
 
-#: src/gameloop.cpp:47
-#: src/gameloop.cpp:54
-#: src/gameloop.cpp:61
+#: src/gameloop.cpp:47 src/gameloop.cpp:54 src/gameloop.cpp:61
 msgid "Export video"
 msgstr "Экспорт видео"
 
@@ -302,8 +292,7 @@ msgstr "Нет"
 msgid "Lives left: %d"
 msgstr "Осталось жизней: %d"
 
-#: src/gameloop.cpp:579
-#: src/gameloop.cpp:612
+#: src/gameloop.cpp:579 src/gameloop.cpp:612
 #, c-format
 msgid "Current score: %06d"
 msgstr "Текущий счёт: %06d"
@@ -353,7 +342,7 @@ msgstr "Ваш лучший счёт!"
 msgid "Exporting video [press ESC to cancel]"
 msgstr "Экспорт видео [для отмены нажмите ESC]"
 
-#: src/hiscores.cpp:349
+#: src/hiscores.cpp:351
 msgid "Best times"
 msgstr "Лучшее время"
 
@@ -460,4 +449,3 @@ msgstr "Кошмар"
 #: data/levels.list:28
 msgid "Twenty Three"
 msgstr "Двадцать три"
-

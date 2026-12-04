@@ -112,7 +112,9 @@ HiScores::~HiScores()
 #endif
     if (!oph) // very bad
     {
-        ERR(filename + ": could not save hi scores");
+        cout << filename + ": could not save hi scores";
+        return;
+        
     }
 
     vector<HiScoreEntry>::iterator i;
